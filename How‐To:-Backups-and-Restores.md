@@ -1,5 +1,3 @@
-# How-To: Backups and Restores
-
 This guide explains how to back up and restore your Pi-hole snap configuration data.
 
 <details>
