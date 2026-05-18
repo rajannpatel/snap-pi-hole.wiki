@@ -110,9 +110,12 @@ lxc exec pihole-container -- sudo snap connect pihole:network-observe
 
 # Start the Pi-hole daemon
 lxc exec pihole-container -- sudo snap start --enable pihole
+
+# Find the IP Address of pihole-container:
+lxc list pihole-container -c 4 --format csv | awk '{print $1}'
 ```
 
-You can now navigate to `http://localhost/admin` in your host's browser, or verify the daemon state inside the container using:
+You can now navigate to `http://<IPv4 Address of pihole-container>/admin` in your host's browser, or verify the daemon state inside the container using:
 ```bash
 lxc exec pihole-container -- pihole status
 ```
