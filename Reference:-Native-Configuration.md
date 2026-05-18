@@ -57,7 +57,7 @@ The absolute source-of-truth for the running daemon is the configuration file it
 
 The `snap set` command acts as a **one-way mechanism**. When you execute a `snap set` command, the snap pushes your settings directly into `pihole.toml`. However, settings are **not** bidirectional. If you manually edit `pihole.toml` with a text editor—or if you modify settings using the Pi-hole Web Admin interface—those changes will immediately take effect in Pi-hole, but they will **not** synchronize back to the snap's property store (`snap get`).
 
-**Conflict Reconciliation:** If your configuration deviates (e.g., you manually edit the file, but `snap get` still remembers a different value for that key), the snap will overwrite your manual edits the very next time any `snap set ftl.*` command triggers the hook. For this reason, we recommend picking a single lane for your configurations: stick exclusively to either `snap set` or the Web Admin interface/manual edits.
+**Conflict Reconciliation:** If your configuration deviates (e.g., you manually edit the file, but `snap get` still remembers a different value for that key), the snap will overwrite your manual edits the very next time any `snap set ftl.*` command triggers the hook. For this reason, it is recommended to pick a single lane for your configurations: stick exclusively to either `snap set` or the Web Admin interface/manual edits.
 
 <a name="defaults-and-schema"></a>
 ### DEFAULTS AND SCHEMA (VERSIONING AND MIGRATION)

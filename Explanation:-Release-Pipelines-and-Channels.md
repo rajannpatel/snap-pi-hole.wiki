@@ -5,7 +5,7 @@ A GitHub Actions workflow runs daily to check for new releases in the upstream P
 
 ## Release Channels and Pipelines
 
-The Pi-hole snap utilizes the standard Snap Store channel structure (`edge`, `beta`, `candidate`, `stable`). The channels are populated automatically via our GitHub Actions workflows:
+The Pi-hole snap utilizes the standard Snap Store channel structure (`edge`, `beta`, `candidate`, `stable`). The channels are populated automatically via GitHub Actions workflows:
 
 ### Edge Channel (`latest/edge`)
 - **Purpose**: The bleeding edge. Contains the latest development commits.

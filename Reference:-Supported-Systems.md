@@ -21,7 +21,7 @@ The Pi-hole snap is built on the `core26` base snap (Ubuntu 26.04 LTS minimal ba
 
 Because snaps bundle their dependencies and are isolated from the host OS, the snap can run on any distribution that supports `snapd`, regardless of the host's native library versions.
 
-We officially test and support the following Ubuntu LTS releases:
+The following Ubuntu LTS releases are officially tested and supported:
 - **Ubuntu 20.04 LTS (Focal Fossa)**
 - **Ubuntu 22.04 LTS (Jammy Jellyfish)**
 - **Ubuntu 24.04 LTS (Noble Numbat)**

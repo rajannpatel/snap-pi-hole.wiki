@@ -3,7 +3,7 @@ If you wish to use Pi-hole as your network's DHCP server, you need to grant the 
 
 ## 1. Connect the privileged plugs
 
-DHCP server mode requires two elevated AppArmor interfaces (`network-control` and `firewall-control`). We deliberately ship them on the same daemon (rather than splitting DHCP into a second app behind a content interface): operators who only want DNS sinkholing never connect them, so the elevated plugs have no security impact.
+DHCP server mode requires two elevated AppArmor interfaces (`network-control` and `firewall-control`). They are deliberately shipped on the same daemon (rather than splitting DHCP into a second app behind a content interface): operators who only want DNS sinkholing never connect them, so the elevated plugs have no security impact.
 
 Connect them manually:
 

@@ -26,7 +26,7 @@ sudo systemctl restart systemd-resolved
 ```
 
 > [!TIP]
-> **Check your ports!** To proactively verify that port 53 (and port 80 for the web dashboard) is fully available, run our built-in diagnostic tool:
+> **Check your ports!** To proactively verify that port 53 (and port 80 for the web dashboard) is fully available, run the built-in diagnostic tool:
 > ```bash
 > sudo pihole.check-system
 > ```
@@ -75,4 +75,4 @@ sudo pihole -g
 
 ## 8. Automatic Updates (Snap Refreshes)
 
-Snaps automatically update in the background. Because Pi-hole manages DNS for your entire network, we have engineered these updates to be **completely safe and zero-downtime**. The new daemon is started before the old one is stopped, and if any configuration migration or DNS health check fails, the system will automatically abort the update and roll back to the previous working version. You do not need to worry about an update taking your network offline!
+Snaps automatically update in the background. Because Pi-hole manages DNS for your entire network, these updates have been engineered to be **completely safe and zero-downtime**. The new daemon is started before the old one is stopped, and if any configuration migration or DNS health check fails, the system will automatically abort the update and roll back to the previous working version. You do not need to worry about an update taking your network offline!

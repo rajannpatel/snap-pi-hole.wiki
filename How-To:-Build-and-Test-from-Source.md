@@ -41,7 +41,7 @@ This will produce a file matching `pihole_<version>_<arch>.snap` in your current
 
 ## Local end-to-end smoke test
 
-You can manually perform the end-to-end smoke test that runs in our GitHub Actions CI pipeline:
+You can manually perform the end-to-end smoke test that runs in the GitHub Actions CI pipeline:
 
 ```bash
 # 1. Install your newly built snap natively:
@@ -64,7 +64,7 @@ If the `dig` command successfully resolves a name against the `127.0.0.1` interf
 
 ### AppArmor Confinement Verification
 
-Our CI pipeline aggressively enforces strict zero-tolerance for unexpected AppArmor denials. During the end-to-end smoke test, it actively scans `dmesg` to ensure that confinement doesn't silently break core functionality.
+The CI pipeline aggressively enforces strict zero-tolerance for unexpected AppArmor denials. During the end-to-end smoke test, it actively scans `dmesg` to ensure that confinement doesn't silently break core functionality.
 
 However, certain underlying utilities inherently probe for elevated capabilities that they do not strictly require for basic operation. The CI explicitly filters these benign, non-fatal requests to prevent false test failures:
 

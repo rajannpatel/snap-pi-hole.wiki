@@ -47,22 +47,22 @@ lxc list pihole-container -c 4 --format csv | awk '{print "\nvisit pihole at htt
 ## Step-by-Step Breakdown
 
 ### 1. Install and initialize LXD
-First, we ensure the `lxd` snap is installed (or refreshed to the latest stable version). We then add the current user to the `lxd` group to allow managing containers without `sudo`, and initialize LXD with the default configuration (`--auto`).
+First, ensure the `lxd` snap is installed (or refreshed to the latest stable version). Then add the current user to the `lxd` group to allow managing containers without `sudo`, and initialize LXD with the default configuration (`--auto`).
 
 ### 2. Launch the container
-We create a fresh Ubuntu LTS container named `pihole-container`. Since snaps require the core `snapd` environment to be seeded on first boot, we wait for this to complete.
+Create a fresh Ubuntu LTS container named `pihole-container`. Since snaps require the core `snapd` environment to be seeded on first boot, wait for this to complete.
 
 ### 3. Disable the systemd-resolved stub listener
-Ubuntu uses `systemd-resolved` by default, which binds to port 53. Since Pi-hole needs to bind to port 53 to act as a DNS server, we must configure `systemd-resolved` in the container to free up that port.
+Ubuntu uses `systemd-resolved` by default, which binds to port 53. Since Pi-hole needs to bind to port 53 to act as a DNS server, `systemd-resolved` must be configured in the container to free up that port.
 
 ### 4. Expose ports
-By adding proxy devices, we map the container's ports (80 for HTTP, 443 for HTTPS, and 53 for DNS) to the host machine. This allows you to access the web dashboard and send DNS queries directly to the host's IP address.
+By adding proxy devices, map the container's ports (80 for HTTP, 443 for HTTPS, and 53 for DNS) to the host machine. This allows you to access the web dashboard and send DNS queries directly to the host's IP address.
 
 ### 5. Install and start Pi-hole
-We install the `pihole-by-rajannpatel` snap from the edge channel. Next, we connect the required `network-observe` plug, and start the daemon.
+Install the `pihole-by-rajannpatel` snap from the edge channel. Next, connect the required `network-observe` plug, and start the daemon.
 
 ### 6. Access the dashboard
 Finally, the script prints the IP address of the container and provides a convenient link to the admin interface.
 
 ---
-**Note:** If you want to test a snap you've built from source locally rather than the store version, please refer to the [[Testing in an LXC Container|How-To:-Build-and-Test-from-Source#testing-in-an-lxc-container]] section of our build guide.
+**Note:** If you want to test a snap you've built from source locally rather than the store version, please refer to the [[Testing in an LXC Container|How-To:-Build-and-Test-from-Source#testing-in-an-lxc-container]] section of the build guide.

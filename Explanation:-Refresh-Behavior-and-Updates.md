@@ -17,12 +17,12 @@ This page explains how the Pi-hole snap manages automatic updates to meet strict
 <a name="enterprise-update-guarantees"></a>
 ## ENTERPRISE UPDATE GUARANTEES
 
-Because Pi-hole controls DNS for your entire network, automatic updates (refreshes) must be rock solid. We implemented a rigorous update lifecycle that natively satisfies enterprise expectations for lifecycle management.
+Because Pi-hole controls DNS for your entire network, automatic updates (refreshes) must be rock solid. A rigorous update lifecycle has been implemented that natively satisfies enterprise expectations for lifecycle management.
 
 <a name="config-schema-migrations"></a>
 ### 1. Config Schema Migrations
 
-When the snap updates in the background, it may pull in a new version of upstream Pi-hole with a different configuration schema. We delegate schema migrations entirely to the `pihole-FTL` binary. 
+When the snap updates in the background, it may pull in a new version of upstream Pi-hole with a different configuration schema. Schema migrations are delegated entirely to the `pihole-FTL` binary. 
 - When the new daemon starts, it reads the existing `pihole.toml` file.
 - If new keys were added in the upstream release, FTL safely injects them with version-controlled default values.
 - If older keys were deprecated, FTL gracefully translates or removes them.
@@ -38,7 +38,7 @@ Pi-hole relies heavily on SQLite databases (e.g., `gravity.db`, `macvendor.db`, 
 <a name="refresh-rollback-validation"></a>
 ### 3. Refresh Rollback Validation
 
-Snaps update automatically, which means broken updates cannot be tolerated. We utilize strict validation checks during the update transaction:
+Snaps update automatically, which means broken updates cannot be tolerated. Strict validation checks are utilized during the update transaction:
 - **Zero Downtime (`refresh-mode: endure`)**: The old FTL daemon continues to serve DNS queries completely uninterrupted while the new snap downloads and initializes.
 - **Health Checks**: After the new snap starts, the `post-refresh` hook verifies the integrity of the migration. It queries the new daemon for local DNS resolution (`pi.hole`). 
 - **Automatic Rollbacks**: If the DB migration fails, if FTL crashes due to a configuration syntax error, or if the DNS health check fails, the hook exits with an error. Snapd intercepts this failure and **instantly rolls back** the system to the previous working snap revision.
