@@ -1,5 +1,3 @@
-# Welcome to the Pi-hole Snap Documentation
-
 ## What is the Pi-hole snap?
 
 It is a strictly confined, native [snap](https://snapcraft.io/) package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
