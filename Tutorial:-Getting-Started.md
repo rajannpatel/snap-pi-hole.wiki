@@ -19,6 +19,7 @@ sudo snap install pihole-by-rajannpatel --edge
 > sudo snap alias pihole-by-rajannpatel.health pihole.health
 > sudo snap alias pihole-by-rajannpatel.status pihole.status
 > sudo snap alias pihole-by-rajannpatel.debug pihole.debug
+> sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 > ```
 
 ## 2. Free up port 53

@@ -3,6 +3,7 @@
 - [[Testing in LXD|Tutorial:-Testing-in-LXD]]
 
 ### 🛠️ How-to guides
+- [[Submit a Bug Report|How-To:-Submit-a-Bug-Report]]
 - [[Quickstart|How-To:-Quickstart]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
 - [[Supported Deployment Patterns|How-To:-Supported-Deployment-Patterns]]

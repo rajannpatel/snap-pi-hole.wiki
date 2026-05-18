@@ -40,16 +40,18 @@ Everything else seamlessly passes through to the upstream `pihole` script. You c
 - `sudo pihole setpassword`
 - `sudo pihole tail`
 - `sudo pihole reloaddns`
-- `sudo pihole -d` / `tricorder`
+- `sudo pihole -d` / `tricorder` (Note: Limited functionality inside confined snap. Use `sudo pihole.snapdebug` instead)
 
 <a name="enterprise-diagnostics"></a>
 ### ENTERPRISE DIAGNOSTICS
 
-To meet enterprise appliance expectations, the snap provides a custom diagnostic wrapper (`pihole.health` or `pihole.check-system`) specifically engineered to troubleshoot snap confinement, networking, and OS-level conflicts that upstream tools cannot see.
+To meet enterprise appliance expectations, the snap provides custom diagnostic wrappers (`pihole.health`, `pihole.check-system`, and `pihole.snapdebug`) specifically engineered to troubleshoot snap confinement, networking, and OS-level conflicts that upstream tools cannot see.
 
-Running `sudo pihole.health` will proactively expose:
+Running `sudo pihole.snapdebug` generates a comprehensive, copy-pasteable system profile for GitHub issues. It captures:
 - **Interface Connection State**: Validates that critical plugs (`network-bind`) are physically connected to the host via snapd.
+- **Port Conflicts**: Checks for rogue listeners on ports `53` (DNS), `80` (HTTP), and `67/546` (DHCP).
 - **Confinement Failures**: Scans `dmesg` to explicitly surface silent AppArmor sandboxing denials.
-- **Port Conflicts**: Checks for rogue listeners on ports `53` (DNS) and `80` (HTTP).
-- **Resolver Conflicts**: Specifically flags the `systemd-resolved` local DNS resolver service loopback bindings on `127.0.0.53:53` and provides copy-pasteable remediation.
-- **DHCP Conflicts**: Scans ports `67/546` to warn administrators if host-level DHCP servers (like `isc-dhcp-server` or `dnsmasq`) will clash with Pi-hole's internal DHCP mode.
+- **Configuration Dump**: Safely prints the `pihole.toml` configuration state (with redacted passwords).
+- **Daemon Logs**: Tails the last 30 lines of the `pihole-FTL.log`.
+
+(The `pihole.health` and `pihole.check-system` commands run the exact same checks, but only print the port/interface/confinement summaries without dumping the logs or configs).
