@@ -29,7 +29,7 @@ When the snap updates in the background, it may pull in a new version of upstrea
 This guarantees the configuration file remains perfectly synchronized with the running daemon without manual intervention.
 
 <a name="database-migrations"></a>
-### 2. Database (db) migrations
+### 2. Database (DB) migrations
 
 Pi-hole relies heavily on SQLite databases (e.g., `gravity.db`, `macvendor.db`, and query logs). 
 - FTL natively handles its own internal database schema migrations. 

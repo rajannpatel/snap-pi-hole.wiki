@@ -31,7 +31,7 @@ While not officially tested, the snap is expected to function perfectly on Debia
 ---
 
 <a name="cpu-architectures"></a>
-## Cpu architectures
+## CPU architectures
 
 Pi-hole is compiled and published for the following hardware architectures:
 - `amd64` (Standard 64-bit Intel/AMD processors)

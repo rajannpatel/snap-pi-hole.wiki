@@ -14,7 +14,7 @@ This page outlines the behavior of the `pihole` CLI command provided by the snap
 ---
 
 <a name="the-pihole-cli-wrapper"></a>
-## The pihole CLI wrapper
+## The Pi-hole CLI wrapper
 
 The official Pi-hole ecosystem includes a massive `pihole` bash script. Because snaps are confined and immutable, several of these subcommands do not make sense (e.g., you cannot "update" the pi-hole software using its bash script; you must use `snap refresh`). 
 
