@@ -1,9 +1,9 @@
 ### 🎓 Tutorial
 - [[Getting Started with the Pi-hole Snap|Tutorial:-Getting-Started]]
-- [[Testing in LXD|Tutorial:-Testing-in-LXD]]
 
 ### 🛠️ how-to guides
 - [[Submit a Bug Report|How-To:-Submit-a-Bug-Report]]
+- [[Deploy in LXD|How-To:-Deploy-in-LXD]]
 - [[Quickstart|How-To:-Quickstart]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
 - [[Supported Deployment Patterns|How-To:-Supported-Deployment-Patterns]]

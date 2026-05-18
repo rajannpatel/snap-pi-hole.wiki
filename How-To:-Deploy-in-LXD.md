@@ -1,10 +1,20 @@
-If you want to quickly test the Pi-hole snap in an isolated environment without affecting your host machine, you can use an LXD container. 
+LXD containers provide an excellent, lightweight environment for deploying the Pi-hole snap in production or staging environments. This guide outlines how to deploy a dedicated Pi-hole instance inside an LXD container.
 
-This tutorial guides you through installing LXD, spinning up an Ubuntu container, preparing it for Pi-hole, and installing the snap from the edge channel.
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-## Quickstart script
+- **[MANUAL DEPLOYMENT SCRIPT](#manual-deployment-script)**
+- **[STEP-BY-STEP BREAKDOWN](#step-by-step-breakdown)**
+- **[AUTOMATED DEPLOYMENT VIA CLOUD-INIT](#automated-deployment-via-cloud-init)**
 
-If you want to get up and running immediately, here is the complete copy/pasteable chunk that performs all the steps described below:
+</details>
+
+---
+
+<a name="manual-deployment-script"></a>
+## Manual deployment script
+
+If you want to get up and running immediately, here is a complete copy/pasteable script that performs all the required steps interactively:
 
 ```bash
 # Install or refresh LXD
@@ -29,7 +39,7 @@ lxc exec pihole-container -- sudo mkdir -p /etc/systemd/resolved.conf.d
 lxc exec pihole-container -- sh -c "printf '[Resolve]\nDNSStubListener=no\n' > /etc/systemd/resolved.conf.d/pihole.conf"
 lxc exec pihole-container -- sudo systemctl restart systemd-resolved
 
-# If your LXD container needs to be accessible outside the host machine
+# Expose ports to the host machine
 lxc config device add pihole-container pihole-port-80-tcp proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
 lxc config device add pihole-container pihole-port-443-tcp proxy listen=tcp:0.0.0.0:443 connect=tcp:127.0.0.1:443
 lxc config device add pihole-container pihole-port-53-tcp proxy listen=tcp:0.0.0.0:53 connect=tcp:127.0.0.1:53
@@ -51,6 +61,7 @@ lxc exec pihole-container -- sudo snap start --enable pihole-by-rajannpatel
 lxc list pihole-container -c 4 --format csv | awk '{print "\nvisit pihole at http://"$1"/admin\n"}'
 ```
 
+<a name="step-by-step-breakdown"></a>
 ## Step-by-step breakdown
 
 ### 1. Install and initialize LXD
@@ -71,5 +82,53 @@ Install the `pihole-by-rajannpatel` snap from the edge channel. Next, connect th
 ### 6. Access the dashboard
 Finally, the script prints the IP address of the container and provides a convenient link to the admin interface.
 
----
-**Note:** If you want to test a snap you've built from source locally rather than the store version, please refer to the [[Testing in an LXC Container|How-To:-Build-and-Test-from-Source#testing-in-an-lxc-container]] section of the build guide.
+<a name="automated-deployment-via-cloud-init"></a>
+## Automated deployment via cloud-init
+
+For automated deployments, you can leverage `cloud-init` to provision the LXD container and install Pi-hole non-interactively upon launch.
+
+1. Create a file named `cloud-init.yaml` with the following contents:
+
+```yaml
+#cloud-config
+package_update: true
+package_upgrade: true
+
+write_files:
+  - path: /etc/systemd/resolved.conf.d/pihole.conf
+    content: |
+      [Resolve]
+      DNSStubListener=no
+
+snap:
+  commands:
+    - install pihole-by-rajannpatel --edge
+    - alias pihole-by-rajannpatel.pihole pihole
+    - alias pihole-by-rajannpatel.check-system pihole.check-system
+    - alias pihole-by-rajannpatel.health pihole.health
+    - alias pihole-by-rajannpatel.status pihole.status
+    - alias pihole-by-rajannpatel.debug pihole.debug
+    - alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
+    - connect pihole-by-rajannpatel:network-observe
+
+runcmd:
+  - systemctl restart systemd-resolved
+  - snap start --enable pihole-by-rajannpatel
+```
+
+2. Launch the container and inject the cloud-init configuration by running:
+
+```bash
+lxc launch ubuntu:lts pihole-container -c user.user-data="$(cat cloud-init.yaml)"
+```
+
+3. Expose the required ports to the host machine:
+
+```bash
+lxc config device add pihole-container pihole-port-80-tcp proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
+lxc config device add pihole-container pihole-port-443-tcp proxy listen=tcp:0.0.0.0:443 connect=tcp:127.0.0.1:443
+lxc config device add pihole-container pihole-port-53-tcp proxy listen=tcp:0.0.0.0:53 connect=tcp:127.0.0.1:53
+lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0.0:53 connect=udp:127.0.0.1:53
+```
+
+Within a few moments, the container will boot, execute the cloud-init instructions, and Pi-hole will be fully deployed and accessible!
