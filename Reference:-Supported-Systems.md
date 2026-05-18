@@ -14,7 +14,12 @@ This page outlines the operating systems and CPU architectures officially suppor
 <a name="operating-systems"></a>
 ## OPERATING SYSTEMS
 
-The Pi-hole snap is built on the `core26` base snap (Ubuntu 26.04 LTS minimal base). However, because snaps bundle their dependencies and are isolated from the host OS, the snap can run on any distribution that supports `snapd`.
+The Pi-hole snap is built on the `core26` base snap (Ubuntu 26.04 LTS minimal base). 
+
+> [!NOTE]
+> **Why `core26`?** Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires **mbedTLS ≥ 3.5.0** and **Nettle ≥ 3.9**. The Ubuntu Core 24 snap base (core24) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (core26).
+
+Because snaps bundle their dependencies and are isolated from the host OS, the snap can run on any distribution that supports `snapd`, regardless of the host's native library versions.
 
 We officially test and support the following Ubuntu LTS releases:
 - **Ubuntu 20.04 LTS (Focal Fossa)**
