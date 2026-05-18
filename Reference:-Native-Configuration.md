@@ -16,14 +16,14 @@ This page contains reference materials for configuring the Pi-hole snap ecosyste
 ---
 
 <a name="native-snap-configuration"></a>
-## NATIVE SNAP CONFIGURATION
+## Native snap configuration
 
 The Pi-hole snap acts as a transparent configuration proxy for the underlying `pihole-FTL` daemon. You can manage **any** configuration key available in upstream Pi-hole natively using `snap set` by prefixing the key with `ftl.`.
 
 The snap's `configure` hook dynamically translates `snap set` keys into FTL's configuration syntax (`/var/snap/pihole/current/etc/pihole/pihole.toml`) and delegates all validation to the daemon itself. If the daemon is running when a setting is updated, the hook automatically restarts it.
 
 <a name="examples"></a>
-### EXAMPLES
+### Examples
 
 To set the web server port to 8123 (maps to `webserver.port` in FTL):
 ```bash
@@ -43,7 +43,7 @@ sudo snap set pihole ftl.dns.listeningMode=all
 For a comprehensive list of all available configuration keys, consult the [upstream Pi-hole configuration documentation](https://docs.pi-hole.net/ftldns/configfile/).
 
 <a name="validation"></a>
-### VALIDATION
+### Validation
 
 Because the snap leverages `pihole-FTL --config` internally to apply these settings, FTL will strictly validate your inputs. By delegating directly to upstream FTL, the snap enforces a rigid validation contract:
 
@@ -51,7 +51,7 @@ Because the snap leverages `pihole-FTL --config` internally to apply these setti
 - **Bounds and Logic Checking**: Invalid transitions are actively blocked. For example, setting `ftl.dns.port=-1` will be rejected by FTL because its internal schema strictly bounds the port between `1` and `65535`.
 
 <a name="state-synchronization"></a>
-### STATE SYNCHRONIZATION (SOURCE OF TRUTH)
+### State synchronization (source of truth)
 
 The absolute source-of-truth for the running daemon is the configuration file itself (`/var/snap/pihole/current/etc/pihole/pihole.toml`).
 
@@ -60,7 +60,7 @@ The `snap set` command acts as a **one-way mechanism**. When you execute a `snap
 **Conflict Reconciliation:** If your configuration deviates (e.g., you manually edit the file, but `snap get` still remembers a different value for that key), the snap will overwrite your manual edits the very next time any `snap set ftl.*` command triggers the hook. For this reason, it is recommended to pick a single lane for your configurations: stick exclusively to either `snap set` or the Web Admin interface/manual edits.
 
 <a name="defaults-and-schema"></a>
-### DEFAULTS AND SCHEMA (VERSIONING AND MIGRATION)
+### Defaults and schema (versioning and migration)
 
 To ensure enterprise-grade configuration governance and long-term operational stability, the Pi-hole snap does not attempt to replicate or hardcode the configuration schema. Instead, it relies on the machine-readable schema embedded directly inside the `pihole-FTL` C binary.
 
@@ -73,7 +73,7 @@ This architecture guarantees safe backward compatibility and automated schema mi
 ---
 
 <a name="automated-updates"></a>
-## AUTOMATED UPDATES
+## Automated updates
 
 In a traditional Pi-hole installation, the gravity database is updated weekly via a cron job. The snap mimics this behavior natively using a snapd timer service (`gravity-sync`).
 

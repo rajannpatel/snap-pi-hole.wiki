@@ -10,7 +10,7 @@ It bind-mounts Pi-hole's upstream-hardcoded paths into the snap's secure data di
 
 It is built for homelab operators, system administrators, and privacy advocates who want a stable, network-wide ad blocker without mutating their host operating system.
 
-## Why choose the Pi-hole Snap?
+## Why choose the Pi-hole snap?
 
 Snaps provide a comprehensive, multi-layered approach to software distribution that extends from basic application delivery to full system management. The Pi-hole snap leverages these capabilities to provide a superior deployment experience:
 

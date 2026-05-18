@@ -13,7 +13,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 ---
 
 <a name="alert-pi-hole-failed-to-start"></a>
-## ALERT: PI-HOLE FAILED TO START
+## Alert: Pi-hole failed to start
 
 **Symptoms**: `snap logs pihole-by-rajannpatel` shows "daemon failed to start" or DNS resolution drops.
 
@@ -35,7 +35,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
    ```
 
 <a name="alert-dhcp-leases-failing"></a>
-## ALERT: DHCP LEASES FAILING
+## Alert: DHCP leases failing
 
 **Symptoms**: Pi-hole DHCP is enabled, but clients are not receiving IP addresses.
 
@@ -52,7 +52,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
    ```
 
 <a name="alert-apparmor-denials-detected"></a>
-## ALERT: APPARMOR DENIALS DETECTED
+## Alert: AppArmor denials detected
 
 **Symptoms**: A specific feature works upstream but fails silently in the snap.
 
@@ -68,7 +68,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 3. If denials are detected, the feature requires accessing a host path that is strictly denied by the snap's AppArmor profile. File an issue on the GitHub repository containing the denial log so a new plug or layout exception can be added.
 
 <a name="operational-rotating-passwords"></a>
-## OPERATIONAL: ROTATING PASSWORDS
+## Operational: rotating passwords
 
 **Symptoms**: An administrator left the company or a secret was compromised.
 

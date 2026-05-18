@@ -1,10 +1,10 @@
-# How-To: Submit a Bug Report
+# How-to: submit a bug report
 
 When you encounter an issue, crash, or unexpected behavior with the Pi-hole snap, gathering the correct diagnostic information is critical for developers to identify the root cause quickly. Because the snap operates under strict AppArmor confinement, standard upstream troubleshooting commands (like `pihole -d`) may not capture the necessary context.
 
 Instead, the snap provides a dedicated diagnostic tool called `pihole.snapdebug`.
 
-## When and Why to Use `pihole.snapdebug`
+## When and why to use `pihole.snapdebug`
 
 You should use `pihole.snapdebug` whenever you experience:
 - The daemon refusing to start or continuously crash-looping.
@@ -20,7 +20,7 @@ Upstream's `pihole -d` relies on host-level commands (`ip route`, `systemctl sta
 - **Sanitized Configuration**: Dumps your `pihole.toml` while redacting sensitive passwords.
 - **Tail Logs**: Captures the last 30 lines of the daemon's internal log file.
 
-## How to Generate the Diagnostic Dump
+## How to generate the diagnostic dump
 
 Run the following command from your terminal:
 
@@ -32,7 +32,7 @@ sudo pihole.snapdebug
 
 You can expect the command to print a structured text output detailing the status of your ports, interfaces, and logs. It will safely redact passwords.
 
-## How to Raise an Issue on GitHub
+## How to raise an issue on GitHub
 
 Once you have generated the diagnostic dump, follow these steps to file a bug report:
 

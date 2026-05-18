@@ -12,7 +12,7 @@ This page outlines the operating systems and CPU architectures officially suppor
 ---
 
 <a name="operating-systems"></a>
-## OPERATING SYSTEMS
+## Operating systems
 
 The Pi-hole snap is built on the `core26` base snap (Ubuntu 26.04 LTS minimal base). 
 
@@ -31,7 +31,7 @@ While not officially tested, the snap is expected to function perfectly on Debia
 ---
 
 <a name="cpu-architectures"></a>
-## CPU ARCHITECTURES
+## Cpu architectures
 
 Pi-hole is compiled and published for the following hardware architectures:
 - `amd64` (Standard 64-bit Intel/AMD processors)

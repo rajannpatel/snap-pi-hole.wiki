@@ -11,18 +11,18 @@ This guide explains how to back up and restore your Pi-hole snap configuration d
 ---
 
 <a name="manual-backups"></a>
-## MANUAL BACKUPS
+## Manual backups
 
 The snap ecosystem provides a native, robust mechanism for capturing the state of an application. You can take a complete snapshot of your Pi-hole configuration, database, and logs at any time.
 
-### Creating a Snapshot
+### Creating a snapshot
 To create a manual backup, use the `snap save` command:
 ```bash
 sudo snap save pihole
 ```
 This will output a Snapshot ID, which you can use to identify the backup.
 
-### Restoring a Snapshot
+### Restoring a snapshot
 To restore a previously created snapshot, use the `snap restore` command followed by the Snapshot ID:
 ```bash
 sudo snap restore <Snapshot-ID>
@@ -32,19 +32,19 @@ sudo snap restore <Snapshot-ID>
 ---
 
 <a name="automatic-snapshots"></a>
-## AUTOMATIC SNAPSHOTS
+## Automatic snapshots
 
 To guarantee safety during updates, the Pi-hole snap employs a `pre-refresh` hook. Before any update is allowed to apply, the snap automatically creates a compressed `.tar.gz` archive of your `/etc/pihole` directory (which includes `pihole.toml`, `gravity.db`, and custom adlists).
 
 These automatic archives are stored securely within the snap's data directory.
 
-### Locating Automatic Archives
+### Locating automatic archives
 You can find these automatic backups in the common data directory:
 ```bash
 ls -l /var/snap/pihole/common/backups/
 ```
 
-### Restoring an Automatic Archive
+### Restoring an automatic archive
 If a refresh goes wrong and you need to manually extract data from an automatic archive:
 1. Stop the snap daemon:
    ```bash

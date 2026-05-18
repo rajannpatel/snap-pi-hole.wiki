@@ -1,6 +1,6 @@
-# How-To: Quickstart
+# How-to: quickstart
 
-### 1. Free up Port 53
+### 1. Free up port 53
 
 The local DNS resolver service in Ubuntu, `systemd-resolved`, binds to port 53. Disable its stub listener to free port 53 before starting Pi-hole:
 
@@ -10,7 +10,7 @@ printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d
 sudo systemctl restart systemd-resolved
 ```
 
-### 2. Install and Connect
+### 2. Install and connect
 
 Install the snap package and grant required network interface permissions using `snap connect`:
 
@@ -31,7 +31,7 @@ sudo snap install pihole-by-rajannpatel
 
 sudo snap connect pihole-by-rajannpatel:network-bind
 
-# Optional: Connect these if you plan to use Pi-hole as a DHCP server
+# Optional: connect these if you plan to use Pi-hole as a DHCP server
 sudo snap connect pihole-by-rajannpatel:network-control
 sudo snap connect pihole-by-rajannpatel:firewall-control
 ```

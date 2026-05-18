@@ -2,7 +2,7 @@
 - [[Getting Started with the Pi-hole Snap|Tutorial:-Getting-Started]]
 - [[Testing in LXD|Tutorial:-Testing-in-LXD]]
 
-### 🛠️ How-to guides
+### 🛠️ how-to guides
 - [[Submit a Bug Report|How-To:-Submit-a-Bug-Report]]
 - [[Quickstart|How-To:-Quickstart]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]

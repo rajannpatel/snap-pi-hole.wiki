@@ -14,14 +14,14 @@ This page outlines the behavior of the `pihole` CLI command provided by the snap
 ---
 
 <a name="the-pihole-cli-wrapper"></a>
-## THE PIHOLE CLI WRAPPER
+## The pihole CLI wrapper
 
 The official Pi-hole ecosystem includes a massive `pihole` bash script. Because snaps are confined and immutable, several of these subcommands do not make sense (e.g., you cannot "update" the pi-hole software using its bash script; you must use `snap refresh`). 
 
 The snap provides a wrapper (`snap/local/launcher-pihole`) that intercepts these invalid commands and instructs the user on the correct Snap-native equivalent:
 
 <a name="blocked-commands"></a>
-### BLOCKED COMMANDS
+### Blocked commands
 
 | Blocked Command                  | Use Instead                       |
 |----------------------------------|-----------------------------------|
@@ -32,7 +32,7 @@ The snap provides a wrapper (`snap/local/launcher-pihole`) that intercepts these
 | `pihole uninstall`               | `sudo snap remove pihole`         |
 
 <a name="supported-commands"></a>
-### SUPPORTED COMMANDS
+### Supported commands
 
 Everything else seamlessly passes through to the upstream `pihole` script. You can use standard commands like:
 - `sudo pihole status`
@@ -43,7 +43,7 @@ Everything else seamlessly passes through to the upstream `pihole` script. You c
 - `sudo pihole -d` / `tricorder` (Note: Limited functionality inside confined snap. Use `sudo pihole.snapdebug` instead)
 
 <a name="enterprise-diagnostics"></a>
-### ENTERPRISE DIAGNOSTICS
+### Enterprise diagnostics
 
 To meet enterprise appliance expectations, the snap provides custom diagnostic wrappers (`pihole.health`, `pihole.check-system`, and `pihole.snapdebug`) specifically engineered to troubleshoot snap confinement, networking, and OS-level conflicts that upstream tools cannot see.
 

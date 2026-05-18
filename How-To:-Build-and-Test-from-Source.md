@@ -62,7 +62,7 @@ dig @127.0.0.1 example.com
 
 If the `dig` command successfully resolves a name against the `127.0.0.1` interface, the snap's DNS stack has correctly bound to the port and is serving queries.
 
-### AppArmor Confinement Verification
+### AppArmor confinement verification
 
 The CI pipeline aggressively enforces strict zero-tolerance for unexpected AppArmor denials. During the end-to-end smoke test, it actively scans `dmesg` to ensure that confinement doesn't silently break core functionality.
 
@@ -71,16 +71,16 @@ However, certain underlying utilities inherently probe for elevated capabilities
 - **`dac_read_search` and `dac_override`**: Requested broadly by bash and common coreutils when scanning directories or reading files owned by `root`. The shell and utilities gracefully fall back to standard DAC permissions when denied.
 - **`net_admin`**: Requested by `ss` (socket statistics) during `pihole status`. `ss` tries to drop into `net_admin` to fetch deep kernel packet queues and process-level socket ownership. When denied, it successfully falls back to standard unprivileged polling which is sufficient for `pihole status` to verify that port 53 is bound.
 
-## Testing in an LXC Container
+## Testing in an LXC container
 
 Instead of installing a locally built snap directly on your host machine, you can test it safely inside an isolated LXC container. This isolates the installation and prevents port conflicts with your host machine.
 
-### 1. Build the Snap
+### 1. Build the snap
 ```bash
 snapcraft pack
 ```
 
-### 2. Provision the Container
+### 2. Provision the container
 Launch a fresh Ubuntu LTS container and wait for its internal snapd to seed:
 ```bash
 lxc delete pihole-container --force || true
@@ -88,7 +88,7 @@ lxc launch ubuntu:lts pihole-container
 lxc exec pihole-container -- snap wait system seed
 ```
 
-### 3. Install and Expose Ports
+### 3. Install and expose ports
 Push the newly built snap into the container, install it, and use LXC proxy devices to expose the container's web interface (ports 80 and 443) to your host machine's `localhost`:
 ```bash
 lxc file push pihole_*.snap pihole-container/root/
@@ -101,7 +101,7 @@ lxc config device add pihole-container pihole-port-53-tcp proxy listen=tcp:0.0.0
 lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0.0:53 connect=udp:127.0.0.1:53
 ```
 
-### 4. Resolve Port 53 Conflicts and Start
+### 4. Resolve port 53 conflicts and start
 Because the fresh `ubuntu:lts` container uses the `systemd-resolved` local DNS resolver service by default, you must disable its stub listener before starting Pi-hole, exactly as you would on a real host:
 ```bash
 # Disable the container's systemd-resolved stub listener

@@ -11,7 +11,7 @@ This page provides visual topology diagrams illustrating how the Pi-hole snap in
 ---
 
 <a name="host-os-integration"></a>
-## HOST OS INTEGRATION
+## Host OS integration
 
 The following diagram illustrates the strict isolation boundary between the host OS and the snap. The `layout` directive in `snapcraft.yaml` transparently maps Pi-hole's hardcoded paths to the snap's writable directories.
 
@@ -53,7 +53,7 @@ graph TD
 ```
 
 <a name="network-traffic-flow"></a>
-## NETWORK TRAFFIC FLOW
+## Network traffic flow
 
 When a client queries the network, the traffic bypasses Docker abstractions and hits the snap directly on the host interface via the `network-bind` plug.
 

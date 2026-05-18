@@ -12,7 +12,7 @@ This page details the network ports required for the Pi-hole snap to function co
 ---
 
 <a name="port-requirements"></a>
-## PORT REQUIREMENTS
+## Port requirements
 
 The Pi-hole snap requires specific ports to be open and available on your host system.
 
@@ -26,31 +26,31 @@ The Pi-hole snap requires specific ports to be open and available on your host s
 ---
 
 <a name="firewall-configuration"></a>
-## FIREWALL CONFIGURATION
+## Firewall configuration
 
 If you are using Uncomplicated Firewall (`ufw`) on your Ubuntu host, you must explicitly allow incoming traffic to these ports so devices on your network can reach Pi-hole.
 
-### Allow DNS (Port 53)
+### Allow DNS (port 53)
 To allow devices to query Pi-hole for DNS resolution:
 ```bash
 sudo ufw allow 53/tcp
 sudo ufw allow 53/udp
 ```
 
-### Allow Web Dashboard (Port 80)
+### Allow web dashboard (port 80)
 To allow access to the web administration dashboard:
 ```bash
 sudo ufw allow 80/tcp
 ```
 
-### Allow DHCP (Ports 67 / 546)
+### Allow DHCP (ports 67 / 546)
 If you intend to use Pi-hole as your network's DHCP server, allow the DHCP ports:
 ```bash
 sudo ufw allow 67/udp
 sudo ufw allow 546/udp
 ```
 
-### Apply and Verify
+### Apply and verify
 Ensure the firewall is enabled and verify the status:
 ```bash
 sudo ufw enable

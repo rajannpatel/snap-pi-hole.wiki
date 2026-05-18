@@ -14,7 +14,7 @@ This guide explains how to migrate an existing Pi-hole configuration to the conf
 ---
 
 <a name="migration-types"></a>
-## MIGRATION TYPES
+## Migration types
 
 Whether you installed Pi-hole using the official `curl | bash` install script or manually via traditional `apt` package dependencies, your host Pi-hole installation stores its state on the host filesystem. You can seamlessly migrate your configuration to the snap without data loss.
 
@@ -24,7 +24,7 @@ Whether you installed Pi-hole using the official `curl | bash` install script or
 ---
 
 <a name="understanding-the-paths"></a>
-## UNDERSTANDING THE PATHS
+## Understanding the paths
 
 The host-installed Pi-hole's state lives in `/etc/pihole/`. The snap's layout strictly maps `/etc/pihole` to `$SNAP_DATA/etc/pihole` within its own mount namespace. 
 
@@ -33,7 +33,7 @@ This means a snap command running inside confinement cannot "see" your host's co
 ---
 
 <a name="migration-steps"></a>
-## MIGRATION STEPS
+## Migration steps
 
 1. **Install the snap:** Do not start the daemon yet!
    ```bash
@@ -55,6 +55,6 @@ This means a snap command running inside confinement cannot "see" your host's co
 ---
 
 <a name="upgrades"></a>
-## UPGRADES
+## Upgrades
 
 If you are migrating from an older Pi-hole version (v5 or earlier), the new FTL v6 daemon should automatically migrate any legacy `setupVars.conf` or `pihole-FTL.conf` files into the new `pihole.toml` syntax on its very first start. No manual conversion should be required. This has not been tested.

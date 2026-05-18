@@ -2,7 +2,7 @@ If you want to quickly test the Pi-hole snap in an isolated environment without 
 
 This tutorial guides you through installing LXD, spinning up an Ubuntu container, preparing it for Pi-hole, and installing the snap from the edge channel.
 
-## Quickstart Script
+## Quickstart script
 
 If you want to get up and running immediately, here is the complete copy/pasteable chunk that performs all the steps described below:
 
@@ -51,7 +51,7 @@ lxc exec pihole-container -- sudo snap start --enable pihole-by-rajannpatel
 lxc list pihole-container -c 4 --format csv | awk '{print "\nvisit pihole at http://"$1"/admin\n"}'
 ```
 
-## Step-by-Step Breakdown
+## Step-by-step breakdown
 
 ### 1. Install and initialize LXD
 First, ensure the `lxd` snap is installed (or refreshed to the latest stable version). Then add the current user to the `lxd` group to allow managing containers without `sudo`, and initialize LXD with the default configuration (`--auto`).
