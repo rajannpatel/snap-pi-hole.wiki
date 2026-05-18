@@ -49,6 +49,7 @@ lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0
 
 # Install and configure the Pi-hole snap
 lxc exec pihole-container -- snap install pihole-by-rajannpatel --edge
+
 # Map aliases to remove the pihole-by-rajannpatel prefix
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.pihole pihole
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.check-system pihole.check-system
@@ -57,6 +58,7 @@ lxc exec pihole-container -- snap alias pihole-by-rajannpatel.status pihole.stat
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.debug pihole.debug
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-observe
+
 # Connect optional interfaces for time, priority, and web telemetry
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:time-control
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:system-observe
