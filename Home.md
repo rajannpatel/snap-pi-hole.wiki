@@ -1,15 +1,31 @@
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[WHAT IS THE PI-HOLE SNAP?](#what-is-the-pi-hole-snap)**
+- **[HOW DOES IT WORK?](#how-does-it-work)**
+- **[WHO IS IT FOR?](#who-is-it-for)**
+- **[WHY CHOOSE THE PI-HOLE SNAP?](#why-choose-the-pi-hole-snap)**
+
+</details>
+
+---
+
+<a name="what-is-the-pi-hole-snap"></a>
 ## What is the Pi-hole snap?
 
 It is a strictly confined, native [snap](https://snapcraft.io/) package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
 
+<a name="how-does-it-work"></a>
 ## How does it work?
 
 It bind-mounts Pi-hole's upstream-hardcoded paths into the snap's secure data directory and intercepts incompatible CLI commands, allowing the standard Pi-hole daemon to run out-of-the-box in strict AppArmor confinement.
 
+<a name="who-is-it-for"></a>
 ## Who is it for?
 
 It is built for homelab operators, system administrators, and privacy advocates who want a stable, network-wide ad blocker without mutating their host operating system.
 
+<a name="why-choose-the-pi-hole-snap"></a>
 ## Why choose the Pi-hole snap?
 
 Snaps provide a comprehensive, multi-layered approach to software distribution that extends from basic application delivery to full system management. The Pi-hole snap leverages these capabilities to provide a superior deployment experience:

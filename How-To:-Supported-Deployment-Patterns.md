@@ -12,7 +12,7 @@ Enterprise deployments require standardized patterns. This page outlines the thr
 ---
 
 <a name="pattern-a-standalone-dns-forwarder"></a>
-## Pattern a: standalone DNS forwarder
+## Pattern A: standalone DNS forwarder
 **Best For**: Most home and enterprise networks where an existing router or firewall handles DHCP.
 
 **Architecture**: 
@@ -29,7 +29,7 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 ```
 
 <a name="pattern-b-edge-dhcp-server"></a>
-## Pattern b: edge DHCP server
+## Pattern B: edge DHCP server
 **Best For**: Flat networks where the router cannot assign custom DNS servers, or where granular per-client statistics are required.
 
 **Architecture**:
@@ -57,7 +57,7 @@ sudo snap set pihole ftl.dhcp.ipv4.router="192.168.1.1"
 ```
 
 <a name="pattern-c-cloud-init-automated-replica"></a>
-## Pattern c: cloud-init automated replica
+## Pattern C: cloud-init automated replica
 **Best For**: High-availability enterprise setups deploying secondary/tertiary DNS nodes via Terraform, Ansible, or cloud-init.
 
 **Architecture**:

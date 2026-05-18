@@ -1,6 +1,18 @@
 
 This document explores the "why" and "how" behind the Pi-hole snap package.
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
+- **[WHY A SNAP?](#why-a-snap)**
+- **[ARCHITECTURE](#architecture)**
+- **[REMAINING WORK AND OUT OF SCOPE](#remaining-work-and-out-of-scope)**
+
+</details>
+
+---
+
+
+<a name="why-a-snap"></a>
 ## Why a snap?
 
 The official upstream Pi-hole install path is `curl … | bash`. While convenient, this script mutates the host machine extensively: it adds new users, edits `/etc/resolv.conf`, drops files all over `/etc` and `/opt`, installs a long list of distro-level package dependencies, and configures raw `systemd` units. Uninstalling it reliably is notoriously hard, upgrades occasionally break, and the blast radius if anything in the script misbehaves is the whole system.
@@ -12,6 +24,7 @@ A snap fixes most of that:
 - **Auditable interfaces:** Privileges (like port binding, DHCP network control, and firewall control) are explicit `plugs` that the operator explicitly connects, not implicit side effects of an install script.
 - **Safe Installation (No Auto-Start):** The upstream Pi-hole script interactively disables host services (like the `systemd-resolved` local DNS resolver service or `dnsmasq`) to free up port 53. Because a strictly confined snap cannot safely modify the host OS to stop these services, the snap daemon is explicitly configured with `install-mode: disable`. This forces the network operator to gracefully disable conflicting services and manually start the daemon (`sudo snap start --enable pihole-by-rajannpatel.pihole-ftl`), guaranteeing the DNS server never enters a crash-loop out-of-the-box due to an `EADDRINUSE` port collision.
 
+<a name="architecture"></a>
 ## Architecture
 
 Pi-hole v6 collapsed its old multi-process architecture (FTL + lighttpd + PHP + cron) into a single, unified binary: `pihole-FTL`. This binary now serves DNS, DHCP, the HTTP API, and the embedded web admin UI. That single-binary design is precisely what makes a strictly-confined snap realistic and stable.
@@ -33,6 +46,7 @@ Before executing the daemon, the `launcher-ftl` script performs two critical run
 1. **Conflict Detection:** It proactively detects if the host's the `systemd-resolved` local DNS resolver service stub-listener is conflicting on port 53, printing a copy-pasteable fix if true.
 2. **Configuration Seeding:** It seeds an empty `pihole.toml` file into the data directory so FTL can populate it with safe defaults on its first start.
 
+<a name="remaining-work-and-out-of-scope"></a>
 ## Remaining work and out of scope
 
 The following items are officially out of scope for this snap package:

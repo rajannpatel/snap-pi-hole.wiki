@@ -1,6 +1,20 @@
 
 If you wish to contribute to this packaging repository, or if you want to build the snap locally yourself, follow these steps.
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
+- **[PREREQUISITES](#prerequisites)**
+- **[RUNNING THE TEST SUITE](#running-the-test-suite)**
+- **[COMPILING THE SNAP](#compiling-the-snap)**
+- **[LOCAL END-TO-END SMOKE TEST](#local-end-to-end-smoke-test)**
+- **[TESTING IN AN LXC CONTAINER](#testing-in-an-lxc-container)**
+
+</details>
+
+---
+
+
+<a name="prerequisites"></a>
 ## Prerequisites
 
 You must have the `snapcraft` packaging tool installed:
@@ -14,6 +28,7 @@ sudo apt update
 sudo apt install bats shellcheck
 ```
 
+<a name="running-the-test-suite"></a>
 ## Running the test suite
 
 Before building the full snap, it's highly recommended to run the linters and unit tests on the repository's launcher scripts.
@@ -29,6 +44,7 @@ Before building the full snap, it's highly recommended to run the linters and un
    bats tests/unit/
    ```
 
+<a name="compiling-the-snap"></a>
 ## Compiling the snap
 
 Once the tests pass, you can invoke `snapcraft` to compile the snap package natively on your architecture.
@@ -39,6 +55,7 @@ snapcraft
 
 This will produce a file matching `pihole_<version>_<arch>.snap` in your current directory.
 
+<a name="local-end-to-end-smoke-test"></a>
 ## Local end-to-end smoke test
 
 You can manually perform the end-to-end smoke test that runs in the GitHub Actions CI pipeline:
@@ -71,6 +88,7 @@ However, certain underlying utilities inherently probe for elevated capabilities
 - **`dac_read_search` and `dac_override`**: Requested broadly by bash and common coreutils when scanning directories or reading files owned by `root`. The shell and utilities gracefully fall back to standard DAC permissions when denied.
 - **`net_admin`**: Requested by `ss` (socket statistics) during `pihole status`. `ss` tries to drop into `net_admin` to fetch deep kernel packet queues and process-level socket ownership. When denied, it successfully falls back to standard unprivileged polling which is sufficient for `pihole status` to verify that port 53 is bound.
 
+<a name="testing-in-an-lxc-container"></a>
 ## Testing in an LXC container
 
 Instead of installing a locally built snap directly on your host machine, you can test it safely inside an isolated LXC container. This isolates the installation and prevents port conflicts with your host machine.
