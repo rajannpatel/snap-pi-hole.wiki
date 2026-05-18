@@ -3,7 +3,7 @@
 
 ### 🛠️ how-to guides
 - [[Submit a Bug Report|How-To:-Submit-a-Bug-Report]]
-- [[Deploy in LXD|How-To:-Deploy-in-LXD]]
+- [[Deploy in a LXD container|How-To:-Deploy-in-a-LXD-container]]
 - [[Quickstart|How-To:-Quickstart]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
 - [[Supported Deployment Patterns|How-To:-Supported-Deployment-Patterns]]
