@@ -1,5 +1,5 @@
 
-If you wish to contribute to this packaging repository, or if you simply want to build the snap locally yourself, follow these steps.
+If you wish to contribute to this packaging repository, or if you want to build the snap locally yourself, follow these steps.
 
 ## Prerequisites
 
@@ -102,7 +102,7 @@ lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0
 ```
 
 ### 4. Resolve Port 53 Conflicts and Start
-Because the fresh `ubuntu:lts` container uses `systemd-resolved` by default, you must disable its stub listener before starting Pi-hole, exactly as you would on a real host:
+Because the fresh `ubuntu:lts` container uses the `systemd-resolved` local DNS resolver service by default, you must disable its stub listener before starting Pi-hole, exactly as you would on a real host:
 ```bash
 # Disable the container's systemd-resolved stub listener
 lxc exec pihole-container -- sudo mkdir -p /etc/systemd/resolved.conf.d

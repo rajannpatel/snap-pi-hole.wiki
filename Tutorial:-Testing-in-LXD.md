@@ -4,7 +4,7 @@ This tutorial guides you through installing LXD, spinning up an Ubuntu container
 
 ## Quickstart Script
 
-If you just want to get up and running immediately, here is the complete copy/pasteable chunk that performs all the steps described below:
+If you want to get up and running immediately, here is the complete copy/pasteable chunk that performs all the steps described below:
 
 ```bash
 # Install or refresh LXD
@@ -53,7 +53,7 @@ First, ensure the `lxd` snap is installed (or refreshed to the latest stable ver
 Create a fresh Ubuntu LTS container named `pihole-container`. Since snaps require the core `snapd` environment to be seeded on first boot, wait for this to complete.
 
 ### 3. Disable the systemd-resolved stub listener
-Ubuntu uses `systemd-resolved` by default, which binds to port 53. Since Pi-hole needs to bind to port 53 to act as a DNS server, `systemd-resolved` must be configured in the container to free up that port.
+Ubuntu uses the `systemd-resolved` local DNS resolver service by default, which binds to port 53. Since Pi-hole needs to bind to port 53 to act as a DNS server, the `systemd-resolved` local DNS resolver service must be configured in the container to free up that port.
 
 ### 4. Expose ports
 By adding proxy devices, map the container's ports (80 for HTTP, 443 for HTTPS, and 53 for DNS) to the host machine. This allows you to access the web dashboard and send DNS queries directly to the host's IP address.

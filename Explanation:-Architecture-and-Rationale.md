@@ -10,7 +10,7 @@ A snap fixes most of that:
 - **Atomic install and rollback:** `snap install pihole-by-rajannpatel` and `snap revert pihole` are one command each. If an update breaks your DNS, rolling back takes seconds.
 - **Confined runtime:** Pi-hole only sees its own data directories and the network. It strictly cannot write to your host's `/etc/resolv.conf` behind your back.
 - **Auditable interfaces:** Privileges (like port binding, DHCP network control, and firewall control) are explicit `plugs` that the operator explicitly connects, not implicit side effects of an install script.
-- **Safe Installation (No Auto-Start):** The upstream Pi-hole script interactively disables host services (like `systemd-resolved` or `dnsmasq`) to free up port 53. Because a strictly confined snap cannot safely modify the host OS to stop these services, the snap daemon is explicitly configured with `install-mode: disable`. This forces the network operator to gracefully disable conflicting services and manually start the daemon (`sudo snap start --enable pihole-by-rajannpatel.pihole-ftl`), guaranteeing the DNS server never enters a crash-loop out-of-the-box due to an `EADDRINUSE` port collision.
+- **Safe Installation (No Auto-Start):** The upstream Pi-hole script interactively disables host services (like the `systemd-resolved` local DNS resolver service or `dnsmasq`) to free up port 53. Because a strictly confined snap cannot safely modify the host OS to stop these services, the snap daemon is explicitly configured with `install-mode: disable`. This forces the network operator to gracefully disable conflicting services and manually start the daemon (`sudo snap start --enable pihole-by-rajannpatel.pihole-ftl`), guaranteeing the DNS server never enters a crash-loop out-of-the-box due to an `EADDRINUSE` port collision.
 
 ## Architecture
 
@@ -30,7 +30,7 @@ Rather than patching Pi-hole's C code and bash scripts to understand snap-specif
 ### The `launcher-ftl` wrapper
 
 Before executing the daemon, the `launcher-ftl` script performs two critical runtime tasks:
-1. **Conflict Detection:** It proactively detects if the host's `systemd-resolved` stub-listener is conflicting on port 53, printing a copy-pasteable fix if true.
+1. **Conflict Detection:** It proactively detects if the host's the `systemd-resolved` local DNS resolver service stub-listener is conflicting on port 53, printing a copy-pasteable fix if true.
 2. **Configuration Seeding:** It seeds an empty `pihole.toml` file into the data directory so FTL can populate it with safe defaults on its first start.
 
 ## Remaining work and out of scope

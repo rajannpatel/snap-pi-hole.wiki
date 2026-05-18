@@ -22,11 +22,11 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
    ```bash
    sudo pihole.health
    ```
-2. Check for port 53 conflicts. If `systemd-resolved` is flagged, disable the stub listener:
+2. Check for port 53 conflicts. If the `systemd-resolved` local DNS resolver service is flagged, disable the stub listener:
    ```bash
    sudo mkdir -p /etc/systemd/resolved.conf.d
    printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
-   sudo systemctl restart systemd-resolved
+   sudo systemctl restart the systemd-resolved local DNS resolver service
    ```
 3. Verify interface connections. Ensure `network-bind` is connected:
    ```bash

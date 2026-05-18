@@ -51,5 +51,5 @@ Running `sudo pihole.health` will proactively expose:
 - **Interface Connection State**: Validates that critical plugs (`network-bind`) are physically connected to the host via snapd.
 - **Confinement Failures**: Scans `dmesg` to explicitly surface silent AppArmor sandboxing denials.
 - **Port Conflicts**: Checks for rogue listeners on ports `53` (DNS) and `80` (HTTP).
-- **Resolver Conflicts**: Specifically flags `systemd-resolved` loopback bindings on `127.0.0.53:53` and provides copy-pasteable remediation.
+- **Resolver Conflicts**: Specifically flags the `systemd-resolved` local DNS resolver service loopback bindings on `127.0.0.53:53` and provides copy-pasteable remediation.
 - **DHCP Conflicts**: Scans ports `67/546` to warn administrators if host-level DHCP servers (like `isc-dhcp-server` or `dnsmasq`) will clash with Pi-hole's internal DHCP mode.

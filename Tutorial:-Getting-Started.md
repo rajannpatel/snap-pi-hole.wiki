@@ -15,7 +15,7 @@ Only the edge channel snap is available for now.
 
 ## 2. Free up port 53
 
-Pi-hole acts as a DNS resolver, meaning it absolutely must bind to port 53. On modern Ubuntu systems, `systemd-resolved` typically holds this port for its local stub listener.
+Pi-hole acts as a DNS resolver, meaning it absolutely must bind to port 53. On modern Ubuntu systems, the `systemd-resolved` local DNS resolver service holds this port for its local stub listener.
 
 You must disable the stub listener so Pi-hole can bind:
 

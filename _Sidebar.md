@@ -3,6 +3,7 @@
 - [[Testing in LXD|Tutorial:-Testing-in-LXD]]
 
 ### 🛠️ How-to guides
+- [[Quickstart|How-To:-Quickstart]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
 - [[Supported Deployment Patterns|How-To:-Supported-Deployment-Patterns]]
 - [[Operator Runbook|How-To:-Operator-Runbook]]
@@ -18,6 +19,7 @@
 - [[Supported Systems|Reference:-Supported-Systems]]
 
 ### 💡 Explanation
+- [[Project and Community|Explanation:-Project-and-Community]]
 - [[Architecture and Rationale|Explanation:-Architecture-and-Rationale]]
 - [[Topology and Architecture|Explanation:-Topology-and-Architecture]]
 - [[Security Model|Explanation:-Security-Model]]
