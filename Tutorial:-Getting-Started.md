@@ -1,5 +1,3 @@
-# Tutorial: getting started with the Pi-hole snap
-
 This tutorial will guide you through the process of taking a fresh Ubuntu machine and turning it into a network-wide ad blocker using the Pi-hole snap.
 
 > [!NOTE]
