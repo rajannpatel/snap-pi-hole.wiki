@@ -57,4 +57,4 @@ This means a snap command running inside confinement cannot "see" your host's co
 <a name="upgrades"></a>
 ## UPGRADES
 
-If you are migrating from an older Pi-hole version (v5 or earlier), the new FTL v6 daemon will automatically migrate any legacy `setupVars.conf` or `pihole-FTL.conf` files into the new `pihole.toml` syntax on its very first start! No manual conversion is required.
+If you are migrating from an older Pi-hole version (v5 or earlier), the new FTL v6 daemon should automatically migrate any legacy `setupVars.conf` or `pihole-FTL.conf` files into the new `pihole.toml` syntax on its very first start. No manual conversion should be required. This has not been tested.
