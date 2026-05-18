@@ -1,0 +1,68 @@
+If you want to quickly test the Pi-hole snap in an isolated environment without affecting your host machine, you can use an LXD container. 
+
+This tutorial guides you through installing LXD, spinning up an Ubuntu container, preparing it for Pi-hole, and installing the snap from the edge channel.
+
+## Quickstart Script
+
+If you just want to get up and running immediately, here is the complete copy/pasteable chunk that performs all the steps described below:
+
+```bash
+# Install or refresh LXD
+snap list lxd &> /dev/null && sudo snap refresh lxd --channel latest/stable || sudo snap install lxd --channel latest/stable
+
+# Add current user to lxd group
+sudo usermod -aG lxd $USER
+newgrp lxd
+
+# Initialize LXD with default settings
+lxd init --auto
+
+# Clean up any existing container with the same name
+lxc delete pihole-container --force || true
+
+# Launch a new Ubuntu LTS container
+lxc launch ubuntu:lts pihole-container
+lxc exec pihole-container -- snap wait system seed
+
+# Disable systemd-resolved stub listener in the container
+lxc exec pihole-container -- sudo mkdir -p /etc/systemd/resolved.conf.d
+lxc exec pihole-container -- sh -c "printf '[Resolve]\nDNSStubListener=no\n' > /etc/systemd/resolved.conf.d/pihole.conf"
+lxc exec pihole-container -- sudo systemctl restart systemd-resolved
+
+# If your LXD container needs to be accessible outside the host machine
+lxc config device add pihole-container pihole-port-80-tcp proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
+lxc config device add pihole-container pihole-port-443-tcp proxy listen=tcp:0.0.0.0:443 connect=tcp:127.0.0.1:443
+lxc config device add pihole-container pihole-port-53-tcp proxy listen=tcp:0.0.0.0:53 connect=tcp:127.0.0.1:53
+lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0.0:53 connect=udp:127.0.0.1:53
+
+# Install and configure the Pi-hole snap
+lxc exec pihole-container -- snap install pihole-by-rajannpatel --edge
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-observe
+lxc exec pihole-container -- sudo snap start --enable pihole-by-rajannpatel
+
+# Print the access URL
+lxc list pihole-container -c 4 --format csv | awk '{print "\nvisit pihole at http://"$1"/admin\n"}'
+```
+
+## Step-by-Step Breakdown
+
+### 1. Install and initialize LXD
+First, we ensure the `lxd` snap is installed (or refreshed to the latest stable version). We then add the current user to the `lxd` group to allow managing containers without `sudo`, and initialize LXD with the default configuration (`--auto`).
+
+### 2. Launch the container
+We create a fresh Ubuntu LTS container named `pihole-container`. Since snaps require the core `snapd` environment to be seeded on first boot, we wait for this to complete.
+
+### 3. Disable the systemd-resolved stub listener
+Ubuntu uses `systemd-resolved` by default, which binds to port 53. Since Pi-hole needs to bind to port 53 to act as a DNS server, we must configure `systemd-resolved` in the container to free up that port.
+
+### 4. Expose ports
+By adding proxy devices, we map the container's ports (80 for HTTP, 443 for HTTPS, and 53 for DNS) to the host machine. This allows you to access the web dashboard and send DNS queries directly to the host's IP address.
+
+### 5. Install and start Pi-hole
+We install the `pihole-by-rajannpatel` snap from the edge channel. Next, we connect the required `network-observe` plug, and start the daemon.
+
+### 6. Access the dashboard
+Finally, the script prints the IP address of the container and provides a convenient link to the admin interface.
+
+---
+**Note:** If you want to test a snap you've built from source locally rather than the store version, please refer to the [[Testing in an LXC Container|How-To:-Build-and-Test-from-Source#testing-in-an-lxc-container]] section of our build guide.

@@ -1,5 +1,6 @@
 ### 🎓 Tutorial
 - [[Getting Started with the Pi-hole Snap|Tutorial:-Getting-Started]]
+- [[Testing in LXD|Tutorial:-Testing-in-LXD]]
 
 ### 🛠️ How-to guides
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]

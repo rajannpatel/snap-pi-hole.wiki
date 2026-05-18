@@ -93,8 +93,12 @@ Push the newly built snap into the container, install it, and use LXC proxy devi
 ```bash
 lxc file push pihole_*.snap pihole-container/root/
 lxc exec pihole-container -- snap install /root/pihole_*.snap --dangerous
-lxc config device add pihole-container pihole-port-80 proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
-lxc config device add pihole-container pihole-port-443 proxy listen=tcp:0.0.0.0:443 connect=tcp:127.0.0.1:443
+
+# if your LXD container needs to be accessible outside the host machine
+lxc config device add pihole-container pihole-port-80-tcp proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
+lxc config device add pihole-container pihole-port-443-tcp proxy listen=tcp:0.0.0.0:443 connect=tcp:127.0.0.1:443
+lxc config device add pihole-container pihole-port-53-tcp proxy listen=tcp:0.0.0.0:53 connect=tcp:127.0.0.1:53
+lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0.0:53 connect=udp:127.0.0.1:53
 ```
 
 ### 4. Resolve Port 53 Conflicts and Start
