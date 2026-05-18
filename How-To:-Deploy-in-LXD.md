@@ -27,8 +27,6 @@ newgrp lxd
 # Initialize LXD with default settings
 lxd init --auto
 
-# Clean up any existing container with the same name
-lxc delete pihole-container --force || true
 
 # Launch a new Ubuntu LTS container
 lxc launch ubuntu:lts pihole-container
@@ -168,3 +166,14 @@ lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0
 ```
 
 Within a few moments, the container will boot, execute the cloud-init instructions, and Pi-hole will be fully deployed and accessible!
+
+<br>
+
+<a name="tearing-down"></a>
+## Tearing down
+
+If you want to start over, or simply clean up your system, you can completely eradicate the container and all of its associated Pi-hole data (including logs and databases) with a single command:
+
+```bash
+lxc delete pihole-container --force
+```
