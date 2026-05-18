@@ -70,3 +70,49 @@ However, certain underlying utilities inherently probe for elevated capabilities
 
 - **`dac_read_search` and `dac_override`**: Requested broadly by bash and common coreutils when scanning directories or reading files owned by `root`. The shell and utilities gracefully fall back to standard DAC permissions when denied.
 - **`net_admin`**: Requested by `ss` (socket statistics) during `pihole status`. `ss` tries to drop into `net_admin` to fetch deep kernel packet queues and process-level socket ownership. When denied, it successfully falls back to standard unprivileged polling which is sufficient for `pihole status` to verify that port 53 is bound.
+
+## Testing in an LXC Container
+
+Instead of installing a locally built snap directly on your host machine, you can test it safely inside an isolated LXC container. This isolates the installation and prevents port conflicts with your host machine.
+
+### 1. Build the Snap
+```bash
+snapcraft pack
+```
+
+### 2. Provision the Container
+Launch a fresh Ubuntu LTS container and wait for its internal snapd to seed:
+```bash
+lxc delete pihole-container --force || true
+lxc launch ubuntu:lts pihole-container
+lxc exec pihole-container -- snap wait system seed
+```
+
+### 3. Install and Expose Ports
+Push the newly built snap into the container, install it, and use LXC proxy devices to expose the container's web interface (ports 80 and 443) to your host machine's `localhost`:
+```bash
+lxc file push pihole_*.snap pihole-container/root/
+lxc exec pihole-container -- snap install /root/pihole_*.snap --dangerous
+lxc config device add pihole-container pihole-port-80 proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
+lxc config device add pihole-container pihole-port-443 proxy listen=tcp:0.0.0.0:443 connect=tcp:127.0.0.1:443
+```
+
+### 4. Resolve Port 53 Conflicts and Start
+Because the fresh `ubuntu:lts` container uses `systemd-resolved` by default, you must disable its stub listener before starting Pi-hole, exactly as you would on a real host:
+```bash
+# Disable the container's systemd-resolved stub listener
+lxc exec pihole-container -- sudo mkdir -p /etc/systemd/resolved.conf.d
+lxc exec pihole-container -- sh -c "printf '[Resolve]\nDNSStubListener=no\n' > /etc/systemd/resolved.conf.d/pihole.conf"
+lxc exec pihole-container -- sudo systemctl restart systemd-resolved
+
+# Connect the network-observe plug (required for 'pihole status' to read sockets)
+lxc exec pihole-container -- sudo snap connect pihole:network-observe
+
+# Start the Pi-hole daemon
+lxc exec pihole-container -- sudo snap start --enable pihole
+```
+
+You can now navigate to `http://localhost/admin` in your host's browser, or verify the daemon state inside the container using:
+```bash
+lxc exec pihole-container -- pihole status
+```
