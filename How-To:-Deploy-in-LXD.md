@@ -42,6 +42,8 @@ lxc exec pihole-container -- sudo systemctl restart systemd-resolved
 # Expose ports to the host machine
 lxc config device add pihole-container pihole-port-80-tcp proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
 lxc config device add pihole-container pihole-port-443-tcp proxy listen=tcp:0.0.0.0:443 connect=tcp:127.0.0.1:443
+
+# Expose ports to the host machine, but only if the host machine's systemd-resolved stub listener is disabled
 lxc config device add pihole-container pihole-port-53-tcp proxy listen=tcp:0.0.0.0:53 connect=tcp:127.0.0.1:53
 lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0.0:53 connect=udp:127.0.0.1:53
 
@@ -55,6 +57,12 @@ lxc exec pihole-container -- snap alias pihole-by-rajannpatel.status pihole.stat
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.debug pihole.debug
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-observe
+# Connect optional interfaces for time, priority, and web telemetry
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:time-control
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:system-observe
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:hardware-observe
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:mount-observe
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:process-control
 lxc exec pihole-container -- sudo snap start --enable pihole-by-rajannpatel
 
 # Print the access URL
@@ -113,6 +121,11 @@ snap:
     - alias pihole-by-rajannpatel.debug pihole.debug
     - alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
     - connect pihole-by-rajannpatel:network-observe
+    - connect pihole-by-rajannpatel:time-control
+    - connect pihole-by-rajannpatel:system-observe
+    - connect pihole-by-rajannpatel:hardware-observe
+    - connect pihole-by-rajannpatel:mount-observe
+    - connect pihole-by-rajannpatel:process-control
 
 runcmd:
   - systemctl restart systemd-resolved

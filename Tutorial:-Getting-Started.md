@@ -68,7 +68,15 @@ Snaps are strictly confined. By default, the Pi-hole daemon cannot bind to privi
 sudo snap connect pihole-by-rajannpatel:network-bind
 ```
 
-*(Note: Depending on your exact needs, you may also want to connect `system-observe`, `hardware-observe`, and `mount-observe` for full web dashboard functionality).*
+*(Note: Depending on your exact needs, you may also want to manually connect the following optional interfaces):*
+- `sudo snap connect pihole-by-rajannpatel:time-control`
+  *(Allows Pi-hole's embedded NTP client to manage your system clock, which is highly recommended if you are using DNSSEC).*
+- `sudo snap connect pihole-by-rajannpatel:system-observe`
+  `sudo snap connect pihole-by-rajannpatel:hardware-observe`
+  `sudo snap connect pihole-by-rajannpatel:mount-observe`
+  *(Allows the Pi-hole web dashboard to display accurate CPU temperature, core counts, total memory, and disk usage telemetry).*
+- `sudo snap connect pihole-by-rajannpatel:process-control`
+  *(Allows the daemon to set its own scheduler priority to `-10` to process DNS queries faster under high system load).*
 
 <a name="4-start-the-daemon"></a>
 ## 4. Start the daemon

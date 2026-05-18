@@ -18,6 +18,11 @@ snap:
     - alias pihole-by-rajannpatel.debug pihole.debug
     - alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
     - connect pihole-by-rajannpatel:network-observe
+    - connect pihole-by-rajannpatel:time-control
+    - connect pihole-by-rajannpatel:system-observe
+    - connect pihole-by-rajannpatel:hardware-observe
+    - connect pihole-by-rajannpatel:mount-observe
+    - connect pihole-by-rajannpatel:process-control
 
 runcmd:
   - systemctl restart systemd-resolved
