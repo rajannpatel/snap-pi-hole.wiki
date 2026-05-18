@@ -64,7 +64,7 @@ sudo systemctl restart systemd-resolved
 Snaps are strictly confined. By default, the Pi-hole daemon cannot bind to privileged network ports. You must explicitly grant it permission:
 
 ```bash
-# Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
+# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
 sudo snap connect pihole-by-rajannpatel:network-bind
 
 # [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
@@ -78,7 +78,7 @@ sudo snap connect pihole-by-rajannpatel:system-observe
 sudo snap connect pihole-by-rajannpatel:hardware-observe
 sudo snap connect pihole-by-rajannpatel:mount-observe
 
-# [OPTIONAL] Connect these ONLY if you plan to use Pi-hole's built-in DHCP server
+# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
 sudo snap connect pihole-by-rajannpatel:network-control
 sudo snap connect pihole-by-rajannpatel:firewall-control
 ```

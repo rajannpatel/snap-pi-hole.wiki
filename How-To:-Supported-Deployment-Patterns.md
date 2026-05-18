@@ -22,9 +22,24 @@ Enterprise deployments require standardized patterns. This page outlines the thr
 
 **Implementation**:
 ```bash
-sudo snap install pihole-by-rajannpatel
+sudo snap install pihole-by-rajannpatel --edge
+# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
 sudo snap connect pihole-by-rajannpatel:network-bind
-# DHCP is disabled by default in FTL v6.
+
+# [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
+sudo snap connect pihole-by-rajannpatel:time-control
+
+# [OPTIONAL] Allow Pi-hole to elevate its DNS resolution threads to real-time priority
+sudo snap connect pihole-by-rajannpatel:process-control
+
+# [OPTIONAL] Allow the Web Dashboard to read and display host CPU, RAM, and disk telemetry
+sudo snap connect pihole-by-rajannpatel:system-observe
+sudo snap connect pihole-by-rajannpatel:hardware-observe
+sudo snap connect pihole-by-rajannpatel:mount-observe
+
+# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
+sudo snap connect pihole-by-rajannpatel:network-control
+sudo snap connect pihole-by-rajannpatel:firewall-control
 sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 ```
 
@@ -40,8 +55,21 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 **Implementation**:
 ```bash
 sudo snap install pihole-by-rajannpatel
-# Elevate permissions for DHCP broadcasting
+# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
 sudo snap connect pihole-by-rajannpatel:network-bind
+
+# [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
+sudo snap connect pihole-by-rajannpatel:time-control
+
+# [OPTIONAL] Allow Pi-hole to elevate its DNS resolution threads to real-time priority
+sudo snap connect pihole-by-rajannpatel:process-control
+
+# [OPTIONAL] Allow the Web Dashboard to read and display host CPU, RAM, and disk telemetry
+sudo snap connect pihole-by-rajannpatel:system-observe
+sudo snap connect pihole-by-rajannpatel:hardware-observe
+sudo snap connect pihole-by-rajannpatel:mount-observe
+
+# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
 sudo snap connect pihole-by-rajannpatel:network-control
 sudo snap connect pihole-by-rajannpatel:firewall-control
 
@@ -54,28 +82,4 @@ sudo snap set pihole ftl.dhcp.ipv4.active=true
 sudo snap set pihole ftl.dhcp.ipv4.range.start="192.168.1.100"
 sudo snap set pihole ftl.dhcp.ipv4.range.end="192.168.1.200"
 sudo snap set pihole ftl.dhcp.ipv4.router="192.168.1.1"
-```
-
-<a name="pattern-c-cloud-init-automated-replica"></a>
-## Pattern C: cloud-init automated replica
-**Best For**: High-availability enterprise setups deploying secondary/tertiary DNS nodes via Terraform, Ansible, or cloud-init.
-
-**Architecture**:
-- The snap is installed non-interactively.
-- Configurations are piped directly into FTL.
-- Web passwords are set without human intervention to avoid plaintext config exposure via `snapd`.
-
-**Implementation (cloud-init snippet)**:
-```yaml
-#cloud-config
-runcmd:
-  - snap install pihole-by-rajannpatel
-  - snap connect pihole-by-rajannpatel:network-bind
-  - systemctl restart systemd-resolved # assuming stub listener dropped
-  - snap start --enable pihole-by-rajannpatel.pihole-ftl
-  # Non-interactive password injection via stdin
-  - echo "EnterpriseSecret123" | pihole setpassword
-  # Non-interactive config sync
-  - snap set pihole ftl.dns.upstreams="9.9.9.9,149.112.112.112"
-  - snap set pihole ftl.dns.listeningMode="all"
 ```
