@@ -45,7 +45,10 @@ For a comprehensive list of all available configuration keys, consult the [upstr
 <a name="validation"></a>
 ### VALIDATION
 
-Because the snap leverages `pihole-FTL --config` internally to apply these settings, FTL will strictly validate your inputs. If you attempt to set an invalid value (e.g., passing a string to an integer field), FTL will reject the value, the hook transaction will fail gracefully, and the invalid configuration will be blocked.
+Because the snap leverages `pihole-FTL --config` internally to apply these settings, FTL will strictly validate your inputs. By delegating directly to upstream FTL, the snap enforces a rigid validation contract:
+
+- **Type Enforcement**: If you attempt to set an invalid data type (e.g., passing a string to an integer field like `ftl.dns.port="abc"`), FTL will reject it with a non-zero exit code. The snap hook will see this failure and gracefully abort the `snap set` transaction before any changes are committed.
+- **Bounds and Logic Checking**: Invalid transitions are actively blocked. For example, setting `ftl.dns.port=-1` will be rejected by FTL because its internal schema strictly bounds the port between `1` and `65535`.
 
 <a name="state-synchronization"></a>
 ### STATE SYNCHRONIZATION (SOURCE OF TRUTH)
@@ -57,11 +60,15 @@ The `snap set` command acts as a **one-way mechanism**. When you execute a `snap
 **Conflict Reconciliation:** If your configuration deviates (e.g., you manually edit the file, but `snap get` still remembers a different value for that key), the snap will overwrite your manual edits the very next time any `snap set ftl.*` command triggers the hook. For this reason, we recommend picking a single lane for your configurations: stick exclusively to either `snap set` or the Web Admin interface/manual edits.
 
 <a name="defaults-and-schema"></a>
-### DEFAULTS AND SCHEMA
+### DEFAULTS AND SCHEMA (VERSIONING AND MIGRATION)
 
-The Pi-hole snap does not hardcode any default configuration values. Instead, it delegates defaults to the `pihole-FTL` binary. When the snap is first installed, it seeds an empty `pihole.toml` file. Upon starting, the daemon detects the empty file and populates it with its own internal, safe defaults.
+To ensure enterprise-grade configuration governance and long-term operational stability, the Pi-hole snap does not attempt to replicate or hardcode the configuration schema. Instead, it relies on the machine-readable schema embedded directly inside the `pihole-FTL` C binary.
 
-Because defaults come directly from the upstream project, they are inherently version-controlled alongside Pi-hole. When the snap is updated to a new upstream release, any updated schemas or default values are automatically handled by the daemon itself.
+When the snap is first installed, it seeds an empty `pihole.toml` file. Upon starting, the daemon detects the empty file and populates it with its own internal, version-controlled safe defaults. 
+
+This architecture guarantees safe backward compatibility and automated schema migration during snap refreshes:
+- **New Keys**: If a background snap update pulls in a new upstream release of FTL containing new configuration keys, FTL will automatically read the older TOML file, safely inject the new keys with their default values, and rewrite the file.
+- **Deprecated Keys**: If older keys are deprecated, FTL handles translating or removing them natively without breaking the daemon.
 
 ---
 
