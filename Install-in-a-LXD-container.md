@@ -55,14 +55,22 @@ lxc exec pihole-container -- snap alias pihole-by-rajannpatel.health pihole.heal
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.status pihole.status
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.debug pihole.debug
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
+
+# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-bind
+# [REQUIRED] Allow Pi-hole to observe system network interfaces for configuration
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-observe
 
-# Connect optional interfaces for time, priority, and web telemetry
+# [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:time-control
+
+# [OPTIONAL] Allow Pi-hole to elevate its DNS resolution threads to real-time priority
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:process-control
+
+# [OPTIONAL] Allow the Web Dashboard to read and display host CPU, RAM, and disk telemetry
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:system-observe
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:hardware-observe
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:mount-observe
-lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:process-control
 lxc exec pihole-container -- sudo snap start --enable pihole-by-rajannpatel
 
 # Print the access URL
@@ -120,12 +128,17 @@ snap:
     - alias pihole-by-rajannpatel.status pihole.status
     - alias pihole-by-rajannpatel.debug pihole.debug
     - alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
+    # [REQUIRED] Core networking capabilities
+    - connect pihole-by-rajannpatel:network-bind
     - connect pihole-by-rajannpatel:network-observe
+    # [OPTIONAL] Accurate time synchronization for DNSSEC validation
     - connect pihole-by-rajannpatel:time-control
+    # [OPTIONAL] Real-time thread priority for DNS resolution
+    - connect pihole-by-rajannpatel:process-control
+    # [OPTIONAL] Web Dashboard host CPU, RAM, and disk telemetry
     - connect pihole-by-rajannpatel:system-observe
     - connect pihole-by-rajannpatel:hardware-observe
     - connect pihole-by-rajannpatel:mount-observe
-    - connect pihole-by-rajannpatel:process-control
 
 runcmd:
   - systemctl restart systemd-resolved

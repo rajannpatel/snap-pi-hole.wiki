@@ -2,15 +2,15 @@
 - [[Getting Started with the Pi-hole Snap|Tutorial:-Getting-Started]]
 
 ### 🛠️ how-to guides
-- [[Submit a Bug Report|How-To:-Submit-a-Bug-Report]]
-- [[Deploy in a LXD container|How-To:-Deploy-in-a-LXD-container]]
-- [[Quickstart|How-To:-Quickstart]]
+- [[Install in a LXD container|Install-in-a-LXD-container]]
+- [[Install on a machine|Install-on-a-machine]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
 - [[Supported Deployment Patterns|How-To:-Supported-Deployment-Patterns]]
 - [[Operator Runbook|How-To:-Operator-Runbook]]
 - [[Configure DHCP|How-To:-Configure-DHCP]]
 - [[Backups and Restores|How-To:-Backups-and-Restores]]
 - [[Build and Test from Source|How-To:-Build-and-Test-from-Source]]
+- [[Submit a Bug Report|How-To:-Submit-a-Bug-Report]]
 
 ### 📚 Reference
 - [[Native Configuration|Reference:-Native-Configuration]]
