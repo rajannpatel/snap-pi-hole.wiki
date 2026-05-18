@@ -87,6 +87,41 @@ Finally, the script prints the IP address of the container and provides a conven
 
 For automated deployments, you can leverage `cloud-init` to provision the LXD container and install Pi-hole non-interactively upon launch.
 
+The configuration file is officially hosted in this wiki's repository for convenience. For reference, it contains the following directives:
+
+<details>
+<summary>&ensp;VIEW CLOUD-INIT.YAML<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+```yaml
+#cloud-config
+package_update: true
+package_upgrade: true
+
+write_files:
+  - path: /etc/systemd/resolved.conf.d/pihole.conf
+    content: |
+      [Resolve]
+      DNSStubListener=no
+
+snap:
+  commands:
+    - install pihole-by-rajannpatel --edge
+    - alias pihole-by-rajannpatel.pihole pihole
+    - alias pihole-by-rajannpatel.check-system pihole.check-system
+    - alias pihole-by-rajannpatel.health pihole.health
+    - alias pihole-by-rajannpatel.status pihole.status
+    - alias pihole-by-rajannpatel.debug pihole.debug
+    - alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
+    - connect pihole-by-rajannpatel:network-observe
+
+runcmd:
+  - systemctl restart systemd-resolved
+  - snap start --enable pihole-by-rajannpatel
+```
+
+</details>
+<br>
+
 1. Launch the container and inject the cloud-init configuration dynamically by running:
 
 ```bash
