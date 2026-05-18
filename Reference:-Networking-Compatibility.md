@@ -1,50 +1,63 @@
-
-This page outlines the networking compatibility matrix for the Pi-hole snap, detailing how it interacts with various Ubuntu network managers and container bridges.
+This page outlines how the Pi-hole snap operates as a robust enterprise network appliance, proactively detecting, validating, and remediating networking conflicts across diverse environments.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[COMPATIBILITY MATRIX](#compatibility-matrix)**<br><sub>SUPPORTED NETWORK MANAGERS</sub><br>
-- **[KNOWN CONFLICTS](#known-conflicts)**<br><sub>SYSTEMD-RESOLVED AND OTHERS</sub><br>
+- **[ENVIRONMENTAL RESILIENCY](#environmental-resiliency)**<br><sub>DOCKER, KUBERNETES, VMS, AND BARE METAL</sub><br>
+- **[AGGRESSIVE CONFLICT MANAGEMENT](#aggressive-conflict-management)**<br><sub>HOW THE SNAP DETECTS AND REMEDIATES ISSUES</sub><br>
+  > <sub>[SYSTEMD-RESOLVED & LOCALHOST RESOLVERS](#systemd-resolved--localhost-resolvers)</sub><br>
+  > <sub>[DNSMASQ & NETWORKMANAGER](#dnsmasq--networkmanager)</sub><br>
+  > <sub>[DHCP OVERLAP](#dhcp-overlap)</sub><br>
+  > <sub>[ROUTER DNS LOOPS](#router-dns-loops)</sub><br>
 
 </details>
 
 ---
 
-<a name="compatibility-matrix"></a>
-## COMPATIBILITY MATRIX
+<a name="environmental-resiliency"></a>
+## ENVIRONMENTAL RESILIENCY
 
-The Pi-hole snap is strictly confined but binds to host network interfaces directly. 
+Pi-hole's hardest deployment problems historically stem from network bindings across fragmented Linux ecosystems. The Pi-hole snap alleviates these pains by packaging the entire stack into a strictly confined, immutable image that interacts cleanly with the host network stack via controlled `plugs`.
 
-| Network Manager / Bridge | Compatibility | Notes |
-|--------------------------|---------------|-------|
-| `systemd-networkd`       | Excellent     | Native support. Requires disabling the `systemd-resolved` DNS stub listener. |
-| `NetworkManager`         | Excellent     | Works out of the box. Ensure `dnsmasq` plugin is disabled in NetworkManager if active. |
-| `netplan`                | Excellent     | Netplan generates configs for networkd/NetworkManager. Fully compatible. |
-| Docker (`docker0`)       | Good          | Pi-hole can bind to `docker0` interfaces. You may need to configure Pi-hole to listen on all interfaces. |
-| LXD / Incus (`lxdbr0`)   | Good          | Similar to Docker. Ensure LXD's built-in `dnsmasq` does not conflict on port 53. |
+| Environment | How the Snap Alleviates Pain |
+|-------------|------------------------------|
+| **Bare Metal** | No messy `apt` dependencies conflicting with host libraries. The snap binds directly to the physical network interface without polluting the host OS filesystem. |
+| **Docker** | Installing Pi-hole via Docker often leads to MACvLAN headaches, bridge routing issues, and `--net=host` security compromises. The snap runs natively on the host kernel with strict AppArmor confinement, eliminating Docker networking abstraction layers while remaining containerized. |
+| **Kubernetes** | While K8s uses CoreDNS internally, running Pi-hole as a network-wide DNS sinkhole on a K8s node often causes catastrophic port 53 collisions. The snap’s `check-system` tooling proactively detects Kubelet/CoreDNS port hijacking before allowing FTL to start. |
+| **VMs / Hypervisors** | Hypervisors (LXD, KVM) spawn rogue `dnsmasq` instances on virtual bridges (e.g., `virbr0`). The snap allows you to easily restrict Pi-hole's listening behavior (`ftl.dns.listeningMode`) natively via `snap set`, gracefully sidestepping VM bridge collisions. |
+| **Snaps** | The snap acts as a single, atomic network appliance. Rollbacks, upgrades, and configurations are transactional, guaranteeing that your network's core DNS infrastructure is never left in a corrupted state. |
 
 ---
 
-<a name="known-conflicts"></a>
-## KNOWN CONFLICTS
+<a name="aggressive-conflict-management"></a>
+## AGGRESSIVE CONFLICT MANAGEMENT
 
-### systemd-resolved
+Enterprise appliances do not fail silently. The Pi-hole snap employs aggressive diagnostic tooling (`sudo pihole.health`) and runtime hooks to detect, validate, and remediate network conflicts before they take your network offline.
 
-By default, modern Ubuntu releases use `systemd-resolved`, which binds a local DNS stub listener to `127.0.0.53:53`. This directly conflicts with Pi-hole, which requires port 53 to serve DNS queries.
+<a name="systemd-resolved--localhost-resolvers"></a>
+### systemd-resolved & Localhost Resolvers
+Modern Ubuntu deployments bind a local `systemd-resolved` stub listener to `127.0.0.53:53`.
+- **Detection**: The snap's `launcher-ftl` wrapper runs a pre-flight TCP check specifically targeting `127.0.0.53:53` before FTL is ever allowed to boot.
+- **Validation**: If detected, the launch sequence is aborted immediately to prevent a silent daemon panic.
+- **Remediation**: The snap prints a clear, copy-pasteable bash snippet instructing the administrator exactly how to drop a `resolved.conf.d` override to disable the stub listener and free the port.
 
-The Pi-hole snap includes an automated launcher check that will refuse to start `pihole-FTL` if port 53 is occupied. It will instruct you to disable the `systemd-resolved` stub listener.
+<a name="dnsmasq--networkmanager"></a>
+### dnsmasq & NetworkManager
+If your host utilizes `NetworkManager` with the `dnsmasq` plugin enabled, or runs a rogue `dnsmasq` package, port 53 will be hijacked.
+- **Detection**: Running `sudo pihole.health` probes `0.0.0.0:53` via both TCP and UDP (`/proc/net/udp` hex parsing).
+- **Validation**: It differentiates between Pi-hole's own legitimate sockets and third-party hijacking.
+- **Remediation**: Warns the administrator that a third-party DNS daemon is occupying the global socket, prompting the use of `ss -tulpn` to isolate the offending PID.
 
-To fix this conflict, create a drop-in configuration to disable the stub listener:
+<a name="dhcp-overlap"></a>
+### DHCP Overlap
+Enabling Pi-hole's internal DHCP server while the host router or an `isc-dhcp-server` package is already broadcasting on the subnet will fracture your network IP leasing.
+- **Detection**: `pihole.health` actively scans `/proc/net/udp` for processes binding to ports `67` (DHCPv4) and `546` (DHCPv6).
+- **Validation**: It proactively flags these bindings as critical warnings *before* an administrator attempts to enable the Pi-hole DHCP service.
+- **Remediation**: Explicitly identifies the conflict path so the administrator can purge or disable the conflicting host daemon before enabling Pi-hole's DHCP service.
 
-```bash
-sudo mkdir -p /etc/systemd/resolved.conf.d
-printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
-sudo systemctl restart systemd-resolved
-```
-
-### LXD / libvirt dnsmasq
-
-If your host acts as a hypervisor (e.g., running LXD or KVM with `libvirtd`), these services often spawn their own instances of `dnsmasq` that bind to their respective bridge interfaces (like `lxdbr0` or `virbr0`) on port 53.
-
-While Pi-hole typically binds only to your primary interface or `0.0.0.0`, if you configure Pi-hole to listen on *all* interfaces, it will fail to start due to port 53 being in use by these bridges. You must configure Pi-hole to only bind to the interfaces you explicitly want it to serve.
+<a name="router-dns-loops"></a>
+### Router DNS Loops
+A common configuration error involves pointing Pi-hole's upstream DNS back at the router, while the router distributes Pi-hole's IP as the primary DNS via DHCP, creating an infinite query loop.
+- **Detection**: FTL's upstream architecture inherently detects repeated query loops dynamically.
+- **Validation**: Upstream reachability is continuously monitored and can be audited via `sudo pihole.diagnostics`.
+- **Remediation**: FTL gracefully rate-limits looping clients and flags the exact anomalous behavior in the Web Admin dashboard, preventing network-wide denial-of-service events.
