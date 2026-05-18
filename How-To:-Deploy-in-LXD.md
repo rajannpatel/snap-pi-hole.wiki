@@ -137,13 +137,28 @@ runcmd:
 </details>
 <br>
 
-1. Launch the container and inject the cloud-init configuration dynamically by running:
+1. Initialize the container, inject the downloaded cloud-init configuration via standard input, and start it:
 
 ```bash
-lxc launch ubuntu:lts pihole-container -c user.user-data="$(curl -fsSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml)"
+lxc init ubuntu:lts pihole-container && curl -fsSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml | lxc config set pihole-container user.user-data - && lxc start pihole-container
 ```
 
-2. Expose the required ports to the host machine:
+2. Free port 53 on your Host Machine (Required prerequisite):
+
+Before exposing the container's DNS ports to your host, you must ensure your host machine is not already occupying port 53. On most Ubuntu hosts, `systemd-resolved` securely binds to this port by default. If you skip this step, the proxy commands in the next step will fail with an "Address already in use" error!
+
+Run this on your **host machine** to free port 53:
+```bash
+sudo mkdir -p /etc/systemd/resolved.conf.d
+printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
+sudo systemctl restart systemd-resolved
+```
+
+3. Expose the required ports to the host machine:
+
+By default, LXC containers reside on an isolated internal bridge network (e.g., `lxdbr0`) that other devices on your home network cannot see. To allow your phones, laptops, and smart TVs to use Pi-hole as their DNS server, you must "proxy" traffic from your host machine's physical network adapter directly into the container.
+
+Run the following commands to bridge the web dashboard (HTTP) and DNS queries:
 
 ```bash
 lxc config device add pihole-container pihole-port-80-tcp proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
