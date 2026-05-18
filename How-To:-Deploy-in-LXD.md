@@ -125,7 +125,7 @@ runcmd:
 1. Launch the container and inject the cloud-init configuration dynamically by running:
 
 ```bash
-lxc launch ubuntu:lts pihole-container -c user.user-data="$(curl -fsSL https://raw.githubusercontent.com/rajannpatel/snap-pi-hole.wiki/master/cloud-init.yaml)"
+lxc launch ubuntu:lts pihole-container -c user.user-data="$(curl -fsSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml)"
 ```
 
 2. Expose the required ports to the host machine:
