@@ -55,7 +55,7 @@ Pi-hole's web interface requires a password. On first startup, the daemon automa
 Retrieve it by checking the logs:
 
 ```bash
-sudo snap logs pihole.pihole-ftl | grep -i password
+sudo snap logs pihole-by-rajannpatel-by-rajannpatel.pihole-ftl | grep -i password
 ```
 
 ## 6. Access the dashboard

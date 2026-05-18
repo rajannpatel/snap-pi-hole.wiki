@@ -48,7 +48,7 @@ ls -l /var/snap/pihole/common/backups/
 If a refresh goes wrong and you need to manually extract data from an automatic archive:
 1. Stop the snap daemon:
    ```bash
-   sudo snap stop pihole.pihole-ftl
+   sudo snap stop pihole-by-rajannpatel.pihole-ftl
    ```
 2. Extract the archive over the current configuration directory:
    ```bash

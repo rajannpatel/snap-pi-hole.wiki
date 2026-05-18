@@ -15,7 +15,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 <a name="alert-pi-hole-failed-to-start"></a>
 ## ALERT: PI-HOLE FAILED TO START
 
-**Symptoms**: `snap logs pihole` shows "daemon failed to start" or DNS resolution drops.
+**Symptoms**: `snap logs pihole-by-rajannpatel` shows "daemon failed to start" or DNS resolution drops.
 
 **Remediation Flow**:
 1. Run the enterprise diagnostic tool:
@@ -48,7 +48,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 2. Run `sudo pihole.health` to check for DHCP overlap. If port 67/546 is flagged as "in use", another DHCP server (like the host's `isc-dhcp-server`) is stealing packets. Stop the host service.
 3. Restart the daemon to apply plug changes:
    ```bash
-   sudo snap restart pihole.pihole-ftl
+   sudo snap restart pihole-by-rajannpatel.pihole-ftl
    ```
 
 <a name="alert-apparmor-denials-detected"></a>
