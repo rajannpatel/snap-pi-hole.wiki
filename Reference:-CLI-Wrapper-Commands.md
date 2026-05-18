@@ -7,6 +7,7 @@ This page outlines the behavior of the `pihole` CLI command provided by the snap
 - **[THE PIHOLE CLI WRAPPER](#the-pihole-cli-wrapper)**<br><sub>UNDERSTANDING SNAP CONFINED COMMANDS</sub><br>
   > <sub>[BLOCKED COMMANDS](#blocked-commands)<br>COMMANDS THAT REQUIRE SNAP EQUIVALENTS</sub><br>
   > <sub>[SUPPORTED COMMANDS](#supported-commands)<br>PASS-THROUGH COMMANDS</sub><br>
+  > <sub>[ENTERPRISE DIAGNOSTICS](#enterprise-diagnostics)<br>CONFINEMENT AND OS HEALTH CHECKS</sub><br>
 
 </details>
 
@@ -40,3 +41,15 @@ Everything else seamlessly passes through to the upstream `pihole` script. You c
 - `sudo pihole tail`
 - `sudo pihole reloaddns`
 - `sudo pihole -d` / `tricorder`
+
+<a name="enterprise-diagnostics"></a>
+### ENTERPRISE DIAGNOSTICS
+
+To meet enterprise appliance expectations, the snap provides a custom diagnostic wrapper (`pihole.health` or `pihole.check-system`) specifically engineered to troubleshoot snap confinement, networking, and OS-level conflicts that upstream tools cannot see.
+
+Running `sudo pihole.health` will proactively expose:
+- **Interface Connection State**: Validates that critical plugs (`network-bind`) are physically connected to the host via snapd.
+- **Confinement Failures**: Scans `dmesg` to explicitly surface silent AppArmor sandboxing denials.
+- **Port Conflicts**: Checks for rogue listeners on ports `53` (DNS) and `80` (HTTP).
+- **Resolver Conflicts**: Specifically flags `systemd-resolved` loopback bindings on `127.0.0.53:53` and provides copy-pasteable remediation.
+- **DHCP Conflicts**: Scans ports `67/546` to warn administrators if host-level DHCP servers (like `isc-dhcp-server` or `dnsmasq`) will clash with Pi-hole's internal DHCP mode.
