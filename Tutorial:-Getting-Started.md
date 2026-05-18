@@ -9,10 +9,9 @@ This tutorial will guide you through the process of taking a fresh Ubuntu machin
 - **[2. FREE UP PORT 53](#2-free-up-port-53)**
 - **[3. CONNECT REQUIRED INTERFACES](#3-connect-required-interfaces)**
 - **[4. START THE DAEMON](#4-start-the-daemon)**
-- **[5. RETRIEVE YOUR ADMIN PASSWORD](#5-retrieve-your-admin-password)**
-- **[6. ACCESS THE DASHBOARD](#6-access-the-dashboard)**
-- **[7. AUTOMATED GRAVITY UPDATES](#7-automated-gravity-updates)**
-- **[8. AUTOMATIC UPDATES (SNAP REFRESHES)](#8-automatic-updates-snap-refreshes)**
+- **[5. ACCESS THE DASHBOARD](#5-access-the-dashboard)**
+- **[6. AUTOMATED GRAVITY UPDATES](#6-automated-gravity-updates)**
+- **[7. AUTOMATIC UPDATES (SNAP REFRESHES)](#7-automatic-updates-snap-refreshes)**
 
 </details>
 
@@ -87,24 +86,13 @@ When the snap is first installed, the Pi-hole daemon is disabled to give you tim
 sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 ```
 
-<a name="5-retrieve-your-admin-password"></a>
-## 5. Retrieve your admin password
+<a name="5-access-the-dashboard"></a>
+## 5. Access the dashboard
 
-Pi-hole's web interface requires a password. On first startup, the daemon automatically generates a random password and prints it to its logs. 
+You're done! Navigate to `http://<your-machine-ip>/admin` in your browser. You should now point your router (or your individual clients) to this machine's IP address for DNS resolution!
 
-Retrieve it by checking the logs:
-
-```bash
-sudo snap logs pihole-by-rajannpatel-by-rajannpatel.pihole-ftl | grep -i password
-```
-
-<a name="6-access-the-dashboard"></a>
-## 6. Access the dashboard
-
-You're done! Navigate to `http://<your-machine-ip>/admin` in your browser. You can log in using the password you retrieved in the previous step, and you should now point your router (or your individual clients) to this machine's IP address for DNS resolution!
-
-<a name="7-automated-gravity-updates"></a>
-## 7. Automated gravity updates
+<a name="6-automated-gravity-updates"></a>
+## 6. Automated gravity updates
 
 Out of the box, the snap will automatically update your adlists (the gravity database) once a week, every Sunday between 3:00 AM and 5:00 AM. You do not need to set up any cron jobs manually.
 
@@ -113,7 +101,7 @@ If you ever want to run a gravity update manually, you can use the wrapper scrip
 sudo pihole -g
 ```
 
-<a name="8-automatic-updates-snap-refreshes"></a>
-## 8. Automatic updates (snap refreshes)
+<a name="7-automatic-updates-snap-refreshes"></a>
+## 7. Automatic updates (snap refreshes)
 
 Snaps automatically update in the background. Because Pi-hole manages DNS for your entire network, these updates have been engineered to be **completely safe and zero-downtime**. The new daemon is started before the old one is stopped, and if any configuration migration or DNS health check fails, the system will automatically abort the update and roll back to the previous working version. You do not need to worry about an update taking your network offline!
