@@ -20,6 +20,5 @@
 - [[Architecture and Rationale|Explanation:-Architecture-and-Rationale]]
 - [[Topology and Architecture|Explanation:-Topology-and-Architecture]]
 - [[Security Model|Explanation:-Security-Model]]
-- [[Release Process and Channels|Explanation:-Release-Process-and-Channels]]
 - [[Why Unbound is Not Bundled|Explanation:-Why-Unbound-is-Not-Bundled]]
 - [[Refresh Behavior and Updates|Explanation:-Refresh-Behavior-and-Updates]]
