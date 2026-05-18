@@ -28,6 +28,8 @@ You should use `pihole.snapdebug` whenever you experience:
 Upstream's `pihole -d` relies on host-level commands (`ip route`, `systemctl status`) that fail silently inside the snap's sandbox. The `snapdebug` tool is engineered specifically for the snap environment. It gathers:
 - **Interface State**: Verifies that snapd has granted the necessary network and system observation permissions.
 - **Port Collisions**: Detects host-level conflicts (like the `systemd-resolved` local DNS resolver service) blocking Pi-hole from binding to port 53.
+- **Database & Adlist Checks**: Verifies that `gravity.db` is correctly built and has actively enabled adlists populated, and checks the status of `pihole-FTL.db`.
+- **DNS Configuration**: Parses your `pihole.toml` to guarantee upstream DNS servers are configured (which are strictly required for downloading adlists).
 - **Confinement Logs**: Extracts hidden AppArmor `DENIED` messages from your kernel ring buffer (`dmesg`).
 - **Sanitized Configuration**: Dumps your `pihole.toml` while redacting sensitive passwords.
 - **Tail Logs**: Captures the last 30 lines of the daemon's internal log file.
@@ -44,6 +46,17 @@ sudo pihole.snapdebug
 *(Note: If you have not set up your aliases yet, you must run `sudo pihole-by-rajannpatel.snapdebug` instead).*
 
 You can expect the command to print a structured text output detailing the status of your ports, interfaces, and logs. It will safely redact passwords.
+
+### Interpreting the output
+A healthy diagnostic run should predominantly display `[OK]` markers next to all critical system components. 
+
+If you see a `[FAIL]` or `[WARN]` marker, `snapdebug` will proactively provide you with the exact remediation steps necessary to fix the problem directly in your terminal. For example:
+- **`[FAIL] gravity.db is missing`**: Means your adlist database was not built. The tool will instruct you to run `sudo pihole -g`.
+- **`[FAIL] No upstream DNS servers found in pihole.toml`**: Means Pi-hole cannot resolve external names. You must configure upstream DNS (like Google 8.8.8.8) in the web UI.
+- **`[WARN] Port 67/546 (DHCP) is in use`**: Means you have an existing DHCP server on your host that will conflict if you try to enable Pi-hole's DHCP server mode.
+- **`[FAIL] Port 53 - Another DNS server is binding`**: Means FTL failed to start because another service holds the DNS port. Follow the provided instructions to disable it.
+
+Always follow the suggested remediations provided by `snapdebug` before opening a bug report, as it covers the vast majority of common deployment mistakes.
 
 <a name="how-to-raise-an-issue-on-github"></a>
 ## How to raise an issue on GitHub
