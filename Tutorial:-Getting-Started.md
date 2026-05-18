@@ -1,17 +1,15 @@
 This tutorial will guide you through the process of taking a fresh Ubuntu machine and turning it into a network-wide ad blocker using the Pi-hole snap.
 
 > [!NOTE]
-> **Pre-release status.** This snap is not yet published to the Snap Store; the steps below assume a future `sudo snap install pihole-by-rajannpatel` install path. If you want to try the snap today, see [[How-To: Build and Test from Source|How-To:-Build-and-Test-from-Source]]. That guide covers building locally and installing the resulting unsigned `.snap` file with `--dangerous`. **Do not use `--dangerous` to install snaps you did not build yourself**; it bypasses signature verification.
+> **Pre-release status.** This snap is currently in pre-release and is available in the `edge` channel of the Snap Store.
 
 ## 1. Install the snap
 
-Once the snap is published to the Snap Store, installation will be a single command:
+Installation is a single command:
 
 ```bash
 sudo snap install pihole-by-rajannpatel --edge
 ```
-
-Only the edge channel snap is available for now.
 
 ## 2. Free up port 53
 
