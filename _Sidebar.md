@@ -3,6 +3,8 @@
 
 ### 🛠️ How-to guides
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
+- [[Supported Deployment Patterns|How-To:-Supported-Deployment-Patterns]]
+- [[Operator Runbook|How-To:-Operator-Runbook]]
 - [[Configure DHCP|How-To:-Configure-DHCP]]
 - [[Backups and Restores|How-To:-Backups-and-Restores]]
 - [[Build and Test from Source|How-To:-Build-and-Test-from-Source]]
@@ -16,5 +18,7 @@
 
 ### 💡 Explanation
 - [[Architecture and Rationale|Explanation:-Architecture-and-Rationale]]
+- [[Topology and Architecture|Explanation:-Topology-and-Architecture]]
+- [[Security Model|Explanation:-Security-Model]]
 - [[Why Unbound is Not Bundled|Explanation:-Why-Unbound-is-Not-Bundled]]
 - [[Refresh Behavior and Updates|Explanation:-Refresh-Behavior-and-Updates]]

@@ -1,0 +1,81 @@
+This runbook provides explicit step-by-step remediation flows for common alerts and operational issues encountered when managing the Pi-hole snap.
+
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[ALERT: PI-HOLE FAILED TO START](#alert-pi-hole-failed-to-start)**
+- **[ALERT: DHCP LEASES FAILING](#alert-dhcp-leases-failing)**
+- **[ALERT: APPARMOR DENIALS DETECTED](#alert-apparmor-denials-detected)**
+- **[OPERATIONAL: ROTATING PASSWORDS](#operational-rotating-passwords)**
+
+</details>
+
+---
+
+<a name="alert-pi-hole-failed-to-start"></a>
+## ALERT: PI-HOLE FAILED TO START
+
+**Symptoms**: `snap logs pihole` shows "daemon failed to start" or DNS resolution drops.
+
+**Remediation Flow**:
+1. Run the enterprise diagnostic tool:
+   ```bash
+   sudo pihole.health
+   ```
+2. Check for port 53 conflicts. If `systemd-resolved` is flagged, disable the stub listener:
+   ```bash
+   sudo mkdir -p /etc/systemd/resolved.conf.d
+   printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
+   sudo systemctl restart systemd-resolved
+   ```
+3. Verify interface connections. Ensure `network-bind` is connected:
+   ```bash
+   sudo snap connect pihole:network-bind
+   sudo snap start pihole.pihole-ftl
+   ```
+
+<a name="alert-dhcp-leases-failing"></a>
+## ALERT: DHCP LEASES FAILING
+
+**Symptoms**: Pi-hole DHCP is enabled, but clients are not receiving IP addresses.
+
+**Remediation Flow**:
+1. Verify DHCP elevated plugs are physically connected. FTL cannot broadcast DHCP packets without them:
+   ```bash
+   sudo snap connect pihole:network-control
+   sudo snap connect pihole:firewall-control
+   ```
+2. Run `sudo pihole.health` to check for DHCP overlap. If port 67/546 is flagged as "in use", another DHCP server (like the host's `isc-dhcp-server`) is stealing packets. Stop the host service.
+3. Restart the daemon to apply plug changes:
+   ```bash
+   sudo snap restart pihole.pihole-ftl
+   ```
+
+<a name="alert-apparmor-denials-detected"></a>
+## ALERT: APPARMOR DENIALS DETECTED
+
+**Symptoms**: A specific feature works upstream but fails silently in the snap.
+
+**Remediation Flow**:
+1. Connect the observe plug to allow dmesg access:
+   ```bash
+   sudo snap connect pihole:system-observe
+   ```
+2. Scan for sandbox blockages:
+   ```bash
+   dmesg | grep DENIED | grep pihole
+   ```
+3. If denials are detected, the feature requires accessing a host path that is strictly denied by the snap's AppArmor profile. File an issue on the GitHub repository containing the denial log so a new plug or layout exception can be added.
+
+<a name="operational-rotating-passwords"></a>
+## OPERATIONAL: ROTATING PASSWORDS
+
+**Symptoms**: An administrator left the company or a secret was compromised.
+
+**Remediation Flow**:
+**DO NOT** use `snap set` to change passwords, as it will log the password in plaintext in snapd's state database. 
+
+Rotate the password natively using `stdin` to securely hash it via FTL:
+```bash
+echo "NewSecurePassword123" | sudo pihole setpassword
+```
