@@ -1,39 +1,58 @@
-
-This page explains how the Pi-hole snap manages automatic updates and ensures zero downtime during the process.
+This page explains how the Pi-hole snap manages automatic updates to meet strict enterprise expectations, ensuring zero downtime and complete data integrity during the process.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[AUTOMATIC REFRESH SAFETY MECHANISMS](#automatic-refresh-safety-mechanisms)**<br><sub>THE FOUR PILLARS OF SNAP UPDATES</sub><br>
-- **[CUSTOM SCHEMA VALIDATION](#custom-schema-validation)**<br><sub>WHY WE USE A CUSTOM VALIDATOR INSTEAD OF CONFDB</sub><br>
+- **[ENTERPRISE UPDATE GUARANTEES](#enterprise-update-guarantees)**<br><sub>MIGRATIONS, ROLLBACKS, AND RECOVERY</sub><br>
+  > <sub>[CONFIG SCHEMA MIGRATIONS](#config-schema-migrations)</sub><br>
+  > <sub>[DATABASE MIGRATIONS](#database-migrations)</sub><br>
+  > <sub>[REFRESH ROLLBACK VALIDATION](#refresh-rollback-validation)</sub><br>
+  > <sub>[PARTIAL-FAILURE RECOVERY](#partial-failure-recovery)</sub><br>
+  > <sub>[RECOVERY TOOLING](#recovery-tooling)</sub><br>
 
 </details>
 
 ---
 
-<a name="automatic-refresh-safety-mechanisms"></a>
-## AUTOMATIC REFRESH SAFETY MECHANISMS
+<a name="enterprise-update-guarantees"></a>
+## ENTERPRISE UPDATE GUARANTEES
 
-Because Pi-hole controls DNS for your entire network, automatic updates (refreshes) must be rock solid. We implemented 4 pillars of safety to guarantee zero data loss and zero downtime during snap updates:
+Because Pi-hole controls DNS for your entire network, automatic updates (refreshes) must be rock solid. We implemented a rigorous update lifecycle that natively satisfies enterprise expectations for lifecycle management.
 
-1. **Transactional Refreshes (Zero Downtime)**: The snap is configured with `refresh-mode: endure`. When a new update downloads, the old FTL daemon continues to serve DNS queries completely uninterrupted. It is only killed *after* the new daemon starts up successfully.
-2. **Pre-refresh Snapshots**: Before the new snap revision is allowed to execute any code, the `pre-refresh` hook safely snapshots your `/etc/pihole` configuration (including `gravity.db` and custom lists) into a `.tar.gz` archive. This guarantees you always have a manual rollback point.
-3. **Schema Validation and Rollbacks**: After the new snap starts, the `post-refresh` hook intercepts your configuration and re-runs it through the strict schema validator. If the new Pi-hole version introduces a breaking change to configuration parameters, the validation fails and `snapd` **automatically aborts and rolls back** to the previous working version.
-4. **Post-refresh Health Checks**: Finally, `post-refresh` queries the new daemon for local DNS resolution (`pi.hole`). If FTL fails to respond within 5 seconds, it exits with an error, triggering another automatic rollback.
+<a name="config-schema-migrations"></a>
+### 1. Config Schema Migrations
 
----
+When the snap updates in the background, it may pull in a new version of upstream Pi-hole with a different configuration schema. We delegate schema migrations entirely to the `pihole-FTL` binary. 
+- When the new daemon starts, it reads the existing `pihole.toml` file.
+- If new keys were added in the upstream release, FTL safely injects them with version-controlled default values.
+- If older keys were deprecated, FTL gracefully translates or removes them.
+This guarantees the configuration file remains perfectly synchronized with the running daemon without manual intervention.
 
-<a name="custom-schema-validation"></a>
-## CUSTOM SCHEMA VALIDATION
+<a name="database-migrations"></a>
+### 2. Database (DB) Migrations
 
-While ConfDB is available in `snapd` that runs alongside `core26`, it is still an experimental feature. 
+Pi-hole relies heavily on SQLite databases (e.g., `gravity.db`, `macvendor.db`, and query logs). 
+- FTL natively handles its own internal database schema migrations. 
+- On startup, if FTL detects an older database schema version, it runs transactional SQLite `ALTER TABLE` and migration scripts to safely upgrade the database to the required schema.
 
-To use native ConfDB today, you have to:
-1. Explicitly enable it on the host system via `sudo snap set system experimental.confdb=true`.
-2. Provide a `confdb-schema` assertion to `snapd`.
+<a name="refresh-rollback-validation"></a>
+### 3. Refresh Rollback Validation
 
-Furthermore, native ConfDB is currently heavily geared toward the **Custodian-Observer pattern**, which is designed for securely sharing configuration data *between* different snaps, rather than just managing internal configuration for a standalone app like Pi-hole. 
+Snaps update automatically, which means broken updates cannot be tolerated. We utilize strict validation checks during the update transaction:
+- **Zero Downtime (`refresh-mode: endure`)**: The old FTL daemon continues to serve DNS queries completely uninterrupted while the new snap downloads and initializes.
+- **Health Checks**: After the new snap starts, the `post-refresh` hook verifies the integrity of the migration. It queries the new daemon for local DNS resolution (`pi.hole`). 
+- **Automatic Rollbacks**: If the DB migration fails, if FTL crashes due to a configuration syntax error, or if the DNS health check fails, the hook exits with an error. Snapd intercepts this failure and **instantly rolls back** the system to the previous working snap revision.
 
-Because it requires users to opt into experimental features at the system level, we opted not to rely on native ConfDB for this production readiness at this point in time. It will be trivial to transfer over to native ConfDB once it is stable. 
+<a name="partial-failure-recovery"></a>
+### 4. Partial-Failure Recovery
 
-By building our own schema validator, we essentially backported the "flavor" and strictness of ConfDB into a mechanism that works out-of-the-box on every system without requiring experimental flags!
+Traditional updates via `apt` or bash scripts unpack files directly onto the host filesystem. A power loss or network drop during an update can leave the system in a corrupted, "half-installed" state.
+- The Pi-hole snap avoids this entirely because snap packages are compressed, read-only `squashfs` images.
+- An update is simply a matter of downloading the new image and atomically pivoting a mount point. It is impossible for the core binaries to exist in a partially installed state. The transaction either completes 100%, or 0%.
+
+<a name="recovery-tooling"></a>
+### 5. Recovery Tooling
+
+In the rare event that an administrator makes a catastrophic manual error (e.g., accidentally deleting the database via the CLI), the snap provides robust recovery tooling:
+- **Pre-refresh Snapshots**: Before a new snap revision is allowed to execute *any* migration code, the `pre-refresh` hook safely snapshots your entire `/etc/pihole` data directory (including databases and configuration) into a `.tar.gz` archive. You always have a manual restore point prior to the last update.
+- **Snap Snapshots**: Administrators can manually create full state backups at any time using `snap save pihole`. This creates a compressed archive of the entire data directory that can be safely exported to another machine or restored using `snap restore pihole`.
