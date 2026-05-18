@@ -56,5 +56,5 @@ If a refresh goes wrong and you need to manually extract data from an automatic 
    ```
 3. Start the snap daemon:
    ```bash
-   sudo snap start pihole.pihole-ftl
+   sudo snap start pihole-by-rajannpatel.pihole-ftl
    ```

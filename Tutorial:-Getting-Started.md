@@ -1,14 +1,14 @@
 This tutorial will guide you through the process of taking a fresh Ubuntu machine and turning it into a network-wide ad blocker using the Pi-hole snap.
 
 > [!NOTE]
-> **Pre-release status.** This snap is not yet published to the Snap Store; the steps below assume a future `sudo snap install pihole` install path. If you want to try the snap today, see [[How-To: Build and Test from Source|How-To:-Build-and-Test-from-Source]]. That guide covers building locally and installing the resulting unsigned `.snap` file with `--dangerous`. **Do not use `--dangerous` to install snaps you did not build yourself**; it bypasses signature verification.
+> **Pre-release status.** This snap is not yet published to the Snap Store; the steps below assume a future `sudo snap install pihole-by-rajannpatel` install path. If you want to try the snap today, see [[How-To: Build and Test from Source|How-To:-Build-and-Test-from-Source]]. That guide covers building locally and installing the resulting unsigned `.snap` file with `--dangerous`. **Do not use `--dangerous` to install snaps you did not build yourself**; it bypasses signature verification.
 
 ## 1. Install the snap
 
 Once the snap is published to the Snap Store, installation will be a single command:
 
 ```bash
-sudo snap install pihole
+sudo snap install pihole-by-rajannpatel
 ```
 
 ## 2. Free up port 53
@@ -35,7 +35,7 @@ sudo systemctl restart systemd-resolved
 Snaps are strictly confined. By default, the Pi-hole daemon cannot bind to privileged network ports. You must explicitly grant it permission:
 
 ```bash
-sudo snap connect pihole:network-bind
+sudo snap connect pihole-by-rajannpatel:network-bind
 ```
 
 *(Note: Depending on your exact needs, you may also want to connect `system-observe`, `hardware-observe`, and `mount-observe` for full web dashboard functionality).*
@@ -45,7 +45,7 @@ sudo snap connect pihole:network-bind
 When the snap is first installed, the Pi-hole daemon is disabled to give you time to free port 53. Now that the port is free and the interfaces are connected, you can enable and start it:
 
 ```bash
-sudo snap start --enable pihole.pihole-ftl
+sudo snap start --enable pihole-by-rajannpatel.pihole-ftl-by-rajannpatel.pihole-ftl
 ```
 
 ## 5. Retrieve your admin password

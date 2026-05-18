@@ -22,10 +22,10 @@ Enterprise deployments require standardized patterns. This page outlines the thr
 
 **Implementation**:
 ```bash
-sudo snap install pihole
-sudo snap connect pihole:network-bind
+sudo snap install pihole-by-rajannpatel
+sudo snap connect pihole-by-rajannpatel:network-bind
 # DHCP is disabled by default in FTL v6.
-sudo snap start --enable pihole.pihole-ftl
+sudo snap start --enable pihole-by-rajannpatel.pihole-ftl-by-rajannpatel.pihole-ftl
 ```
 
 <a name="pattern-b-edge-dhcp-server"></a>
@@ -39,14 +39,14 @@ sudo snap start --enable pihole.pihole-ftl
 
 **Implementation**:
 ```bash
-sudo snap install pihole
+sudo snap install pihole-by-rajannpatel
 # Elevate permissions for DHCP broadcasting
-sudo snap connect pihole:network-bind
-sudo snap connect pihole:network-control
-sudo snap connect pihole:firewall-control
+sudo snap connect pihole-by-rajannpatel:network-bind
+sudo snap connect pihole-by-rajannpatel:network-control
+sudo snap connect pihole-by-rajannpatel:firewall-control
 
 # Start the daemon
-sudo snap start --enable pihole.pihole-ftl
+sudo snap start --enable pihole-by-rajannpatel.pihole-ftl-by-rajannpatel.pihole-ftl
 
 # Enable DHCP natively via snap set
 sudo snap set pihole ftl.dhcp.active=true
@@ -69,10 +69,10 @@ sudo snap set pihole ftl.dhcp.ipv4.router="192.168.1.1"
 ```yaml
 #cloud-config
 runcmd:
-  - snap install pihole
-  - snap connect pihole:network-bind
+  - snap install pihole-by-rajannpatel
+  - snap connect pihole-by-rajannpatel:network-bind
   - systemctl restart systemd-resolved # assuming stub listener dropped
-  - snap start --enable pihole.pihole-ftl
+  - snap start --enable pihole-by-rajannpatel.pihole-ftl-by-rajannpatel.pihole-ftl
   # Non-interactive password injection via stdin
   - echo "EnterpriseSecret123" | pihole setpassword
   # Non-interactive config sync

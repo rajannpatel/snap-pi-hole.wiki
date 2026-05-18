@@ -30,8 +30,8 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
    ```
 3. Verify interface connections. Ensure `network-bind` is connected:
    ```bash
-   sudo snap connect pihole:network-bind
-   sudo snap start pihole.pihole-ftl
+   sudo snap connect pihole-by-rajannpatel:network-bind
+   sudo snap start pihole-by-rajannpatel.pihole-ftl
    ```
 
 <a name="alert-dhcp-leases-failing"></a>
@@ -42,8 +42,8 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 **Remediation Flow**:
 1. Verify DHCP elevated plugs are physically connected. FTL cannot broadcast DHCP packets without them:
    ```bash
-   sudo snap connect pihole:network-control
-   sudo snap connect pihole:firewall-control
+   sudo snap connect pihole-by-rajannpatel:network-control
+   sudo snap connect pihole-by-rajannpatel:firewall-control
    ```
 2. Run `sudo pihole.health` to check for DHCP overlap. If port 67/546 is flagged as "in use", another DHCP server (like the host's `isc-dhcp-server`) is stealing packets. Stop the host service.
 3. Restart the daemon to apply plug changes:
@@ -59,7 +59,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 **Remediation Flow**:
 1. Connect the observe plug to allow dmesg access:
    ```bash
-   sudo snap connect pihole:system-observe
+   sudo snap connect pihole-by-rajannpatel:system-observe
    ```
 2. Scan for sandbox blockages:
    ```bash

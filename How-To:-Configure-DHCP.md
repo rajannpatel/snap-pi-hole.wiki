@@ -8,8 +8,8 @@ DHCP server mode requires two elevated AppArmor interfaces (`network-control` an
 Connect them manually:
 
 ```bash
-sudo snap connect pihole:network-control
-sudo snap connect pihole:firewall-control
+sudo snap connect pihole-by-rajannpatel:network-control
+sudo snap connect pihole-by-rajannpatel:firewall-control
 ```
 
 ## 2. Configure DHCP settings
