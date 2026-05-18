@@ -1,4 +1,3 @@
-# Refresh Behavior and Updates
 
 This page explains how the Pi-hole snap manages automatic updates and ensures zero downtime during the process.
 

@@ -1,4 +1,3 @@
-# How-To: Migrate from an Existing Installation
 
 This guide explains how to migrate an existing Pi-hole configuration to the confined snap package.
 

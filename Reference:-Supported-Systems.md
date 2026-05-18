@@ -1,4 +1,3 @@
-# Supported Systems
 
 This page outlines the operating systems and CPU architectures officially supported by the Pi-hole snap.
 

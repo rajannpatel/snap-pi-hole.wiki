@@ -1,4 +1,3 @@
-# Rationale: why unbound is not bundled
 
 When configuring Pi-hole, many users choose to set up `unbound` as a recursive DNS resolver to improve privacy and security. While it might seem convenient to bundle `unbound` directly into the Pi-hole snap package, we have made the deliberate architectural decision to keep them entirely separate. 
 

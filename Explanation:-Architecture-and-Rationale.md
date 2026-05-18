@@ -1,4 +1,3 @@
-# Explanation: architecture and rationale
 
 This document explores the "why" and "how" behind the Pi-hole snap package.
 

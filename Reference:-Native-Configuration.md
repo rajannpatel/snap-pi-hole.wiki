@@ -1,4 +1,3 @@
-# Configuration
 
 This page contains reference materials for configuring the Pi-hole snap ecosystem.
 

@@ -1,20 +1,20 @@
 ### 🎓 Tutorial
-- [Getting Started with the Pi-hole Snap](Tutorial-Getting-Started)
+- [[Getting Started with the Pi-hole Snap|Tutorial:-Getting-Started]]
 
 ### 🛠️ How-to guides
-- [Migrate from an Existing Install](How-To-Migrate-from-an-Existing-Install)
-- [Configure DHCP](How-To-Configure-DHCP)
-- [Backups and Restores](How-To-Backups-and-Restores)
-- [Build and Test from Source](How-To-Build-and-Test-from-Source)
+- [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
+- [[Configure DHCP|How-To:-Configure-DHCP]]
+- [[Backups and Restores|How-To:-Backups-and-Restores]]
+- [[Build and Test from Source|How-To:-Build-and-Test-from-Source]]
 
 ### 📚 Reference
-- [Native Configuration](Reference-Native-Configuration)
-- [CLI Wrapper Commands](Reference-CLI-Wrapper-Commands)
-- [Networking Compatibility](Reference-Networking-Compatibility)
-- [Ports and Firewall](Reference-Ports-and-Firewall)
-- [Supported Systems](Reference-Supported-Systems)
+- [[Native Configuration|Reference:-Native-Configuration]]
+- [[CLI Wrapper Commands|Reference:-CLI-Wrapper-Commands]]
+- [[Networking Compatibility|Reference:-Networking-Compatibility]]
+- [[Ports and Firewall|Reference:-Ports-and-Firewall]]
+- [[Supported Systems|Reference:-Supported-Systems]]
 
 ### 💡 Explanation
-- [Architecture and Rationale](Explanation-Architecture-and-Rationale)
-- [Why Unbound is Not Bundled](Explanation-Why-Unbound-is-Not-Bundled)
-- [Refresh Behavior and Updates](Explanation-Refresh-Behavior-and-Updates)
+- [[Architecture and Rationale|Explanation:-Architecture-and-Rationale]]
+- [[Why Unbound is Not Bundled|Explanation:-Why-Unbound-is-Not-Bundled]]
+- [[Refresh Behavior and Updates|Explanation:-Refresh-Behavior-and-Updates]]

@@ -1,4 +1,3 @@
-# Networking Compatibility
 
 This page outlines the networking compatibility matrix for the Pi-hole snap, detailing how it interacts with various Ubuntu network managers and container bridges.
 

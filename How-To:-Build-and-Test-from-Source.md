@@ -1,4 +1,3 @@
-# How-To: build and test from source
 
 If you wish to contribute to this packaging repository, or if you simply want to build the snap locally yourself, follow these steps.
 

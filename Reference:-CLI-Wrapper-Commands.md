@@ -1,4 +1,3 @@
-# CLI Commands
 
 This page outlines the behavior of the `pihole` CLI command provided by the snap.
 

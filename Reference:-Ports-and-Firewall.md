@@ -1,4 +1,3 @@
-# Ports and Firewall Requirements
 
 This page details the network ports required for the Pi-hole snap to function correctly, along with instructions for configuring your host firewall.
 
