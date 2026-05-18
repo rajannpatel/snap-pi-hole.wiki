@@ -8,8 +8,10 @@ This tutorial will guide you through the process of taking a fresh Ubuntu machin
 Once the snap is published to the Snap Store, installation will be a single command:
 
 ```bash
-sudo snap install pihole-by-rajannpatel
+sudo snap install pihole-by-rajannpatel --edge
 ```
+
+Only the edge channel snap is available for now.
 
 ## 2. Free up port 53
 
