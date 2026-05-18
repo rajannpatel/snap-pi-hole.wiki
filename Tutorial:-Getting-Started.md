@@ -11,6 +11,17 @@ Installation is a single command:
 sudo snap install pihole-by-rajannpatel --edge
 ```
 
+> [!IMPORTANT]
+> **Pre-release Aliasing:** Because the snap is published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
+> ```bash
+> sudo snap alias pihole-by-rajannpatel.pihole pihole
+> sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
+> sudo snap alias pihole-by-rajannpatel.health pihole.health
+> sudo snap alias pihole-by-rajannpatel.status pihole.status
+> sudo snap alias pihole-by-rajannpatel.debug pihole.debug
+> sudo snap alias pihole-by-rajannpatel.gravity-sync pihole.gravity-sync
+> ```
+
 ## 2. Free up port 53
 
 Pi-hole acts as a DNS resolver, meaning it absolutely must bind to port 53. On modern Ubuntu systems, the `systemd-resolved` local DNS resolver service holds this port for its local stub listener.
