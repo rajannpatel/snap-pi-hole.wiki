@@ -45,7 +45,7 @@ sudo snap connect pihole-by-rajannpatel:network-bind
 When the snap is first installed, the Pi-hole daemon is disabled to give you time to free port 53. Now that the port is free and the interfaces are connected, you can enable and start it:
 
 ```bash
-sudo snap start --enable pihole-by-rajannpatel.pihole-ftl-by-rajannpatel.pihole-ftl
+sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 ```
 
 ## 5. Retrieve your admin password

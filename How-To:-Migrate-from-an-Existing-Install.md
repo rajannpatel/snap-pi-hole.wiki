@@ -49,7 +49,7 @@ This means a snap command running inside confinement cannot "see" your host's co
 3. **Start the Snap Daemon:**
    Enable and start the snap daemon:
    ```bash
-   sudo snap start --enable pihole-by-rajannpatel.pihole-ftl-by-rajannpatel.pihole-ftl
+   sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
    ```
 
 ---
