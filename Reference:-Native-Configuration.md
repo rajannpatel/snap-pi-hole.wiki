@@ -30,9 +30,9 @@ To set the web server port to 8123 (maps to `webserver.port` in FTL):
 sudo snap set pihole ftl.webserver.port=8123
 ```
 
-To configure multiple upstream DNS servers (maps to `dns.upstreams` in FTL):
+To configure multiple upstream DNS servers, including IPv4 and IPv6 (maps to `dns.upstreams` in FTL):
 ```bash
-sudo snap set pihole ftl.dns.upstreams="8.8.8.8,1.1.1.1"
+sudo snap set pihole ftl.dns.upstreams="8.8.8.8,1.1.1.1,2001:4860:4860::8888,2001:4860:4860::8844"
 ```
 
 To configure DNS interface binding behavior (maps to `dns.listeningMode` in FTL):
