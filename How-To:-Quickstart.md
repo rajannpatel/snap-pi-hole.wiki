@@ -25,8 +25,7 @@ sudo snap install pihole-by-rajannpatel
 > sudo snap alias pihole-by-rajannpatel.health pihole.health
 > sudo snap alias pihole-by-rajannpatel.status pihole.status
 > sudo snap alias pihole-by-rajannpatel.debug pihole.debug
-> sudo snap alias pihole-by-rajannpatel.gravity-sync pihole.gravity-sync
-> ```
+> > ```
 
 sudo snap connect pihole-by-rajannpatel:network-bind
 

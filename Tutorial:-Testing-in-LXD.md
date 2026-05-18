@@ -43,8 +43,7 @@ lxc exec pihole-container -- snap alias pihole-by-rajannpatel.check-system pihol
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.health pihole.health
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.status pihole.status
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.debug pihole.debug
-lxc exec pihole-container -- snap alias pihole-by-rajannpatel.gravity-sync pihole.gravity-sync
-lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-observe
+lxc exec pihole-container -- lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-observe
 lxc exec pihole-container -- sudo snap start --enable pihole-by-rajannpatel
 
 # Print the access URL
