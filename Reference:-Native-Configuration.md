@@ -7,6 +7,8 @@ This page contains reference materials for configuring the Pi-hole snap ecosyste
 - **[NATIVE SNAP CONFIGURATION](#native-snap-configuration)**<br><sub>MANAGE PI-HOLE SETTINGS THROUGH SNAPCTL</sub><br>
   > <sub>[EXAMPLES](#examples)<br>COMMON CONFIGURATION CHANGES</sub><br>
   > <sub>[VALIDATION](#validation)<br>TYPE SAFETY AND SCHEMA CHECKING</sub><br>
+  > <sub>[STATE SYNCHRONIZATION](#state-synchronization)<br>SOURCE OF TRUTH AND DEVIATIONS</sub><br>
+  > <sub>[DEFAULTS AND SCHEMA](#defaults-and-schema)<br>VERSIONED CONFIGURATION DEFAULTS</sub><br>
 - **[AUTOMATED UPDATES](#automated-updates)**<br><sub>GRAVITY SYNC CONFIGURATION</sub><br>
 
 </details>
@@ -44,6 +46,22 @@ For a comprehensive list of all available configuration keys, consult the [upstr
 ### VALIDATION
 
 Because the snap leverages `pihole-FTL --config` internally to apply these settings, FTL will strictly validate your inputs. If you attempt to set an invalid value (e.g., passing a string to an integer field), FTL will reject the value, the hook transaction will fail gracefully, and the invalid configuration will be blocked.
+
+<a name="state-synchronization"></a>
+### STATE SYNCHRONIZATION (SOURCE OF TRUTH)
+
+The absolute source-of-truth for the running daemon is the configuration file itself (`/var/snap/pihole/current/etc/pihole/pihole.toml`).
+
+The `snap set` command acts as a **one-way mechanism**. When you execute a `snap set` command, the snap pushes your settings directly into `pihole.toml`. However, settings are **not** bidirectional. If you manually edit `pihole.toml` with a text editor—or if you modify settings using the Pi-hole Web Admin interface—those changes will immediately take effect in Pi-hole, but they will **not** synchronize back to the snap's property store (`snap get`).
+
+**Conflict Reconciliation:** If your configuration deviates (e.g., you manually edit the file, but `snap get` still remembers a different value for that key), the snap will overwrite your manual edits the very next time any `snap set ftl.*` command triggers the hook. For this reason, we recommend picking a single lane for your configurations: stick exclusively to either `snap set` or the Web Admin interface/manual edits.
+
+<a name="defaults-and-schema"></a>
+### DEFAULTS AND SCHEMA
+
+The Pi-hole snap does not hardcode any default configuration values. Instead, it delegates defaults to the `pihole-FTL` binary. When the snap is first installed, it seeds an empty `pihole.toml` file. Upon starting, the daemon detects the empty file and populates it with its own internal, safe defaults.
+
+Because defaults come directly from the upstream project, they are inherently version-controlled alongside Pi-hole. When the snap is updated to a new upstream release, any updated schemas or default values are automatically handled by the daemon itself.
 
 ---
 
