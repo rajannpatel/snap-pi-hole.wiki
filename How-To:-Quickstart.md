@@ -18,15 +18,15 @@ Install the snap package and grant required network interface permissions using 
 sudo snap install pihole-by-rajannpatel
 ```
 
-[!IMPORTANT]
-**Pre-release Aliasing:** Because the snap is published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
-```bash
-sudo snap alias pihole-by-rajannpatel.pihole pihole
-sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
-sudo snap alias pihole-by-rajannpatel.health pihole.health
-sudo snap alias pihole-by-rajannpatel.status pihole.status
-sudo snap alias pihole-by-rajannpatel.debug pihole.debug
-```
+> [!IMPORTANT]
+> **Pre-release Aliasing:** Because the snap is published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
+> ```bash
+> sudo snap alias pihole-by-rajannpatel.pihole pihole
+> sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
+> sudo snap alias pihole-by-rajannpatel.health pihole.health
+> sudo snap alias pihole-by-rajannpatel.status pihole.status
+> sudo snap alias pihole-by-rajannpatel.debug pihole.debug
+> ```
 
 sudo snap connect pihole-by-rajannpatel:network-bind
 
