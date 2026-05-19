@@ -49,7 +49,7 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 
 **Architecture**:
 - Pi-hole handles both DNS (Port 53) and DHCP (Ports 67/546).
-- The existing router's DHCP server MUST be disabled to prevent subnet overlap.
+- The existing router's DHCP server MUST be disabled to prevent IP address conflicts.
 - The snap requires elevated plugs to broadcast DHCP packets.
 
 **Implementation**:
@@ -83,3 +83,15 @@ sudo snap set pihole ftl.dhcp.ipv4.range.start="192.168.1.100"
 sudo snap set pihole ftl.dhcp.ipv4.range.end="192.168.1.200"
 sudo snap set pihole ftl.dhcp.ipv4.router="192.168.1.1"
 ```
+
+<a name="pattern-c-cloud-init-automated-replica"></a>
+## Pattern C: cloud-init automated replica
+**Best For**: Highly automated infrastructure where Pi-hole instances are provisioned and configured programmatically.
+
+**Architecture**:
+- Pi-hole is automatically installed and configured upon boot.
+- The `cloud-init` configuration defines the required commands, including installing the package, aliasing commands, and connecting interfaces.
+
+**Implementation**:
+For a step-by-step guide on setting up this pattern, refer to the [[Install using cloud-init|How-To:-Install-using-cloud-init]] guide.
+

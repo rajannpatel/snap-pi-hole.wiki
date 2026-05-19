@@ -4,6 +4,7 @@
 ### 🛠️ How-To guides
 - [[Install in a LXD container|Install-in-a-LXD-container]]
 - [[Install on a machine|Install-on-a-machine]]
+- [[Install using cloud-init|How-To:-Install-using-cloud-init]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
 - [[Supported Deployment Patterns|How-To:-Supported-Deployment-Patterns]]
 - [[Operator Runbook|How-To:-Operator-Runbook]]
