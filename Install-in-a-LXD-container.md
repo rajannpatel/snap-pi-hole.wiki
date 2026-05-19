@@ -121,24 +121,19 @@ write_files:
 
 snap:
   commands:
-    - install pihole-by-rajannpatel --edge
-    - alias pihole-by-rajannpatel.pihole pihole
-    - alias pihole-by-rajannpatel.check-system pihole.check-system
-    - alias pihole-by-rajannpatel.health pihole.health
-    - alias pihole-by-rajannpatel.status pihole.status
-    - alias pihole-by-rajannpatel.debug pihole.debug
-    - alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
-    # [REQUIRED] Core networking capabilities
-    - connect pihole-by-rajannpatel:network-bind
-    - connect pihole-by-rajannpatel:network-observe
-    # [OPTIONAL] Accurate time synchronization for DNSSEC validation
-    - connect pihole-by-rajannpatel:time-control
-    # [OPTIONAL] Real-time thread priority for DNS resolution
-    - connect pihole-by-rajannpatel:process-control
-    # [OPTIONAL] Web Dashboard host CPU, RAM, and disk telemetry
-    - connect pihole-by-rajannpatel:system-observe
-    - connect pihole-by-rajannpatel:hardware-observe
-    - connect pihole-by-rajannpatel:mount-observe
+    - [install, pihole-by-rajannpatel, --edge]
+    - [alias, pihole-by-rajannpatel.pihole, pihole]
+    - [alias, pihole-by-rajannpatel.check-system, pihole.check-system]
+    - [alias, pihole-by-rajannpatel.health, pihole.health]
+    - [alias, pihole-by-rajannpatel.status, pihole.status]
+    - [alias, pihole-by-rajannpatel.debug, pihole.debug]
+    - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
+    - [connect, pihole-by-rajannpatel:network-observe]
+    - [connect, pihole-by-rajannpatel:time-control]
+    - [connect, pihole-by-rajannpatel:system-observe]
+    - [connect, pihole-by-rajannpatel:hardware-observe]
+    - [connect, pihole-by-rajannpatel:mount-observe]
+    - [connect, pihole-by-rajannpatel:process-control]
 
 runcmd:
   - systemctl restart systemd-resolved
