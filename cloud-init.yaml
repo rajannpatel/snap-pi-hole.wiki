@@ -10,7 +10,7 @@ write_files:
 
 snap:
   commands:
-    - [install, pihole-by-rajannpatel, --edge]
+    - [install, pihole-by-rajannpatel]
     - [alias, pihole-by-rajannpatel.pihole, pihole]
     - [alias, pihole-by-rajannpatel.check-system, pihole.check-system]
     - [alias, pihole-by-rajannpatel.health, pihole.health]

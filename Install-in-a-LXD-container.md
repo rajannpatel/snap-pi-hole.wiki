@@ -46,7 +46,7 @@ lxc config device add pihole-container pihole-port-53-tcp proxy listen=tcp:0.0.0
 lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0.0:53 connect=udp:127.0.0.1:53
 
 # Install and configure the Pi-hole snap
-lxc exec pihole-container -- snap install pihole-by-rajannpatel --edge
+lxc exec pihole-container -- snap install pihole-by-rajannpatel
 
 # Map aliases to remove the pihole-by-rajannpatel prefix
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.pihole pihole
@@ -98,7 +98,7 @@ Ubuntu uses the `systemd-resolved` local DNS resolver service by default, which 
 By adding proxy devices, map the container's ports (80 for HTTP, 443 for HTTPS, and 53 for DNS) to the host machine. This allows you to access the web dashboard and send DNS queries directly to the host's IP address.
 
 ### 5. Install and start Pi-hole
-Install the `pihole-by-rajannpatel` snap from the edge channel. Next, connect the required `network-observe` plug, and start the daemon. *Note: Upon starting for the first time, a background worker will automatically build the gravity adlist database. It may take 10-15 seconds for database-related errors in the web UI to vanish.*
+Install the `pihole-by-rajannpatel` snap. Next, connect the required `network-observe` plug, and start the daemon. *Note: Upon starting for the first time, a background worker will automatically build the gravity adlist database. It may take 10-15 seconds for database-related errors in the web UI to vanish.*
 
 ### 6. Access the dashboard
 Finally, the script prints the IP address of the container and provides a convenient link to the admin interface.
@@ -126,7 +126,7 @@ write_files:
 
 snap:
   commands:
-    - [install, pihole-by-rajannpatel, --edge]
+    - [install, pihole-by-rajannpatel]
     - [alias, pihole-by-rajannpatel.pihole, pihole]
     - [alias, pihole-by-rajannpatel.check-system, pihole.check-system]
     - [alias, pihole-by-rajannpatel.health, pihole.health]
