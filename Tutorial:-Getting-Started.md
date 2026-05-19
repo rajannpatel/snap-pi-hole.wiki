@@ -105,44 +105,45 @@ This utility scans the system ports, identifies any applications blocking the re
 
 Snaps are strictly confined to protect system security. By default, a confined snap cannot access host resources like network sockets, hardware information, or system files. Access is granted by connecting snap interfaces, which consist of plugs (on the snap side) and slots (on the host system side).
 
-Connect the required interfaces to grant Pi-hole the necessary permissions:
+Run the following commands to connect the required and optional interfaces:
 
 ```bash
+# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
 sudo snap connect pihole-by-rajannpatel:network-bind
+
+# [REQUIRED] Allow Pi-hole to observe system network interfaces for configuration
 sudo snap connect pihole-by-rajannpatel:network-observe
-```
 
-### Understanding the interface commands
-
-- **`snap connect`**: Connects a snap plug to a host slot to grant a specific permission.
-- **`network-bind`**: A required interface that allows the snap to bind to privileged network ports on the host, such as port 53 (DNS) and port 80 (HTTP).
-- **`network-observe`**: A required interface that allows the snap to query host network status and interfaces.
-
-### Connect optional interfaces
-
-Depending on the deployment requirements, connecting optional interfaces can enable additional features:
-
-```bash
+# [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
 sudo snap connect pihole-by-rajannpatel:time-control
+
+# [OPTIONAL] Allow Pi-hole to elevate its DNS resolution threads to real-time priority
 sudo snap connect pihole-by-rajannpatel:process-control
+
+# [OPTIONAL] Allow the Web Dashboard to read and display host CPU, RAM, and disk telemetry
 sudo snap connect pihole-by-rajannpatel:system-observe
 sudo snap connect pihole-by-rajannpatel:hardware-observe
 sudo snap connect pihole-by-rajannpatel:mount-observe
-```
 
-- **`time-control`**: Allows the snap to verify and synchronize the host system time, which is required for DNS Security Extensions (DNSSEC) validation.
-- **`process-control`**: Allows the snap to adjust thread priorities for faster DNS resolution.
-- **`system-observe`**, **`hardware-observe`**, and **`mount-observe`**: Allow the Pi-hole web dashboard to retrieve and display system resource utilization, such as CPU, RAM, and disk space.
-
-If the instance acts as the network DHCP server, connect the networking control interfaces:
-
-```bash
+# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
 sudo snap connect pihole-by-rajannpatel:network-control
 sudo snap connect pihole-by-rajannpatel:firewall-control
 ```
 
-- **`network-control`**: Allows the snap to broadcast DHCP packets.
-- **`firewall-control`**: Allows the snap to manage firewall rules for packet routing.
+### Understanding the required interfaces
+
+- **`network-bind`**: Allows the snap to bind to privileged network ports on the host. These ports include port 53 for DNS query handling, port 80 for HTTP dashboard access, and port 443 for secure HTTPS dashboard access.
+- **`network-observe`**: Allows the snap to query host network status, identify active network adapters (like Ethernet or Wi-Fi), and fetch local routing tables. Pi-hole uses this to determine how to route queries back to local clients.
+
+### Understanding the optional interfaces
+
+- **`time-control`**: Allows the snap to verify and adjust system time. This is critical if Domain Name System Security Extensions (DNSSEC) are enabled. DNSSEC validates digital signatures on DNS records; if the system clock drifts, validation fails and resolves normal domains as invalid.
+- **`process-control`**: Allows the snap to modify process scheduling. Pi-hole uses this to elevate its DNS resolution threads to real-time priority, reducing response latency under heavy query loads.
+- **`system-observe`**: Allows the snap to read general system status, including process lists and CPU usage. The Pi-hole web dashboard displays these stats on the login page.
+- **`hardware-observe`**: Allows the snap to retrieve hardware telemetry from the host machine, such as RAM utilization and processor temperatures, to display in the dashboard resource monitor.
+- **`mount-observe`**: Allows the snap to inspect active filesystems and storage mounts. The dashboard uses this to report disk storage usage.
+- **`network-control`**: Grants the snap permission to broadcast DHCP packets. DHCP servers allocate local IP addresses to devices on a network; doing so requires sending packets to all clients before they have assigned IP addresses.
+- **`firewall-control`**: Allows the snap to modify the system firewall (such as `iptables` rules). This is necessary to route DHCP packets and handle packet filtering.
 
 ---
 
