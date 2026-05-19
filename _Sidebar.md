@@ -2,8 +2,8 @@
 - [[Getting Started with the Pi-hole Snap|Tutorial:-Getting-Started]]
 
 ### 🛠️ How-To guides
-- [[Install in a LXD container|Install-in-a-LXD-container]]
 - [[Install on a machine|Install-on-a-machine]]
+- [[Install in a LXD container|Install-in-a-LXD-container]]
 - [[Install using cloud-init|How-To:-Install-using-cloud-init]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]
 - [[Supported Deployment Patterns|How-To:-Supported-Deployment-Patterns]]
