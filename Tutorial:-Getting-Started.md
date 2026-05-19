@@ -41,7 +41,6 @@ sudo snap install pihole-by-rajannpatel
 - **`snap`**: The command-line tool used to manage snap packages. Snaps are containerized software packages that bundle an application and all its dependencies, ensuring they run consistently across different Linux distributions.
 - **`install`**: The sub-command that tells snap to download and install a package.
 - **`pihole-by-rajannpatel`**: The unique identifier of the Pi-hole snap in the Snap Store.
-- **`--edge`**: Specifies the release channel. Channels control which version of the snap is installed. The `edge` channel contains the latest development builds.
 
 ### Configure aliases
 

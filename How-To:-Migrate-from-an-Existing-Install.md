@@ -18,9 +18,6 @@ This guide explains how to migrate an existing Pi-hole configuration to the conf
 
 Whether you installed Pi-hole using the official `curl | bash` install script or manually via traditional `apt` package dependencies, your host Pi-hole installation stores its state on the host filesystem. You can seamlessly migrate your configuration to the snap without data loss.
 
-> [!NOTE]
-> **Pre-release status.** This snap is currently in pre-release and is available in the `edge` channel of the Snap Store. The steps below assume an installation from the `edge` channel.
-
 ---
 
 <a name="understanding-the-paths"></a>
@@ -37,7 +34,7 @@ This means a snap command running inside confinement cannot "see" your host's co
 
 1. **Install the snap:** Do not start the daemon yet!
    ```bash
-   sudo snap install pihole-by-rajannpatel --edge
+   sudo snap install pihole-by-rajannpatel
    ```
 
 2. **Copy your existing configuration:**

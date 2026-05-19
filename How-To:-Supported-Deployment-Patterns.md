@@ -22,7 +22,7 @@ Enterprise deployments require standardized patterns. This page outlines the thr
 
 **Implementation**:
 ```bash
-sudo snap install pihole-by-rajannpatel --edge
+sudo snap install pihole-by-rajannpatel
 # [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
 sudo snap connect pihole-by-rajannpatel:network-bind
 

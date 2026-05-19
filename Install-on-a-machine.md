@@ -32,7 +32,7 @@ sudo snap install pihole-by-rajannpatel
 ```
 
 > [!IMPORTANT]
-> **Pre-release Aliasing:** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
+> **Command Aliases:** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
 > ```bash
 > sudo snap alias pihole-by-rajannpatel.pihole pihole
 > sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
