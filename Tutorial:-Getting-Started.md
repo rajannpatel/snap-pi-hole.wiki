@@ -1,8 +1,5 @@
 This tutorial guides through the process of configuring a fresh Ubuntu machine as a network-wide ad blocker using the Pi-hole snap.
 
-> [!NOTE]
-> **Pre-release status.** This snap is currently in pre-release and is available in the `edge` channel of the Snap Store.
-
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
@@ -35,7 +32,7 @@ Before starting, ensure the following requirements are met:
 Install the snap package from the Snap Store:
 
 ```bash
-sudo snap install pihole-by-rajannpatel --edge
+sudo snap install pihole-by-rajannpatel
 ```
 
 ### Understanding the installation command
