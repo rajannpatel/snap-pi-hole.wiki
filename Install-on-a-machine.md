@@ -1,4 +1,4 @@
-This quickstart guide outlines how to deploy the Pi-hole snap directly onto a standard Ubuntu host in three easy steps.
+Install the Pi-hole snap on Ubuntu.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -45,6 +45,7 @@ sudo snap install pihole-by-rajannpatel
 ```bash
 # [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
 sudo snap connect pihole-by-rajannpatel:network-bind
+
 # [REQUIRED] Allow Pi-hole to observe system network interfaces for configuration
 sudo snap connect pihole-by-rajannpatel:network-observe
 
@@ -71,7 +72,7 @@ Enable the daemon and set the web administration password:
 
 ```bash
 sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
-echo "YourSecurePasswordHere" | sudo pihole setpassword
+sudo pihole setpassword
 ```
 
 Finally, access the web dashboard at `http://<your-host-ip>/admin`.

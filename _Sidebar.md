@@ -1,7 +1,7 @@
 ### 🎓 Tutorial
 - [[Getting Started with the Pi-hole Snap|Tutorial:-Getting-Started]]
 
-### 🛠️ how-to guides
+### 🛠️ How-To guides
 - [[Install in a LXD container|Install-in-a-LXD-container]]
 - [[Install on a machine|Install-on-a-machine]]
 - [[Migrate from an Existing Install|How-To:-Migrate-from-an-Existing-Install]]

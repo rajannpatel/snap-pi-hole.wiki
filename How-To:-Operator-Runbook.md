@@ -75,7 +75,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 **Remediation Flow**:
 **DO NOT** use `snap set` to change passwords, as it will log the password in plaintext in snapd's state database. 
 
-Rotate the password natively using `stdin` to securely hash it via FTL:
+Using `pihole setpassword` ensures it Pi-hole FTL securely hashes it, before storing it:
 ```bash
 echo "NewSecurePassword123" | sudo pihole setpassword
 ```

@@ -101,7 +101,7 @@ snapcraft pack
 ### 2. Provision the container
 Launch a fresh Ubuntu LTS container and wait for its internal snapd to seed:
 ```bash
-lxc delete pihole-container --force || true
+lxc delete pihole-container --force
 lxc launch ubuntu:lts pihole-container
 lxc exec pihole-container -- snap wait system seed
 ```
@@ -133,11 +133,11 @@ lxc exec pihole-container -- sudo snap connect pihole:network-observe
 # Start the Pi-hole daemon
 lxc exec pihole-container -- sudo snap start --enable pihole
 
-# Find the IP Address of pihole-container:
+# Find the IPv4 Address of pihole-container:
 lxc list pihole-container -c 4 --format csv | awk '{print $1}'
 ```
 
-You can now navigate to `http://<IPv4 Address of pihole-container>/admin` in your host's browser, or verify the daemon state inside the container using:
+You can now navigate to `http://<IPv4-of-pihole-container>/admin` in your host's browser, or verify the daemon state inside the container using:
 ```bash
 lxc exec pihole-container -- pihole status
 ```

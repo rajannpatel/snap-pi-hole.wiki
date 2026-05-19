@@ -18,12 +18,49 @@ It is a strictly confined, native [snap](https://snapcraft.io/) package for [Pi-
 <a name="how-does-it-work"></a>
 ## How does it work?
 
-It bind-mounts Pi-hole's upstream-hardcoded paths into the snap's secure data directory and intercepts incompatible CLI commands, allowing the standard Pi-hole daemon to run out-of-the-box in strict AppArmor confinement.
+The Pi-hole snap packages the `pihole-FTL` DNS engine, the web admin interface, and all dependencies into a single, immutable filesystem. The snap daemon (`snapd`) manages the deployment, isolating the application from the host operating system.
+
+### Background services
+
+The snap package defines the core components of Pi-hole as systemd-managed snap services:
+
+* **`pihole-FTL`:** Resolves DNS queries and executes domain blocking.
+* **Web server:** Serves the administrative dashboard.
+
+When you install the snap, `snapd` registers these services. The services start automatically on boot and restart upon failure.
+
+### Confinement and interfaces
+
+The Pi-hole snap operates under strict confinement. It cannot read from or write to the host operating system without explicit permission. The snap uses interfaces (plugs and slots) to access necessary system resources. The Pi-hole snap utilizes both the `network` and `network-control` interfaces for distinct functionalities.
+
+The `network` interface allows the snap to function as a network client. Pi-hole requires this interface to forward unresolved DNS queries to upstream servers. The snap daemon (`snapd`) automatically connects this interface during installation.
+
+The `network-control` interface grants elevated access to the host networking stack. Pi-hole only requires this interface to operate its built-in DHCP server. This interface permits `pihole-FTL` to broadcast DHCP packets and manage IP address leases across the local subnet. Because it grants privileged access, `snapd` does not automatically connect the `network-control` interface. Administrators must connect it manually if they intend to use the DHCP feature.
+
+Because the snap is strictly confined, administrators must resolve host-level port conflicts (such as `systemd-resolved` occupying port 53) before DNS traffic can reach the Pi-hole snap.
+
+### Filesystem layout
+
+The snap daemon mounts the snap daemon mounts the snap (`$SNAP`) as a read-only filesystem. Consequently, Pi-hole does not write data to traditional directories like `/etc/pihole` or `/var/log`.
+
+* **Immutable binaries:** Executables and default configurations reside in the read-only `/snap/pi-hole/current/` directory.
+* **Persistent state:** Writable data, including the `gravity.db` blocklist database, user configurations, and FTL logs, resides in `$SNAP_DATA`. This maps to `/var/snap/pi-hole/current/` on the host system.
+
+### Command-line execution
+
+The snap exposes standard Pi-hole commands to the host system as snap applications. Executing a command such as `pihole -g` (to update the gravity database) invokes a wrapper script. This wrapper routes the command securely into the confined snap environment, ensuring it interacts only with authorized files in `$SNAP_DATA`.
+
+### Transactional updates
+
+The `snapd` service manages updates transactionally in the background. If a snap update fails or disrupts the service, the system automatically rolls back to the previous known-good version. This mechanism maintains DNS uptime without requiring manual intervention or manual execution of update scripts.
 
 <a name="who-is-it-for"></a>
 ## Who is it for?
 
-It is built for homelab operators, system administrators, and privacy advocates who want a stable, network-wide ad blocker without mutating their host operating system.
+* **Ubuntu Server and Ubuntu Core administrators:** The snap provides a native deployment method for Ubuntu Server and Ubuntu Core. Because Ubuntu Core relies exclusively on snaps, this package serves as the primary method for running Pi-hole natively on those edge devices.
+* **Infrastructure as Code (IaC) engineers:** Deploying the snap simplifies server provisioning when using `cloud-init` or other automation tools. It reduces deployment to a single command (`snap install pi-hole`), avoids interactive prompts, and guarantees a consistent filesystem state across all instances.
+* **Administrators requiring automated maintenance:** The `snapd` daemon updates the software transactionally in the background. It includes built-in rollback capabilities if an update fails. This eliminates the need to manually execute `pihole -up` and prevents OS-level dependency conflicts.
+* **Security-focused engineers:** The snap operates under strict confinement. AppArmor and cgroups sandbox the application, ensuring that vulnerabilities within the Pi-hole web interface or DNS engine cannot compromise the host operating system.
 
 <a name="why-choose-the-pi-hole-snap"></a>
 ## Why choose the Pi-hole snap?

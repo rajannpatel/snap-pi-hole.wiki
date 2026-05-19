@@ -1,5 +1,4 @@
 
-This document explores the "why" and "how" behind the Pi-hole snap package.
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

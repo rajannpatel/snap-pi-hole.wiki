@@ -68,4 +68,4 @@ Once you have generated the diagnostic dump, follow these steps to file a bug re
 3. **Open a New Issue**: Click the **New issue** button.
 4. **Provide Context**: Write a clear title and description explaining what you were doing when the issue occurred and what behavior you expected.
 5. **Paste the Dump**: Paste the copied `snapdebug` output into the issue description. Use code blocks (\`\`\`) to format it cleanly.
-6. **Submit**: Click **Submit new issue** and the developers will review it.
+6. **Submit**: Click **Submit new issue** and it is publicly visible on GitHub Issues for review by volunteers.

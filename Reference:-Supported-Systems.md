@@ -1,5 +1,5 @@
 
-This page outlines the operating systems and CPU architectures officially supported by the Pi-hole snap.
+Operating systems and CPU architectures officially supported by the Pi-hole snap.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

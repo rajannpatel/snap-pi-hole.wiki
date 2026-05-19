@@ -1,4 +1,4 @@
-This page outlines how the Pi-hole snap operates as a robust enterprise network appliance, proactively detecting, validating, and remediating networking conflicts across diverse environments.
+How the Pi-hole snap operates as a robust enterprise network appliance, proactively detecting, validating, and remediating networking conflicts across diverse environments.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
