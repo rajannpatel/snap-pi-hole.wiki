@@ -71,6 +71,11 @@ lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:process-con
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:system-observe
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:hardware-observe
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:mount-observe
+
+# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-control
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:firewall-control
+
 lxc exec pihole-container -- sudo snap start --enable pihole-by-rajannpatel
 
 # Print the access URL
@@ -128,12 +133,15 @@ snap:
     - [alias, pihole-by-rajannpatel.status, pihole.status]
     - [alias, pihole-by-rajannpatel.debug, pihole.debug]
     - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
+    - [connect, pihole-by-rajannpatel:network-bind]
     - [connect, pihole-by-rajannpatel:network-observe]
     - [connect, pihole-by-rajannpatel:time-control]
     - [connect, pihole-by-rajannpatel:system-observe]
     - [connect, pihole-by-rajannpatel:hardware-observe]
     - [connect, pihole-by-rajannpatel:mount-observe]
     - [connect, pihole-by-rajannpatel:process-control]
+    - [connect, pihole-by-rajannpatel:network-control]
+    - [connect, pihole-by-rajannpatel:firewall-control]
 
 runcmd:
   - systemctl restart systemd-resolved

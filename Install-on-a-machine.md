@@ -45,6 +45,8 @@ sudo snap install pihole-by-rajannpatel
 ```bash
 # [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
 sudo snap connect pihole-by-rajannpatel:network-bind
+# [REQUIRED] Allow Pi-hole to observe system network interfaces for configuration
+sudo snap connect pihole-by-rajannpatel:network-observe
 
 # [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
 sudo snap connect pihole-by-rajannpatel:time-control
