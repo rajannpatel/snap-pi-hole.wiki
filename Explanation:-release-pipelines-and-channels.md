@@ -1,9 +1,22 @@
 This document explains the CI/CD pipelines, release channels, and the process for updating and promoting the Pi-hole snap.
 
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[UPSTREAM UPDATES](#upstream-updates)**<br><sub>GITHUB ACTIONS CRON JOB</sub><br>
+- **[THE PUBLISH PIPELINE](#the-publish-pipeline)**<br><sub>BUILD AND DYNAMIC ROUTING</sub><br>
+- **[MANUAL PROMOTIONS](#manual-promotions)**<br><sub>EXPLICIT CHANNEL OVERRIDES</sub><br>
+
+</details>
+
+---
+
+<a name="upstream-updates"></a>
 ## Upstream updates
 
 A GitHub Actions workflow runs daily to check for new releases in the upstream Pi-hole repositories (`pi-hole/FTL`, `pi-hole/pi-hole`, and `pi-hole/web`). If a new release is found, it automatically creates a Pull Request to update the `snapcraft.yaml` with the latest tags. When this PR is merged to `main`, it automatically triggers the primary publish pipeline.
 
+<a name="the-publish-pipeline"></a>
 ## The publish pipeline
 
 The project utilizes a single, unified GitHub Actions workflow (`publish.yml`) to handle building, testing, and releasing. It triggers automatically on every push to the `main` branch.
@@ -33,6 +46,7 @@ The project utilizes a single, unified GitHub Actions workflow (`publish.yml`) t
    
       Clean release tags (e.g., `v6.6.2`). The pipeline automatically publishes stable releases to all channels (stable, candidate, beta, and edge) simultaneously.
 
+<a name="manual-promotions"></a>
 ## Manual promotions
 
 While the publish pipeline handles automated routing based on semantic versioning, maintainers can also use the **Promote pipeline** (`promote.yml`). 
