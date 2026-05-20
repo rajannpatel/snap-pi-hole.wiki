@@ -21,7 +21,6 @@
 - [[Native configuration|Reference:-native-configuration]]
 
 ### 💡 Explanation
-- [[Project and community|Explanation:-project-and-community]]
 - [[Architecture and rationale|Explanation:-architecture-and-rationale]]
 - [[Topology and architecture|Explanation:-topology-and-architecture]]
 - [[Security model|Explanation:-security-model]]
