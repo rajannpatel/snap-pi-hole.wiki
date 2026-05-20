@@ -44,7 +44,7 @@ The project utilizes a single, unified GitHub Actions workflow (`publish.yml`) t
       Release candidates containing `-rc`.
    * **`latest/stable`**
    
-      Clean release tags (e.g., `v6.6.2`). The pipeline automatically publishes stable releases to all channels (stable, candidate, beta, and edge) simultaneously.
+      Clean release tags (e.g., `v6.4.2`). The pipeline automatically publishes stable releases to all channels (stable, candidate, beta, and edge) simultaneously.
 
 <a name="manual-promotions"></a>
 ## Manual promotions
