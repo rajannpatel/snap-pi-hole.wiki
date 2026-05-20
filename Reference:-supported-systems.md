@@ -14,11 +14,11 @@ Operating systems and CPU architectures officially supported by the Pi-hole snap
 <a name="operating-systems"></a>
 ## Operating systems
 
-The Pi-hole snap is built on the core26 base snap (Ubuntu 26.04 LTS minimal base). 
+The Pi-hole snap is built on the `core26` base snap (Ubuntu 26.04 LTS minimal base). 
 
 > [!NOTE]
-> **Why core26?** 
-> Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires mbedTLS ≥ 3.5.0 and Nettle ≥ 3.9. The Ubuntu Core 24 snap base (core24) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (core26).
+> **Why `core26`?** 
+> Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires mbedTLS ≥ 3.5.0 and Nettle ≥ 3.9. The Ubuntu Core 24 snap base (`core24`) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (`core26`).
 
 Because snaps bundle all of their necessary dependencies and run securely isolated from the host OS, **the Pi-hole snap works on any Linux distribution that supports snapd**. This includes, but is not limited to:
 - Ubuntu (20.04 LTS, 22.04 LTS, 24.04 LTS, 26.04 LTS, and newer)
@@ -42,9 +42,21 @@ The only host-specific consideration is freeing up port 53. Our tutorial instruc
 The Pi-hole snap is compiled, built, and published for **every hardware architecture supported by Ubuntu**.
 
 This ensures it can run on a vast range of hardware, including:
-- **`amd64`** (Standard 64-bit Intel/AMD processors, most desktops and servers)
-- **`arm64`** (64-bit ARM processors, such as Raspberry Pi 4/5 running a 64-bit OS, or ARM cloud instances)
-- **`armhf`** (32-bit ARM processors, such as older Raspberry Pi models)
-- **`riscv64`** (RISC-V 64-bit processors)
-- **`s390x`** (IBM Z mainframes)
-- **`ppc64el`** (PowerPC 64-bit little-endian)
+- **`amd64`** 
+
+   Standard 64-bit Intel/AMD processors, most desktops and servers
+- **`arm64`** 
+
+   64-bit ARM processors, such as Raspberry Pi 4/5 running a 64-bit OS, or ARM cloud instances
+- **`armhf`**
+
+   32-bit ARM processors, such as older Raspberry Pi models
+- **`riscv64`**
+
+   RISC-V 64-bit processors
+- **`s390x`**
+
+   IBM Z mainframes
+- **`ppc64el`**
+
+   PowerPC 64-bit little-endian
