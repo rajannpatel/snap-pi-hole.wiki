@@ -4,8 +4,8 @@ Operating systems and CPU architectures officially supported by the Pi-hole snap
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[OPERATING SYSTEMS](#operating-systems)**<br><sub>UBUNTU LTS VERSIONS</sub><br>
-- **[CPU ARCHITECTURES](#cpu-architectures)**<br><sub>AMD64, ARM64, AND ARMHF</sub><br>
+- **[OPERATING SYSTEMS](#operating-systems)**<br><sub>ANY LINUX DISTRO WITH SNAPD</sub><br>
+- **[CPU ARCHITECTURES](#cpu-architectures)**<br><sub>ANY ARCHITECTURE SUPPORTED BY UBUNTU</sub><br>
 
 </details>
 
@@ -14,26 +14,37 @@ Operating systems and CPU architectures officially supported by the Pi-hole snap
 <a name="operating-systems"></a>
 ## Operating systems
 
-The Pi-hole snap is built on the `core26` base snap (Ubuntu 26.04 LTS minimal base). 
+The Pi-hole snap is built on the core26 base snap (Ubuntu 26.04 LTS minimal base). 
 
 > [!NOTE]
-> **Why `core26`?** Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires **mbedTLS ≥ 3.5.0** and **Nettle ≥ 3.9**. The Ubuntu Core 24 snap base (core24) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (core26).
+> **Why core26?** 
+> Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires mbedTLS ≥ 3.5.0 and Nettle ≥ 3.9. The Ubuntu Core 24 snap base (core24) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (core26).
 
-Because snaps bundle their dependencies and are isolated from the host OS, the snap can run on any distribution that supports `snapd`, regardless of the host's native library versions.
+Because snaps bundle all of their necessary dependencies and run securely isolated from the host OS, **the Pi-hole snap works on any Linux distribution that supports snapd**. This includes, but is not limited to:
+- Ubuntu (20.04 LTS, 22.04 LTS, 24.04 LTS, 26.04 LTS, and newer)
+- Debian
+- Fedora
+- Arch Linux
+- openSUSE
+- Linux Mint
 
-The following Ubuntu LTS releases are officially tested and supported:
-- **Ubuntu 20.04 LTS (Focal Fossa)**
-- **Ubuntu 22.04 LTS (Jammy Jellyfish)**
-- **Ubuntu 24.04 LTS (Noble Numbat)**
+### OS-agnostic behavior
 
-While not officially tested, the snap is expected to function perfectly on Debian, Fedora, Arch Linux, and other distributions running modern versions of `snapd` (v2.55 or later).
+Once installed, the Pi-hole snap functions identically across all Linux distributions. Configuration, logs, and data are stored in the exact same confined snap paths regardless of whether you are running Arch Linux or Ubuntu Server. The built-in commands (like `pihole -g` or `pihole.snapdebug`) behave exactly the same way.
+
+The only host-specific consideration is freeing up port 53. Our tutorial instructions specifically outline how to disable the `systemd-resolved` stub listener, which is the default DNS resolver on modern Ubuntu releases. If you are using a different Linux distribution or network manager (such as `NetworkManager`'s internal `dnsmasq` plugin, or `systemd-networkd`), you will need to find the equivalent steps for your specific OS to ensure port 53 is free before starting the Pi-hole snap.
 
 ---
 
 <a name="cpu-architectures"></a>
 ## CPU architectures
 
-Pi-hole is compiled and published for the following hardware architectures:
-- `amd64` (Standard 64-bit Intel/AMD processors)
-- `arm64` (64-bit ARM processors, such as the Raspberry Pi 4/5 running a 64-bit OS)
-- `armhf` (32-bit ARM processors, such as older Raspberry Pi models)
+The Pi-hole snap is compiled, built, and published for **every hardware architecture supported by Ubuntu**.
+
+This ensures it can run on a vast range of hardware, including:
+- **`amd64`** (Standard 64-bit Intel/AMD processors, most desktops and servers)
+- **`arm64`** (64-bit ARM processors, such as Raspberry Pi 4/5 running a 64-bit OS, or ARM cloud instances)
+- **`armhf`** (32-bit ARM processors, such as older Raspberry Pi models)
+- **`riscv64`** (RISC-V 64-bit processors)
+- **`s390x`** (IBM Z mainframes)
+- **`ppc64el`** (PowerPC 64-bit little-endian)
