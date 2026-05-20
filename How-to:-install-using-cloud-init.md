@@ -13,7 +13,7 @@ This guide explains how to automate the installation and configuration of the Pi
 ---
 
 <a name="cloud-init-configuration"></a>
-## Cloud-init configuration
+## cloud-init configuration
 
 To automate the deployment, define the `cloud-init` configuration. The configuration file installs the Pi-hole snap, configures aliases, connects required interfaces, and starts the service.
 
