@@ -106,7 +106,7 @@ Finally, the script prints the IP address of the container and provides a conven
 <a name="automated-deployment-via-cloud-init"></a>
 ## Automated deployment via cloud-init
 
-For automated provisioning of the LXD container and non-interactive installation of the Pi-hole snap, refer to the [[Install using cloud-init|How-To:-Install-using-cloud-init]] guide.
+For automated provisioning of the LXD container and non-interactive installation of the Pi-hole snap, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
 
 <br>
 

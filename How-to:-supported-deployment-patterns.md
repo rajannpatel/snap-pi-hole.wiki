@@ -93,5 +93,5 @@ sudo snap set pihole ftl.dhcp.ipv4.router="192.168.1.1"
 - The `cloud-init` configuration defines the required commands, including installing the package, aliasing commands, and connecting interfaces.
 
 **Implementation**:
-For a step-by-step guide on setting up this pattern, refer to the [[Install using cloud-init|How-To:-Install-using-cloud-init]] guide.
+For a step-by-step guide on setting up this pattern, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
 
