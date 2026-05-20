@@ -18,10 +18,18 @@ The official upstream Pi-hole install path is `curl … | bash`. While convenien
 
 A snap fixes most of that:
 
-- **Atomic install and rollback:** `snap install pihole-by-rajannpatel` and `snap revert pihole` are one command each. If an update breaks your DNS, rolling back takes seconds.
-- **Confined runtime:** Pi-hole only sees its own data directories and the network. It strictly cannot write to your host's `/etc/resolv.conf` behind your back.
-- **Auditable interfaces:** Privileges (like port binding, DHCP network control, and firewall control) are explicit `plugs` that the operator explicitly connects, not implicit side effects of an install script.
-- **Safe Installation (No Auto-Start):** The upstream Pi-hole script interactively disables host services (like the `systemd-resolved` local DNS resolver service or `dnsmasq`) to free up port 53. Because a strictly confined snap cannot safely modify the host OS to stop these services, the snap daemon is explicitly configured with `install-mode: disable`. This forces the network operator to gracefully disable conflicting services and manually start the daemon (`sudo snap start --enable pihole-by-rajannpatel.pihole-ftl`), guaranteeing the DNS server never enters a crash-loop out-of-the-box due to an `EADDRINUSE` port collision.
+- **Atomic install and rollback**
+
+   `snap install pihole-by-rajannpatel` and `snap revert pihole` are one command each. If an update breaks your DNS, rolling back takes seconds.
+- **Confined runtime**
+
+   Pi-hole only sees its own data directories and the network. It strictly cannot write to your host's `/etc/resolv.conf` behind your back.
+- **Auditable interfaces**
+
+   Privileges (like port binding, DHCP network control, and firewall control) are explicit `plugs` that the operator explicitly connects, not implicit side effects of an install script.
+- **Safe Installation (No Auto-Start)**
+
+   The upstream Pi-hole script interactively disables host services (like the `systemd-resolved` local DNS resolver service or `dnsmasq`) to free up port 53. Because a strictly confined snap cannot safely modify the host OS to stop these services, the snap daemon is explicitly configured with `install-mode: disable`. This forces the network operator to gracefully disable conflicting services and manually start the daemon (`sudo snap start --enable pihole-by-rajannpatel.pihole-ftl`), guaranteeing the DNS server never enters a crash-loop out-of-the-box due to an `EADDRINUSE` port collision.
 
 <a name="architecture"></a>
 ## Architecture
@@ -49,8 +57,12 @@ Before executing the daemon, the `launcher-ftl` script performs two critical run
 ## Remaining work and out of scope
 
 The following items are officially out of scope for this snap package:
-- **The Pi-hole installer script itself:** This snap is an alternative to the script, not a wrapper around it.
-- **HTTPS for the admin UI:** Use a reverse proxy (like Nginx or Caddy) on the host. While FTL's embedded server handles HTTPS in v6, managing certificates directly inside a strictly confined snap introduces friction that is ultimately not worth it.
+- **The Pi-hole installer script itself**
+
+   This snap is an alternative to the script, not a wrapper around it.
+- **HTTPS for the admin UI**
+
+   Use a reverse proxy (like Nginx or Caddy) on the host. While FTL's embedded server handles HTTPS in v6, managing certificates directly inside a strictly confined snap introduces friction that is ultimately not worth it.
 
 **Remaining project milestones:**
 - [ ] **Decide refresh strategy.** Pick `restart` vs `endure` and document the rationale. Wire `refresh-mode: endure` into `snapcraft.yaml` if going that way.

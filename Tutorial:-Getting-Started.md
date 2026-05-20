@@ -37,10 +37,18 @@ sudo snap install pihole-by-rajannpatel
 
 ### Understanding the installation command
 
-- **`sudo`**: Stands for "superuser do". It executes the command with root administrative privileges, which are required to modify system software.
-- **`snap`**: The command-line tool used to manage snap packages. Snaps are containerized software packages that bundle an application and all its dependencies, ensuring they run consistently across different Linux distributions.
-- **`install`**: The sub-command that tells snap to download and install a package.
-- **`pihole-by-rajannpatel`**: The unique identifier of the Pi-hole snap in the Snap Store.
+- **`sudo`**
+
+   Stands for "superuser do". It executes the command with root administrative privileges, which are required to modify system software.
+- **`snap`**
+
+   The command-line tool used to manage snap packages. Snaps are containerized software packages that bundle an application and all its dependencies, ensuring they run consistently across different Linux distributions.
+- **`install`**
+
+   The sub-command that tells snap to download and install a package.
+- **`pihole-by-rajannpatel`**
+
+   The unique identifier of the Pi-hole snap in the Snap Store.
 
 ### Configure aliases
 
@@ -55,7 +63,9 @@ sudo snap alias pihole-by-rajannpatel.debug pihole.debug
 sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 ```
 
-- **`snap alias`**: Associates a command from a snap package with a shorter, more convenient command name on the host system.
+- **`snap alias`**
+
+   Associates a command from a snap package with a shorter, more convenient command name on the host system.
 
 ---
 
@@ -74,12 +84,24 @@ sudo systemctl restart systemd-resolved
 
 ### Understanding the configuration commands
 
-- **`mkdir -p`**: Creates a directory. The `-p` flag ensures that any parent directories in the path are created if they do not exist.
-- **`/etc/systemd/resolved.conf.d`**: The directory where configuration overrides for the `systemd-resolved` service are stored.
-- **`printf`**: Formats and prints text to the terminal.
-- **`[Resolve]\nDNSStubListener=no\n`**: The configuration directive that tells the system resolver not to listen on port 53.
-- **`tee`**: Reads from standard input and writes to both standard output and a file. This allows writing to a system file while running with administrative privileges.
-- **`systemctl restart`**: Restarts a background service to apply the configuration changes.
+- **`mkdir -p`**
+
+   Creates a directory. The `-p` flag ensures that any parent directories in the path are created if they do not exist.
+- **`/etc/systemd/resolved.conf.d`**
+
+   The directory where configuration overrides for the `systemd-resolved` service are stored.
+- **`printf`**
+
+   Formats and prints text to the terminal.
+- **`[Resolve]\nDNSStubListener=no\n`**
+
+   The configuration directive that tells the system resolver not to listen on port 53.
+- **`tee`**
+
+   Reads from standard input and writes to both standard output and a file. This allows writing to a system file while running with administrative privileges.
+- **`systemctl restart`**
+
+   Restarts a background service to apply the configuration changes.
 
 ---
 
@@ -128,18 +150,36 @@ sudo snap connect pihole-by-rajannpatel:firewall-control
 
 ### Understanding the required interfaces
 
-- **`network-bind`**: Allows the snap to bind to privileged network ports on the host. These ports include port 53 for DNS query handling, port 80 for HTTP dashboard access, and port 443 for secure HTTPS dashboard access.
-- **`network-observe`**: Allows the snap to query host network status, identify active network adapters (like Ethernet or Wi-Fi), and fetch local routing tables. Pi-hole uses this to determine how to route queries back to local clients.
+- **`network-bind`**
+
+   Allows the snap to bind to privileged network ports on the host. These ports include port 53 for DNS query handling, port 80 for HTTP dashboard access, and port 443 for secure HTTPS dashboard access.
+- **`network-observe`**
+
+   Allows the snap to query host network status, identify active network adapters (like Ethernet or Wi-Fi), and fetch local routing tables. Pi-hole uses this to determine how to route queries back to local clients.
 
 ### Understanding the optional interfaces
 
-- **`time-control`**: Allows the snap to verify and adjust system time. This is critical if Domain Name System Security Extensions (DNSSEC) are enabled. DNSSEC validates digital signatures on DNS records; if the system clock drifts, validation fails and resolves normal domains as invalid.
-- **`process-control`**: Allows the snap to modify process scheduling. Pi-hole uses this to elevate its DNS resolution threads to real-time priority, reducing response latency under heavy query loads.
-- **`system-observe`**: Allows the snap to read general system status, including process lists and CPU usage. The Pi-hole web dashboard displays these stats on the login page.
-- **`hardware-observe`**: Allows the snap to retrieve hardware telemetry from the host machine, such as RAM utilization and processor temperatures, to display in the dashboard resource monitor.
-- **`mount-observe`**: Allows the snap to inspect active filesystems and storage mounts. The dashboard uses this to report disk storage usage.
-- **`network-control`**: Grants the snap permission to broadcast DHCP packets. DHCP servers allocate local IP addresses to devices on a network; doing so requires sending packets to all clients before they have assigned IP addresses.
-- **`firewall-control`**: Allows the snap to modify the system firewall (such as `iptables` rules). This is necessary to route DHCP packets and handle packet filtering.
+- **`time-control`**
+
+   Allows the snap to verify and adjust system time. This is critical if Domain Name System Security Extensions (DNSSEC) are enabled. DNSSEC validates digital signatures on DNS records; if the system clock drifts, validation fails and resolves normal domains as invalid.
+- **`process-control`**
+
+   Allows the snap to modify process scheduling. Pi-hole uses this to elevate its DNS resolution threads to real-time priority, reducing response latency under heavy query loads.
+- **`system-observe`**
+
+   Allows the snap to read general system status, including process lists and CPU usage. The Pi-hole web dashboard displays these stats on the login page.
+- **`hardware-observe`**
+
+   Allows the snap to retrieve hardware telemetry from the host machine, such as RAM utilization and processor temperatures, to display in the dashboard resource monitor.
+- **`mount-observe`**
+
+   Allows the snap to inspect active filesystems and storage mounts. The dashboard uses this to report disk storage usage.
+- **`network-control`**
+
+   Grants the snap permission to broadcast DHCP packets. DHCP servers allocate local IP addresses to devices on a network; doing so requires sending packets to all clients before they have assigned IP addresses.
+- **`firewall-control`**
+
+   Allows the snap to modify the system firewall (such as `iptables` rules). This is necessary to route DHCP packets and handle packet filtering.
 
 ---
 
@@ -154,9 +194,15 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 
 ### Understanding the start command
 
-- **`snap start`**: Launches the background service defined by the snap.
-- **`--enable`**: Configures the service to start automatically whenever the host system boots.
-- **`pihole-ftl`**: The name of the DNS engine daemon that handles DNS resolution and domain blocking.
+- **`snap start`**
+
+   Launches the background service defined by the snap.
+- **`--enable`**
+
+   Configures the service to start automatically whenever the host system boots.
+- **`pihole-ftl`**
+
+   The name of the DNS engine daemon that handles DNS resolution and domain blocking.
 
 ---
 

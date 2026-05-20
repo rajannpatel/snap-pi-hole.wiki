@@ -47,8 +47,12 @@ For a comprehensive list of all available configuration keys, consult the [upstr
 
 Because the snap leverages `pihole-FTL --config` internally to apply these settings, FTL will strictly validate your inputs. By delegating directly to upstream FTL, the snap enforces a rigid validation contract:
 
-- **Type Enforcement**: If you attempt to set an invalid data type (e.g., passing a string to an integer field like `ftl.dns.port="abc"`), FTL will reject it with a non-zero exit code. The snap hook will see this failure and gracefully abort the `snap set` transaction before any changes are committed.
-- **Bounds and Logic Checking**: Invalid transitions are actively blocked. For example, setting `ftl.dns.port=-1` will be rejected by FTL because its internal schema strictly bounds the port between `1` and `65535`.
+- **Type Enforcement**
+
+   If you attempt to set an invalid data type (e.g., passing a string to an integer field like `ftl.dns.port="abc"`), FTL will reject it with a non-zero exit code. The snap hook will see this failure and gracefully abort the `snap set` transaction before any changes are committed.
+- **Bounds and Logic Checking**
+
+   Invalid transitions are actively blocked. For example, setting `ftl.dns.port=-1` will be rejected by FTL because its internal schema strictly bounds the port between `1` and `65535`.
 
 <a name="state-synchronization"></a>
 ### State synchronization (source of truth)
@@ -67,8 +71,12 @@ To ensure enterprise-grade configuration governance and long-term operational st
 When the snap is first installed, it seeds an empty `pihole.toml` file. Upon starting, the daemon detects the empty file and populates it with its own internal, version-controlled safe defaults. 
 
 This architecture guarantees safe backward compatibility and automated schema migration during snap refreshes:
-- **New Keys**: If a background snap update pulls in a new upstream release of FTL containing new configuration keys, FTL will automatically read the older TOML file, safely inject the new keys with their default values, and rewrite the file.
-- **Deprecated Keys**: If older keys are deprecated, FTL handles translating or removing them natively without breaking the daemon.
+- **New Keys**
+
+   If a background snap update pulls in a new upstream release of FTL containing new configuration keys, FTL will automatically read the older TOML file, safely inject the new keys with their default values, and rewrite the file.
+- **Deprecated Keys**
+
+   If older keys are deprecated, FTL handles translating or removing them natively without breaking the daemon.
 
 ---
 

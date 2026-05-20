@@ -39,9 +39,15 @@ Pi-hole relies heavily on SQLite databases (e.g., `gravity.db`, `macvendor.db`, 
 ### 3. Refresh rollback validation
 
 Snaps update automatically, which means broken updates cannot be tolerated. Strict validation checks are utilized during the update transaction:
-- **Zero Downtime (`refresh-mode: endure`)**: The old FTL daemon continues to serve DNS queries completely uninterrupted while the new snap downloads and initializes.
-- **Health Checks**: After the new snap starts, the `post-refresh` hook verifies the integrity of the migration. It queries the new daemon for local DNS resolution (`pi.hole`). 
-- **Automatic Rollbacks**: If the DB migration fails, if FTL crashes due to a configuration syntax error, or if the DNS health check fails, the hook exits with an error. Snapd intercepts this failure and **instantly rolls back** the system to the previous working snap revision.
+- **Zero Downtime (`refresh-mode: endure`)**
+
+   The old FTL daemon continues to serve DNS queries completely uninterrupted while the new snap downloads and initializes.
+- **Health Checks**
+
+   After the new snap starts, the `post-refresh` hook verifies the integrity of the migration. It queries the new daemon for local DNS resolution (`pi.hole`).
+- **Automatic Rollbacks**
+
+   If the DB migration fails, if FTL crashes due to a configuration syntax error, or if the DNS health check fails, the hook exits with an error. Snapd intercepts this failure and **instantly rolls back** the system to the previous working snap revision.
 
 <a name="partial-failure-recovery"></a>
 ### 4. Partial-failure recovery
@@ -54,5 +60,9 @@ Traditional updates via `apt` or bash scripts unpack files directly onto the hos
 ### 5. Recovery tooling
 
 In the rare event that an administrator makes a catastrophic manual error (e.g., accidentally deleting the database via the CLI), the snap provides robust recovery tooling:
-- **Pre-refresh Snapshots**: Before a new snap revision is allowed to execute *any* migration code, the `pre-refresh` hook safely snapshots your entire `/etc/pihole` data directory (including databases and configuration) into a `.tar.gz` archive. You always have a manual restore point prior to the last update.
-- **Snap Snapshots**: Administrators can manually create full state backups at any time using `snap save pihole`. This creates a compressed archive of the entire data directory that can be safely exported to another machine or restored using `snap restore pihole`.
+- **Pre-refresh Snapshots**
+
+   Before a new snap revision is allowed to execute *any* migration code, the `pre-refresh` hook safely snapshots your entire `/etc/pihole` data directory (including databases and configuration) into a `.tar.gz` archive. You always have a manual restore point prior to the last update.
+- **Snap Snapshots**
+
+   Administrators can manually create full state backups at any time using `snap save pihole`. This creates a compressed archive of the entire data directory that can be safely exported to another machine or restored using `snap restore pihole`.

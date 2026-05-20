@@ -85,8 +85,12 @@ The CI pipeline aggressively enforces strict zero-tolerance for unexpected AppAr
 
 However, certain underlying utilities inherently probe for elevated capabilities that they do not strictly require for basic operation. The CI explicitly filters these benign, non-fatal requests to prevent false test failures:
 
-- **`dac_read_search` and `dac_override`**: Requested broadly by bash and common `coreutils` when scanning directories or reading files owned by `root`. The shell and utilities gracefully fall back to standard DAC permissions when denied.
-- **`net_admin`**: Requested by `ss` (socket statistics) during `pihole status`. `ss` tries to drop into `net_admin` to fetch deep kernel packet queues and process-level socket ownership. When denied, it successfully falls back to standard unprivileged polling which is sufficient for `pihole status` to verify that port 53 is bound.
+- **`dac_read_search` and `dac_override`**
+
+   Requested broadly by bash and common `coreutils` when scanning directories or reading files owned by `root`. The shell and utilities gracefully fall back to standard DAC permissions when denied.
+- **`net_admin`**
+
+   Requested by `ss` (socket statistics) during `pihole status`. `ss` tries to drop into `net_admin` to fetch deep kernel packet queues and process-level socket ownership. When denied, it successfully falls back to standard unprivileged polling which is sufficient for `pihole status` to verify that port 53 is bound.
 
 <a name="testing-in-an-lxc-container"></a>
 ## Testing in an LXC container

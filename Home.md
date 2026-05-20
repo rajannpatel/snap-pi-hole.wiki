@@ -24,8 +24,12 @@ The Pi-hole snap packages the `pihole-FTL` DNS engine, the web admin interface, 
 
 The snap package defines the core components of Pi-hole as systemd-managed snap services:
 
-* **`pihole-FTL`:** Resolves DNS queries and executes domain blocking.
-* **Web server:** Serves the administrative dashboard.
+* **`pihole-FTL`**
+
+   Resolves DNS queries and executes domain blocking.
+* **Web server** 
+
+   Serves the administrative dashboard.
 
 When you install the snap, `snapd` registers these services. The services start automatically on boot and restart upon failure.
 
@@ -43,8 +47,12 @@ Because the snap is strictly confined, administrators must resolve host-level po
 
 The snap daemon mounts the snap daemon mounts the snap (`$SNAP`) as a read-only filesystem. Consequently, Pi-hole does not write data to traditional directories like `/etc/pihole` or `/var/log`.
 
-* **Immutable binaries:** Executables and default configurations reside in the read-only `/snap/pi-hole/current/` directory.
-* **Persistent state:** Writable data, including the `gravity.db` blocklist database, user configurations, and FTL logs, resides in `$SNAP_DATA`. This maps to `/var/snap/pi-hole/current/` on the host system.
+* **Immutable binaries**
+
+   Executables and default configurations reside in the read-only `/snap/pi-hole/current/` directory.
+* **Persistent state**
+
+   Writable data, including the `gravity.db` blocklist database, user configurations, and FTL logs, resides in `$SNAP_DATA`. This maps to `/var/snap/pi-hole/current/` on the host system.
 
 ### Command-line execution
 
@@ -57,18 +65,36 @@ The `snapd` service manages updates transactionally in the background. If a snap
 <a name="who-is-it-for"></a>
 ## Who is it for?
 
-* **Ubuntu Server and Ubuntu Core administrators:** The snap provides a native deployment method for Ubuntu Server and Ubuntu Core. Because Ubuntu Core relies exclusively on snaps, this package serves as the primary method for running Pi-hole natively on those edge devices.
-* **Infrastructure as Code (IaC) engineers:** Deploying the snap simplifies server provisioning when using `cloud-init` or other automation tools. It reduces deployment to a single command (`snap install pi-hole`), avoids interactive prompts, and guarantees a consistent filesystem state across all instances.
-* **Administrators requiring automated maintenance:** The `snapd` daemon updates the software transactionally in the background. It includes built-in rollback capabilities if an update fails. This eliminates the need to manually execute `pihole -up` and prevents OS-level dependency conflicts.
-* **Security-focused engineers:** The snap operates under strict confinement. AppArmor and cgroups sandbox the application, ensuring that vulnerabilities within the Pi-hole web interface or DNS engine cannot compromise the host operating system.
+* **Ubuntu Server and Ubuntu Core administrators**
+
+   The snap provides a native deployment method for Ubuntu Server and Ubuntu Core. Because Ubuntu Core relies exclusively on snaps, this package serves as the primary method for running Pi-hole natively on those edge devices.
+* **Infrastructure as Code (IaC) engineers**
+
+   Deploying the snap simplifies server provisioning when using `cloud-init` or other automation tools. It reduces deployment to a single command (`snap install pi-hole`), avoids interactive prompts, and guarantees a consistent filesystem state across all instances.
+* **Administrators requiring automated maintenance**
+
+   The `snapd` daemon updates the software transactionally in the background. It includes built-in rollback capabilities if an update fails. This eliminates the need to manually execute `pihole -up` and prevents OS-level dependency conflicts.
+* **Security-focused engineers**
+
+   The snap operates under strict confinement. AppArmor and cgroups sandbox the application, ensuring that vulnerabilities within the Pi-hole web interface or DNS engine cannot compromise the host operating system.
 
 <a name="why-choose-the-pi-hole-snap"></a>
 ## Why choose the Pi-hole snap?
 
 Snaps provide a comprehensive, multi-layered approach to software distribution that extends from basic application delivery to full system management. The Pi-hole snap leverages these capabilities to provide a superior deployment experience:
 
-- **System Integrity**: The snap is a tamper-proof, GPG-signed, and compressed read-only filesystem image. Unlike traditional packages, it is mounted rather than unpacked on disk, preventing accidental mutations to the core binaries.
-- **Safe & Reliable Updates**: Updates are fully transactional. If a Pi-hole update breaks your network's DNS, you have clear rollback capabilities to safely return to the previous stable state (`snap revert pihole`).
-- **Security by Design**: The snap security model follows a "deny by default" principle. Pi-hole runs in an isolated AppArmor sandbox, with system access mediated through pre-defined interfaces explicitly controlled by the administrator.
-- **Long-Term Maintainability**: Snapping Pi-hole decouples it from your underlying OS library versions, effectively solving dependency conflicts "forever in the future" and keeping your host operating system clean.
-- **Built-in Data Protection**: Snaps include a native backup and restore mechanism (`snap save pihole`). Pre-refresh hooks also automatically back up your Pi-hole configuration and blocklists to ensure your user state is perfectly preserved during updates or rollbacks.
+- **System Integrity**
+
+   The snap is a tamper-proof, GPG-signed, and compressed read-only filesystem image. Unlike traditional packages, it is mounted rather than unpacked on disk, preventing accidental mutations to the core binaries.
+- **Safe & Reliable Updates**
+
+   Updates are fully transactional. If a Pi-hole update breaks your network's DNS, you have clear rollback capabilities to safely return to the previous stable state (`snap revert pihole`).
+- **Security by Design**
+
+   The snap security model follows a "deny by default" principle. Pi-hole runs in an isolated AppArmor sandbox, with system access mediated through pre-defined interfaces explicitly controlled by the administrator.
+- **Long-Term Maintainability**
+
+   Snapping Pi-hole decouples it from your underlying OS library versions, effectively solving dependency conflicts "forever in the future" and keeping your host operating system clean.
+- **Built-in Data Protection**
+
+   Snaps include a native backup and restore mechanism (`snap save pihole`). Pre-refresh hooks also automatically back up your Pi-hole configuration and blocklists to ensure your user state is perfectly preserved during updates or rollbacks.

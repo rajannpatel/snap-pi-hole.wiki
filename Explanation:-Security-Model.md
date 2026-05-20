@@ -19,8 +19,12 @@ Unlike traditional `apt` installations or Docker containers running with `--net=
 <a name="apparmor-and-seccomp"></a>
 ## AppArmor and seccomp
 When the snap is installed, `snapd` automatically generates a bespoke AppArmor profile and a seccomp system-call filter specifically for Pi-hole.
-- **AppArmor**: Denies read/write access to everything outside of `/var/snap/pihole/`. If Pi-hole is compromised, the attacker cannot read `/etc/shadow` or pivot to the host OS.
-- **Seccomp**: Drops potentially dangerous kernel system calls (like `ptrace` or raw socket creation beyond what is explicitly permitted by the `network` plug), neutralizing many exploit chains before they reach the kernel.
+- **AppArmor**
+
+   Denies read/write access to everything outside of `/var/snap/pihole/`. If Pi-hole is compromised, the attacker cannot read `/etc/shadow` or pivot to the host OS.
+- **Seccomp**
+
+   Drops potentially dangerous kernel system calls (like `ptrace` or raw socket creation beyond what is explicitly permitted by the `network` plug), neutralizing many exploit chains before they reach the kernel.
 
 <a name="interface-plugs"></a>
 ## Interface plugs

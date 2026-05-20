@@ -48,10 +48,20 @@ Everything else seamlessly passes through to the upstream `pihole` script. You c
 To meet enterprise appliance expectations, the snap provides custom diagnostic wrappers (`pihole.health`, `pihole.check-system`, and `pihole.snapdebug`) specifically engineered to troubleshoot snap confinement, networking, and OS-level conflicts that upstream tools cannot see.
 
 Running `sudo pihole.snapdebug` generates a comprehensive, copy-pasteable system profile for GitHub issues. It captures:
-- **Interface Connection State**: Validates that critical plugs (`network-bind`) are physically connected to the host via snapd.
-- **Port Conflicts**: Checks for rogue listeners on ports `53` (DNS), `80` (HTTP), and `67/546` (DHCP).
-- **Confinement Failures**: Scans `dmesg` to explicitly surface silent AppArmor sandboxing denials.
-- **Configuration Dump**: Safely prints the `pihole.toml` configuration state (with redacted passwords).
-- **Daemon Logs**: Tails the last 30 lines of the `pihole-FTL.log`.
+- **Interface Connection State**
+
+   Validates that critical plugs (`network-bind`) are physically connected to the host via snapd.
+- **Port Conflicts**
+
+   Checks for rogue listeners on ports `53` (DNS), `80` (HTTP), and `67/546` (DHCP).
+- **Confinement Failures**
+
+   Scans `dmesg` to explicitly surface silent AppArmor sandboxing denials.
+- **Configuration Dump**
+
+   Safely prints the `pihole.toml` configuration state (with redacted passwords).
+- **Daemon Logs**
+
+   Tails the last 30 lines of the `pihole-FTL.log`.
 
 (The `pihole.health` and `pihole.check-system` commands run the exact same checks, but only print the port/interface/confinement summaries without dumping the logs or configs).
