@@ -30,55 +30,50 @@ We use Multipass to run a lightweight Ubuntu virtual machine (`snap-builder`) to
     multipass launch lts --name snap-builder --cpus 2 --memory 4G --disk 20G
     ```
 
-3. **Open a shell inside the virtual machine**
-   
-    Start an interactive shell session inside the VM:
-    ```bash
-    multipass shell snap-builder
-    ```
 
 ---
 
 ## 2. Install development tools
 
-Within the interactive shell of your `snap-builder` VM, install the required packaging and testing tools:
+Run the following commands from your host terminal to install the required packaging and testing tools inside the `snap-builder` virtual machine:
 
 ```bash
 # Update package lists and install git, bats, and shellcheck
-sudo apt update
-sudo apt install -y git bats shellcheck
+multipass exec snap-builder -- sudo apt update
+multipass exec snap-builder -- sudo apt install -y git bats shellcheck
 
 # Install snapcraft to compile the snap package
-sudo snap install snapcraft --classic
+multipass exec snap-builder -- sudo snap install snapcraft --classic
 ```
 
 ---
 
 ## 3. Clone and compile the snap
 
-1. Clone the repository and navigate to its directory:
-   ```bash
-   git clone https://github.com/rajannpatel/snap-pi-hole.git
-   cd snap-pi-hole
-   ```
+Execute the following steps from your host terminal to clone, test, and compile the snap package inside the VM:
 
-2. Lint your scripts and run the BATS test suite to verify your local workspace:
-   ```bash
-   # Run the script linter
-   shellcheck snap/local/launcher-ftl snap/local/launcher-pihole \
-              snap/hooks/install snap/hooks/configure \
-              snap/hooks/pre-refresh snap/hooks/post-refresh
+1. **Clone the repository**
+   
+    Clone the source code repository:
+    ```bash
+    multipass exec snap-builder -- git clone https://github.com/rajannpatel/snap-pi-hole.git
+    ```
 
-   # Run the unit tests
-   bats tests/unit/
-   ```
-   Confirm that all test cases finish successfully with `0 failures`.
+2. **Lint and test the code**
+   
+    Lint the scripts and run the BATS unit test suite inside the cloned repository directory:
+    ```bash
+    multipass exec snap-builder -- bash -c "cd snap-pi-hole && shellcheck snap/local/launcher-ftl snap/local/launcher-pihole snap/hooks/install snap/hooks/configure snap/hooks/pre-refresh snap/hooks/post-refresh && bats tests/unit/"
+    ```
+    Confirm that all test cases finish successfully with `0 failures`.
 
-3. Compile the snap package:
-   ```bash
-   snapcraft
-   ```
-   This command pulls the upstream sources, applies confinement patches, and compiles the FTL binary, generating a file named `pihole-by-rajannpatel_*.snap` in the directory.
+3. **Compile the snap package**
+   
+    Trigger Snapcraft to compile the snap:
+    ```bash
+    multipass exec snap-builder -- bash -c "cd snap-pi-hole && snapcraft"
+    ```
+    Upon completion, a file named `pihole-by-rajannpatel_*.snap` will be created inside the VM's `snap-pi-hole/` directory.
 
 ---
 
@@ -88,9 +83,8 @@ To verify that your compiled snap behaves correctly under strict confinement on 
 
 ### 1. Retrieve the snap package file
 
-Exit the shell inside the VM and copy the compiled snap from the `snap-builder` VM to your host machine:
+Copy the compiled snap package from the `snap-builder` VM to your host machine:
 ```bash
-exit
 multipass transfer snap-builder:/home/ubuntu/snap-pi-hole/pihole-by-rajannpatel_*.snap .
 ```
 
