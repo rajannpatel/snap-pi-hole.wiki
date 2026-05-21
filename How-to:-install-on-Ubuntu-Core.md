@@ -113,7 +113,7 @@ Finally, access the web dashboard at `http://<your-host-ip>/admin`.
 
 For automated deployments (such as provisioning an Ubuntu Core instance on KVM, Multipass, or bare-metal edge devices), you can automate all of the above steps using `cloud-init`. 
 
-Below is a validated `cloud-init.yaml` structure tailored for Ubuntu Core. Note that since Ubuntu Core is a minimal snap-only system, package managers (`apt`) do not exist, so directives like `package_update` or `package_upgrade` are omitted.
+Below is a validated `cloud-init-immutable.yaml` structure tailored for Ubuntu Core. Note that since Ubuntu Core is a minimal snap-only system, package managers (`apt`) do not exist, so directives like `package_update` or `package_upgrade` are omitted.
 
 ```yaml
 #cloud-config

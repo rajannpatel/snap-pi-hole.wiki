@@ -11,22 +11,30 @@ write_files:
 
 snap:
   commands:
+    # 1. Install the Pi-hole snap
     - [install, pihole-by-rajannpatel]
+    
+    # 2. Configure convenience aliases
     - [alias, pihole-by-rajannpatel.pihole, pihole]
     - [alias, pihole-by-rajannpatel.check-system, pihole.check-system]
     - [alias, pihole-by-rajannpatel.health, pihole.health]
     - [alias, pihole-by-rajannpatel.status, pihole.status]
     - [alias, pihole-by-rajannpatel.debug, pihole.debug]
     - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
+    
+    # 3. Connect required diagnostics plug
     - [connect, pihole-by-rajannpatel:network-observe]
-    - [connect, pihole-by-rajannpatel:time-control]
+    
+    # 4. Connect optional telemetry plugs
     - [connect, pihole-by-rajannpatel:system-observe]
     - [connect, pihole-by-rajannpatel:hardware-observe]
     - [connect, pihole-by-rajannpatel:mount-observe]
+    
+    # 5. Connect optional optimization plugs
+    - [connect, pihole-by-rajannpatel:time-control]
     - [connect, pihole-by-rajannpatel:process-control]
-    - [connect, pihole-by-rajannpatel:network-control]
-    - [connect, pihole-by-rajannpatel:firewall-control]
 
 runcmd:
+  # Restart resolver to free port 53 and enable the daemon service
   - systemctl restart systemd-resolved
   - snap start --enable pihole-by-rajannpatel.pihole-ftl

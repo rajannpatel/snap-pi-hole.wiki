@@ -1,0 +1,30 @@
+#cloud-config
+
+write_files:
+  - path: /etc/systemd/resolved.conf.d/pihole.conf
+    content: |
+      [Resolve]
+      DNS=127.0.0.1
+      DNSStubListener=no
+
+snap:
+  commands:
+    - [install, pihole-by-rajannpatel]
+    - [alias, pihole-by-rajannpatel.pihole, pihole]
+    - [alias, pihole-by-rajannpatel.check-system, pihole.check-system]
+    - [alias, pihole-by-rajannpatel.health, pihole.health]
+    - [alias, pihole-by-rajannpatel.status, pihole.status]
+    - [alias, pihole-by-rajannpatel.debug, pihole.debug]
+    - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
+    - [connect, pihole-by-rajannpatel:network-observe]
+    - [connect, pihole-by-rajannpatel:time-control]
+    - [connect, pihole-by-rajannpatel:system-observe]
+    - [connect, pihole-by-rajannpatel:hardware-observe]
+    - [connect, pihole-by-rajannpatel:mount-observe]
+    - [connect, pihole-by-rajannpatel:process-control]
+    - [connect, pihole-by-rajannpatel:network-control]
+    - [connect, pihole-by-rajannpatel:firewall-control]
+
+runcmd:
+  - systemctl restart systemd-resolved
+  - snap start --enable pihole-by-rajannpatel.pihole-ftl
