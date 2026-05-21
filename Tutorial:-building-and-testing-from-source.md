@@ -1,5 +1,3 @@
-# Build and test the snap from source
-
 This tutorial guides you through setting up a development environment on Windows, macOS, or Linux, compiling the Pi-hole snap from source, and verifying its functionality on an Ubuntu Core 24 instance using Multipass.
 
 By the end of this tutorial, you will have compiled a local build of the snap and verified its DNS resolution on a virtualized Ubuntu Core 24 device.
