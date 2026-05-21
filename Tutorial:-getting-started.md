@@ -247,7 +247,7 @@ Now that you have your Pi-hole snap up and running on a standard Ubuntu machine,
 
 * **Deploy on a dedicated appliance with Ubuntu Core**
   
-   If you want to run Pi-hole as a secure, transaction-safe, read-only appliance on embedded hardware (like a Raspberry Pi), we recommend deploying it on Ubuntu Core. You can learn how to build your own custom, production-ready Ubuntu Core system image by following the official [Ubuntu Core: Build your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/) tutorial.
+   If you want to run Pi-hole as a secure, transaction-safe, read-only appliance on embedded hardware (like a Raspberry Pi), we recommend getting a pre-built Ubuntu Core image, flashing it to your device, and then installing the Pi-hole snap. If you prefer to customize your setup, you can learn how to build your own custom, production-ready Ubuntu Core system image by following the official [Ubuntu Core: Build your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/) tutorial.
 
 * **Advanced Deployments**
   
