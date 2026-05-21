@@ -47,7 +47,7 @@ Create a standard text configuration file named `Caddyfile` in your home directo
   
    Use this option if you own a public domain name pointing to this server. Caddy will automatically handle the HTTP challenge, obtain a publicly-trusted certificate, and renew it:
    ```caddy
-   pihole.yourdomain.com {
+   pihole.example.com {
        reverse_proxy 127.0.0.1:8080
    }
    ```
@@ -89,4 +89,4 @@ Upon setting this property, the Caddy snap wrapper will automatically ingest the
    snap services caddy
    ```
 2. Open your web browser and navigate to your secure domain:
-   `https://pihole.yourdomain.com/admin` (or `https://pihole.local/admin` if using the internal CA).
+   `https://pihole.example.com/admin` (or `https://pihole.local/admin` if using the internal CA).
