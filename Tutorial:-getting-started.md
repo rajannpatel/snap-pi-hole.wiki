@@ -6,9 +6,9 @@ This tutorial guides through the process of configuring a fresh Ubuntu machine a
 - **[PREREQUISITES](#prerequisites)**
 - **[INSTALL THE SNAP](#install-the-snap)**
 - **[FREE UP PORT 53](#free-up-port-53)**
-- **[VERIFY PORT AVAILABILITY](#verify-port-availability)**
 - **[CONNECT INTERFACES](#connect-interfaces)**
 - **[START THE DAEMON](#start-the-daemon)**
+- **[VERIFY PORT AVAILABILITY](#verify-port-availability)**
 - **[ACCESS THE DASHBOARD](#access-the-dashboard)**
 - **[MANAGE AUTOMATED TASKS](#manage-automated-tasks)**
 - **[NEXT STEPS](#next-steps)**
@@ -106,19 +106,6 @@ sudo systemctl restart systemd-resolved
 
 ---
 
-<a name="verify-port-availability"></a>
-## Verify port availability
-
-To verify that port 53 and port 80 are available for Pi-hole, run the built-in diagnostic tool:
-
-```bash
-sudo pihole.check-system
-```
-
-This utility scans the system ports, identifies any applications blocking the required ports, and provides remediation commands.
-
----
-
 <a name="connect-interfaces"></a>
 ## Connect interfaces
 
@@ -213,6 +200,19 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 - **`pihole-ftl`**
 
    The name of the DNS engine daemon that handles DNS resolution and domain blocking.
+
+---
+
+<a name="verify-port-availability"></a>
+## Verify port availability
+
+To verify that port 53 and port 80 are available for Pi-hole, run the built-in diagnostic tool:
+
+```bash
+sudo pihole.check-system
+```
+
+This utility scans the system ports, identifies any applications blocking the required ports, and provides remediation commands.
 
 ---
 
