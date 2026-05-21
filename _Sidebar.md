@@ -1,5 +1,6 @@
 ### 🎓 Tutorial
 - [[Getting started with the Pi-hole snap|Tutorial:-getting-started]]
+- [[Building and testing from source|Tutorial:-building-and-testing-from-source]]
 
 ### 🛠️ How-to guides
 - [[Install on a machine|Install-on-a-machine]]
@@ -12,7 +13,6 @@
 - [[Operator runbook|How-to:-operator-runbook]]
 - [[Backups and restores|How-to:-backups-and-restores]]
 - [[Submit a bug report|How-to:-submit-a-bug-report]]
-- [[Build and test from source|How-to:-build-and-test-from-source]]
 
 ### 📚 Reference
 - [[Supported systems|Reference:-supported-systems]]

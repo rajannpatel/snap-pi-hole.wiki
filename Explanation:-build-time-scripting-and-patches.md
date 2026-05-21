@@ -132,7 +132,7 @@ During the `override-build` stage of the `pi_hole` part, the snap dynamic versio
     The snap version is registered using `craftctl set version`.
 4. **Runtime seeding and updates**
    
-    To ensure `/etc/pihole/versions` is always present and matches the current snap version (even after refreshes/updates or container rebuilds), the versions template (`/opt/pihole/templates/versions`) is copied to `/etc/pihole/versions` in the following phases:
+    To ensure versions profile information is always present and matches the current snap version (even after refreshes/updates or container rebuilds), the versions template (`/opt/pihole/templates/versions`) is copied to `${SNAP_DATA}/etc/pihole/versions` in the following phases:
     - At installation time via the `install` snap hook.
     - At upgrade/refresh time via the `post-refresh` snap hook.
     - On every daemon startup via `launcher-ftl`.
