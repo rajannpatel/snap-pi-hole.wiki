@@ -1,0 +1,92 @@
+This guide explains how to secure the Pi-hole web admin console with SSL/TLS using Caddy as a reverse proxy. Because both Pi-hole and Caddy run inside strictly confined snaps, this workflow operates identically on Ubuntu LTS and Ubuntu Core.
+
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[1. PREREQUISITES](#1-prerequisites)**
+- **[2. RECONFIGURE PI-HOLE](#2-reconfigure-pi-hole)**
+- **[3. PREPARE THE CADDYFILE](#3-prepare-the-caddyfile)**
+- **[4. ADAPT AND APPLY CONFIGURATION](#4-adapt-and-apply-configuration)**
+- **[5. VERIFICATION](#5-verification)**
+
+</details>
+
+---
+
+<a name="1-prerequisites"></a>
+## 1. Prerequisites
+
+Ensure you have both the Pi-hole and Caddy snaps installed on your target system:
+```bash
+sudo snap install pihole-by-rajannpatel
+sudo snap install caddy
+```
+
+---
+
+<a name="2-reconfigure-pi-hole"></a>
+## 2. Reconfigure Pi-hole
+
+By default, Pi-hole binds to port 80 on all network interfaces. To avoid port conflicts with Caddy (which binds to ports 80 and 443 to handle SSL validation and redirection), you must configure Pi-hole to listen only on localhost on a non-standard port.
+
+Rather than editing configuration files on the filesystem, use the snap configuration database to update the setting. The snap's `configure` hook will automatically rewrite `pihole.toml` and restart the daemon to apply the change:
+
+```bash
+# Set Pi-hole web interface to bind strictly to localhost on port 8080
+sudo snap set pihole-by-rajannpatel ftl.webserver.port="127.0.0.1:8080"
+```
+
+---
+
+<a name="3-prepare-the-caddyfile"></a>
+## 3. Prepare the Caddyfile
+
+Create a standard text configuration file named `Caddyfile` in your home directory (e.g., `~/Caddyfile`), which is fully writable on both Ubuntu LTS and Ubuntu Core. Choose the configuration blueprint below that matches your network environment:
+
+* **Public Domain (Let's Encrypt / ZeroSSL)**
+  
+   Use this option if you own a public domain name pointing to this server. Caddy will automatically handle the HTTP challenge, obtain a publicly-trusted certificate, and renew it:
+   ```caddy
+   pihole.yourdomain.com {
+       reverse_proxy 127.0.0.1:8080
+   }
+   ```
+
+* **Local Domain (Internal CA)**
+  
+   Use this option if you access Pi-hole using a local domain (e.g. `pihole.local`). Caddy will act as an internal Certificate Authority to issue self-signed certificates:
+   ```caddy
+   pihole.local {
+       tls internal
+       reverse_proxy 127.0.0.1:8080
+   }
+   ```
+   
+   > [!NOTE]
+   > When using `tls internal`, your browser will flag the connection as untrusted by default. To resolve this, you must export Caddy's root CA certificate from `/var/snap/caddy/common/caddy/pki/authorities/local/root.crt` and install it as a trusted root certificate authority on your client devices.
+
+---
+
+<a name="4-adapt-and-apply-configuration"></a>
+## 4. Adapt and apply configuration
+
+Because the Caddy snap runs within a strict security sandbox on Ubuntu Core and LTS, it stores and consumes configuration via the snap configuration database in JSON format. Rather than manually writing complex JSON, you can use Caddy's built-in `adapt` utility to convert and apply your `Caddyfile` in a single command:
+
+```bash
+# Pass the adapted Caddyfile configuration directly into caddy's config property
+sudo snap set caddy config="$(caddy.caddy adapt --config ~/Caddyfile)"
+```
+
+Upon setting this property, the Caddy snap wrapper will automatically ingest the JSON payload, apply it to the running daemon, and initiate a hot reload (without dropping active connections).
+
+---
+
+<a name="5-verification"></a>
+## 5. Verification
+
+1. Check the status of the Caddy snap to ensure it is running:
+   ```bash
+   snap services caddy
+   ```
+2. Open your web browser and navigate to your secure domain:
+   `https://pihole.yourdomain.com/admin` (or `https://pihole.local/admin` if using the internal CA).

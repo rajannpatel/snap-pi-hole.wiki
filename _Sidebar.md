@@ -8,6 +8,7 @@
 - [[Install in a LXD container|Install-in-a-LXD-container]]
 - [[Install using Multipass|How-to:-install-using-Multipass]]
 - [[Install using cloud-init|How-to:-install-using-cloud-init]]
+- [[Secure web interface using Caddy|How-to:-secure-web-interface-using-Caddy]]
 - [[Migrate from an existing install|How-to:-migrate-from-an-existing-install]]
 - [[Configure DHCP|How-to:-configure-DHCP]]
 - [[Supported deployment patterns|How-to:-supported-deployment-patterns]]
