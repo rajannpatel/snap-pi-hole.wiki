@@ -5,7 +5,7 @@ By the end of this tutorial, you will have compiled a local build of the snap an
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[1. SET UP YOUR SNAP BUILDING ENVIRONMENT](#1-set-up-your-snap-building-environment)**
+- **[1. SET UP YOUR SNAP PACKAGING ENVIRONMENT](#1-set-up-your-snap-packaging-environment)**
 - **[2. INSTALL DEVELOPMENT TOOLS](#2-install-development-tools)**
 - **[3. CLONE AND COMPILE THE SNAP](#3-clone-and-compile-the-snap)**
 - **[4. VERIFY ON UBUNTU LTS VIA MULTIPASS](#4-verify-on-ubuntu-lts-via-multipass)**
@@ -15,9 +15,9 @@ By the end of this tutorial, you will have compiled a local build of the snap an
 
 ---
 
-## 1. Set up your snap building environment
+## 1. Set up your snap packaging environment
 
-We use Multipass to run a lightweight Ubuntu virtual machine (`snap-builder`) to build the snap. This ensures a consistent build environment across macOS, Windows, and Linux.
+We use Multipass to run a lightweight Ubuntu virtual machine (`snap-packager-vm`) to build the snap. This ensures a consistent build environment across macOS, Windows, and Linux.
 
 1. **Install Multipass**
    
@@ -25,9 +25,9 @@ We use Multipass to run a lightweight Ubuntu virtual machine (`snap-builder`) to
 
 2. **Launch the build instance**
    
-    Open your host terminal or command prompt and launch a virtual machine named `snap-builder`:
+    Open your host terminal or command prompt and launch a virtual machine named `snap-packager-vm`:
     ```bash
-    multipass launch lts --name snap-builder --cpus 2 --memory 4G --disk 20G
+    multipass launch lts --name snap-packager-vm --cpus 2 --memory 4G --disk 20G
     ```
 
 
@@ -35,15 +35,15 @@ We use Multipass to run a lightweight Ubuntu virtual machine (`snap-builder`) to
 
 ## 2. Install development tools
 
-Run the following commands from your host terminal to install the required packaging and testing tools inside the `snap-builder` virtual machine:
+Run the following commands from your host terminal to install the required packaging and testing tools inside the `snap-packager-vm` virtual machine:
 
 ```bash
 # Update package lists and install git, bats, and shellcheck
-multipass exec snap-builder -- sudo apt update
-multipass exec snap-builder -- sudo apt install -y git bats shellcheck
+multipass exec snap-packager-vm -- sudo apt update
+multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck
 
 # Install snapcraft to compile the snap package
-multipass exec snap-builder -- sudo snap install snapcraft --classic
+multipass exec snap-packager-vm -- sudo snap install snapcraft --classic
 ```
 
 ---
@@ -56,14 +56,14 @@ Execute the following steps from your host terminal to clone, test, and compile 
    
     Clone the source code repository:
     ```bash
-    multipass exec snap-builder -- git clone https://github.com/rajannpatel/snap-pi-hole.git
+    multipass exec snap-packager-vm -- git clone https://github.com/rajannpatel/snap-pi-hole.git
     ```
 
 2. **Lint and test the code**
    
     Lint the scripts and run the BATS unit and integration test suites inside the cloned repository directory:
     ```bash
-    multipass exec snap-builder -- bash -c "cd snap-pi-hole && shellcheck snap/local/launcher-ftl snap/local/launcher-pihole snap/hooks/install snap/hooks/configure snap/hooks/pre-refresh snap/hooks/remove && bats tests/unit/ tests/integration/"
+    multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && shellcheck snap/local/launcher-ftl snap/local/launcher-pihole snap/hooks/install snap/hooks/configure snap/hooks/pre-refresh snap/hooks/remove && bats tests/unit/ tests/integration/"
     ```
     Confirm that all test cases finish successfully with `0 failures`.
 
@@ -71,7 +71,7 @@ Execute the following steps from your host terminal to clone, test, and compile 
    
     Trigger Snapcraft to compile the snap:
     ```bash
-    multipass exec snap-builder -- bash -c "cd snap-pi-hole && snapcraft"
+    multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && snapcraft"
     ```
     Upon completion, a file named `pihole-by-rajannpatel_*.snap` will be created inside the VM's `snap-pi-hole/` directory.
 
@@ -83,9 +83,9 @@ To verify that your compiled snap behaves correctly under strict confinement, te
 
 ### 1. Retrieve the snap package file
 
-Copy the compiled snap package from the `snap-builder` VM to your host machine:
+Copy the compiled snap package from the `snap-packager-vm` VM to your host machine:
 ```bash
-multipass transfer snap-builder:/home/ubuntu/snap-pi-hole/pihole-by-rajannpatel_*.snap .
+multipass transfer snap-packager-vm:/home/ubuntu/snap-pi-hole/pihole-by-rajannpatel_*.snap .
 ```
 
 ### 2. Launch an Ubuntu LTS instance
