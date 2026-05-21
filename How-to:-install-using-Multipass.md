@@ -7,6 +7,7 @@ Multipass is a lightweight virtual machine manager for macOS, Windows, and Linux
 - **[AUTOMATED DEPLOYMENT VIA CLOUD-INIT](#automated-deployment-via-cloud-init)**
 - **[MANUAL INSTALLATION PATHWAY](#manual-installation-pathway)**
 - **[ACCESS THE DASHBOARD](#access-the-dashboard)**
+- **[TEARING DOWN](#tearing-down)**
 
 </details>
 
@@ -127,3 +128,14 @@ sudo pihole setpassword
 2. **Open the web dashboard**
    
     Open your host machine's web browser and navigate to `http://<vm-ip>/admin`.
+
+---
+
+<a name="tearing-down"></a>
+## Tearing down
+
+To delete a virtual machine and erase all associated data, run:
+```bash
+# Delete and completely purge a specific VM (e.g. pihole-vm)
+multipass delete --purge pihole-vm
+```
