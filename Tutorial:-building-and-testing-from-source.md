@@ -15,7 +15,7 @@ By the end of this tutorial, you will have compiled a local build of the snap an
 
 ---
 
-## 1. Set up your Ubuntu environment
+## 1. Set up your snap building environment
 
 Choose the setup path below that corresponds to your development host operating system.
 
