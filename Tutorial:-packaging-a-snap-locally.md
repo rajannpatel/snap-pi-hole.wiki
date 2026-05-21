@@ -1,4 +1,4 @@
-This tutorial guides you through setting up a development environment on Windows, macOS, or Linux, compiling the Pi-hole snap from source, and verifying its functionality on an Ubuntu LTS instance using Multipass.
+This tutorial guides you through setting up a development environment on Windows, macOS, or Linux, building the Pi-hole snap locally, and verifying its functionality on an Ubuntu LTS instance using Multipass.
 
 By the end of this tutorial, you will have compiled a local build of the snap and verified its DNS resolution on a virtualized Ubuntu LTS device.
 
