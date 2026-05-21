@@ -56,23 +56,21 @@ lxc exec pihole-container -- snap alias pihole-by-rajannpatel.status pihole.stat
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.debug pihole.debug
 lxc exec pihole-container -- snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 
-# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
-lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-bind
-# [REQUIRED] Allow Pi-hole to observe system network interfaces for configuration
+# Auto-connected interfaces (network and network-bind are connected by snapd automatically)
+
+# Connect network-observe (required for CLI diagnostics & status commands)
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-observe
 
-# [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
-lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:time-control
-
-# [OPTIONAL] Allow Pi-hole to elevate its DNS resolution threads to real-time priority
-lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:process-control
-
-# [OPTIONAL] Allow the Web Dashboard to read and display host CPU, RAM, and disk telemetry
+# Optional telemetry (Web Console telemetry)
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:system-observe
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:hardware-observe
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:mount-observe
 
-# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
+# Optional system optimizations (time validation & real-time query thread priority)
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:time-control
+lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:process-control
+
+# Optional DHCP server features (required only if using Pi-hole for DHCP leases)
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:network-control
 lxc exec pihole-container -- sudo snap connect pihole-by-rajannpatel:firewall-control
 
@@ -98,7 +96,11 @@ Ubuntu uses the `systemd-resolved` local DNS resolver service by default, which 
 By adding proxy devices, map the container's ports (80 for HTTP, 443 for HTTPS, and 53 for DNS) to the host machine. This allows you to access the web dashboard and send DNS queries directly to the host's IP address.
 
 ### 5. Install and start Pi-hole
-Install the `pihole-by-rajannpatel` snap. Next, connect the required `network-observe` plug, and start the daemon. *Note: Upon starting for the first time, a background worker will automatically build the gravity adlist database. It may take 10-15 seconds for database-related errors in the web UI to vanish.*
+Install the `pihole-by-rajannpatel` snap.
+* **Auto-connected plugs:** The `network` and `network-bind` interfaces are automatically attached by snapd.
+* **Manual plugs:** Connect the required `network-observe` plug (needed for CLI diagnostics/status) and any desired optional interfaces, then start the daemon.
+
+*Note: Upon starting for the first time, a background worker will automatically build the gravity adlist database. It may take 10-15 seconds for database-related errors in the web UI to vanish.*
 
 ### 6. Access the dashboard
 Finally, the script prints the IP address of the container and provides a convenient link to the admin interface.

@@ -4,6 +4,7 @@
 ### 🛠️ How-to guides
 - [[Install on a machine|Install-on-a-machine]]
 - [[Install in a LXD container|Install-in-a-LXD-container]]
+- [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]]
 - [[Install using cloud-init|How-to:-install-using-cloud-init]]
 - [[Migrate from an existing install|How-to:-migrate-from-an-existing-install]]
 - [[Configure DHCP|How-to:-configure-DHCP]]

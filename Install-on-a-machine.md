@@ -25,7 +25,7 @@ sudo systemctl restart systemd-resolved
 <a name="2-install-and-connect"></a>
 ## 2. Install and connect
 
-Install the snap package and grant the required network interface permissions using `snap connect`:
+Install the snap package:
 
 ```bash
 sudo snap install pihole-by-rajannpatel
@@ -42,25 +42,39 @@ sudo snap install pihole-by-rajannpatel
 > sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 > ```
 
+### Auto-connected interfaces
+The following interfaces are automatically connected by `snapd` during installation. No manual action is required:
+* **`network`**: Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
+* **`network-bind`**: Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+
+### Manual interface connections
+The remaining plug connections are not auto-connected. Connect them manually depending on your needs:
+
+#### Required for status & diagnostics
+Connect the `network-observe` interface to allow diagnostic tools (like `pihole.status` and `pihole.check-system`) to inspect local sockets and query routing parameters:
 ```bash
-# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
-sudo snap connect pihole-by-rajannpatel:network-bind
-
-# [REQUIRED] Allow Pi-hole to observe system network interfaces for configuration
 sudo snap connect pihole-by-rajannpatel:network-observe
+```
 
-# [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
-sudo snap connect pihole-by-rajannpatel:time-control
-
-# [OPTIONAL] Allow Pi-hole to elevate its DNS resolution threads to real-time priority
-sudo snap connect pihole-by-rajannpatel:process-control
-
-# [OPTIONAL] Allow the Web Dashboard to read and display host CPU, RAM, and disk telemetry
+#### Optional telemetry (Web Console status)
+Connect these interfaces to allow the web administrator console to read and display host CPU load, RAM usage, and disk capacity metrics:
+```bash
 sudo snap connect pihole-by-rajannpatel:system-observe
 sudo snap connect pihole-by-rajannpatel:hardware-observe
 sudo snap connect pihole-by-rajannpatel:mount-observe
+```
 
-# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
+#### Optional system optimizations
+* **`time-control`**: Allows the embedded NTP client to sync the host clock (critical for verifying DNSSEC signature validity).
+* **`process-control`**: Allows FTL to elevate its query-resolving threads to real-time priority under high load.
+```bash
+sudo snap connect pihole-by-rajannpatel:time-control
+sudo snap connect pihole-by-rajannpatel:process-control
+```
+
+#### Optional DHCP server features
+Connect these interfaces if you plan to use Pi-hole as your local DHCP server to allocate IP leases:
+```bash
 sudo snap connect pihole-by-rajannpatel:network-control
 sudo snap connect pihole-by-rajannpatel:firewall-control
 ```

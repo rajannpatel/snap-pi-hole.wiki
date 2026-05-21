@@ -43,7 +43,6 @@ snap:
     - [alias, pihole-by-rajannpatel.status, pihole.status]
     - [alias, pihole-by-rajannpatel.debug, pihole.debug]
     - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
-    - [connect, pihole-by-rajannpatel:network-bind]
     - [connect, pihole-by-rajannpatel:network-observe]
     - [connect, pihole-by-rajannpatel:time-control]
     - [connect, pihole-by-rajannpatel:system-observe]
@@ -55,7 +54,7 @@ snap:
 
 runcmd:
   - systemctl restart systemd-resolved
-  - snap start --enable pihole-by-rajannpatel
+  - snap start --enable pihole-by-rajannpatel.pihole-ftl
 ```
 
 </details>

@@ -3,7 +3,8 @@ This page explains the build-time scripting, source-level patches, and patch-rot
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[SANDBOX COMPATIBILITY CHALLENGE](#sandbox-compatibility-challenge)**
+- **[SANDBOX COMPATIBILITY CHALLENGE](#sandbox-compatibility-challenge)**<br>
+  > <sub>[CONFINEMENT UTILITY STAGING](#confinement-utility-staging)</sub><br>
 - **[BUILD-TIME SCRIPT PATCHING](#build-time-script-patching)**
   > <sub>[SERVICE CONTROL REDIRECTION](#service-control-redirection)</sub><br>
   > <sub>[PID FILE REDIRECTION](#pid-file-redirection)</sub><br>
@@ -25,6 +26,22 @@ Inside a strictly confined sandbox, applications run in an isolated AppArmor and
 However, upstream Pi-hole internal shell scripts (such as `piholeLogFlush.sh`, `piholeDebug.sh`, and `gravity.sh`) contain hardcoded calls to `systemctl`, `service`, and `chown`, and make assumptions about filesystem paths like `/run/pihole-FTL.pid`. Running these scripts unmodified inside confinement leads to permissions failures and broken operations.
 
 Rather than maintaining a full upstream fork of the Pi-hole bash scripts, the snap uses a build-time "patch-in-place" strategy during the `override-pull` stage of the `pi_hole` part.
+
+### Confinement utility staging (Core26 AppArmor and PATH restrictions)
+
+To run successfully under strict confinement on a `core26` base, the snap cannot rely on the host or the base snap for standard system command execution:
+
+* **Rust-coreutils Execution Denials**
+  
+   In the `core26` base snap, standard GNU utilities are symlinked to Rust-based coreutils located under `/usr/lib/cargo/bin/coreutils/`. The default `snapd` AppArmor security profile template does not permit confined snaps to execute binaries in this path.
+   
+   To bypass this limitation, the snap stages the standard GNU `coreutils` package directly inside the snap payload. Since the snap bundles its own native coreutils (located under `$SNAP/bin` and `$SNAP/usr/bin`), standard shell commands (`mkdir`, `cp`, `rm`, etc.) execute cleanly within the snap's allowed path permissions.
+
+* **Socket Status Checks (`ss`)**
+  
+   The `pihole status` script and check-system diagnostics call the socket statistics tool `ss`. Because snaps search the system PATH, and `ss` was not staged inside the snap, execution resolved to the host's `/usr/bin/ss` or the base's `/usr/bin/ss`, which is blocked by the AppArmor sandbox.
+   
+   To resolve this, the snap stages the `iproute2` package, bundling `ss` locally within the snap at `$SNAP/usr/sbin/ss`.
 
 ---
 

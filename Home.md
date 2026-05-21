@@ -35,11 +35,17 @@ When you install the snap, `snapd` registers these services. The services start 
 
 ### Confinement and interfaces
 
-The Pi-hole snap operates under strict confinement. It cannot read from or write to the host operating system without explicit permission. The snap uses interfaces (plugs and slots) to access necessary system resources. The Pi-hole snap utilizes both the `network` and `network-control` interfaces for distinct functionalities.
+The Pi-hole snap operates under strict confinement. It cannot read from or write to the host operating system without explicit permission. The snap uses interfaces (plugs and slots) to access necessary system resources, categorized into auto-connected and manually connected interfaces:
 
-The `network` interface allows the snap to function as a network client. Pi-hole requires this interface to forward unresolved DNS queries to upstream servers. The snap daemon (`snapd`) automatically connects this interface during installation.
+* **Auto-Connected Interfaces (No Administrator Action Required):**
+  - **`network`**: Allows the snap to function as a network client, forwarding unresolved DNS queries to upstream DNS servers.
+  - **`network-bind`**: Allows the `pihole-FTL` daemon to bind to host network interfaces to listen for inbound DNS (port 53) and web dashboard (port 80/443) traffic.
 
-The `network-control` interface grants elevated access to the host networking stack. Pi-hole only requires this interface to operate its built-in DHCP server. This interface permits `pihole-FTL` to broadcast DHCP packets and manage IP address leases across the local subnet. Because it grants privileged access, `snapd` does not automatically connect the `network-control` interface. Administrators must connect it manually if they intend to use the DHCP feature.
+* **Manual Interface Connections (Action Required by Administrator):**
+  - **`network-observe`**: Required for core CLI diagnostics. Allows status reporting commands (like `pihole status`) to query network ports and interface state.
+  - **`system-observe` / `hardware-observe` / `mount-observe`**: Optional telemetry. Allows the web dashboard to query host memory, CPU load, and disk statistics.
+  - **`time-control` / `process-control`**: Optional performance enhancements. Used for NTP clock syncing (DNSSEC validation) and elevating DNS thread scheduler priority.
+  - **`network-control` / `firewall-control`**: Optional DHCP features. Permits `pihole-FTL` to manage IP leases, broadcast DHCP packets, and set firewall rules.
 
 Because the snap is strictly confined, administrators must resolve host-level port conflicts (such as `systemd-resolved` occupying port 53) before DNS traffic can reach the Pi-hole snap.
 

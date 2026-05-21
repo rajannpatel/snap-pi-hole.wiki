@@ -28,12 +28,15 @@ When the snap is installed, `snapd` automatically generates a bespoke AppArmor p
 
 <a name="interface-plugs"></a>
 ## Interface plugs
-To function, the Pi-hole snap requests specific "plugs" to punch tiny, auditable holes through the AppArmor sandbox.
+To function, the Pi-hole snap requests specific "plugs" to punch tiny, auditable holes through the AppArmor sandbox. These are divided into two main categories:
+1. **Auto-Connected Plugs (System Managed):** These are connected automatically by `snapd` upon installation. The system administrator does not need to run manual connection commands.
+2. **Manual Plugs (Operator Managed):** These remain disconnected by default. The administrator must explicitly issue `snap connect` commands to grant these permissions depending on which features are desired.
 
 | Plug | Purpose | Auto-Connected? |
 |------|---------|-----------------|
 | `network` | Allows binding to loopback and establishing outbound connections (upstream DNS). | Yes |
 | `network-bind` | Allows binding to physical host network interfaces to listen for inbound port 53/80 traffic. | Yes |
+| `network-observe` | Allows Pi-hole to observe system network interfaces, routing tables, and query socket info (critical for diagnostics). | No |
 | `system-observe` | Allows the Pi-hole dashboard to read total system memory/CPU stats, and allows the diagnostic tool to read `dmesg`. | No |
 | `hardware-observe` | Allows the Pi-hole dashboard to read CPU core counts and hardware temperature sensors. | No |
 | `mount-observe` | Allows the Pi-hole dashboard to display accurate disk space usage for the root filesystem. | No |
@@ -41,6 +44,11 @@ To function, the Pi-hole snap requests specific "plugs" to punch tiny, auditable
 | `process-control` | Allows the FTL daemon to set its own scheduler priority to `-10` for faster DNS resolution under high load. | No |
 | `network-control` | Required only if enabling Pi-hole's DHCP server. Allows configuring network routes and IPs. | No |
 | `firewall-control` | Required only if enabling Pi-hole's DHCP server. Allows configuring iptables/nftables for DHCP. | No |
+
+### Application-level plug assignment
+
+Interface connections are established at the snap level, but permissions must be explicitly passed down to individual snap applications (commands) that need them. 
+To support diagnostic and status tools (like `pihole.status`, `pihole.health`, and `pihole.check-system`), the `network-observe` and `system-observe` plugs are declared on both the service daemon and these specific CLI apps. This permits tools like `ss` (part of the staged `iproute2` package) to open Netlink routing sockets (`AF_NETLINK`/`NETLINK_ROUTE`) and read system logs without sandbox policy violations.
 
 <a name="read-only-squashfs"></a>
 ## Read-only SquashFS
