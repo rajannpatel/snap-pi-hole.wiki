@@ -13,7 +13,8 @@ This page explains the build-time scripting, source-level patches, and patch-rot
   > <sub>[SCOPE AND VARIABLE COLLISION RESOLUTION](#scope-and-variable-collision-resolution)</sub><br>
   > <sub>[GIT AND PRIVILEGED OPERATION NEUTRALISATION](#git-and-privileged-operation-neutralisation)</sub><br>
 - **[PATCH-ROT GUARDS](#patch-rot-guards)**
-- **[DYNAMIC VERSION PROPAGATION](#dynamic-version-propagation)**
+- **[DYNAMIC VERSION PROPAGATION](#dynamic-version-propagation)**<br>
+  > <sub>[FTL DIRTY VERSION SUFFIX](#the-ftl-dirty-version-suffix)</sub><br>
 
 </details>
 
@@ -151,3 +152,18 @@ During the `override-build` stage of the `pi_hole` part, the snap dynamic versio
     - At upgrade/refresh time via the `post-refresh` snap hook.
     - On every daemon startup via `launcher-ftl`.
     - On every CLI command invocation via `launcher-pihole`.
+
+---
+
+<a name="the-ftl-dirty-version-suffix"></a>
+### The FTL "-dirty" version suffix
+
+You may notice that running `pihole -v` or viewing the web dashboard reports the FTL version with a `-dirty` suffix (for example, `v6.6.2-dirty`).
+
+* **Source-level Patches**
+  
+   During the snap build process, Snapcraft pulls the official upstream FTL source repository and applies custom patches (described on this page) to make FTL compatible with the strict sandbox.
+
+* **Git Working Directory State**
+  
+   Because files in the FTL repository are modified at build-time to integrate these sandboxing paths before compilation, the FTL build system detects that the Git working directory has uncommitted changes (using `git describe --dirty`). Consequently, the compiled FTL binary appends the `-dirty` suffix to its version string. This is expected behavior and indicates a strictly confined, snap-compatible build of FTL.
