@@ -78,7 +78,7 @@ On modern Ubuntu systems, the local DNS resolver service `systemd-resolved` bind
 
 ```bash
 sudo mkdir -p /etc/systemd/resolved.conf.d
-printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
+printf '[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
 sudo systemctl restart systemd-resolved
 ```
 

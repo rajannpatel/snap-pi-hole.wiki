@@ -31,6 +31,7 @@ write_files:
   - path: /etc/systemd/resolved.conf.d/pihole.conf
     content: |
       [Resolve]
+      DNS=127.0.0.1
       DNSStubListener=no
 
 snap:
