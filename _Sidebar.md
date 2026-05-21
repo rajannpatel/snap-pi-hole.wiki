@@ -1,6 +1,6 @@
 ### 🎓 Tutorial
 - [[Getting started with the Pi-hole snap|Tutorial:-getting-started]]
-- [[Building and testing from source|Tutorial:-building-and-testing-from-source]]
+- [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally]]
 
 ### 🛠️ How-to guides
 - [[Install on Ubuntu LTS|How-to:-install-on-Ubuntu-LTS]]
