@@ -17,37 +17,31 @@ By the end of this tutorial, you will have compiled a local build of the snap an
 
 ## 1. Set up your snap building environment
 
-Choose the setup path below that corresponds to your development host operating system.
+We use Multipass to run a lightweight Ubuntu virtual machine (`snap-builder`) to build the snap. This ensures a consistent build environment across macOS, Windows, and Linux.
 
-### Option A: Windows
-Use Windows Subsystem for Linux (WSL2) to run a local Ubuntu environment:
-1. Open PowerShell as Administrator and install Ubuntu:
-   ```powershell
-   wsl --install -d Ubuntu
-   ```
-2. Restart your computer if prompted.
-3. Open the **Ubuntu** application from your Windows Start Menu to initialize your shell.
+1. **Install Multipass**
+   
+    Download and run the installer from the [Multipass website](https://multipass.run/).
 
-### Option B: macOS or Windows (Alternative)
-Use Multipass to manage a lightweight Ubuntu virtual machine:
-1. Download and run the installer from the [Multipass website](https://multipass.run/).
-2. Open your terminal (macOS) or Command Prompt (Windows) and launch a build instance:
-   ```bash
-   multipass launch lts --name snap-builder --cpus 2 --memory 4G --disk 20G
-   ```
-3. Open a shell inside the virtual machine:
-   ```bash
-   multipass shell snap-builder
-   ```
+2. **Launch the build instance**
+   
+    Open your host terminal or command prompt and launch a virtual machine named `snap-builder`:
+    ```bash
+    multipass launch lts --name snap-builder --cpus 2 --memory 4G --disk 20G
+    ```
 
-### Option C: Linux (Native)
-Use your existing desktop or server installation (Ubuntu 22.04 LTS or newer recommended).
+3. **Open a shell inside the virtual machine**
+   
+    Start an interactive shell session inside the VM:
+    ```bash
+    multipass shell snap-builder
+    ```
 
 ---
 
 ## 2. Install development tools
 
-Within your chosen Ubuntu shell (native Linux, WSL2 shell, or the `snap-builder` VM), install the required packaging and testing tools:
+Within the interactive shell of your `snap-builder` VM, install the required packaging and testing tools:
 
 ```bash
 # Update package lists and install git, bats, and shellcheck
@@ -93,12 +87,12 @@ sudo snap install snapcraft --classic
 To verify that your compiled snap behaves correctly under strict confinement on a production-like OS, test it inside a virtualized Ubuntu Core 24 instance using Multipass.
 
 ### 1. Retrieve the snap package file
-- If you built natively on Linux or inside WSL2, the `.snap` file is already on your host system.
-- If you built inside the `snap-builder` VM, exit the shell and copy the compiled snap from the VM to your host machine:
-  ```bash
-  exit
-  multipass transfer snap-builder:/home/ubuntu/snap-pi-hole/pihole-by-rajannpatel_*.snap .
-  ```
+
+Exit the shell inside the VM and copy the compiled snap from the `snap-builder` VM to your host machine:
+```bash
+exit
+multipass transfer snap-builder:/home/ubuntu/snap-pi-hole/pihole-by-rajannpatel_*.snap .
+```
 
 ### 2. Launch an Ubuntu Core 24 instance
 From your host system's terminal, download and launch an Ubuntu Core 24 virtual machine:
