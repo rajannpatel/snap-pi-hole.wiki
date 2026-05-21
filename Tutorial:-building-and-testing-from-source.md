@@ -115,7 +115,7 @@ Ubuntu runs a default resolver stub listener on port 53. Disable the stub resolv
 ```bash
 # Create systemd-resolved drop-in to disable the stub listener
 multipass exec pihole-lts -- sudo mkdir -p /etc/systemd/resolved.conf.d
-multipass exec pihole-lts -- sh -c 'printf "[Resolve]\nDNSStubListener=no\n" | sudo tee /etc/systemd/resolved.conf.d/pihole.conf'
+multipass exec pihole-lts -- sh -c 'printf "[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n" | sudo tee /etc/systemd/resolved.conf.d/pihole.conf'
 multipass exec pihole-lts -- sudo systemctl restart systemd-resolved
 
 # Start the Pi-hole daemon
