@@ -65,8 +65,6 @@ The following items are officially out of scope for this snap package:
    Use a reverse proxy (like Nginx or Caddy) on the host. While FTL's embedded server handles HTTPS in v6, managing certificates directly inside a strictly confined snap introduces friction that is ultimately not worth it.
 
 **Remaining project milestones:**
-- [ ] **Decide refresh strategy.** Pick `restart` vs `endure` and document the rationale. Wire `refresh-mode: endure` into `snapcraft.yaml` if going that way.
-- [ ] **Set up store name + credentials.**
-- [ ] **End-to-end LAN verification.** Run the snap against a real client device on a populated network for a week before flipping the `snapcraft.yaml` grade to `stable`.
-- [ ] **Subcommand verification by execution.** Extend the CI smoke test to execute every single `pihole` subcommand and verify its output.
-- [ ] **`snapcraft remote-build` for arm64/armhf.** Wire up a Launchpad credential and add a separate CI workflow for cross-architecture builds.
+- [ ] **Republish pihole-by-rajannpatel to pihole in snapcraft.io, once the name dispute is resolved**
+- [ ] **End-to-end LAN verification.** Run the snap against a Ubuntu LTS and Ubuntu Core on a populated network for a week before flipping the `snapcraft.yaml` grade to `stable`.
+- [ ] **Subcommand verification by execution.** Extend the CI smoke test to execute every single `pihole` subcommand and verify its output. Only a subset of commands have been included today.
