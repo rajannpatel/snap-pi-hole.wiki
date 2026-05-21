@@ -3,9 +3,10 @@
 - [[Building and testing from source|Tutorial:-building-and-testing-from-source]]
 
 ### 🛠️ How-to guides
-- [[Install on a machine|Install-on-a-machine]]
-- [[Install in a LXD container|Install-in-a-LXD-container]]
+- [[Install on Ubuntu LTS|How-to:-install-on-Ubuntu-LTS]]
 - [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]]
+- [[Install in a LXD container|Install-in-a-LXD-container]]
+- [[Install using Multipass|How-to:-install-using-Multipass]]
 - [[Install using cloud-init|How-to:-install-using-cloud-init]]
 - [[Migrate from an existing install|How-to:-migrate-from-an-existing-install]]
 - [[Configure DHCP|How-to:-configure-DHCP]]

@@ -1,4 +1,4 @@
-Install the Pi-hole snap on Ubuntu.
+Install the Pi-hole snap on Ubuntu LTS.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -44,8 +44,12 @@ sudo snap install pihole-by-rajannpatel
 
 ### Auto-connected interfaces
 The following interfaces are automatically connected by `snapd` during installation. No manual action is required:
-* **`network`**: Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
-* **`network-bind`**: Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+* **`network`**
+
+   Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
+* **`network-bind`**
+
+   Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
 
 ### Manual interface connections
 The remaining plug connections are not auto-connected. Connect them manually depending on your needs:
@@ -65,8 +69,12 @@ sudo snap connect pihole-by-rajannpatel:mount-observe
 ```
 
 #### Optional system optimizations
-* **`time-control`**: Allows the embedded NTP client to sync the host clock (critical for verifying DNSSEC signature validity).
-* **`process-control`**: Allows FTL to elevate its query-resolving threads to real-time priority under high load.
+* **`time-control`**
+
+   Allows the embedded NTP client to sync the host clock (critical for verifying DNSSEC signature validity).
+* **`process-control`**
+
+   Allows FTL to elevate its query-resolving threads to real-time priority under high load.
 ```bash
 sudo snap connect pihole-by-rajannpatel:time-control
 sudo snap connect pihole-by-rajannpatel:process-control

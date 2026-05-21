@@ -23,8 +23,6 @@ Enterprise deployments require standardized patterns. This page outlines the thr
 **Implementation**:
 ```bash
 sudo snap install pihole-by-rajannpatel
-# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
-sudo snap connect pihole-by-rajannpatel:network-bind
 
 # [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
 sudo snap connect pihole-by-rajannpatel:time-control
@@ -55,8 +53,6 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 **Implementation**:
 ```bash
 sudo snap install pihole-by-rajannpatel
-# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
-sudo snap connect pihole-by-rajannpatel:network-bind
 
 # [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
 sudo snap connect pihole-by-rajannpatel:time-control
