@@ -11,6 +11,7 @@ This tutorial guides through the process of configuring a fresh Ubuntu machine a
 - **[START THE DAEMON](#start-the-daemon)**
 - **[ACCESS THE DASHBOARD](#access-the-dashboard)**
 - **[MANAGE AUTOMATED TASKS](#manage-automated-tasks)**
+- **[NEXT STEPS](#next-steps)**
 
 </details>
 
@@ -123,13 +124,18 @@ This utility scans the system ports, identifies any applications blocking the re
 
 Snaps are strictly confined to protect system security. By default, a confined snap cannot access host resources like network sockets, hardware information, or system files. Access is granted by connecting snap interfaces, which consist of plugs (on the snap side) and slots (on the host system side).
 
-Run the following commands to connect the required and optional interfaces:
+### Auto-connected interfaces
+
+The following interfaces are automatically connected by `snapd` during installation. No manual action is required:
+* **`network`**: Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
+* **`network-bind`**: Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+
+### Manual interface connections
+
+The remaining plug connections are not auto-connected. Connect them manually depending on your needs:
 
 ```bash
-# [REQUIRED] Allow Pi-hole to bind to port 53 (DNS) and 80/443 (Web Interface)
-sudo snap connect pihole-by-rajannpatel:network-bind
-
-# [REQUIRED] Allow Pi-hole to observe system network interfaces for configuration
+# [REQUIRED] Allow Pi-hole to observe system network interfaces for configuration and diagnostics
 sudo snap connect pihole-by-rajannpatel:network-observe
 
 # [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
@@ -148,36 +154,36 @@ sudo snap connect pihole-by-rajannpatel:network-control
 sudo snap connect pihole-by-rajannpatel:firewall-control
 ```
 
-### Understanding the required interfaces
+### Understanding the interfaces
 
-- **`network-bind`**
+- **`network`** (Auto-connected)
+
+   Allows the snap to make outbound connections to resolve domains.
+- **`network-bind`** (Auto-connected)
 
    Allows the snap to bind to privileged network ports on the host. These ports include port 53 for DNS query handling, port 80 for HTTP dashboard access, and port 443 for secure HTTPS dashboard access.
-- **`network-observe`**
+- **`network-observe`** (Required)
 
-   Allows the snap to query host network status, identify active network adapters (like Ethernet or Wi-Fi), and fetch local routing tables. Pi-hole uses this to determine how to route queries back to local clients.
-
-### Understanding the optional interfaces
-
-- **`time-control`**
+   Allows the snap to query host network status, identify active network adapters (like Ethernet or Wi-Fi), and fetch local routing tables. Pi-hole uses this to determine how to route queries back to local clients and run diagnostics.
+- **`time-control`** (Optional)
 
    Allows the snap to verify and adjust system time. This is critical if Domain Name System Security Extensions (DNSSEC) are enabled. DNSSEC validates digital signatures on DNS records; if the system clock drifts, validation fails and resolves normal domains as invalid.
-- **`process-control`**
+- **`process-control`** (Optional)
 
    Allows the snap to modify process scheduling. Pi-hole uses this to elevate its DNS resolution threads to real-time priority, reducing response latency under heavy query loads.
-- **`system-observe`**
+- **`system-observe`** (Optional)
 
    Allows the snap to read general system status, including process lists and CPU usage. The Pi-hole web dashboard displays these stats on the login page.
-- **`hardware-observe`**
+- **`hardware-observe`** (Optional)
 
    Allows the snap to retrieve hardware telemetry from the host machine, such as RAM utilization and processor temperatures, to display in the dashboard resource monitor.
-- **`mount-observe`**
+- **`mount-observe`** (Optional)
 
    Allows the snap to inspect active filesystems and storage mounts. The dashboard uses this to report disk storage usage.
-- **`network-control`**
+- **`network-control`** (Optional)
 
    Grants the snap permission to broadcast DHCP packets. DHCP servers allocate local IP addresses to devices on a network; doing so requires sending packets to all clients before they have assigned IP addresses.
-- **`firewall-control`**
+- **`firewall-control`** (Optional)
 
    Allows the snap to modify the system firewall (such as `iptables` rules). This is necessary to route DHCP packets and handle packet filtering.
 
@@ -231,3 +237,18 @@ sudo pihole -g
 ### Automatic upgrades
 
 The snap daemon automatically retrieves and installs updates in the background. Upgrades are transactional. If a configuration migration or health check fails during an upgrade, the update aborts and the service rolls back to the previous working version, ensuring continuous DNS availability.
+
+---
+
+<a name="next-steps"></a>
+## Next steps
+
+Now that you have your Pi-hole snap up and running on a standard Ubuntu machine, you might want to explore dedicated or production-grade deployment patterns:
+
+* **Deploy on a dedicated appliance with Ubuntu Core**
+  
+   If you want to run Pi-hole as a secure, transaction-safe, read-only appliance on embedded hardware (like a Raspberry Pi), we recommend deploying it on Ubuntu Core. You can learn how to build your own custom, production-ready Ubuntu Core system image by following the official [Ubuntu Core: Build your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/) tutorial.
+
+* **Advanced Deployments**
+  
+   Learn how to automate provisioning using cloud-init, run within lightweight LXD containers, or migrate settings from an existing Pi-hole server by exploring our [[How-To Guides|How-to:-supported-deployment-patterns]].
