@@ -1,0 +1,115 @@
+This page explains the build-time scripting, source-level patches, and patch-rot guards implemented in `snapcraft.yaml` to make Pi-hole compatible with strict confinement.
+
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[SANDBOX COMPATIBILITY CHALLENGE](#sandbox-compatibility-challenge)**
+- **[BUILD-TIME SCRIPT PATCHING](#build-time-script-patching)**
+  > <sub>[SERVICE CONTROL REDIRECTION](#service-control-redirection)</sub><br>
+  > <sub>[PID FILE REDIRECTION](#pid-file-redirection)</sub><br>
+  > <sub>[REPOSITORY FILES AND DATABASE MIGRATIONS REDIRECTION](#repository-files-and-database-migrations-redirection)</sub><br>
+  > <sub>[SCOPE AND VARIABLE COLLISION RESOLUTION](#scope-and-variable-collision-resolution)</sub><br>
+  > <sub>[GIT AND PRIVILEGED OPERATION NEUTRALISATION](#git-and-privileged-operation-neutralisation)</sub><br>
+- **[PATCH-ROT GUARDS](#patch-rot-guards)**
+- **[DYNAMIC VERSION PROPAGATION](#dynamic-version-propagation)**
+
+</details>
+
+---
+
+<a name="sandbox-compatibility-challenge"></a>
+## Sandbox compatibility challenge
+
+Inside a strictly confined sandbox, applications run in an isolated AppArmor and seccomp jail. The Pi-hole snap cannot communicate directly with the host system manager (`systemd`) or execute privileged commands (like `chown`).
+
+However, upstream Pi-hole internal shell scripts (such as `piholeLogFlush.sh`, `piholeDebug.sh`, and `gravity.sh`) contain hardcoded calls to `systemctl`, `service`, and `chown`, and make assumptions about filesystem paths like `/run/pihole-FTL.pid`. Running these scripts unmodified inside confinement leads to permissions failures and broken operations.
+
+Rather than maintaining a full upstream fork of the Pi-hole bash scripts, the snap uses a build-time "patch-in-place" strategy during the `override-pull` stage of the `pi_hole` part.
+
+---
+
+<a name="build-time-script-patching"></a>
+## Build-time script patching
+
+The `pi_hole` part in `snapcraft.yaml` executes a sequence of stream edits (`sed`) immediately after downloading the upstream source.
+
+<a name="service-control-redirection"></a>
+### Service control redirection
+
+* **`piholeLogFlush.sh`**
+  
+   Upstream script calls `service pihole-FTL [stop|restart|start]` to manage the DNS daemon. The snap replaces these with `snapctl [stop|restart|start] pihole-ftl`. This routes daemon operations through the snap daemon controller. The snap name is omitted (using `pihole-ftl` instead of `pihole.pihole-ftl`) to ensure commands remain valid even if the snap is installed under a custom name.
+* **`piholeDebug.sh`**
+  
+   Upstream status queries are intercepted:
+   - `systemctl is-active` and `service status` checks are replaced with `snapctl is-active pihole-ftl`.
+   - Full service status print (`systemctl status --full --no-pager`) is diverted to display the output of `snapctl services pihole-ftl`.
+
+<a name="pid-file-redirection"></a>
+### PID file redirection
+
+Upstream scripts look for the `pihole-FTL` PID file at `/run/pihole-FTL.pid` or `/var/run/pihole-FTL.pid`. Inside confinement, these directories are read-only.
+
+The snap redirects all occurrences of these PID paths to `/etc/pihole/pihole-FTL.pid`. In the snap filesystem layout, `/etc/pihole` is bind-mounted to `$SNAP_DATA/etc/pihole`, which is writable by the FTL daemon and all snap CLI commands.
+
+<a name="repository-files-and-database-migrations-redirection"></a>
+### Repository files and database migrations redirection
+
+Upstream `gravity.sh` and `database_migration/gravity-db.sh` expect the Pi-hole source repository files, database templates (`gravity.db.sql`, `gravity_copy.sql`), and schema migration scripts to be located at `/etc/.pihole/advanced/`. 
+
+To satisfy this without maintaining forks, the build system replicates the entire `advanced/` directory structure under `/etc/.pihole/advanced/` inside the snap's installation area during the `override-build` stage. This path is then exposed to the confined snap environment by defining a read-only bind-mount layout in `snapcraft.yaml`:
+```yaml
+layout:
+  /etc/.pihole:
+    bind: $SNAP/etc/.pihole
+```
+
+<a name="scope-and-variable-collision-resolution"></a>
+### Scope and variable collision resolution
+
+The upstream scripts define `readonly FTL_PID_FILE`. In nested bash subshells within the scripts, this read-only attribute causes variable scope collisions and errors. The build system strips the `readonly` modifier, leaving it as a mutable variable `FTL_PID_FILE`.
+
+<a name="git-and-privileged-operation-neutralisation"></a>
+### Git and privileged operation neutralisation
+
+* **Git checks**
+  
+   `updatecheck.sh` calls the local `git` binary to check for updates. Since the git binary is excluded from the final snap payload, these calls are neutered to `true # git disabled inside snap`.
+* **Privileged operations**
+  
+   Upstream scripts attempt to run `chown pihole:pihole` (in `gravity.sh`) and `chown "$USER":"${username}"` (in `piholeDebug.sh`). Because the `pihole` user does not exist in the snap environment and snaps execute as root, these operations are bypassed with `true`.
+
+---
+
+<a name="patch-rot-guards"></a>
+## Patch-rot guards
+
+Because the source is patched at build time using stream editing, changes to upstream Pi-hole scripts could silently invalidate the target strings of `sed`. If this happens, `sed` would run without making modifications, shipping a broken script.
+
+To prevent this "patch-rot", the `override-pull` scriptlet includes strict `grep` assertion guards:
+
+```bash
+if grep -nF 'service pihole-FTL' advanced/Scripts/piholeLogFlush.sh; then
+  echo "ERROR: piholeLogFlush.sh still references 'service pihole-FTL' after patch" >&2
+  exit 1
+fi
+```
+
+If any patched target string is still found in the source directory (excluding the internal `.git/` metadata directory) after the patches are applied, the build aborts immediately. This ensures that upstream changes are caught and addressed during build time rather than failing silently at runtime.
+
+---
+
+<a name="dynamic-version-propagation"></a>
+## Dynamic version propagation
+
+During the `override-build` stage of the `pi_hole` part, the snap dynamic versioning is generated dynamically:
+
+1. **Tag resolution**
+   
+    The build script resolves the Git tags for `ftl`, `web`, and `pi_hole` components.
+2. **Template generation**
+   
+    A versions template is generated at `advanced/Scripts/templates/versions` listing the exact versions and branch names for the build (e.g. `CORE_VERSION`, `WEB_VERSION`, `FTL_VERSION`).
+3. **Registration**
+   
+    The snap version is registered using `craftctl set version`.

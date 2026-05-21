@@ -22,6 +22,7 @@
 
 ### 💡 Explanation
 - [[Architecture and rationale|Explanation:-architecture-and-rationale]]
+- [[Build-time scripting and patches|Explanation:-build-time-scripting-and-patches]]
 - [[Topology and architecture|Explanation:-topology-and-architecture]]
 - [[Security model|Explanation:-security-model]]
 - [[Why Unbound is not bundled|Explanation:-why-Unbound-is-not-bundled]]
