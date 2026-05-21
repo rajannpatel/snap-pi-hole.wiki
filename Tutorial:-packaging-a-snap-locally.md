@@ -61,9 +61,9 @@ Execute the following steps from your host terminal to clone, test, and compile 
 
 2. **Lint and test the code**
    
-    Lint the scripts and run the BATS unit test suite inside the cloned repository directory:
+    Lint the scripts and run the BATS unit and integration test suites inside the cloned repository directory:
     ```bash
-    multipass exec snap-builder -- bash -c "cd snap-pi-hole && shellcheck snap/local/launcher-ftl snap/local/launcher-pihole snap/hooks/install snap/hooks/configure snap/hooks/pre-refresh snap/hooks/post-refresh && bats tests/unit/"
+    multipass exec snap-builder -- bash -c "cd snap-pi-hole && shellcheck snap/local/launcher-ftl snap/local/launcher-pihole snap/hooks/install snap/hooks/configure snap/hooks/pre-refresh snap/hooks/remove && bats tests/unit/ tests/integration/"
     ```
     Confirm that all test cases finish successfully with `0 failures`.
 
