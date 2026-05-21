@@ -127,8 +127,12 @@ Snaps are strictly confined to protect system security. By default, a confined s
 ### Auto-connected interfaces
 
 The following interfaces are automatically connected by `snapd` during installation. No manual action is required:
-* **`network`**: Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
-* **`network-bind`**: Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+* **`network`**
+
+   Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
+* **`network-bind`**
+
+   Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
 
 ### Manual interface connections
 
