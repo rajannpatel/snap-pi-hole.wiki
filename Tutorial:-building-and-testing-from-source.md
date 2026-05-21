@@ -4,6 +4,17 @@ This tutorial guides you through setting up a development environment on Windows
 
 By the end of this tutorial, you will have compiled a local build of the snap and verified its DNS resolution on a virtualized Ubuntu Core 24 device.
 
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[1. SET UP YOUR UBUNTU ENVIRONMENT](#1-set-up-your-ubuntu-environment)**
+- **[2. INSTALL DEVELOPMENT TOOLS](#2-install-development-tools)**
+- **[3. CLONE AND COMPILE THE SNAP](#3-clone-and-compile-the-snap)**
+- **[4. VERIFY ON UBUNTU CORE 24 VIA MULTIPASS](#4-verify-on-ubuntu-core-24-via-multipass)**
+- **[NEXT STEPS](#next-steps)**
+
+</details>
+
 ---
 
 ## 1. Set up your Ubuntu environment
