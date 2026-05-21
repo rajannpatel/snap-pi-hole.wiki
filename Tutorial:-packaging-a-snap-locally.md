@@ -1,13 +1,13 @@
 This tutorial guides you through setting up a development environment on Windows, macOS, or Linux, building the Pi-hole snap locally, and verifying its functionality on an Ubuntu LTS instance using Multipass.
 
-By the end of this tutorial, you will have compiled a local build of the snap and verified its DNS resolution on a virtualized Ubuntu LTS device.
+By the end of this tutorial, you will have packaged a local build of the snap and verified its DNS resolution on a virtualized Ubuntu LTS device.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[1. SET UP YOUR SNAP PACKAGING ENVIRONMENT](#1-set-up-your-snap-packaging-environment)**
 - **[2. INSTALL DEVELOPMENT TOOLS](#2-install-development-tools)**
-- **[3. CLONE AND COMPILE THE SNAP](#3-clone-and-compile-the-snap)**
+- **[3. CLONE AND package THE SNAP](#3-clone-and-package-the-snap)**
 - **[4. VERIFY ON UBUNTU LTS VIA MULTIPASS](#4-verify-on-ubuntu-lts-via-multipass)**
 - **[NEXT STEPS](#next-steps)**
 
@@ -42,15 +42,15 @@ Run the following commands from your host terminal to install the required packa
 multipass exec snap-packager-vm -- sudo apt update
 multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck
 
-# Install snapcraft to compile the snap package
+# Install snapcraft to package the snap package
 multipass exec snap-packager-vm -- sudo snap install snapcraft --classic
 ```
 
 ---
 
-## 3. Clone and compile the snap
+## 3. Clone and package the snap
 
-Execute the following steps from your host terminal to clone, test, and compile the snap package inside the VM:
+Execute the following steps from your host terminal to clone, test, and package the snap package inside the VM:
 
 1. **Clone the repository**
    
@@ -67,9 +67,9 @@ Execute the following steps from your host terminal to clone, test, and compile 
     ```
     Confirm that all test cases finish successfully with `0 failures`.
 
-3. **Compile the snap package**
+3. **package the snap package**
    
-    Trigger Snapcraft to compile the snap:
+    Trigger Snapcraft to package the snap:
     ```bash
     multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && snapcraft"
     ```
@@ -79,11 +79,11 @@ Execute the following steps from your host terminal to clone, test, and compile 
 
 ## 4. Verify on Ubuntu LTS via Multipass
 
-To verify that your compiled snap behaves correctly under strict confinement, test it inside a virtualized Ubuntu LTS instance using Multipass.
+To verify that your packaged snap behaves correctly under strict confinement, test it inside a virtualized Ubuntu LTS instance using Multipass.
 
 ### 1. Retrieve the snap package file
 
-Copy the compiled snap package from the `snap-packager-vm` VM to your host machine:
+Copy the packaged snap package from the `snap-packager-vm` VM to your host machine:
 ```bash
 multipass transfer snap-packager-vm:/home/ubuntu/snap-pi-hole/pihole-by-rajannpatel_*.snap .
 ```
@@ -95,7 +95,7 @@ multipass launch lts --name pihole-lts --disk 10G
 ```
 
 ### 3. Transfer and install the snap
-1. Copy the compiled snap package into the virtual machine:
+1. Copy the packaged snap package into the virtual machine:
    ```bash
    multipass transfer pihole-by-rajannpatel_*.snap pihole-lts:/home/ubuntu/
    ```
