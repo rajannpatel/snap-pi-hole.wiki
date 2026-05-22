@@ -34,20 +34,18 @@ The fastest way to get a pre-configured Pi-hole instance running is to pass the 
 
 Launch either an Ubuntu Core or standard Ubuntu LTS virtual machine:
 
+To launch an Ubuntu Core VM:
 ```bash
-# To launch an Ubuntu Core 24 VM:
 multipass launch \
   --name pihole-vm \
-  --cpus 2 \
-  --memory 8G \
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   core24
+```
 
-# To launch a standard Ubuntu LTS Server VM:
+To launch a standard Ubuntu LTS Server VM:
+```
 multipass launch \
   --name pihole-vm \
-  --cpus 2 \
-  --memory 8G \
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   lts
 ```

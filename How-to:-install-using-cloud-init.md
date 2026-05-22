@@ -83,10 +83,11 @@ Multipass is a lightweight VM manager for macOS, Windows, and Linux. It is the r
     Pass your cloud-init YAML file directly to the Multipass CLI:
     ```bash
     # To launch an Ubuntu Core 24 instance:
-    multipass launch --name pihole-core --cloud-init cloud-init.yaml core24
-    
+    multipass launch --name pihole-core-vm --cloud-init cloud-init.yaml core24
+    ```
+    ```
     # To launch a standard Ubuntu LTS Server instance:
-    multipass launch --name pihole-lts --cloud-init cloud-init.yaml lts
+    multipass launch --name pihole-lts-vm --cloud-init cloud-init.yaml lts
     ```
 
 2. **Find the IP address**
