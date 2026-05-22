@@ -27,7 +27,7 @@ We use Multipass to run a lightweight Ubuntu virtual machine (`snap-packager-vm`
    
     Open your host terminal or command prompt and launch a virtual machine named `snap-packager-vm`:
     ```bash
-    multipass launch lts --name snap-packager-vm --cpus 2 --memory 4G --disk 20G
+    multipass launch lts --name snap-packager-vm
     ```
 
 
@@ -43,7 +43,7 @@ multipass exec snap-packager-vm -- sudo apt update
 multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck
 
 # Install snapcraft to package the snap package
-multipass exec snap-packager-vm -- sudo snap install snapcraft --classic
+multipass exec snap-packager-vm -- sudo snap install snapcraft --channel=9.x/candidate --classic
 ```
 
 ---
@@ -63,7 +63,7 @@ Execute the following steps from your host terminal to clone, test, and package 
    
     Lint the scripts and run the BATS unit and integration test suites inside the cloned repository directory:
     ```bash
-    multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && shellcheck snap/local/launcher-ftl snap/local/launcher-pihole snap/hooks/install snap/hooks/configure snap/hooks/pre-refresh snap/hooks/remove && bats tests/unit/ tests/integration/"
+    multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && shellcheck $(grep -rl '^#!/.*sh' snap/local/runtime/ snap/local/build/ snap/hooks/) && bats -r tests/"
     ```
     Confirm that all test cases finish successfully with `0 failures`.
 
@@ -97,7 +97,7 @@ multipass transfer snap-packager-vm:"/home/ubuntu/snap-pi-hole/$SNAP_FILE" .
 ### 2. Launch an Ubuntu LTS instance
 From your host system's terminal, download and launch an Ubuntu LTS virtual machine:
 ```bash
-multipass launch lts --name pihole-vm --disk 10G
+multipass launch lts --name pihole-vm
 ```
 
 ### 3. Transfer and install the snap
