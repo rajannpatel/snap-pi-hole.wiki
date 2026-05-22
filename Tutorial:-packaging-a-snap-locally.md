@@ -9,6 +9,7 @@ By the end of this tutorial, you will have packaged a local build of the snap an
 - **[CHOOSE YOUR PATHWAY](#choose-your-pathway)**
 - **[PATH A: AUTOMATED PACKAGING & TESTING (RECOMMENDED FOR LINUX)](#path-a-automated-packaging--testing-recommended-for-linux)**
 - **[PATH B: ISOLATED VM PACKAGING & TESTING (RECOMMENDED FOR MACOS/WINDOWS)](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**
+- **[SHARED FOLDERS AND IDE INTEGRATION](#shared-folders-and-ide-integration)**
 - **[NEXT STEPS](#next-steps)**
 
 </details>
@@ -79,6 +80,9 @@ sudo apt install -y git bats shellcheck
 ### 2. Clone the repository
 
 Clone the source code to your machine and change into the project directory:
+
+> [!NOTE]
+> **Forking the repository:** To contribute changes back to the project, first fork the repository on GitHub and clone the fork instead of the upstream repository. This ensures that changes can be pushed to a personal repository to open a pull request.
 
 ```bash
 git clone https://github.com/rajannpatel/snap-pi-hole.git
@@ -154,6 +158,10 @@ Run the following commands from your host terminal to clone, test, and package t
 1. **Clone the repository**
    
    Clone the source code repository:
+   
+   > [!NOTE]
+   > **Forking the repository:** To contribute changes back to the project, first fork the repository on GitHub and clone the fork instead of the upstream repository. This ensures that changes can be pushed to a personal repository to open a pull request.
+   
    ```bash
    multipass exec snap-packager-vm -- git clone https://github.com/rajannpatel/snap-pi-hole.git
    ```
@@ -241,6 +249,77 @@ To verify that your packaged snap behaves correctly under strict confinement, te
    Open a web browser on your host machine and visit `http://<pihole-vm-IP>/admin`.
 
 ---
+
+<a name="shared-folders-and-ide-integration"></a>
+## Shared folders and IDE integration
+
+When developing and packaging the snap inside a virtual machine (such as `snap-packager-vm`), mounting the project directory allows the use of an IDE on the host machine while executing builds and tests inside the VM.
+
+### Mount host directories
+
+To synchronize source code between the host operating system and the Multipass VM, use the mount command.
+
+1. **Clone the repository on the host machine**
+   Clone the repository to a local directory on the host computer:
+   ```bash
+   git clone https://github.com/rajannpatel/snap-pi-hole.git /path/to/host/snap-pi-hole
+   ```
+
+2. **Mount the directory to the VM**
+   Mount the host directory to a path inside the virtual machine:
+   ```bash
+   multipass mount /path/to/host/snap-pi-hole snap-packager-vm:/home/ubuntu/snap-pi-hole
+   ```
+   This mount ensures that any file edits made on the host are immediately reflected inside the VM.
+
+3. **Verify the mount**
+   List the files inside the VM to confirm the mount is active:
+   ```bash
+   multipass exec snap-packager-vm -- ls /home/ubuntu/snap-pi-hole
+   ```
+
+### Integrate with VS Code and other IDEs
+
+With the directory mounted, developers can interact with the git checkout using their host editor or configure a remote workspace.
+
+#### Host-based editing
+- Open the local folder `/path/to/host/snap-pi-hole` directly in VS Code, IntelliJ, or other host editors.
+- Edit code, manage git branches, and view diffs natively on the host machine.
+- Run builds or execute BATS tests inside the VM terminal via Multipass commands:
+  ```bash
+  multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && snapcraft"
+  ```
+
+#### Remote development (VS Code)
+For a more integrated experience, use the **Remote - SSH** extension in VS Code to run the editor environment directly inside the VM.
+
+1. **Generate and copy SSH keys**
+   To allow secure connection from the host to the VM without a password, add the host SSH public key to the VM:
+   ```bash
+   # Retrieve the public key contents from the host (typically ~/.ssh/id_rsa.pub or ~/.ssh/id_ed25519.pub)
+   # Inside the VM, append this key to the authorized keys file:
+   multipass exec snap-packager-vm -- sh -c "echo 'ssh-ed25519 AAAAC3Nza...' >> ~/.ssh/authorized_keys"
+   ```
+
+2. **Get the VM IP address**
+   Find the internal IP address of the virtual machine:
+   ```bash
+   multipass info snap-packager-vm
+   ```
+
+3. **Configure SSH on the host**
+   Add a host configuration entry in the host SSH configuration file (typically `~/.ssh/config`):
+   ```text
+   Host snap-packager-vm
+       HostName <VM_IP_ADDRESS>
+       User ubuntu
+       IdentityFile ~/.ssh/id_ed25519
+   ```
+
+4. **Connect VS Code**
+   - Install the **Remote - SSH** extension in VS Code.
+   - Click the Remote Explorer icon, select `snap-packager-vm`, and open the `/home/ubuntu/snap-pi-hole` directory.
+   - This setup permits running git, terminal commands, and editor tools directly within the VM environment.
 
 <a name="next-steps"></a>
 ## Next steps
