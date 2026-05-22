@@ -144,7 +144,7 @@ You should be able to visit the pihole-vm IP in a web browser, to reach the `htt
 
 For developers running directly on a Linux host with `multipass`, `snapcraft`, `shellcheck`, and `bats` installed, the repository includes a unified helper script `test_multipass.sh` at the root directory.
 
-This script automates the VM creation, linting, building, transferring, plugging, and testing cycle. It launches the VM in the background while compiling and linting in the foreground to minimize build times.
+This script automates the VM creation, linting, building, transferring, plugging, and testing cycle. It performs a pre-flight check at startup to confirm and itemize host dependencies, dynamically adjusting the wizard prompts and execution options based on what is installed. It launches the VM in the background while compiling and linting in the foreground to minimize build times.
 
 To run the interactive wizard:
 ```bash
