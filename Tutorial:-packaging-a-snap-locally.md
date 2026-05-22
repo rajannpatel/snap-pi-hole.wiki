@@ -58,7 +58,7 @@ Depending on your host operating system and development preferences, select one 
 <a name="path-a-automated-packaging--testing-recommended-for-linux"></a>
 ## Path A: Automated packaging & testing (Recommended for Linux)
 
-This path uses a unified utility script `test_multipass.sh` at the root of the repository. It performs linting and unit testing locally on your machine, launches a Multipass VM in the background, builds the snap package, transfers it to the VM, and configures the environment automatically.
+This path uses a unified utility script `[test_multipass.sh](https://github.com/rajannpatel/snap-pi-hole/blob/main/test_multipass.sh)` at the root of the repository. It performs linting and unit testing locally on your machine, launches a Multipass VM in the background, builds the snap package, transfers it to the VM, and configures the environment automatically.
 
 ### 1. Install host dependencies
 
