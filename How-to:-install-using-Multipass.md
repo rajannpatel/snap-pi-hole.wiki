@@ -30,22 +30,60 @@ For detailed, OS-specific installation instructions, refer to the [Multipass ins
 
 The fastest way to get a pre-configured Pi-hole instance running is to pass the `cloud-init.yaml` blueprint directly to the `multipass launch` command.
 
-### Launch command
+### Ubuntu Core VM deployment
 
-Launch either an Ubuntu Core or standard Ubuntu LTS virtual machine:
+To deploy on Ubuntu Core 24, follow the steps below based on the host operating system.
 
-To launch an Ubuntu Core VM:
+#### Linux and macOS
+
+Run the following commands:
+
 ```bash
+# 1. spin up the Ubuntu Core 24 VM
 multipass launch \
   --name pihole-vm \
   --cpus 4 \
   --memory 8G \
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   core24
+
+
+# 2. wait until snap installs
+until multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/null | grep '^installed:'"; do sleep 5; done
+
+
+# 3. print the Pi-hole admin URL
+multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
 ```
 
-To launch a standard Ubuntu LTS Server VM:
+#### Windows
+
+On Windows, run the launch command and the PowerShell-specific polling statement:
+
+```powershell
+# 1. spin up the Ubuntu Core 24 VM
+multipass launch `
+  --name pihole-vm `
+  --cpus 4 `
+  --memory 8G `
+  --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml `
+  core24
+
+# 2. wait until snap installs (Windows PowerShell syntax)
+while (((multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>$null") -join "`n") -notmatch "^installed:") { Start-Sleep -Seconds 5 }; multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/null | grep '^installed:'"
+
+# 3. print the Pi-hole admin URL
+multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
 ```
+
+> [!NOTE]
+> **Ubuntu Core Provisioning Lifecycle:** Ubuntu Core instances automatically reboot immediately after they are provisioned, which is often unexpected. This reboot requires the polling loop in Step 2 to wait for the VM to become fully operational and finish the snap installation.
+
+### Ubuntu LTS VM deployment
+
+Starting a standard Ubuntu LTS instance does not require these polling steps because standard Ubuntu LTS VMs do not perform an automatic reboot immediately after provisioning. To launch a standard Ubuntu LTS Server VM:
+
+```bash
 multipass launch \
   --name pihole-vm \
   --cpus 4 \
@@ -54,25 +92,10 @@ multipass launch \
   lts
 ```
 
-> [!NOTE]
-> **Ubuntu Core Provisioning:** Ubuntu Core has a reboot baked into its initial provisioning process, so be patient until the system is ready. It may temporarily appear as though Multipass has lost connectivity to the VM.
-
-### Verify readiness
-
-To check if the instance has finished provisioning, run:
+Once launched, print the admin panel URL:
 
 ```bash
-multipass exec pihole-vm -- cat /var/lib/cloud/data/result.json
-```
-
-Once provisioning is successful, the output will look similar to this:
-```json
-{
- "v1": {
-  "datasource": "DataSourceNoCloud [seed=/dev/sr0]",
-  "errors": []
- }
-}
+multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
 ```
 
 ---
