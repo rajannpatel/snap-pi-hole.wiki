@@ -1,168 +1,250 @@
-This tutorial guides you through setting up a development environment on Windows, macOS, or Linux, building the Pi-hole snap locally, and verifying its functionality on an Ubuntu LTS instance using Multipass.
+This tutorial guides you through building the Pi-hole snap locally, linting and testing the code, and verifying its functionality on an Ubuntu instance using Multipass.
 
-By the end of this tutorial, you will have packaged a local build of the snap and verified its DNS resolution on an Ubuntu LTS instance.
+By the end of this tutorial, you will have packaged a local build of the snap and verified its DNS resolution in a clean testing environment.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[1. Set up your snap packaging environment](#1-set-up-your-snap-packaging-environment)**
-- **[2. Install development tools](#2-install-development-tools)**
-- **[3. Clone and package the snap](#3-clone-and-package-the-snap)**
-- **[4. Verify on Ubuntu LTS via Multipass](#4-verify-on-ubuntu-lts-via-multipass)**
-- **[5. Automated Alternative: Interactive Multipass Utility](#5-automated-alternative-interactive-multipass-utility)**
-- **[Next steps](#next-steps)**
+- **[KEY TERMS AND TECHNOLOGIES](#key-terms-and-technologies)**
+- **[CHOOSE YOUR PATHWAY](#choose-your-pathway)**
+- **[PATH A: AUTOMATED PACKAGING & TESTING (RECOMMENDED FOR LINUX)](#path-a-automated-packaging--testing-recommended-for-linux)**
+- **[PATH B: ISOLATED VM PACKAGING & TESTING (RECOMMENDED FOR MACOS/WINDOWS)](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**
+- **[NEXT STEPS](#next-steps)**
 
 </details>
 
 ---
 
-## 1. Set up your snap packaging environment
+<a name="key-terms-and-technologies"></a>
+## Key terms and technologies
 
-Use Multipass to run a lightweight Ubuntu virtual machine (`snap-packager-vm`) to build the snap. This ensures a consistent build environment across macOS, Windows, and Linux.
+If you are new to packaging applications or working with virtual environments, you will encounter several tools throughout this tutorial:
 
-1. **Install Multipass**
-   
-    Download and run the installer from the [Multipass website](https://multipass.run/).
+* **Snap**
 
-2. **Launch the build instance**
-   
-    Open your host terminal or command prompt and launch a virtual machine named `snap-packager-vm`:
-    ```bash
-    multipass launch lts --name snap-packager-vm
-    ```
+   A secure, confined software package designed to run consistently across many Linux distributions.
+* **Snapcraft**
 
+   The build tool and command-line utility used to compile and bundle source code into a `.snap` file.
+* **Multipass**
+
+   A lightweight tool developed by Canonical that lets you launch and manage clean, isolated Ubuntu virtual machines (VMs) with a single command.
+* **Git**
+
+   A version control system used to download ("clone") and track the source code repository of this project.
+* **ShellCheck**
+
+   A static analysis (linter) tool that automatically scans shell scripts to detect bugs, syntax issues, and style violations.
+* **BATS (Bash Automated Testing System)**
+
+   A testing framework for Bash scripts used to run unit and integration test suites.
 
 ---
 
-## 2. Install development tools
+<a name="choose-your-pathway"></a>
+## Choose your pathway
 
-Run the following commands from your host terminal to install the required packaging and testing tools inside the `snap-packager-vm` virtual machine:
+Depending on your host operating system and development preferences, select one of the following two paths:
+
+* **Path A: Automated packaging & testing**
+
+   Recommended if your host computer runs Linux. This path installs development tools directly on your system and runs a unified developer script (`test_multipass.sh`) to automate VM provisioning, linting, building, and verification.
+* **Path B: Isolated VM packaging & testing**
+
+   Required if your host computer runs Windows or macOS (where Snapcraft cannot build Linux snaps natively). This path uses one dedicated virtual machine to compile the snap and a second clean virtual machine to verify it, keeping your host system completely free of development dependencies.
+
+---
+
+<a name="path-a-automated-packaging--testing-recommended-for-linux"></a>
+## Path A: Automated packaging & testing (Recommended for Linux)
+
+This path uses a unified utility script `test_multipass.sh` at the root of the repository. It performs linting and unit testing locally on your machine, launches a Multipass VM in the background, builds the snap package, transfers it to the VM, and configures the environment automatically.
+
+### 1. Install host dependencies
+
+Open your terminal and run the following commands to install the required packaging and testing tools on your Linux host:
+
+```bash
+# Install Multipass to manage virtual machines
+sudo snap install multipass
+
+# Install Snapcraft to compile and package the snap
+sudo snap install snapcraft --classic
+
+# Install git, bats, and shellcheck for version control, testing, and linting
+sudo apt update
+sudo apt install -y git bats shellcheck
+```
+
+### 2. Clone the repository
+
+Clone the source code to your machine and change into the project directory:
+
+```bash
+git clone https://github.com/rajannpatel/snap-pi-hole.git
+cd snap-pi-hole
+```
+
+### 3. Run the interactive script
+
+Start the developer wizard by running the script:
+
+```bash
+./test_multipass.sh
+```
+
+### 4. What the script does
+
+Once launched, the interactive script guides you through the process:
+1. **Pre-flight Check**: Scans your host system to verify which dependencies (Multipass, Snapcraft, ShellCheck, BATS) are installed.
+2. **Background Launch**: Starts launching the target Multipass VM in the background immediately to save time.
+3. **Local Linting & Unit Tests**: Offers to run ShellCheck and BATS unit tests in the foreground on your host while the VM boots.
+4. **Clean & Build**: Prompts you to build the snap. It runs `snapcraft clean` and `snapcraft` to compile the source code into a `.snap` file.
+5. **Transfer & Installation**: Transfers the newly built snap file into the running VM and installs it.
+6. **Interface Connection**: Automatically connects security interfaces (like network-observe and network-bind).
+7. **Alias Configuration**: Sets up command aliases so you can run standard `pihole` commands directly in the VM shell.
+8. **DNS Stub Resolver Handling**: Disables conflicting DNS listeners on the VM and starts the Pi-hole FTL service.
+9. **Success Summary**: Prints the IP address of the VM, the admin console URL, and asks if you would like to keep the VM running or delete it.
+
+### 5. Verify DNS resolution
+
+Open a second terminal window on your host and perform a DNS lookup against the IP address printed by the script:
+
+```bash
+# Replace <VM_IP> with the IP address printed by the script
+dig @<VM_IP> example.com
+```
+
+Confirm that the lookup returns `status: NOERROR` and successfully resolves the domain. You can also open a web browser and visit `http://<VM_IP>/admin` to access the Pi-hole admin console.
+
+---
+
+<a name="path-b-isolated-vm-packaging--testing-recommended-for-macoswindows"></a>
+## Path B: Isolated VM packaging & testing (Recommended for macOS/Windows)
+
+Since macOS and Windows hosts cannot run Snapcraft natively to compile Linux snaps, this path isolates the packaging process within a dedicated builder VM (`snap-packager-vm`) and tests the resulting package inside a separate clean VM (`pihole-vm`).
+
+### 1. Set up your snap packaging environment
+
+Download and run the installer for your operating system from the [Multipass website](https://multipass.run/).
+
+Once installed, open your command prompt or terminal and launch a virtual machine named `snap-packager-vm`:
+
+```bash
+multipass launch lts --name snap-packager-vm
+```
+
+### 2. Install development tools inside the VM
+
+Run the following commands to install Git, ShellCheck, BATS, and Snapcraft inside the newly created virtual machine:
 
 ```bash
 # Update package lists and install git, bats, and shellcheck
 multipass exec snap-packager-vm -- sudo apt update
 multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck
 
-# Install snapcraft to package the snap package
+# Install snapcraft package builder inside the VM
 multipass exec snap-packager-vm -- sudo snap install snapcraft --channel=9.x/candidate --classic
 ```
 
----
+### 3. Clone and package the snap inside the VM
 
-## 3. Clone and package the snap
-
-Execute the following steps from your host terminal to clone, test, and package the snap package inside the VM:
+Run the following commands from your host terminal to clone, test, and package the snap package inside the VM:
 
 1. **Clone the repository**
    
-    Clone the source code repository:
-    ```bash
-    multipass exec snap-packager-vm -- git clone https://github.com/rajannpatel/snap-pi-hole.git
-    ```
+   Clone the source code repository:
+   ```bash
+   multipass exec snap-packager-vm -- git clone https://github.com/rajannpatel/snap-pi-hole.git
+   ```
 
 2. **Lint and test the code**
    
-    Lint the scripts and run the BATS unit and integration test suites inside the cloned repository directory:
-    ```bash
-    multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && shellcheck $(grep -rl '^#!/.*sh' snap/local/runtime/ snap/local/build/ snap/hooks/) && bats -r tests/"
-    ```
-    Confirm that all test cases finish successfully with `0 failures`.
+   Run the static analysis tool and unit test suites:
+   ```bash
+   multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && shellcheck \$(grep -rl '^#!/.*sh' snap/local/runtime/ snap/local/build/ snap/hooks/) && bats -r tests/"
+   ```
+   Confirm that all test cases finish successfully with `0 failures`.
 
-3. **package the snap package**
+3. **Package the snap package**
    
-    Trigger Snapcraft to package the snap:
-    ```bash
-    multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && snapcraft"
-    ```
-    
-4. **Get snap filename**
+   Trigger Snapcraft inside the VM to package the snap:
+   ```bash
+   multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && snapcraft"
+   ```
 
-   Store the filename as a variable
+4. **Identify the built snap filename**
+   
+   Find the filename of the compiled snap package and store it in a host variable:
    ```bash
    SNAP_FILE=$(multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && ls -t *.snap | head -n 1")
    ```
 
----
+### 4. Verify on Ubuntu LTS via Multipass
 
-## 4. Verify on Ubuntu LTS via Multipass
+To verify that your packaged snap behaves correctly under strict confinement, test it inside a fresh Ubuntu LTS VM.
 
-To verify that your packaged snap behaves correctly under strict confinement, test it inside an Ubuntu LTS VM using Multipass.
+1. **Retrieve the snap package file**
+   
+   Copy the packaged snap file from the `snap-packager-vm` VM to your host machine:
+   ```bash
+   multipass transfer snap-packager-vm:"/home/ubuntu/snap-pi-hole/$SNAP_FILE" .
+   ```
 
-### 1. Retrieve the snap package file
+2. **Launch a fresh testing VM**
+   
+   Launch an Ubuntu LTS virtual machine dedicated to testing:
+   ```bash
+   multipass launch lts --name pihole-vm
+   ```
 
-Copy the packaged snap package from the `snap-packager-vm` VM to your host machine:
-```bash
-multipass transfer snap-packager-vm:"/home/ubuntu/snap-pi-hole/$SNAP_FILE" .
-```
-
-### 2. Launch an Ubuntu LTS instance
-From your host system's terminal, download and launch an Ubuntu LTS virtual machine:
-```bash
-multipass launch lts --name pihole-vm
-```
-
-### 3. Transfer and install the snap
-1. Copy the packaged snap package into the virtual machine:
+3. **Transfer and install the snap**
+   
+   Copy the snap file into the testing virtual machine and install it:
    ```bash
    multipass transfer "$SNAP_FILE" pihole-vm:/home/ubuntu/
-   ```
-2. Open a terminal session in the LTS instance or execute the installation command directly:
-   ```bash
    multipass exec pihole-vm -- sudo snap install "/home/ubuntu/$SNAP_FILE" --dangerous
    ```
 
-### 4. Connect sandboxing interfaces
-Connect the diagnostic plug to allow the snap to inspect socket status:
-```bash
-multipass exec pihole-vm -- sudo snap connect pihole-by-rajannpatel:network-observe
-```
+4. **Connect security interfaces**
+   
+   Connect the diagnostic plug to allow the snap to inspect socket status:
+   ```bash
+   multipass exec pihole-vm -- sudo snap connect pihole-by-rajannpatel:network-observe
+   ```
 
-### 5. Disable conflicting resolvers and start the service
-Ubuntu runs a default resolver stub listener on port 53. Disable the stub resolver and start the Pi-hole service:
-```bash
-# Create systemd-resolved drop-in to disable the stub listener
-multipass exec pihole-vm -- sudo mkdir -p /etc/systemd/resolved.conf.d
-multipass exec pihole-vm -- sh -c 'printf "[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n" | sudo tee /etc/systemd/resolved.conf.d/pihole.conf'
-multipass exec pihole-vm -- sudo systemctl restart systemd-resolved
+5. **Disable conflicting resolvers and start the service**
+   
+   Ubuntu runs a default resolver stub listener on port 53. Disable the stub resolver and start the Pi-hole service:
+   ```bash
+   # Create systemd-resolved drop-in to disable the stub listener
+   multipass exec pihole-vm -- sudo mkdir -p /etc/systemd/resolved.conf.d
+   multipass exec pihole-vm -- sh -c 'printf "[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n" | sudo tee /etc/systemd/resolved.conf.d/pihole.conf'
+   multipass exec pihole-vm -- sudo systemctl restart systemd-resolved
 
-# Start the Pi-hole daemon
-multipass exec pihole-vm -- sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
-```
+   # Start the Pi-hole daemon
+   multipass exec pihole-vm -- sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
+   ```
 
-### 6. Verify DNS resolution
-Perform a test lookup using `dig` against the local DNS server inside the Ubuntu LTS instance:
-```bash
-multipass exec pihole-vm -- dig @127.0.0.1 example.com
-```
-Confirm that the lookup returns `status: NOERROR` and resolves the domain successfully.
+6. **Verify DNS resolution**
+   
+   Perform a test lookup using `dig` against the local DNS server inside the testing VM:
+   ```bash
+   multipass exec pihole-vm -- dig @127.0.0.1 example.com
+   ```
+   Confirm that the lookup returns `status: NOERROR` and resolves the domain successfully.
 
-You should be able to visit the pihole-vm IP in a web browser, to reach the `http://<IPv4-address>/admin` interface.
-
----
-
-## 5. Automated Alternative: Interactive Multipass Utility (Linux Hosts)
-
-For developers running directly on a Linux host with `multipass`, `snapcraft`, `shellcheck`, and `bats` installed, the repository includes a unified helper script `test_multipass.sh` at the root directory.
-
-This script automates the VM creation, linting, building, transferring, plugging, and testing cycle. It performs a pre-flight check at startup to confirm and itemize host dependencies, dynamically adjusting the wizard prompts and execution options based on what is installed. It launches the VM in the background while compiling and linting in the foreground to minimize build times.
-
-To run the interactive wizard:
-```bash
-./test_multipass.sh
-```
-
-You can also bypass the wizard by passing flags directly:
-```bash
-./test_multipass.sh --platform lts --cpus 4 --memory 8G --disk 15G --rebuild --lint
-```
-
-> [!NOTE]
-> This tool is designed to be executed directly on a Linux host and is not supported when running within another virtual machine (unless nested virtualization is configured).
+   To view the web admin console, retrieve the IP address of the testing VM:
+   ```bash
+   multipass info pihole-vm
+   ```
+   Open a web browser on your host machine and visit `http://<pihole-vm-IP>/admin`.
 
 ---
 
+<a name="next-steps"></a>
 ## Next steps
 
 Now that your development environment is set up and you can build and verify the snap:
-* Read the [Architecture and rationale](Explanation:-architecture-and-rationale) to understand how snap layouts map file folders.
-* Review [Build-time scripting and patches](Explanation:-build-time-scripting-and-patches) for details on how upstream scripts are modified for confinement.
+* Read the [[Architecture and Rationale|Explanation:-architecture-and-rationale]] to understand how snap layouts map file folders.
+* Review [[Build-time Scripting and Patches|Explanation:-build-time-scripting-and-patches]] for details on how upstream scripts are modified for confinement.
