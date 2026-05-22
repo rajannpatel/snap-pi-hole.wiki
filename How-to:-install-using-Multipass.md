@@ -38,6 +38,8 @@ To launch an Ubuntu Core VM:
 ```bash
 multipass launch \
   --name pihole-vm \
+  --cpus 4 \
+  --memory 8G \
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   core24
 ```
@@ -46,6 +48,8 @@ To launch a standard Ubuntu LTS Server VM:
 ```
 multipass launch \
   --name pihole-vm \
+  --cpus 4 \
+  --memory 8G \
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   lts
 ```
@@ -81,7 +85,7 @@ If you prefer to configure the virtual machine step-by-step, follow the manual w
 ### 1. Launch the VM
 Start a clean Ubuntu LTS instance:
 ```bash
-multipass launch --name pihole-vm lts
+multipass launch --name pihole-vm --cpus 4 --memory 8G lts
 ```
 
 ### 2. Access the VM shell

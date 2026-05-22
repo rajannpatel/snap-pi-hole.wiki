@@ -131,7 +131,7 @@ Download and run the installer for your operating system from the [Multipass web
 Once installed, open your command prompt or terminal and launch a virtual machine named `snap-packager-vm`:
 
 ```bash
-multipass launch lts --name snap-packager-vm
+multipass launch lts --name snap-packager-vm --cpus 4 --memory 8G
 ```
 
 ### 2. Install development tools inside the VM
@@ -195,7 +195,7 @@ To verify that your packaged snap behaves correctly under strict confinement, te
    
    Launch an Ubuntu LTS virtual machine dedicated to testing:
    ```bash
-   multipass launch lts --name pihole-vm
+   multipass launch lts --name pihole-vm --cpus 4 --memory 8G
    ```
 
 3. **Transfer and install the snap**
