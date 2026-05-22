@@ -12,7 +12,7 @@ This guide explains how to automate the installation and configuration of the Pi
 
 `cloud-init` is the industry-standard multi-distribution method for cross-platform cloud instance initialization. It allows you to bootstrap and configure your Pi-hole snap environment automatically on boot—completely hands-off.
 
-Our standard blueprint configuration (`cloud-init.yaml`) works seamlessly on both Ubuntu LTS/Server and Ubuntu Core.
+The standard blueprint configuration (`cloud-init.yaml`) works seamlessly on both Ubuntu LTS/Server and Ubuntu Core.
 
 ---
 
