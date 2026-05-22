@@ -48,7 +48,7 @@ Depending on your host operating system and development preferences, select one 
 
 * **Path A: Automated packaging & testing**
 
-   Recommended if your host computer runs Linux. This path installs development tools directly on your system and runs a unified developer script (`test_multipass.sh`) to automate VM provisioning, linting, building, and verification.
+   Recommended if your host computer runs Linux. This path installs development tools directly on your system and runs a unified developer script [`test_multipass.sh`](https://github.com/rajannpatel/snap-pi-hole/blob/main/test_multipass.sh) to automate VM provisioning, linting, building, and verification.
 * **Path B: Isolated VM packaging & testing**
 
    Required if your host computer runs Windows or macOS (where Snapcraft cannot build Linux snaps natively). This path uses one dedicated virtual machine to compile the snap and a second clean virtual machine to verify it, keeping your host system completely free of development dependencies.
@@ -58,7 +58,7 @@ Depending on your host operating system and development preferences, select one 
 <a name="path-a-automated-packaging--testing-recommended-for-linux"></a>
 ## Path A: Automated packaging & testing (Recommended for Linux)
 
-This path uses a unified utility script `[test_multipass.sh](https://github.com/rajannpatel/snap-pi-hole/blob/main/test_multipass.sh)` at the root of the repository. It performs linting and unit testing locally on your machine, launches a Multipass VM in the background, builds the snap package, transfers it to the VM, and configures the environment automatically.
+This path uses a unified utility script `test_multipass.sh` at the root of the repository. It performs linting and unit testing locally on your machine, launches a Multipass VM in the background, builds the snap package, transfers it to the VM, and configures the environment automatically.
 
 ### 1. Install host dependencies
 
