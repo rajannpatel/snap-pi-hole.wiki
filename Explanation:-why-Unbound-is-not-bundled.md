@@ -1,7 +1,7 @@
 
 When configuring Pi-hole, many users choose to set up `unbound` as a recursive DNS resolver to improve privacy and security. While it might seem convenient to bundle `unbound` directly into the Pi-hole snap package, a deliberate architectural decision has been made to keep them entirely separate. 
 
-Instead, it is recommended to install `unbound` via the host OS's native package manager (e.g., `apt install unbound` on Ubuntu), and to configure Pi-hole to point to `127.0.0.1#5335`.
+Instead, it is recommended to install `unbound` via the host OS's native package manager (such as `apt` on Ubuntu), and to configure Pi-hole to point to `127.0.0.1#5335`.
 
 Here are the technical and security reasons driving this decision:
 <details>
@@ -20,7 +20,9 @@ Here are the technical and security reasons driving this decision:
 <a name="1-independent-security-updates"></a>
 ## 1. Independent security updates
 
+<!-- vale Canonical.000-US-spellcheck = NO -->
 `unbound` is a complex, internet-facing DNS resolver maintained by NLnet Labs, whereas Pi-hole is maintained by the Pi-hole team. If a zero-day vulnerability is discovered in `unbound`, it is critical to apply the upstream security patch immediately. If it were bundled into the snap, users would be forced to wait for a manual rebuild, test, and publish of a new Pi-hole snap to deliver the `unbound` security fix. Keeping them separate allows users to receive automated `unbound` updates directly from their OS's security repositories.
+<!-- vale Canonical.000-US-spellcheck = YES -->
 
 <a name="2-separation-of-concerns-shrink-the-blast-radius"></a>
 ## 2. Separation of concerns: shrink the blast radius
