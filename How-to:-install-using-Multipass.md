@@ -34,6 +34,9 @@ The fastest way to get a pre-configured Pi-hole instance running is to pass the 
 
 To deploy on Ubuntu Core 24, follow the steps below based on the host operating system.
 
+> [!NOTE]
+> **Ubuntu Core Provisioning Lifecycle:** Ubuntu Core instances automatically reboot immediately after they are provisioned, which is often unexpected. This reboot requires the polling loop in Step 2 to wait for the VM to become fully operational and finish the snap installation.
+
 #### Linux and macOS
 
 Run the following commands:
@@ -75,9 +78,6 @@ while (((multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>$n
 # 3. print the Pi-hole admin URL
 multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
 ```
-
-> [!NOTE]
-> **Ubuntu Core Provisioning Lifecycle:** Ubuntu Core instances automatically reboot immediately after they are provisioned, which is often unexpected. This reboot requires the polling loop in Step 2 to wait for the VM to become fully operational and finish the snap installation.
 
 ### Ubuntu LTS VM deployment
 
