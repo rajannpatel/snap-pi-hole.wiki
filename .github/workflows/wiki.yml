@@ -1,0 +1,45 @@
+name: Validate and Sync Wiki
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate-docs:
+    name: Run Vale Linter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+
+      - name: Run pre-commit (Vale)
+        uses: pre-commit/action@v3.0.1
+
+  sync-wiki:
+    name: Publish to GitHub Wiki
+    needs: validate-docs # Only syncs if Vale passes
+    if: github.event_name == 'push' # Only runs when merged/pushed to main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main repo
+        uses: actions/checkout@v4
+
+      - name: Prepare Wiki Files
+        run: |
+          mkdir .wiki-stage
+          # Copy only markdown files from the root into the staging folder
+          cp *.md .wiki-stage/
+
+      - name: Sync docs folder to Wiki
+        uses: Andrew-Chen-Wang/github-wiki-action@v4
+        with:
+          path: .wiki-stage # Syncs the clean staging folder
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,9 @@
+repos:
+  - repo: https://github.com/errata-ai/vale
+    rev: v3.4.1
+    hooks:
+      - id: vale
+        name: Vale Documentation Linter
+        # This regex matches any .md file in the root directory only
+        files: ^[^/]+\.md$
+        args: [--minAlertLevel=error]
