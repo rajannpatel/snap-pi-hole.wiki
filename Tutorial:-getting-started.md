@@ -3,6 +3,7 @@ This tutorial guides through the process of configuring a fresh Ubuntu machine a
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
+- **[KEY TERMS AND TECHNOLOGIES](#key-terms-and-technologies)**
 - **[PREREQUISITES](#prerequisites)**
 - **[INSTALL THE SNAP](#install-the-snap)**
 - **[FREE UP PORT 53](#free-up-port-53)**
@@ -14,6 +15,32 @@ This tutorial guides through the process of configuring a fresh Ubuntu machine a
 - **[NEXT STEPS](#next-steps)**
 
 </details>
+
+---
+
+<a name="key-terms-and-technologies"></a>
+## Key terms and technologies
+
+If you are new to Ubuntu, snaps, or networking, here are the main concepts and tools you will encounter in this tutorial:
+
+* **Snap**
+
+   A secure, confined software package that bundles an application and all its dependencies, ensuring consistent behavior across Linux distributions.
+* **Pi-hole**
+
+   A network-wide ad-blocking DNS sinkhole that blocks advertisements and tracking scripts by intercepting DNS queries.
+* **DNS (Domain Name System)**
+
+   The service that translates human-readable web addresses (like `example.com`) into computer-readable IP addresses.
+* **Port 53**
+
+   The standard virtual communication channel reserved for network DNS queries.
+* **Confinement and interfaces**
+
+   A security sandbox that isolates the snap. Snaps use "plugs" (requests) and "slots" (permissions) to securely interact with the host system.
+* **systemd-resolved**
+
+   The local DNS resolver service on modern Ubuntu systems that occupies port 53 by default and must be disabled to allow Pi-hole to run.
 
 ---
 
@@ -251,8 +278,8 @@ Now that you have your Pi-hole snap up and running on a standard Ubuntu machine,
 
 * **Deploy on a dedicated appliance with Ubuntu Core**
   
-   If you want to run Pi-hole as a secure, transaction-safe, read-only appliance on embedded hardware (like a Raspberry Pi), we recommend getting a pre-built Ubuntu Core image, flashing it to your device, and then installing the Pi-hole snap. If you prefer to customize your setup, you can learn how to build your own custom, production-ready Ubuntu Core system image by following the official [Ubuntu Core: Build your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/) tutorial.
+   If you want to run Pi-hole as a secure, transaction-safe, read-only appliance on embedded hardware (like a Raspberry Pi), use a pre-built Ubuntu Core image, flash it to the device, and then install the Pi-hole snap. If you prefer to customize the setup, you can learn how to build your own custom, production-ready Ubuntu Core system image by following the official [Ubuntu Core: Build your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/) tutorial.
 
 * **Advanced Deployments**
   
-   Learn how to automate provisioning using cloud-init, run within lightweight LXD containers, or migrate settings from an existing Pi-hole server by exploring our [[How-To Guides|How-to:-supported-deployment-patterns]].
+   Learn how to automate provisioning using cloud-init, run within lightweight LXD containers, or migrate settings from an existing Pi-hole server by exploring the [[How-To Guides|How-to:-supported-deployment-patterns]].
