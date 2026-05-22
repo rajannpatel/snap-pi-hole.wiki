@@ -116,7 +116,7 @@ For automated deployments (such as provisioning an Ubuntu Core instance on KVM, 
 > [!NOTE]
 > **Multipass Provisioning:** When provisioning Ubuntu Core via Multipass, the instance restarts once during the initial setup and takes a while to become completely ready. It may temporarily appear as though Multipass has lost connectivity to the VM.
 
-Below is a validated `cloud-init-immutable.yaml` structure tailored for Ubuntu Core. Note that since Ubuntu Core is a minimal snap-only system, package managers (`apt`) do not exist, so directives like `package_update` or `package_upgrade` are omitted.
+Below is the validated `cloud-init.yaml` structure:
 
 ```yaml
 #cloud-config
@@ -144,13 +144,13 @@ snap:
     - [connect, pihole-by-rajannpatel:network-observe]
     
     # 4. Connect optional telemetry plugs
-    - [connect, pihole-by-rajannpatel:system-observe]
-    - [connect, pihole-by-rajannpatel:hardware-observe]
-    - [connect, pihole-by-rajannpatel:mount-observe]
+    # - [connect, pihole-by-rajannpatel:system-observe]
+    # - [connect, pihole-by-rajannpatel:hardware-observe]
+    # - [connect, pihole-by-rajannpatel:mount-observe]
     
     # 5. Connect optional optimization plugs
-    - [connect, pihole-by-rajannpatel:time-control]
-    - [connect, pihole-by-rajannpatel:process-control]
+    # - [connect, pihole-by-rajannpatel:time-control]
+    # - [connect, pihole-by-rajannpatel:process-control]
 
 runcmd:
   # Restart resolver to free port 53 and enable the daemon service

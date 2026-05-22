@@ -28,63 +28,50 @@ For detailed, OS-specific installation instructions, refer to the [Multipass ins
 <a name="automated-deployment-via-cloud-init"></a>
 ## Automated deployment via cloud-init
 
-The fastest way to get a pre-configured Pi-hole instance running is to pass a `cloud-init` configuration blueprint directly to the `multipass launch` command.
+The fastest way to get a pre-configured Pi-hole instance running is to pass the `cloud-init.yaml` blueprint directly to the `multipass launch` command.
 
-Choose one of the following deployment configurations:
+### Launch command
 
-### Ubuntu Core (Immutable OS)
-
-This launches a minimal, transaction-safe Ubuntu Core 24 VM:
+Launch either an Ubuntu Core or standard Ubuntu LTS virtual machine:
 
 ```bash
+# To launch an Ubuntu Core 24 VM:
 multipass launch \
   --name pihole-vm \
   --cpus 2 \
   --memory 8G \
-  --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init-immutable.yaml \
+  --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   core24
-```
 
-Ubuntu Core has a reboot baked into its provisioning process, be patient until you are able to get a response from the system. It may seem like Multipass loses connectivity with the VMs for a moment.
-
-```bash
-multipass exec pihole-vm -- cat /var/lib/cloud/data/result.json
-```
-> ```
-> {
->  "v1": {
->   "datasource": "DataSourceNoCloud [seed=/dev/sr0][dsmode=net]",
->   "errors": []
->  }
-> }
-> ```
-
-### Ubuntu LTS (Mutable OS)
-
-This launches a traditional Ubuntu LTS Server VM:
-
-```bash
+# To launch a standard Ubuntu LTS Server VM:
 multipass launch \
   --name pihole-vm \
   --cpus 2 \
   --memory 8G \
-  --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init-mutable.yaml \
+  --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   lts
 ```
 
-Ubuntu LTS has a faster provisioning process in Multipass than Ubuntu Core. When you get the following response from the system, it is ready:
+> [!NOTE]
+> **Ubuntu Core Provisioning:** Ubuntu Core has a reboot baked into its initial provisioning process, so be patient until the system is ready. It may temporarily appear as though Multipass has lost connectivity to the VM.
+
+### Verify readiness
+
+To check if the instance has finished provisioning, run:
 
 ```bash
 multipass exec pihole-vm -- cat /var/lib/cloud/data/result.json
 ```
-> ```
-> {
->  "v1": {
->   "datasource": "DataSourceNoCloud [seed=/dev/sr0]",
->   "errors": []
->  }
-> }
-> ```
+
+Once provisioning is successful, the output will look similar to this:
+```json
+{
+ "v1": {
+  "datasource": "DataSourceNoCloud [seed=/dev/sr0]",
+  "errors": []
+ }
+}
+```
 
 ---
 

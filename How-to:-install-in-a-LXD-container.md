@@ -48,7 +48,7 @@ Before starting, ensure you have LXD installed and initialized on your host syst
 The fastest way to get a pre-configured Pi-hole container running is to launch the container using a `cloud-init` configuration blueprint:
 
 ```bash
-lxc launch ubuntu:lts pihole-container --config user.user-data="$(curl -sSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init-mutable.yaml)"
+lxc launch ubuntu:lts pihole-container --config user.user-data="$(curl -sSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml)"
 ```
 
 For more details on automated deployments, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.

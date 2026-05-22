@@ -3,7 +3,7 @@ This guide explains how to automate the installation and configuration of the Pi
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[OS FLAVOR BLUEPRINTS](#os-flavor-blueprints)**
+- **[CONFIGURATION BLUEPRINT](#configuration-blueprint)**
 - **[PROVISIONING PATHWAYS](#provisioning-pathways)**
 
 </details>
@@ -12,29 +12,17 @@ This guide explains how to automate the installation and configuration of the Pi
 
 `cloud-init` is the industry-standard multi-distribution method for cross-platform cloud instance initialization. It allows you to bootstrap and configure your Pi-hole snap environment automatically on boot—completely hands-off.
 
-When deploying via `cloud-init`, you must select the appropriate blueprint configuration based on your operating system flavor:
-
-* **Ubuntu Core**
-  
-   The transaction-safe, minimal, snap-only operating system. System updates are managed automatically by the snap daemon, so traditional package manager commands (`apt`) are invalid and omitted.
-
-* **Ubuntu LTS / Server**
-  
-   The traditional, mutable operating system. Includes package manager upgrades (`apt`) to ensure host operating system security updates are applied at boot.
+Our standard blueprint configuration (`cloud-init.yaml`) works seamlessly on both Ubuntu LTS/Server and Ubuntu Core.
 
 ---
 
-<a name="os-flavor-blueprints"></a>
-## OS flavor blueprints
+<a name="configuration-blueprint"></a>
+## Configuration blueprint
 
-Choose the configuration blueprint below that matches your target operating system.
-
-### Ubuntu Core blueprint
-
-Save the following YAML structure as `cloud-init-immutable.yaml`. This configuration uses snapd native directives to configure interface connections and aliases without invoking non-existent APT package managers:
+Save the following YAML structure as `cloud-init.yaml`. This configuration sets up systemd-resolved to free port 53, installs the Pi-hole snap, maps convenience aliases, and connects the required network-observe interface:
 
 <details>
-<summary>&ensp;VIEW UBUNTU CORE CLOUD-INIT.YAML<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+<summary>&ensp;VIEW CLOUD-INIT.YAML<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 ```yaml
 #cloud-config
@@ -63,65 +51,13 @@ snap:
     - [connect, pihole-by-rajannpatel:network-observe]
     
     # 4. Connect optional telemetry plugs
-    - [connect, pihole-by-rajannpatel:system-observe]
-    - [connect, pihole-by-rajannpatel:hardware-observe]
-    - [connect, pihole-by-rajannpatel:mount-observe]
+    # - [connect, pihole-by-rajannpatel:system-observe]
+    # - [connect, pihole-by-rajannpatel:hardware-observe]
+    # - [connect, pihole-by-rajannpatel:mount-observe]
     
     # 5. Connect optional optimization plugs
-    - [connect, pihole-by-rajannpatel:time-control]
-    - [connect, pihole-by-rajannpatel:process-control]
-
-runcmd:
-  # Restart resolver to free port 53 and enable the daemon service
-  - systemctl restart systemd-resolved
-  - snap start --enable pihole-by-rajannpatel.pihole-ftl
-```
-
-</details>
-
-### Ubuntu LTS blueprint
-
-Save the following YAML structure as `cloud-init-mutable.yaml`. This configuration updates and upgrades the host OS before installing the snap package:
-
-<details>
-<summary>&ensp;VIEW UBUNTU LTS CLOUD-INIT.YAML<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
-
-```yaml
-#cloud-config
-package_update: true
-package_upgrade: true
-
-write_files:
-  - path: /etc/systemd/resolved.conf.d/pihole.conf
-    content: |
-      [Resolve]
-      DNS=127.0.0.1
-      DNSStubListener=no
-
-snap:
-  commands:
-    # 1. Install the Pi-hole snap
-    - [install, pihole-by-rajannpatel]
-    
-    # 2. Configure convenience aliases
-    - [alias, pihole-by-rajannpatel.pihole, pihole]
-    - [alias, pihole-by-rajannpatel.check-system, pihole.check-system]
-    - [alias, pihole-by-rajannpatel.health, pihole.health]
-    - [alias, pihole-by-rajannpatel.status, pihole.status]
-    - [alias, pihole-by-rajannpatel.debug, pihole.debug]
-    - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
-    
-    # 3. Connect required diagnostics plug
-    - [connect, pihole-by-rajannpatel:network-observe]
-    
-    # 4. Connect optional telemetry plugs
-    - [connect, pihole-by-rajannpatel:system-observe]
-    - [connect, pihole-by-rajannpatel:hardware-observe]
-    - [connect, pihole-by-rajannpatel:mount-observe]
-    
-    # 5. Connect optional optimization plugs
-    - [connect, pihole-by-rajannpatel:time-control]
-    - [connect, pihole-by-rajannpatel:process-control]
+    # - [connect, pihole-by-rajannpatel:time-control]
+    # - [connect, pihole-by-rajannpatel:process-control]
 
 runcmd:
   # Restart resolver to free port 53 and enable the daemon service
@@ -147,10 +83,10 @@ Multipass is a lightweight VM manager for macOS, Windows, and Linux. It is the r
     Pass your cloud-init YAML file directly to the Multipass CLI:
     ```bash
     # To launch an Ubuntu Core 24 instance:
-    multipass launch --name pihole-core --cloud-init cloud-init-immutable.yaml core24
+    multipass launch --name pihole-core --cloud-init cloud-init.yaml core24
     
     # To launch a standard Ubuntu LTS Server instance:
-    multipass launch --name pihole-lts --cloud-init cloud-init-mutable.yaml lts
+    multipass launch --name pihole-lts --cloud-init cloud-init.yaml lts
     ```
 
 2. **Find the IP address**
@@ -179,8 +115,8 @@ LXD is a high-performance system container manager designed for density and low-
    
     Set the container's `user.user-data` property to match the cloud-init configuration:
     ```bash
-    # Inject our Ubuntu LTS configuration
-    curl -fsSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init-mutable.yaml | lxc config set pihole-container user.user-data -
+    # Inject our configuration
+    curl -fsSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml | lxc config set pihole-container user.user-data -
     ```
 
 3. **Launch the container**

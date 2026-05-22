@@ -1,6 +1,4 @@
 #cloud-config
-package_update: true
-package_upgrade: true
 
 write_files:
   - path: /etc/systemd/resolved.conf.d/pihole.conf
@@ -26,13 +24,13 @@ snap:
     - [connect, pihole-by-rajannpatel:network-observe]
     
     # 4. Connect optional telemetry plugs
-    - [connect, pihole-by-rajannpatel:system-observe]
-    - [connect, pihole-by-rajannpatel:hardware-observe]
-    - [connect, pihole-by-rajannpatel:mount-observe]
+    # - [connect, pihole-by-rajannpatel:system-observe]
+    # - [connect, pihole-by-rajannpatel:hardware-observe]
+    # - [connect, pihole-by-rajannpatel:mount-observe]
     
     # 5. Connect optional optimization plugs
-    - [connect, pihole-by-rajannpatel:time-control]
-    - [connect, pihole-by-rajannpatel:process-control]
+    # - [connect, pihole-by-rajannpatel:time-control]
+    # - [connect, pihole-by-rajannpatel:process-control]
 
 runcmd:
   # Restart resolver to free port 53 and enable the daemon service
