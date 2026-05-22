@@ -1,15 +1,16 @@
 This tutorial guides you through setting up a development environment on Windows, macOS, or Linux, building the Pi-hole snap locally, and verifying its functionality on an Ubuntu LTS instance using Multipass.
 
-By the end of this tutorial, you will have packaged a local build of the snap and verified its DNS resolution on a virtualized Ubuntu LTS device.
+By the end of this tutorial, you will have packaged a local build of the snap and verified its DNS resolution on an Ubuntu LTS instance.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[1. SET UP YOUR SNAP PACKAGING ENVIRONMENT](#1-set-up-your-snap-packaging-environment)**
-- **[2. INSTALL DEVELOPMENT TOOLS](#2-install-development-tools)**
-- **[3. CLONE AND package THE SNAP](#3-clone-and-package-the-snap)**
-- **[4. VERIFY ON UBUNTU LTS VIA MULTIPASS](#4-verify-on-ubuntu-lts-via-multipass)**
-- **[NEXT STEPS](#next-steps)**
+- **[1. Set up your snap packaging environment](#1-set-up-your-snap-packaging-environment)**
+- **[2. Install development tools](#2-install-development-tools)**
+- **[3. Clone and package the snap](#3-clone-and-package-the-snap)**
+- **[4. Verify on Ubuntu LTS via Multipass](#4-verify-on-ubuntu-lts-via-multipass)**
+- **[5. Automated Alternative: Interactive Multipass Utility](#5-automated-alternative-interactive-multipass-utility)**
+- **[Next steps](#next-steps)**
 
 </details>
 
@@ -17,7 +18,7 @@ By the end of this tutorial, you will have packaged a local build of the snap an
 
 ## 1. Set up your snap packaging environment
 
-We use Multipass to run a lightweight Ubuntu virtual machine (`snap-packager-vm`) to build the snap. This ensures a consistent build environment across macOS, Windows, and Linux.
+Use Multipass to run a lightweight Ubuntu virtual machine (`snap-packager-vm`) to build the snap. This ensures a consistent build environment across macOS, Windows, and Linux.
 
 1. **Install Multipass**
    
@@ -85,7 +86,7 @@ Execute the following steps from your host terminal to clone, test, and package 
 
 ## 4. Verify on Ubuntu LTS via Multipass
 
-To verify that your packaged snap behaves correctly under strict confinement, test it inside a virtualized Ubuntu LTS instance using Multipass.
+To verify that your packaged snap behaves correctly under strict confinement, test it inside an Ubuntu LTS VM using Multipass.
 
 ### 1. Retrieve the snap package file
 
@@ -136,6 +137,27 @@ multipass exec pihole-vm -- dig @127.0.0.1 example.com
 Confirm that the lookup returns `status: NOERROR` and resolves the domain successfully.
 
 You should be able to visit the pihole-vm IP in a web browser, to reach the `http://<IPv4-address>/admin` interface.
+
+---
+
+## 5. Automated Alternative: Interactive Multipass Utility (Linux Hosts)
+
+For developers running directly on a Linux host with `multipass`, `snapcraft`, `shellcheck`, and `bats` installed, the repository includes a unified helper script `test_multipass.sh` at the root directory.
+
+This script automates the VM creation, linting, building, transferring, plugging, and testing cycle. It launches the VM in the background while compiling and linting in the foreground to minimize build times.
+
+To run the interactive wizard:
+```bash
+./test_multipass.sh
+```
+
+You can also bypass the wizard by passing flags directly:
+```bash
+./test_multipass.sh --platform lts --cpus 4 --memory 8G --disk 15G --rebuild --lint
+```
+
+> [!NOTE]
+> This tool is designed to be executed directly on a Linux host and is not supported when running within another virtual machine (unless nested virtualization is configured).
 
 ---
 
