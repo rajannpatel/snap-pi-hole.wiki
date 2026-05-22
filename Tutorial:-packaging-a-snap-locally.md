@@ -120,7 +120,7 @@ Confirm that the lookup returns `status: NOERROR` and successfully resolves the 
 ---
 
 <a name="path-b-isolated-vm-packaging--testing-recommended-for-macoswindows"></a>
-## Path B: Isolated VM packaging & testing (Recommended for macOS/Windows)
+## Path B: Isolated VM packaging & testing<br>Recommended for macOS/Windows
 
 Since macOS and Windows hosts cannot run Snapcraft natively to compile Linux snaps, this path isolates the packaging process within a dedicated builder VM (`snap-packager-vm`) and tests the resulting package inside a separate clean VM (`pihole-vm`).
 
