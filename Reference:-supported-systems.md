@@ -4,7 +4,7 @@ Operating systems and CPU architectures officially supported by the Pi-hole snap
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[OPERATING SYSTEMS](#operating-systems)**<br><sub>ANY LINUX DISTRO WITH SNAPD</sub><br>
+- **[OPERATING SYSTEMS](#operating-systems)**<br><sub>ANY LINUX DISTRO WITH snapd</sub><br>
 - **[CPU ARCHITECTURES](#cpu-architectures)**<br><sub>ANY ARCHITECTURE SUPPORTED BY UBUNTU</sub><br>
 
 </details>
@@ -32,7 +32,7 @@ Because snaps bundle all of their necessary dependencies and run securely isolat
 
 Once installed, the Pi-hole snap functions identically across all Linux distributions. Configuration, logs, and data are stored in the exact same confined snap paths regardless of whether you are running Arch Linux or Ubuntu Server. The built-in commands (like `pihole -g` or `pihole.snapdebug`) behave exactly the same way.
 
-The only host-specific consideration is freeing up port 53. Our tutorial instructions specifically outline how to disable the `systemd-resolved` stub listener, which is the default DNS resolver on modern Ubuntu releases. If you are using a different Linux distribution or network manager (such as `NetworkManager`'s internal `dnsmasq` plugin, or `systemd-networkd`), you will need to find the equivalent steps for your specific OS to ensure port 53 is free before starting the Pi-hole snap.
+The only host-specific consideration is freeing up port 53. The tutorial instructions specifically outline how to disable the `systemd-resolved` stub listener, which is the default DNS resolver on modern Ubuntu releases. If you are using a different Linux distribution or network manager (such as `NetworkManager`'s internal `dnsmasq` plugin, or `systemd-networkd`), you will need to find the equivalent steps for your specific OS to ensure port 53 is free before starting the Pi-hole snap.
 
 ---
 

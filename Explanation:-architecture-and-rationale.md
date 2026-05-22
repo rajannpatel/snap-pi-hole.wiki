@@ -20,7 +20,7 @@ A snap fixes most of that:
 
 - **Atomic install and rollback**
 
-   `snap install pihole-by-rajannpatel` and `snap revert pihole` are one command each. If an update breaks your DNS, rolling back takes seconds.
+   Installing and rolling back the snap require only a single command each. If an update breaks your DNS, rolling back takes seconds.
 - **Confined runtime**
 
    Pi-hole only sees its own data directories and the network. It strictly cannot write to your host's `/etc/resolv.conf` behind your back.

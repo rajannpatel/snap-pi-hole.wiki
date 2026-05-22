@@ -88,13 +88,13 @@ layout:
 
 Upstream `pihole-FTL`'s web server API endpoint handles the "Update Gravity" request by executing the `pihole` command at its standard hardcoded path: `/usr/local/bin/pihole`. 
 
-To support this inside strict confinement without patching FTL's C binary, the snap maps `/usr/local/bin/pihole` to our sandboxed `launcher-pihole` wrapper script using a symlink layout in `snapcraft.yaml`:
+To support this inside strict confinement without patching FTL's C binary, the snap maps `/usr/local/bin/pihole` to the sandboxed `launcher-pihole` wrapper script using a symlink layout in `snapcraft.yaml`:
 ```yaml
 layout:
   /usr/local/bin/pihole:
     symlink: $SNAP/bin/launcher-pihole
 ```
-This ensures that API-driven gravity updates from the web admin dashboard are correctly routed to our wrapper script, inheriting the correct snap sandbox environment variables (such as `HOME` and `PATH`).
+This ensures that API-driven gravity updates from the web admin dashboard are correctly routed to the wrapper script, inheriting the correct snap sandbox environment variables (such as `HOME` and `PATH`).
 
 <a name="scope-and-variable-collision-resolution"></a>
 ### Scope and variable collision resolution
