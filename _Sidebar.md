@@ -3,8 +3,7 @@
 - [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally]]
 
 ### 🛠️ How-to guides
-- [[Install on Ubuntu LTS|How-to:-install-on-Ubuntu-LTS]]
-- [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]]
+- [[Install on Linux|How-to:-install-on-Linux]]
 - [[Install in a LXD container|How-to:-install-in-a-LXD-container]]
 - [[Install using Multipass|How-to:-install-using-Multipass]]
 - [[Install using cloud-init|How-to:-install-using-cloud-init]]

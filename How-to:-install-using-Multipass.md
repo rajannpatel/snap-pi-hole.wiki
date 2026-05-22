@@ -1,5 +1,8 @@
 Multipass is a lightweight virtual machine manager for macOS, Windows, and Linux. It allows you to quickly launch and manage Ubuntu virtual machines locally—making it the ideal platform for testing and developing the Pi-hole snap across different environments.
 
+> [!WARNING]
+> **Tinkering and development only:** Multipass virtual machine IP addresses are not static by default. This guide is intended for installing Pi-hole into a virtual machine on a Windows, macOS, or Linux desktop for learning, tinkering, and experimenting. It is not well suited for running a persistent, production network service.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

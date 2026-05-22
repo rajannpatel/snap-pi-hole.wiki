@@ -10,7 +10,7 @@ This guide explains how to automate the installation and configuration of the Pi
 
 ---
 
-`cloud-init` is the industry-standard multi-distribution method for cross-platform cloud instance initialization. It allows you to bootstrap and configure your Pi-hole snap environment automatically on boot—completely hands-off.
+`cloud-init` is the industry-standard multi-distribution method for cross-platform cloud instance initialization. It is well suited for deploying Pi-hole on public clouds (such as Amazon Web Services, Microsoft Azure, and Google Cloud Platform), as well as local virtualization and container platforms like Multipass and LXD. It allows automatic bootstrapping and configuration of the Pi-hole snap environment on boot—completely hands-off.
 
 The standard blueprint configuration (`cloud-init.yaml`) works seamlessly on both Ubuntu LTS/Server and Ubuntu Core.
 
@@ -72,7 +72,7 @@ runcmd:
 <a name="provisioning-pathways"></a>
 ## Provisioning pathways
 
-Deploy your cloud-init configurations using either of the following platforms.
+Deploy your cloud-init configurations using any of the following platforms.
 
 ### Pathway A: Multipass (cross-platform VMs)
 
@@ -116,7 +116,7 @@ LXD is a high-performance system container manager designed for density and low-
    
     Set the container's `user.user-data` property to match the cloud-init configuration:
     ```bash
-    # Inject our configuration
+    # Inject the configuration
     curl -fsSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml | lxc config set pihole-container user.user-data -
     ```
 
@@ -145,3 +145,16 @@ LXD is a high-performance system container manager designed for density and low-
     lxc config device add pihole-container pihole-port-53-tcp proxy listen=tcp:0.0.0.0:53 connect=tcp:127.0.0.1:53
     lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0.0:53 connect=udp:127.0.0.1:53
     ```
+
+### Pathway C: Public cloud instances (AWS, Azure, GCP, etc.)
+
+Cloud-init is natively integrated into almost all public cloud platforms. When launching a new virtual machine instance (such as Amazon EC2, Azure Virtual Machines, or Google Compute Engine):
+
+1. **Select an image**
+   Choose a supported Ubuntu Server LTS or Ubuntu Core image.
+
+2. **Provide user data**
+   Paste the contents of `cloud-init.yaml` into the "User data" or "Custom data" field during the instance configuration workflow.
+
+3. **Configure firewall rules**
+   Ensure the security group or firewall rules permit inbound traffic on ports 53 (DNS) and 80 (HTTP) to allow clients to access the Pi-hole service.

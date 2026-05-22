@@ -2,6 +2,7 @@
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[WHAT IS THE PI-HOLE SNAP?](#what-is-the-pi-hole-snap)**
+- **[CHOOSE YOUR JOURNEY](#choose-your-journey)**
 - **[HOW DOES IT WORK?](#how-does-it-work)**
 - **[WHO IS IT FOR?](#who-is-it-for)**
 - **[WHY CHOOSE THE PI-HOLE SNAP?](#why-choose-the-pi-hole-snap)**
@@ -14,6 +15,20 @@
 ## What is the Pi-hole snap?
 
 It is a strictly confined, native [snap](https://snapcraft.io/) package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
+
+<a name="choose-your-journey"></a>
+## Choose your journey
+
+Select the deployment guide that matches your goals and environment:
+
+- **Tinkering, learning, and experimenting:**
+  If you are learning about Pi-hole, testing snaps, or experimenting with configuration options in a local virtual environment, follow the [[Install using Multipass|How-to:-install-using-Multipass]] guide. This setup is optimized for local desktop environments (macOS, Windows, or Linux) and is not intended for running a production network service.
+
+- **Uptime and enterprise-grade service:**
+  If you are deploying Pi-hole as a persistent, high-availability DNS service for your network, select one of the following production-ready methods:
+  - **Direct host deployment:** Install the snap directly on a dedicated server (such as a Raspberry Pi or server instance) for the most straightforward networking configuration. Refer to the [[Install on Linux|How-to:-install-on-Linux]] guide.
+  - **Isolated container deployment:** Install the snap inside an LXD container to isolate the environment from the host operating system while maintaining native performance. Refer to the [[Install in a LXD container|How-to:-install-in-a-LXD-container]] guide.
+  - **Automated cloud deployment:** Automate the provisioning of your instance on public cloud providers (such as AWS, Azure, or GCP) or local virtualization environments using cloud-init. Refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
 
 <a name="how-does-it-work"></a>
 ## How does it work?

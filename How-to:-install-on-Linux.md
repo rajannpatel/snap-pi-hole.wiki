@@ -1,0 +1,155 @@
+# Install on Linux
+
+This guide explains how to install and configure the Pi-hole snap on any Linux distribution.
+
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[DEPLOYMENT OPTIONS](#deployment-options)**
+- **[PREREQUISITES](#prerequisites)**
+- **[FREE UP PORT 53](#free-up-port-53)**
+- **[INSTALL AND CONNECT](#install-and-connect)**
+- **[START AND CONFIGURE](#start-and-configure)**
+- **[AUTOMATED DEPLOYMENT](#automated-deployment)**
+
+</details>
+
+---
+
+<a name="deployment-options"></a>
+## Deployment options
+
+Installing the Pi-hole snap directly on a Linux host is the preferred deployment method, followed by installing it inside an LXD container.
+
+### Direct Linux host installation
+
+Installing directly on the host operating system provides the most straightforward network configuration. This is the ideal setup for dedicated servers (such as a Raspberry Pi or home server) where Pi-hole acts as the primary network resource.
+
+**Advantages:**
+- **Simplified networking:** Avoids port forwarding, NAT routing, or container bridge configurations.
+- **Direct hardware access:** Requires no command translation or proxy configuration.
+- **Minimal overhead:** Executes natively with zero containerisation layers.
+
+**Disadvantages:**
+- **Resource conflicts:** May conflict with existing host services that bind to port 53 (DNS) or port 80 (HTTP).
+
+### LXD container installation
+
+Installing inside an LXD container isolates the Pi-hole environment from the host operating system, making it suitable for multi-purpose servers.
+
+**Advantages:**
+- **Environment isolation:** Separates Pi-hole and its dependencies from other services on the host.
+- **No port conflicts:** Allows other applications on the host to use ports 53 and 80, as the container has its own IP address.
+- **Snapshot and migration support:** Simplifies backups, cloning, and migrating the instance to other hosts.
+
+**Disadvantages:**
+- **Networking complexity:** Requires setting up proxy devices or network bridges to allow external clients to access the DNS service.
+
+<a name="prerequisites"></a>
+## Prerequisites
+
+Before starting, ensure that the snap daemon (`snapd`) is installed and running on the host system.
+
+- **Ubuntu**: `snapd` is pre-installed by default.
+- **Other Linux distributions (Debian, Fedora, Arch Linux, etc.)**: If `snapd` is not already installed, refer to the [official snapd installation guide](https://snapcraft.io/docs/installing-snapd) for detailed instructions on how to set it up for your specific distribution.
+
+---
+
+<a name="free-up-port-53"></a>
+## Free up port 53
+
+Many Linux distributions (including Ubuntu and Debian) run a local DNS resolver service, such as `systemd-resolved`, which binds to port 53 by default. You must disable this resolver listener to allow the Pi-hole snap to bind to port 53:
+
+```bash
+sudo mkdir -p /etc/systemd/resolved.conf.d
+printf '[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
+sudo systemctl restart systemd-resolved
+```
+
+---
+
+<a name="install-and-connect"></a>
+## Install and connect
+
+Install the snap package from the Snap Store:
+
+```bash
+sudo snap install pihole-by-rajannpatel
+```
+
+> [!IMPORTANT]
+> **Command Aliases:** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
+> ```bash
+> sudo snap alias pihole-by-rajannpatel.pihole pihole
+> sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
+> sudo snap alias pihole-by-rajannpatel.health pihole.health
+> sudo snap alias pihole-by-rajannpatel.status pihole.status
+> sudo snap alias pihole-by-rajannpatel.debug pihole.debug
+> sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
+> ```
+
+### Auto-connected interfaces
+The following interfaces are automatically connected by `snapd` during installation. No manual action is required:
+* **`network`**
+
+   Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
+* **`network-bind`**
+
+   Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+
+### Manual interface connections
+The remaining plug connections are not auto-connected. Connect them manually depending on your needs:
+
+#### Required for status and diagnostics
+Connect the `network-observe` interface to allow diagnostic tools (like `pihole status` and `pihole.check-system`) to inspect local sockets and query routing parameters:
+```bash
+sudo snap connect pihole-by-rajannpatel:network-observe
+```
+
+#### Optional telemetry (Web Console status)
+Connect these interfaces to allow the web administrator console to read and display host CPU load, RAM usage, and disk capacity metrics:
+```bash
+sudo snap connect pihole-by-rajannpatel:system-observe
+sudo snap connect pihole-by-rajannpatel:hardware-observe
+sudo snap connect pihole-by-rajannpatel:mount-observe
+```
+
+#### Optional system optimizations
+* **`time-control`**
+
+   Allows the embedded NTP client to sync the host clock (critical for verifying DNSSEC signature validity).
+* **`process-control`**
+
+   Allows FTL to elevate its query-resolving threads to real-time priority under high load.
+```bash
+sudo snap connect pihole-by-rajannpatel:time-control
+sudo snap connect pihole-by-rajannpatel:process-control
+```
+
+#### Optional DHCP server features
+Connect these interfaces if you plan to use Pi-hole as your local DHCP server to allocate IP leases:
+```bash
+sudo snap connect pihole-by-rajannpatel:network-control
+sudo snap connect pihole-by-rajannpatel:firewall-control
+```
+
+---
+
+<a name="start-and-configure"></a>
+## Start and configure
+
+Enable the daemon and set the web administration password:
+
+```bash
+sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
+sudo pihole setpassword
+```
+
+Finally, access the web dashboard at `http://<your-host-ip>/admin`.
+
+---
+
+<a name="automated-deployment"></a>
+## Automated deployment
+
+For automated deployments (such as provisioning an instance on Ubuntu Core, KVM, Multipass, or bare-metal edge devices), all the above installation and configuration steps can be automated using `cloud-init`. For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
