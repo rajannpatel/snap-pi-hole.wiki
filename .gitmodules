@@ -1,0 +1,3 @@
+[submodule ".vale/canonical-repo"]
+	path = .vale/canonical-repo
+	url = https://github.com/canonical/documentation-style-guide.git
