@@ -73,7 +73,13 @@ Execute the following steps from your host terminal to clone, test, and package 
     ```bash
     multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && snapcraft"
     ```
-    Upon completion, a file named `pihole-by-rajannpatel_*.snap` will be created inside the VM's `snap-pi-hole/` directory.
+    
+4. **Get snap filename**
+
+   Store the filename as a variable
+   ```bash
+   SNAP_FILE=$(multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && ls -t *.snap | head -n 1")
+   ```
 
 ---
 
@@ -85,49 +91,51 @@ To verify that your packaged snap behaves correctly under strict confinement, te
 
 Copy the packaged snap package from the `snap-packager-vm` VM to your host machine:
 ```bash
-multipass transfer snap-packager-vm:/home/ubuntu/snap-pi-hole/pihole-by-rajannpatel_*.snap .
+multipass transfer snap-packager-vm:"/home/ubuntu/snap-pi-hole/$SNAP_FILE" .
 ```
 
 ### 2. Launch an Ubuntu LTS instance
 From your host system's terminal, download and launch an Ubuntu LTS virtual machine:
 ```bash
-multipass launch lts --name pihole-lts --disk 10G
+multipass launch lts --name pihole-vm --disk 10G
 ```
 
 ### 3. Transfer and install the snap
 1. Copy the packaged snap package into the virtual machine:
    ```bash
-   multipass transfer pihole-by-rajannpatel_*.snap pihole-lts:/home/ubuntu/
+   multipass transfer "$SNAP_FILE" pihole-vm:/home/ubuntu/
    ```
 2. Open a terminal session in the LTS instance or execute the installation command directly:
    ```bash
-   multipass exec pihole-lts -- sudo snap install /home/ubuntu/pihole-by-rajannpatel_*.snap --dangerous
+   multipass exec pihole-vm -- sudo snap install "/home/ubuntu/$SNAP_FILE" --dangerous
    ```
 
 ### 4. Connect sandboxing interfaces
 Connect the diagnostic plug to allow the snap to inspect socket status:
 ```bash
-multipass exec pihole-lts -- sudo snap connect pihole-by-rajannpatel:network-observe
+multipass exec pihole-vm -- sudo snap connect pihole-by-rajannpatel:network-observe
 ```
 
 ### 5. Disable conflicting resolvers and start the service
 Ubuntu runs a default resolver stub listener on port 53. Disable the stub resolver and start the Pi-hole service:
 ```bash
 # Create systemd-resolved drop-in to disable the stub listener
-multipass exec pihole-lts -- sudo mkdir -p /etc/systemd/resolved.conf.d
-multipass exec pihole-lts -- sh -c 'printf "[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n" | sudo tee /etc/systemd/resolved.conf.d/pihole.conf'
-multipass exec pihole-lts -- sudo systemctl restart systemd-resolved
+multipass exec pihole-vm -- sudo mkdir -p /etc/systemd/resolved.conf.d
+multipass exec pihole-vm -- sh -c 'printf "[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n" | sudo tee /etc/systemd/resolved.conf.d/pihole.conf'
+multipass exec pihole-vm -- sudo systemctl restart systemd-resolved
 
 # Start the Pi-hole daemon
-multipass exec pihole-lts -- sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
+multipass exec pihole-vm -- sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 ```
 
 ### 6. Verify DNS resolution
 Perform a test lookup using `dig` against the local DNS server inside the Ubuntu LTS instance:
 ```bash
-multipass exec pihole-lts -- dig @127.0.0.1 example.com
+multipass exec pihole-vm -- dig @127.0.0.1 example.com
 ```
 Confirm that the lookup returns `status: NOERROR` and resolves the domain successfully.
+
+You should be able to visit the pihole-vm IP in a web browser, to reach the `http://<IPv4-address>/admin` interface.
 
 ---
 
