@@ -33,7 +33,7 @@ Rather than editing configuration files on the filesystem, use the snap configur
 
 ```bash
 # Set Pi-hole web interface to bind strictly to localhost on port 8080
-sudo snap set pihole-by-rajannpatel ftl.webserver.port="127.0.0.1:8080"
+sudo snap set pihole-by-rajannpatel ftl.webserver.port=8080
 ```
 
 ---
@@ -41,25 +41,31 @@ sudo snap set pihole-by-rajannpatel ftl.webserver.port="127.0.0.1:8080"
 <a name="3-prepare-the-caddyfile"></a>
 ## 3. Prepare the Caddyfile
 
-Create a standard text configuration file named `Caddyfile` in your home directory (e.g., `~/Caddyfile`), which is fully writable on both Ubuntu LTS and Ubuntu Core. Choose the configuration blueprint below that matches your network environment:
+Create a standard text configuration file named `Caddyfile` in your home directory (e.g., `~/Caddyfile`), which is fully writable on both Ubuntu LTS and Ubuntu Core. Since Ubuntu Core does not include a text editor by default, you can redirect multi-line input directly from the terminal (using `cat << 'EOF'`) to create the file.
+
+Choose the configuration blueprint below that matches your network environment:
 
 * **Public Domain (Let's Encrypt / ZeroSSL)**
   
-   Use this option if you own a public domain name pointing to this server. Caddy will automatically handle the HTTP challenge, obtain a publicly-trusted certificate, and renew it:
-   ```caddy
+   Use this option if you own a public domain name pointing to this server. Caddy will automatically handle the HTTP challenge, obtain a publicly-trusted certificate, and renew it. Run the following command to create the file:
+   ```bash
+   cat << 'EOF' > ~/Caddyfile
    pihole.example.com {
        reverse_proxy 127.0.0.1:8080
    }
+   EOF
    ```
 
 * **Local Domain (Internal CA)**
   
-   Use this option if you access Pi-hole using a local domain (e.g. `pihole.local`). Caddy will act as an internal Certificate Authority to issue self-signed certificates:
-   ```caddy
+   Use this option if you access Pi-hole using a local domain (e.g. `pihole.local`). Caddy will act as an internal Certificate Authority to issue self-signed certificates. Run the following command to create the file:
+   ```bash
+   cat << 'EOF' > ~/Caddyfile
    pihole.local {
        tls internal
        reverse_proxy 127.0.0.1:8080
    }
+   EOF
    ```
    
    > [!NOTE]
