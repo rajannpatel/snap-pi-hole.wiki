@@ -14,10 +14,14 @@
 <a name="what-is-the-pi-hole-snap"></a>
 ## What is the Pi-hole snap?
 
+<a name="mascot-sinkhole"><img alt="machine" width="250" src="./images/ad-sinkhole.png" /></a>
+
 It is a strictly confined, native [snap](https://snapcraft.io/store) package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
 
 <a name="choose-your-journey"></a>
 ## Choose your journey
+
+<a name="mascot-journey"><img alt="machine" width="250" src="./images/choose-journey.png" /></a>
 
 Select the deployment guide that matches your goals and environment:
 
@@ -40,6 +44,8 @@ Select the deployment guide that matches your goals and environment:
 
 <a name="how-does-it-work"></a>
 ## How does it work?
+
+<a name="mascot-how-works"><img alt="machine" width="250" src="./images/how-works.png" /></a>
 
 The Pi-hole snap packages the `pihole-FTL` DNS engine, the web admin interface, and all dependencies into a single, immutable filesystem. The snap daemon (`snapd`) manages the deployment, isolating the application from the host operating system.
 
