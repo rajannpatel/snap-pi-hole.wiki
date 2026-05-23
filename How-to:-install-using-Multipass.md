@@ -1,4 +1,4 @@
-Multipass is a lightweight virtual machine manager for macOS, Windows, and Linux. It allows you to quickly launch and manage Ubuntu virtual machines locally—making it the ideal platform for testing and developing the Pi-hole snap across different environments.
+[Multipass](https://multipass.run/) is a lightweight virtual machine manager for macOS, Windows, and Linux. It allows you to quickly launch and manage [Ubuntu](https://ubuntu.com/) virtual machines locally—making it the ideal platform for testing and developing the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) across different environments.
 
 > [!WARNING]
 > **Tinkering and development only:** Multipass virtual machine IP addresses are not static by default. This guide is intended for installing Pi-hole into a virtual machine on a Windows, macOS, or Linux desktop for learning, tinkering, and experimenting. It is not well suited for running a persistent, production network service.
@@ -35,7 +35,7 @@ The fastest way to get a pre-configured Pi-hole instance running is to pass the 
 
 ### Ubuntu Core VM deployment
 
-To deploy on Ubuntu Core 24, follow the steps below based on the host operating system.
+To deploy on [Ubuntu Core](https://ubuntu.com/core) 24, follow the steps below based on the host operating system.
 
 > [!NOTE]
 > Ubuntu Core instances automatically reboot immediately after they are provisioned, which is often unexpected. This reboot requires the polling loop in Step 2 to wait for the VM to become fully operational and finish the snap installation.
@@ -84,7 +84,7 @@ multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2
 
 ### Ubuntu LTS VM deployment
 
-Starting a standard Ubuntu LTS instance does not require these polling steps because standard Ubuntu LTS VMs do not perform an automatic reboot immediately after provisioning. To launch a standard Ubuntu LTS Server VM:
+Starting a standard [Ubuntu LTS](https://ubuntu.com/) instance does not require these polling steps because standard Ubuntu LTS VMs do not perform an automatic reboot immediately after provisioning. To launch a standard Ubuntu LTS Server VM:
 
 ```bash
 multipass launch \

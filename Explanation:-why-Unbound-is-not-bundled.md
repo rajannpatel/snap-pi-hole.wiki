@@ -1,7 +1,7 @@
 
-When configuring Pi-hole, many users choose to set up `unbound` as a recursive DNS resolver to improve privacy and security. While it might seem convenient to bundle `unbound` directly into the Pi-hole snap package, a deliberate architectural decision has been made to keep them entirely separate. 
+When configuring Pi-hole, many users choose to set up `unbound` as a recursive DNS resolver to improve privacy and security. While it might seem convenient to bundle `unbound` directly into the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) package, a deliberate architectural decision has been made to keep them entirely separate. 
 
-Instead, it is recommended to install `unbound` via the host OS's native package manager (such as `apt` on Ubuntu), and to configure Pi-hole to point to `127.0.0.1#5335`.
+Instead, it is recommended to install `unbound` via the host OS's native package manager (such as `apt` on [Ubuntu](https://ubuntu.com/)), and to configure Pi-hole to point to `127.0.0.1#5335`.
 
 Here are the technical and security reasons driving this decision:
 <details>

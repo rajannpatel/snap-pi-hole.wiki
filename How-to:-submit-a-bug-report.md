@@ -1,6 +1,6 @@
 # How-to: submit a bug report
 
-When you encounter an issue, crash, or unexpected behavior with the Pi-hole snap, gathering the correct diagnostic information is critical for developers to identify the root cause quickly. Because the snap operates under strict AppArmor confinement, standard upstream troubleshooting commands (like `pihole -d`) may not capture the necessary context.
+When you encounter an issue, crash, or unexpected behavior with the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel), gathering the correct diagnostic information is critical for developers to identify the root cause quickly. Because the snap operates under strict AppArmor confinement, standard upstream troubleshooting commands (like `pihole -d`) may not capture the necessary context.
 
 Instead, the snap provides a dedicated diagnostic tool called `pihole.snapdebug`.
 <details>
@@ -25,10 +25,10 @@ You should use `pihole.snapdebug` whenever you experience:
 - Missing configuration files or permission errors.
 
 **Why use it instead of `pihole -d`?**
-Upstream's `pihole -d` relies on host-level commands (`ip route`, `systemctl status`) that fail silently inside the snap's sandbox. The `snapdebug` tool is engineered specifically for the snap environment. It gathers:
+The upstream `pihole -d` command relies on host-level commands (`ip route`, `systemctl status`) that fail silently inside the snap's sandbox. The `snapdebug` tool is engineered specifically for the snap environment. It gathers:
 - **Interface State**
 
-   Verifies that snapd has granted the necessary network and system observation permissions.
+   Verifies that [snapd](https://snapcraft.io/) has granted the necessary network and system observation permissions.
 - **Port Collisions**
 
    Detects host-level conflicts (like the `systemd-resolved` local DNS resolver service) blocking Pi-hole from binding to port 53.

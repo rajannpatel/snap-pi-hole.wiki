@@ -1,5 +1,5 @@
 
-This guide explains how to migrate an existing Pi-hole configuration to the confined snap package.
+This guide explains how to migrate an existing Pi-hole configuration to the confined [snap](https://snapcraft.io/store) package.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

@@ -1,4 +1,4 @@
-This guide explains how to back up and restore your Pi-hole snap configuration data.
+This guide explains how to back up and restore your [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) configuration data.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

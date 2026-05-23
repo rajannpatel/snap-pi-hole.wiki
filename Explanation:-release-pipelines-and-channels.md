@@ -1,4 +1,4 @@
-This document explains the CI/CD pipelines, release channels, and the process for updating and promoting the Pi-hole snap.
+This document explains the CI/CD pipelines, release channels, and the process for updating and promoting the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

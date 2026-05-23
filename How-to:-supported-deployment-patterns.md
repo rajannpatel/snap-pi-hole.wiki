@@ -1,4 +1,4 @@
-Enterprise deployments require standardized patterns. This page outlines the three officially supported architectural patterns for the Pi-hole snap.
+Enterprise deployments require standardized patterns. This page outlines the three officially supported architectural patterns for the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

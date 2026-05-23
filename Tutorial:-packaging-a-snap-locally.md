@@ -1,4 +1,4 @@
-This tutorial guides you through building the Pi-hole snap locally, linting and testing the code, and verifying its functionality on an Ubuntu instance using Multipass.
+This tutorial guides you through building the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) locally, linting and testing the code, and verifying its functionality on an [Ubuntu](https://ubuntu.com/) instance using [Multipass](https://multipass.run/).
 
 By the end of this tutorial, you will have packaged a local build of the snap and verified its DNS resolution in a clean testing environment.
 
@@ -24,7 +24,7 @@ If you are new to packaging applications or working with virtual environments, y
 * **Snap**
 
    A secure, confined software package designed to run consistently across many Linux distributions.
-* **Snapcraft**
+* **[Snapcraft](https://snapcraft.io/)**
 
    The build tool and command-line utility used to compile and bundle source code into a `.snap` file.
 * **Multipass**
@@ -52,7 +52,7 @@ Depending on your host operating system and development preferences, select one 
    Recommended if your host computer runs Linux. This path installs development tools directly on your system and runs a unified developer script [`test_multipass.sh`](https://github.com/rajannpatel/snap-pi-hole/blob/main/test_multipass.sh) to automate VM provisioning, linting, building, and verification.
 * **Path B: Isolated VM packaging & testing**
 
-   Required if your host computer runs Windows or macOS (where Snapcraft cannot build Linux snaps natively). This path uses one dedicated virtual machine to compile the snap and a second clean virtual machine to verify it, keeping your host system completely free of development dependencies.
+   Required if your host computer runs Windows or macOS (where [Snapcraft](https://snapcraft.io/) cannot build Linux snaps natively). This path uses one dedicated virtual machine to compile the snap and a second clean virtual machine to verify it, keeping your host system completely free of development dependencies.
 
 ---
 
@@ -190,7 +190,7 @@ Run the following commands from your host terminal to clone, test, and package t
 
 ### 4. Verify on Ubuntu LTS via Multipass
 
-To verify that your packaged snap behaves correctly under strict confinement, test it inside a fresh Ubuntu LTS VM.
+To verify that your packaged snap behaves correctly under strict confinement, test it inside a fresh [Ubuntu LTS](https://ubuntu.com/) VM.
 
 1. **Retrieve the snap package file**
    

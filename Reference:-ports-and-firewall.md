@@ -1,5 +1,5 @@
 
-This page details the network ports required for the Pi-hole snap to function correctly, along with instructions for configuring your host firewall.
+This page details the network ports required for the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) to function correctly, along with instructions for configuring your host firewall.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -28,7 +28,7 @@ The Pi-hole snap requires specific ports to be open and available on your host s
 <a name="firewall-configuration"></a>
 ## Firewall configuration
 
-If you are using Uncomplicated Firewall (`ufw`) on your Ubuntu host, you must explicitly allow incoming traffic to these ports so devices on your network can reach Pi-hole.
+If you are using Uncomplicated Firewall (`ufw`) on your [Ubuntu](https://ubuntu.com/) host, you must explicitly allow incoming traffic to these ports so devices on your network can reach Pi-hole.
 
 ### Allow DNS (port 53)
 To allow devices to query Pi-hole for DNS resolution:

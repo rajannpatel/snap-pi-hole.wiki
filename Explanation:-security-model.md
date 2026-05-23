@@ -1,4 +1,4 @@
-This page outlines the strict security architecture of the Pi-hole snap, detailing how AppArmor, seccomp filters, and interface plugs isolate the daemon from your host OS.
+This page outlines the strict security architecture of the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel), detailing how AppArmor, seccomp filters, and interface plugs isolate the daemon from your host OS.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

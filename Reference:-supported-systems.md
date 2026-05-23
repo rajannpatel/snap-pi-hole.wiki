@@ -1,5 +1,5 @@
 
-Operating systems and CPU architectures officially supported by the Pi-hole snap.
+Operating systems and CPU architectures officially supported by the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -14,13 +14,13 @@ Operating systems and CPU architectures officially supported by the Pi-hole snap
 <a name="operating-systems"></a>
 ## Operating systems
 
-The Pi-hole snap is built on the `core26` base snap (Ubuntu 26.04 LTS minimal base). 
+The Pi-hole snap is built on the `core26` base snap ([Ubuntu](https://ubuntu.com/) 26.04 LTS minimal base). 
 
 > [!NOTE]
 > **Why `core26`?** 
-> Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires mbedTLS ≥ 3.5.0 and Nettle ≥ 3.9. The Ubuntu Core 24 snap base (`core24`) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (`core26`).
+> Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires mbedTLS ≥ 3.5.0 and Nettle ≥ 3.9. The [Ubuntu Core](https://ubuntu.com/core) 24 snap base (`core24`) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (`core26`).
 
-Because snaps bundle all of their necessary dependencies and run securely isolated from the host OS, **the Pi-hole snap works on any Linux distribution that supports snapd**. This includes, but is not limited to:
+Because snaps bundle all of their necessary dependencies and run securely isolated from the host OS, **the Pi-hole snap works on any Linux distribution that supports [snapd](https://snapcraft.io/)**. This includes, but is not limited to:
 - Ubuntu (20.04 LTS, 22.04 LTS, 24.04 LTS, 26.04 LTS, and newer)
 - Debian
 - Fedora
@@ -30,7 +30,7 @@ Because snaps bundle all of their necessary dependencies and run securely isolat
 
 ### OS-agnostic behavior
 
-Once installed, the Pi-hole snap functions identically across all Linux distributions. Configuration, logs, and data are stored in the exact same confined snap paths regardless of whether you are running Arch Linux or Ubuntu Server. The built-in commands (like `pihole -g` or `pihole.snapdebug`) behave exactly the same way.
+Once installed, the Pi-hole snap functions identically across all Linux distributions. Configuration, logs, and data are stored in the exact same confined snap paths regardless of whether you are running Arch Linux or [Ubuntu Server](https://ubuntu.com/). The built-in commands (like `pihole -g` or `pihole.snapdebug`) behave exactly the same way.
 
 The only host-specific consideration is freeing up port 53. The tutorial instructions specifically outline how to disable the `systemd-resolved` stub listener, which is the default DNS resolver on modern Ubuntu releases. If you are using a different Linux distribution or network manager (such as `NetworkManager`'s internal `dnsmasq` plugin, or `systemd-networkd`), you will need to find the equivalent steps for your specific OS to ensure port 53 is free before starting the Pi-hole snap.
 

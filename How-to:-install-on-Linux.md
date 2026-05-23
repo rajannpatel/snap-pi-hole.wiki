@@ -1,6 +1,6 @@
 # Install on Linux
 
-This guide explains how to install and configure the Pi-hole snap on any Linux distribution.
+This guide explains how to install and configure the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) on any Linux distribution.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -19,7 +19,7 @@ This guide explains how to install and configure the Pi-hole snap on any Linux d
 <a name="deployment-options"></a>
 ## Deployment options
 
-Installing the Pi-hole snap directly on a Linux host is the preferred deployment method, followed by installing it inside an LXD container.
+Installing the Pi-hole snap directly on a Linux host is the preferred deployment method, followed by installing it inside an [LXD](https://canonical.com/lxd) container.
 
 ### Direct Linux host installation
 
@@ -50,7 +50,7 @@ Installing inside an LXD container isolates the Pi-hole environment from the hos
 
 Before starting, ensure that the snap daemon (`snapd`) is installed and running on the host system.
 
-- **Ubuntu**: `snapd` is pre-installed by default.
+- **[Ubuntu](https://ubuntu.com/)**: `snapd` is pre-installed by default.
 - **Other Linux distributions (Debian, Fedora, Arch Linux, etc.)**: If `snapd` is not already installed, refer to the [official snapd installation guide](https://snapcraft.io/docs/installing-snapd) for detailed instructions on how to set it up for your specific distribution.
 
 ---
@@ -152,4 +152,4 @@ Finally, access the web dashboard at `http://<your-host-ip>/admin`.
 <a name="automated-deployment"></a>
 ## Automated deployment
 
-For automated deployments (such as provisioning an instance on Ubuntu Core, KVM, Multipass, or bare-metal edge devices), all the above installation and configuration steps can be automated using `cloud-init`. For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+For automated deployments (such as provisioning an instance on [Ubuntu Core](https://ubuntu.com/core), KVM, [Multipass](https://multipass.run/), or bare-metal edge devices), all the above installation and configuration steps can be automated using `cloud-init`. For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.

@@ -14,7 +14,7 @@
 <a name="what-is-the-pi-hole-snap"></a>
 ## What is the Pi-hole snap?
 
-It is a strictly confined, native [snap](https://snapcraft.io/) package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
+It is a strictly confined, native [snap](https://snapcraft.io/store) package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
 
 <a name="choose-your-journey"></a>
 ## Choose your journey
@@ -22,13 +22,13 @@ It is a strictly confined, native [snap](https://snapcraft.io/) package for [Pi-
 Select the deployment guide that matches your goals and environment:
 
 - **Tinkering, learning, and experimenting:**
-  If you are learning about Pi-hole, testing snaps, or experimenting with configuration options in a local virtual environment, follow the [[Install using Multipass|How-to:-install-using-Multipass]] guide. This setup is optimized for local desktop environments (macOS, Windows, or Linux) and is not intended for running a production network service.
+  If you are learning about Pi-hole, testing [snaps](https://snapcraft.io/store), or experimenting with configuration options in a local virtual environment managed by [Multipass](https://multipass.run/), follow the [[Install using Multipass|How-to:-install-using-Multipass]] guide. This setup is optimized for local desktop environments (macOS, Windows, or Linux) and is not intended for running a production network service.
 
 - **Uptime and enterprise-grade service:**
   If you are deploying Pi-hole as a persistent, high-availability DNS service for your network, select one of the following production-ready methods:
   - **Direct host deployment:** Install the snap directly on a dedicated server (such as a Raspberry Pi or server instance) for the most straightforward networking configuration. Refer to the [[Install on Linux|How-to:-install-on-Linux]] guide.
-  - **Isolated container deployment:** Install the snap inside an LXD container to isolate the environment from the host operating system while maintaining native performance. Refer to the [[Install in a LXD container|How-to:-install-in-a-LXD-container]] guide.
-  - **Automated cloud deployment:** Automate the provisioning of your instance on public cloud providers (such as AWS, Azure, or GCP) or local virtualization environments using cloud-init. Refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+  - **Isolated container deployment:** Install the snap inside an [LXD](https://canonical.com/lxd) container to isolate the environment from the host operating system while maintaining native performance. Refer to the [[Install in a LXD container|How-to:-install-in-a-LXD-container]] guide.
+  - **Automated cloud deployment:** Automate the provisioning of your instance on public cloud providers (such as AWS, Azure, or GCP) or local virtualization environments using [cloud-init](https://canonical.com/cloud-init). Refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
 
 <a name="how-does-it-work"></a>
 ## How does it work?
@@ -86,9 +86,9 @@ The `snapd` service manages updates transactionally in the background. If a snap
 <a name="who-is-it-for"></a>
 ## Who is it for?
 
-* **Ubuntu Server and Ubuntu Core administrators**
+* **[Ubuntu Server](https://ubuntu.com/) and [Ubuntu Core](https://ubuntu.com/core) administrators**
 
-   The snap provides a native deployment method for Ubuntu Server and Ubuntu Core. Because Ubuntu Core relies exclusively on snaps, this package serves as the primary method for running Pi-hole natively on those edge devices.
+   The snap provides a native deployment method for [Ubuntu Server](https://ubuntu.com/) and [Ubuntu Core](https://ubuntu.com/core). Because Ubuntu Core relies exclusively on snaps, this package serves as the primary method for running Pi-hole natively on those edge devices.
 * **Infrastructure as Code (IaC) engineers**
 
    Deploying the snap simplifies server provisioning when using `cloud-init` or other automation tools. It reduces deployment to a single command (`snap install pi-hole`), avoids interactive prompts, and guarantees a consistent filesystem state across all instances.

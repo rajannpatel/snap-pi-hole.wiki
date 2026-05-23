@@ -1,4 +1,4 @@
-This guide explains how to secure the Pi-hole web admin console with SSL/TLS using Caddy as a reverse proxy. Because both Pi-hole and Caddy run inside strictly confined snaps, this workflow operates identically on Ubuntu LTS and Ubuntu Core.
+This guide explains how to secure the Pi-hole web admin console with SSL/TLS using Caddy as a reverse proxy. Because both Pi-hole and Caddy run inside strictly confined [snaps](https://snapcraft.io/store), this workflow operates identically on [Ubuntu LTS](https://ubuntu.com/) and [Ubuntu Core](https://ubuntu.com/core).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

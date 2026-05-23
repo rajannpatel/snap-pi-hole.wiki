@@ -1,4 +1,4 @@
-This tutorial guides through the process of configuring a fresh Ubuntu machine as a network-wide ad blocker using the Pi-hole snap.
+This tutorial guides through the process of configuring a fresh [Ubuntu](https://ubuntu.com/) machine as a network-wide ad blocker using the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -48,7 +48,7 @@ If you are new to Ubuntu, snaps, or networking, here are the main concepts and t
 ## Prerequisites
 
 Before starting, ensure the following requirements are met:
-- A computer running Ubuntu Server or Ubuntu Desktop.
+- A computer running [Ubuntu Server](https://ubuntu.com/) or Ubuntu Desktop.
 - Access to a terminal with administrative privileges.
 - An active internet connection.
 
@@ -276,10 +276,10 @@ The snap daemon automatically retrieves and installs updates in the background. 
 
 Now that you have your Pi-hole snap up and running on a standard Ubuntu machine, you might want to explore dedicated or production-grade deployment patterns:
 
-* **Deploy on a dedicated appliance with Ubuntu Core**
+* **Deploy on a dedicated appliance with [Ubuntu Core](https://ubuntu.com/core)**
   
    If you want to run Pi-hole as a secure, transaction-safe, read-only appliance on embedded hardware (like a Raspberry Pi), use a pre-built Ubuntu Core image, flash it to the device, and then install the Pi-hole snap. If you prefer to customize the setup, you can learn how to build your own custom, production-ready Ubuntu Core system image by following the official [Ubuntu Core: Build your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/) tutorial.
 
 * **Advanced Deployments**
   
-   Learn how to automate provisioning using cloud-init, run within lightweight LXD containers, or migrate settings from an existing Pi-hole server by exploring the [[How-To Guides|How-to:-supported-deployment-patterns]].
+   Learn how to automate provisioning using [cloud-init](https://canonical.com/cloud-init), run within lightweight [LXD](https://canonical.com/lxd) containers, or migrate settings from an existing Pi-hole server by exploring the [[How-To Guides|How-to:-supported-deployment-patterns]].

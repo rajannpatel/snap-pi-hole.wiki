@@ -1,4 +1,4 @@
-This page explains how the Pi-hole snap manages automatic updates to meet strict enterprise expectations, ensuring zero downtime and complete data integrity during the process.
+This page explains how the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) manages automatic updates to meet strict enterprise expectations, ensuring zero downtime and complete data integrity during the process.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

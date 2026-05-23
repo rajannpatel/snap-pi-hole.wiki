@@ -23,7 +23,7 @@ This page explains the build-time scripting, source-level patches, and patch-rot
 <a name="sandbox-compatibility-challenge"></a>
 ## Sandbox compatibility challenge
 
-Inside a strictly confined sandbox, applications run in an isolated AppArmor and seccomp jail. The Pi-hole snap cannot communicate directly with the host system manager (`systemd`) or execute privileged commands (like `chown`).
+Inside a strictly confined sandbox, applications run in an isolated AppArmor and seccomp jail. The [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) cannot communicate directly with the host system manager (`systemd`) or execute privileged commands (like `chown`).
 
 However, upstream Pi-hole internal shell scripts (such as `piholeLogFlush.sh`, `piholeDebug.sh`, and `gravity.sh`) contain hardcoded calls to `systemctl`, `service`, and `chown`, and make assumptions about filesystem paths like `/run/pihole-FTL.pid`. Running these scripts unmodified inside confinement leads to permissions failures and broken operations.
 
@@ -162,7 +162,7 @@ You may notice that running `pihole -v` or viewing the web dashboard reports the
 
 * **Source-level Patches**
   
-   During the snap build process, Snapcraft pulls the official upstream FTL source repository and applies custom patches (described on this page) to make FTL compatible with the strict sandbox.
+   During the snap build process, [Snapcraft](https://snapcraft.io/) pulls the official upstream FTL source repository and applies custom patches (described on this page) to make FTL compatible with the strict sandbox.
 
 * **Git Working Directory State**
   

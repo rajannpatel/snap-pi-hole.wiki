@@ -1,4 +1,4 @@
-LXD containers provide a lightweight, high-performance environment for deploying the Pi-hole snap. This guide outlines how to deploy a dedicated Pi-hole instance inside an LXD container.
+[LXD](https://canonical.com/lxd) containers provide a lightweight, high-performance environment for deploying the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel). This guide outlines how to deploy a dedicated Pi-hole instance inside an LXD container.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -93,7 +93,7 @@ For more details on automated deployments, refer to the [[Install using cloud-in
 If you prefer to configure the container step-by-step, execute the following commands from your host terminal:
 
 ### 1. Launch the container
-Start a fresh Ubuntu LTS container and wait for the snapd environment to seed:
+Start a fresh [Ubuntu LTS](https://ubuntu.com/) container and wait for the [snapd](https://snapcraft.io/) environment to seed:
 ```bash
 lxc launch ubuntu:lts pihole-container
 lxc exec pihole-container -- snap wait system seed
