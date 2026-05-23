@@ -1,10 +1,12 @@
 
+
 This page contains reference materials for configuring the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) ecosystem.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[Native snap configuration](#native-snap-configuration)**<br><sub>Manage Pi-hole settings through snapctl</sub><br>
+  - **[Common configuration keys](#common-configuration-keys)**<br><sub>List of settings you can get and set</sub><br>
 - **[Automated updates](#automated-updates)**<br><sub>Gravity sync configuration</sub><br>
 
 </details>
@@ -17,6 +19,21 @@ This page contains reference materials for configuring the [Pi-hole snap](https:
 The Pi-hole [snap](https://snapcraft.io/store) acts as a transparent configuration proxy for the underlying `pihole-FTL` daemon. You can manage **any** configuration key available in upstream Pi-hole natively using `snap set` by prefixing the key with `ftl.`.
 
 The snap's `configure` hook dynamically translates `snap set` keys into FTL's configuration syntax (`/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`) and delegates all validation to the daemon itself. If the daemon is running when a setting is updated, the hook automatically restarts it.
+
+<a name="common-configuration-keys"></a>
+### Common configuration keys
+
+Below is a reference table of the most common configuration parameters you can get and set. Note that any setting supported by upstream Pi-hole's `pihole.toml` can be set using the `ftl.` prefix.
+
+| Configuration Key | Type | Default Value | Description / Examples |
+| :--- | :--- | :--- | :--- |
+| `ftl.webserver.port` | Integer | `80` | Port for the web administration console.<br>Example: `sudo snap set pihole-by-rajannpatel ftl.webserver.port=8080` |
+| `ftl.dns.upstreams` | String | `8.8.8.8, 8.8.4.4` | Comma-separated list of upstream DNS servers.<br>Example: `sudo snap set pihole-by-rajannpatel ftl.dns.upstreams="1.1.1.1,1.0.0.1"` |
+| `ftl.dns.listeningMode` | String | `local` | Interface listening mode (`local`, `single`, `all`, `bind`).<br>Example: `sudo snap set pihole-by-rajannpatel ftl.dns.listeningMode=all` |
+| `ftl.dns.port` | Integer | `53` | Port FTL binds to for DNS query resolution.<br>Example: `sudo snap set pihole-by-rajannpatel ftl.dns.port=5353` |
+| `ftl.dns.blockingMode` | String | `NULL` | Ad-blocking resolution mode (`NULL`, `NXDOMAIN`, `IP-NODATA-AAAA`, `IP`).<br>Example: `sudo snap set pihole-by-rajannpatel ftl.dns.blockingMode=NXDOMAIN` |
+| `ftl.dns.queryLogging` | Boolean | `true` | Toggle to enable/disable DNS query logging (`true`/`false`).<br>Example: `sudo snap set pihole-by-rajannpatel ftl.dns.queryLogging=false` |
+| `timer.gravity-sync.schedule` | String | `sun,03:00~05:00` | Schedule for automated gravity database updates.<br>Example: `sudo snap set pihole-by-rajannpatel timer.gravity-sync.schedule="mon,02:00"` |
 
 <a name="examples"></a>
 ### Examples (snap set)
