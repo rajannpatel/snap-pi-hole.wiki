@@ -5,7 +5,7 @@ Enterprise deployments require standardized patterns. This page outlines the thr
 
 - **[Pattern A: standalone DNS forwarder](#pattern-a-standalone-dns-forwarder)**<br><sub>Dedicated internal name resolution</sub><br>
 - **[Pattern B: edge DHCP server](#pattern-b-edge-dhcp-server)**<br><sub>Granular IP leasing and client stats</sub><br>
-- **[Pattern C: cloud-init automated replica](#pattern-c-cloud-init-automated-replica)**<br><sub>Declarative scale-out deployment</sub><br>
+- **[Pattern C: cloud-init automated replica](#pattern-c-cloud-init-automated-replica)**<br><sub>Declarative configuration driven deployment</sub><br>
 
 </details>
 
