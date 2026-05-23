@@ -1,0 +1,108 @@
+# How to contribute to the wiki
+
+Welcome! This guide outlines the steps required to set up a local environment for contributing to this wiki documentation. To maintain high prose quality and structure across all pages, this repository uses **pre-commit** hooks and the **Vale** prose linter.
+
+---
+
+## 🛠️ Step-by-Step Setup
+
+Follow these steps to configure the local development environment:
+
+### 1. Install prerequisites
+Install `pre-commit` and `vale` on the system.
+
+* **Install pre-commit**
+  Install `pre-commit` using Ubuntu's `apt` repository rather than the Snap store, as the apt repository contains a much more recent version (4.x vs 1.x):
+  ```bash
+  sudo apt update
+  sudo apt install -y pre-commit
+  ```
+* **Install Vale**
+  Vale is not packaged in the standard Ubuntu apt repositories. Install `vale` from the Snap store instead:
+  ```bash
+  sudo snap install vale --classic
+  ```
+
+### 2. Initialize Git submodules
+This repository uses the Canonical Documentation Style Guide as its base. The rules are stored in a submodule under `.vale/canonical-repo`. After cloning the wiki repository, initialize and update this submodule:
+```bash
+git submodule update --init --recursive
+```
+
+### 3. Register the pre-commit hooks
+Run the following command in the root of the repository to register the Git hooks:
+```bash
+pre-commit install
+```
+This ensures that running `git commit` triggers the linter to check modified files automatically.
+
+---
+
+## ⚙️ How the Configurations Work
+
+### Pre-commit Configuration (`.pre-commit-config.yaml`)
+The pre-commit configuration hooks into Vale to run quality checks on contributions automatically. Here is the configuration:
+- **`files: ^[^/]+\.md$`**
+  This filter limits linter execution to Markdown files located in the root directory of the repository. This prevents the linter from running on files inside submodules or subdirectories like `.vale/`.
+- **`args: [--minAlertLevel=error]`**
+  This restricts the linter to outputting and blocking commits only on **errors**. Warnings and suggestions are ignored during pre-commit checks to avoid unnecessary friction.
+
+### Vale Configuration (`.vale.ini`)
+Vale parses `.vale.ini` to understand which styles and rules to apply to different types of files:
+- **Styles Path**
+  Located at `.vale/styles`.
+- **Vocabulary**
+  Uses the `Canonical` vocabulary to allow project-specific terms (such as "Pi-hole", "Snapcraft", etc.) without flagging them as spelling errors.
+- **Base Style**
+  All Markdown files (`*.md`) inherit from the `Canonical` style guide, with the exception of the upstream `Canonical.025a-latinisms-with-english-equivalents` rule which is deactivated due to compatibility issues.
+
+---
+
+## 📏 Style Guide & Linter Rules
+
+The wiki enforces standard formatting rules, structural guidelines (based on the Diataxis framework), and custom style requirements.
+
+### 1. Diataxis Information Architecture Rules
+Depending on the type of guide, specific rules are activated to maintain the correct tone:
+* **How-to Guides** (`How-to:-*.md`
+  * Rule: `Diataxis.HowToAvoidExplanation` (Error)
+  * How-to guides must be task-oriented. Avoid conceptual explanations and focus purely on step-by-step instructions. Avoid phrases like *"in this guide `we` will explain"* or *"understand how this works"*.
+* **Reference Guides** (`Reference:-*.md`
+  * Rule: `Diataxis.ReferenceObjective` (Error)
+  * Reference guides must be strictly objective, factual, and neutral. Subjective or informal terms like *"easy"*, *"simple"*, *"amazing"*, *"simply"*, or *"don't worry"* are prohibited.
+* **Explanation Guides** (`Explanation:-*.md`
+  * Rule: `Diataxis.ExplanationAvoidSteps` (Error)
+  * Explanation guides must focus on concepts, rationale, and architecture. Step-by-step commands (such as `apt install`, `snap install`, or `git clone`) belong in a How-to guide or Tutorial and are blocked here.
+
+### 2. Custom Style Rules
+A set of custom rules is enforced in this repository under `.vale/styles/Custom/`:
+* **Pronouns** (`Custom.Pronouns`
+  * Do not use first-person singular or plural pronouns (e.g., `I`, `me`, `my`, `mine`, `we`, `us`, `our`, `ours`). Use a neutral, passive voice or direct instructional tone instead.
+* **Bold Colons** (`Custom.BoldColon`
+  * Boldface text must not end with a colon inside the formatting tags.
+  * ❌ *Incorrect:* <b>Example:</b> This is a test. (Or bold text ending with a colon inside the formatting tags).
+  *  *Correct:* `**Example**: This is a test.`
+* **Bold Bullets** (`Custom.BoldBullet`
+  * List items starting with a bold header must not contain colons (either inside or outside the bold tags), must be followed by a newline, and descriptions must be indented by exactly 3 spaces relative to the bullet.
+* **Table of Contents (TOC)** (`Custom.TOC` & `Custom.NoExternalLinksInTOC`
+  * TOC items must be unnumbered links and must be followed by a subtext description on the next line.
+  * External links (`http://` or `https://`) are prohibited within the Table of Contents block (defined inside `<details>` tags). TOC items must point to internal document headers.
+
+---
+
+## 🔍 Local Verification
+
+Verify the work locally before committing:
+
+1. **Verify via pre-commit**
+   To test all files against pre-commit hooks manually, run:
+   ```bash
+   pre-commit run --all-files
+   ```
+2. **Verify via Vale**
+   To lint files directly using Vale, run:
+   ```bash
+   vale .
+   # Or lint a specific file
+   vale How-to:-contribute-to-the-wiki.md
+   ```

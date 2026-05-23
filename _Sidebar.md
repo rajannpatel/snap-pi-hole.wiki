@@ -15,6 +15,7 @@
 - [[Operator runbook|How-to:-operator-runbook]]
 - [[Backups and restores|How-to:-backups-and-restores]]
 - [[Submit a bug report|How-to:-submit-a-bug-report]]
+- [[Contribute to the wiki|How-to:-contribute-to-the-wiki]]
 
 ### 📚 Reference
 - [[Supported systems|Reference:-supported-systems]]
