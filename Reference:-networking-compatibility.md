@@ -32,7 +32,7 @@ Enterprise appliances do not fail silently. The Pi-hole snap employs aggressive 
 
 <a name="systemd-resolved--localhost-resolvers"></a>
 ### `systemd-resolved` & localhost resolvers
-Modern [Ubuntu](https://ubuntu.com/) deployments bind a local `systemd-resolved` stub listener to `127.0.0.53:53`.
+Modern Ubuntu LTS deployments bind a local `systemd-resolved` stub listener to `127.0.0.53:53`.
 - **Detection**
 
    The snap's `launcher-ftl` wrapper runs a pre-flight TCP check specifically targeting `127.0.0.53:53` before FTL is ever allowed to boot.

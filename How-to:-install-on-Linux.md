@@ -66,7 +66,7 @@ Installing inside an LXD container isolates the Pi-hole environment from the hos
 
 Before starting, ensure that the snap daemon (`snapd`) is installed and running on the host system.
 
-- **[Ubuntu](https://ubuntu.com/)**: `snapd` is pre-installed by default.
+- **Ubuntu LTS (Desktop/Server)**: `snapd` is pre-installed by default. (On Ubuntu Core, `snapd` is the core foundation of the operating system and is always present).
 - **Other Linux distributions (Debian, Fedora, Arch Linux, etc.)**: If `snapd` is not already installed, refer to the [official snapd installation guide](https://snapcraft.io/docs/installing-snapd) for detailed instructions on how to set it up for your specific distribution.
 
 ---

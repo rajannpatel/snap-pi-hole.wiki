@@ -1,4 +1,4 @@
-This tutorial guides through the process of configuring a fresh [Ubuntu](https://ubuntu.com/) machine as a network-wide ad blocker using the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
+This tutorial guides you through the process of configuring a fresh Ubuntu LTS machine as a network-wide ad blocker using the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -21,7 +21,7 @@ This tutorial guides through the process of configuring a fresh [Ubuntu](https:/
 <a name="key-terms-and-technologies"></a>
 ## Key terms and technologies
 
-If you are new to Ubuntu, snaps, or networking, here are the main concepts and tools you will encounter in this tutorial:
+If you are new to Ubuntu LTS, snaps, or networking, here are the main concepts and tools you will encounter in this tutorial:
 
 * **[Snap](https://snapcraft.io/store)**
 
@@ -40,7 +40,7 @@ If you are new to Ubuntu, snaps, or networking, here are the main concepts and t
    A security sandbox that isolates the snap. Snaps use "plugs" (requests) and "slots" (permissions) to securely interact with the host system.
 * **systemd-resolved**
 
-   The local DNS resolver service on modern Ubuntu systems that occupies port 53 by default and must be disabled to allow Pi-hole to run.
+   The local DNS resolver service on modern Ubuntu LTS systems that occupies port 53 by default and must be disabled to allow Pi-hole to run.
 
 ---
 
@@ -48,7 +48,7 @@ If you are new to Ubuntu, snaps, or networking, here are the main concepts and t
 ## Prerequisites
 
 Before starting, ensure the following requirements are met:
-- A computer running [Ubuntu Server](https://ubuntu.com/) or Ubuntu Desktop.
+- A computer running Ubuntu LTS (Server or Desktop).
 - Access to a terminal with administrative privileges.
 - An active internet connection.
 
@@ -102,7 +102,7 @@ sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 
 Pi-hole acts as a Domain Name System (DNS) resolver. DNS is the system that translates human-readable domain names (like `example.com`) into computer-readable IP addresses. DNS servers run on port 53, which is a virtual communication channel reserved for network traffic.
 
-On modern Ubuntu systems, the local DNS resolver service `systemd-resolved` binds to port 53 by default. To allow Pi-hole to receive DNS queries, disable the local resolver:
+On modern Ubuntu LTS systems, the local DNS resolver service `systemd-resolved` binds to port 53 by default. To allow Pi-hole to receive DNS queries, disable the local resolver:
 
 ```bash
 sudo mkdir -p /etc/systemd/resolved.conf.d
@@ -246,9 +246,9 @@ This utility scans the system ports, identifies any applications blocking the re
 <a name="access-the-dashboard"></a>
 ## Access the dashboard
 
-Open a web browser and navigate to `http://<machine-ip>/admin`, replacing `<machine-ip>` with the actual IP address of the Ubuntu host.
+Open a web browser and navigate to `http://<machine-ip>/admin`, replacing `<machine-ip>` with the actual IP address of the Ubuntu LTS host.
 
-To begin blocking advertisements across the network, configure the local router or individual client devices to use the IP address of the Ubuntu host as the primary DNS server.
+To begin blocking advertisements across the network, configure the local router or individual client devices to use the IP address of the Ubuntu LTS host as the primary DNS server.
 
 ---
 
@@ -274,7 +274,7 @@ The snap daemon automatically retrieves and installs updates in the background. 
 <a name="next-steps"></a>
 ## Next steps
 
-Now that you have your Pi-hole snap up and running on a standard Ubuntu machine, you might want to explore dedicated or production-grade deployment patterns:
+Now that you have your Pi-hole snap up and running on a standard Ubuntu LTS machine, you might want to explore dedicated or production-grade deployment patterns:
 
 * **Deploy on a dedicated appliance with [Ubuntu Core](https://ubuntu.com/core)**
   
