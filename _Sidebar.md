@@ -1,11 +1,11 @@
 *This documentation follows [Diátaxis](https://diataxis.fr/):*
 
-| Document Type | Purpose |
+| Icon | Purpose |
 | --- | --- |
-| 🎓 **Tutorials** | Learning-oriented to teach concepts |
-| 🛠️ **How-to guides** | Goal-oriented to achieve tasks |
-| 💡 **Explanation** | Understanding-oriented theory |
-| 📚 **Reference** | Information-oriented facts |
+| 🎓 | Learning-oriented to teach concepts |
+| 🛠️ | Goal-oriented to achieve tasks |
+| 💡 | Understanding-oriented theory |
+| 📚 | Information-oriented facts |
 
 ---
 
