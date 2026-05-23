@@ -14,8 +14,6 @@
 <a name="what-is-the-pi-hole-snap"></a>
 ## What is the Pi-hole snap?
 
-<a name="mascot-sinkhole"><img alt="machine" width="250" src="./images/ad-sinkhole.png" /></a>
-
 It is a strictly confined, native [snap](https://snapcraft.io/store) package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
 
 <a name="choose-your-journey"></a>
@@ -30,11 +28,11 @@ The lifecycle of your Pi-hole deployment is organized into three phases: Day 0, 
 Day 0 focuses on planning, architecture, and selecting the right environment for your deployment goals. 
 
 * **Public cloud deployments**
-  Security-focused engineers and IaC engineers often choose public cloud providers (such as Google Cloud Platform's Free Tier) for enterprise-grade privacy, stringent security compliance, zero hardware costs, and high-performance global networks with ultra-low latency to public DNS resolvers.
+   Security-focused engineers and IaC engineers often choose public cloud providers (such as Google Cloud Platform's Free Tier) for enterprise-grade privacy, stringent security compliance, zero hardware costs, and high-performance global networks with ultra-low latency to public DNS resolvers.
 * **Edge and home lab deployments**
-  Ubuntu LTS and Core administrators might prefer on-premise hardware like Raspberry Pis or local LXD containers for complete control, dedicated host networking, and data sovereignty.
+   Ubuntu LTS and Core administrators might prefer on-premise hardware like Raspberry Pis or local LXD containers for complete control, dedicated host networking, and data sovereignty.
 * **Tinkering and learning**
-  Administrators testing the waters can choose a local virtual environment managed by Multipass. This is ideal for quickly learning about Pi-hole without altering your network.
+   Administrators testing the waters can choose a local virtual environment managed by Multipass. This is ideal for quickly learning about Pi-hole without altering your network.
 
 ### 🚀 Day 1: Deploy and provision
 

@@ -12,13 +12,13 @@ Follow these steps to configure the local development environment:
 Install `pre-commit` and `vale` on the system.
 
 * **Install pre-commit**
-  Install `pre-commit` using Ubuntu's `apt` repository rather than the Snap store, as the apt repository contains a much more recent version (4.x vs 1.x):
+   Install `pre-commit` using Ubuntu's `apt` repository rather than the Snap store, as the apt repository contains a much more recent version (4.x vs 1.x):
   ```bash
   sudo apt update
   sudo apt install -y pre-commit
   ```
 * **Install Vale**
-  Vale is not packaged in the standard Ubuntu apt repositories. Install `vale` from the Snap store instead:
+   Vale is not packaged in the standard Ubuntu apt repositories. Install `vale` from the Snap store instead:
   ```bash
   sudo snap install vale --classic
   ```
@@ -42,19 +42,19 @@ This ensures that running `git commit` triggers the linter to check modified fil
 
 ### Pre-commit Configuration (`.pre-commit-config.yaml`)
 The pre-commit configuration hooks into Vale to run quality checks on contributions automatically. Here is the configuration:
-- **`files: ^[^/]+\.md$`**
-  This filter limits linter execution to Markdown files located in the root directory of the repository. This prevents the linter from running on files inside submodules or subdirectories like `.vale/`.
-- **`args: [--minAlertLevel=error]`**
-  This restricts the linter to outputting and blocking commits only on **errors**. Warnings and suggestions are ignored during pre-commit checks to avoid unnecessary friction.
+- **`files ^[^/]+\.md$`**
+   This filter limits linter execution to Markdown files located in the root directory of the repository. This prevents the linter from running on files inside submodules or subdirectories like `.vale/`.
+- **`args [--minAlertLevel=error]`**
+   This restricts the linter to outputting and blocking commits only on **errors**. Warnings and suggestions are ignored during pre-commit checks to avoid unnecessary friction.
 
 ### Vale Configuration (`.vale.ini`)
 Vale parses `.vale.ini` to understand which styles and rules to apply to different types of files:
 - **Styles Path**
-  Located at `.vale/styles`.
+   Located at `.vale/styles`.
 - **Vocabulary**
-  Uses the `Canonical` vocabulary to allow project-specific terms (such as "Pi-hole", "Snapcraft", etc.) without flagging them as spelling errors.
+   Uses the `Canonical` vocabulary to allow project-specific terms (such as "Pi-hole", "Snapcraft", etc.) without flagging them as spelling errors.
 - **Base Style**
-  All Markdown files (`*.md`) inherit from the `Canonical` style guide, with the exception of the upstream `Canonical.025a-latinisms-with-english-equivalents` rule which is deactivated due to compatibility issues.
+   All Markdown files (`*.md`) inherit from the `Canonical` style guide, with the exception of the upstream `Canonical.025a-latinisms-with-english-equivalents` rule which is deactivated due to compatibility issues.
 
 ---
 
