@@ -16,7 +16,7 @@
 
 The official upstream Pi-hole install path is `curl … | bash`. While convenient, this script mutates the host machine extensively: it adds new users, edits `/etc/resolv.conf`, drops files all over `/etc` and `/opt`, installs a long list of distro-level package dependencies, and configures raw `systemd` units. Uninstalling it reliably is notoriously hard, upgrades occasionally break, and the blast radius if anything in the script misbehaves is the whole system.
 
-A [snap](https://snapcraft.io/store) fixes most of that:
+A snap fixes most of that:
 
 - **Atomic install and rollback**
 
@@ -45,7 +45,7 @@ The snap consists of four build parts defined in `snapcraft.yaml`:
 
 ### Path remapping
 
-Rather than patching Pi-hole's C code and bash scripts to understand snap-specific paths, path remapping is handled entirely by [snapd](https://snapcraft.io/) via a `layout:` block in `snapcraft.yaml`. This block seamlessly bind-mounts the upstream-hardcoded paths (like `/etc/pihole`) onto writable directories within the snap's mount namespace (`$SNAP_DATA/etc/pihole`). The C code and bash scripts keep their original paths and work out of the box without environment-variable plumbing.
+Rather than patching Pi-hole's C code and bash scripts to understand snap-specific paths, path remapping is handled entirely by snapd via a `layout:` block in `snapcraft.yaml`. This block seamlessly bind-mounts the upstream-hardcoded paths (like `/etc/pihole`) onto writable directories within the snap's mount namespace (`$SNAP_DATA/etc/pihole`). The C code and bash scripts keep their original paths and work out of the box without environment-variable plumbing.
 
 ### The `launcher-ftl` wrapper
 

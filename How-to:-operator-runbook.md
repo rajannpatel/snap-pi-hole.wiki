@@ -73,7 +73,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 **Symptoms**: An administrator left the company or a secret was compromised.
 
 **Remediation Flow**:
-**DO NOT** use `snap set` to change passwords, as it will log the password in plaintext in [snapd](https://snapcraft.io/)'s state database. 
+**DO NOT** use `snap set` to change passwords, as it will log the password in plaintext in snapd's state database. 
 
 Using `pihole setpassword` ensures it Pi-hole FTL securely hashes it, before storing it:
 ```bash

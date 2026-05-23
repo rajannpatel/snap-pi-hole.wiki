@@ -119,7 +119,7 @@ This architecture guarantees safe backward compatibility and automated schema mi
 <a name="automated-updates"></a>
 ## Automated updates
 
-In a traditional Pi-hole installation, the gravity database is updated weekly via a cron job. The snap mimics this behavior natively using a [snapd](https://snapcraft.io/) timer service (`gravity-sync`).
+In a traditional Pi-hole installation, the gravity database is updated weekly via a cron job. The snap mimics this behavior natively using a snapd timer service (`gravity-sync`).
 
 By default, the snap automatically updates gravity every Sunday between 3:00 AM and 5:00 AM. 
 

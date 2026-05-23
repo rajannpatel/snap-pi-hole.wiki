@@ -28,7 +28,7 @@ You should use `pihole.snapdebug` whenever you experience:
 The upstream `pihole -d` command relies on host-level commands (`ip route`, `systemctl status`) that fail silently inside the snap's sandbox. The `snapdebug` tool is engineered specifically for the snap environment. It gathers:
 - **Interface State**
 
-   Verifies that [snapd](https://snapcraft.io/) has granted the necessary network and system observation permissions.
+   Verifies that snapd has granted the necessary network and system observation permissions.
 - **Port Collisions**
 
    Detects host-level conflicts (like the `systemd-resolved` local DNS resolver service) blocking Pi-hole from binding to port 53.

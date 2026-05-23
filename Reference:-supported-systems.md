@@ -20,7 +20,7 @@ The Pi-hole snap is built on the `core26` base snap ([Ubuntu](https://ubuntu.com
 > **Why `core26`?** 
 > Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires mbedTLS ≥ 3.5.0 and Nettle ≥ 3.9. The [Ubuntu Core](https://ubuntu.com/core) 24 snap base (`core24`) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (`core26`).
 
-Because snaps bundle all of their necessary dependencies and run securely isolated from the host OS, **the Pi-hole snap works on any Linux distribution that supports [snapd](https://snapcraft.io/)**. This includes, but is not limited to:
+Because snaps bundle all of their necessary dependencies and run securely isolated from the host OS, **the Pi-hole snap works on any Linux distribution that supports snapd**. This includes, but is not limited to:
 - Ubuntu (20.04 LTS, 22.04 LTS, 24.04 LTS, 26.04 LTS, and newer)
 - Debian
 - Fedora

@@ -50,7 +50,7 @@ To meet enterprise appliance expectations, the snap provides custom diagnostic w
 Running `sudo pihole.snapdebug` generates a comprehensive, copy-pasteable system profile for GitHub issues. It captures:
 - **Interface Connection State**
 
-   Validates that critical plugs (`network-bind`) are physically connected to the host via [snapd](https://snapcraft.io/).
+   Validates that critical plugs (`network-bind`) are physically connected to the host via snapd.
 - **Port Conflicts**
 
    Checks for rogue listeners on ports `53` (DNS), `80` (HTTP), and `67/546` (DHCP).
