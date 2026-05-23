@@ -4,7 +4,7 @@ import re
 
 # Regex to find markdown links to snapcraft.io followed by dangling .io
 # Group 1: link text, Group 2: URL, Group 3: dangling .io
-link_re = re.compile(r'(\[(?i)snapcraft\]\((https?://[^\)]*?snapcraft\.io[^\)]*?)\))\s*(\.io)')
+link_re = re.compile(r'(\[snapcraft\]\((https?://[^\)]*?snapcraft\.io[^\)]*?)\))\s*(\.io)', re.IGNORECASE)
 
 def check_file(filepath):
     if not filepath.endswith('.md'):
