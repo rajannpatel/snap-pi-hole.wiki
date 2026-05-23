@@ -12,7 +12,7 @@ This guide explains how to automate the installation and configuration of the [P
 
 cloud-init is the industry-standard multi-distribution method for cross-platform cloud instance initialization. It is well suited for deploying Pi-hole on public clouds (such as Amazon Web Services, Microsoft Azure, and Google Cloud Platform), as well as local virtualization and container platforms like [Multipass](https://multipass.run/) and [LXD](https://canonical.com/lxd). It allows automatic bootstrapping and configuration of the Pi-hole [snap](https://snapcraft.io/store) environment on boot—completely hands-off.
 
-The standard blueprint configuration (`cloud-init.yaml`) works seamlessly on both [Ubuntu LTS](https://ubuntu.com/)/Server and [Ubuntu Core](https://ubuntu.com/core).
+The standard blueprint configuration (`cloud-init.yaml`) works seamlessly on both [Ubuntu LTS](https://ubuntu.com/) and [Ubuntu Core](https://ubuntu.com/core).
 
 ---
 
@@ -151,7 +151,7 @@ LXD is a high-performance system container manager designed for density and low-
 cloud-init is natively integrated into almost all public cloud platforms. When launching a new virtual machine instance (such as Amazon EC2, Azure Virtual Machines, or Google Compute Engine):
 
 1. **Select an image**
-   Choose a supported [Ubuntu Server](https://ubuntu.com/) LTS or Ubuntu Core image.
+   Choose a supported Ubuntu LTS or Ubuntu Core image.
 
 2. **Provide user data**
    Paste the contents of `cloud-init.yaml` into the "User data" or "Custom data" field during the instance configuration workflow.
