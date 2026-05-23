@@ -47,14 +47,61 @@ Choose the configuration blueprint below that matches your network environment:
 
 * **Public Domain (Let's Encrypt / ZeroSSL)**
   
-   Use this option if you own a public domain name pointing to this server. Caddy will automatically handle the HTTP challenge, obtain a publicly-trusted certificate, and renew it. Run the following command to create the file:
+   Use this option if you own a public domain name pointing to this server. Caddy manages SSL/TLS certificates automatically (including automatic retrieval, installation, and auto-renewal).
+   
+   Depending on your network topology, choose one of the following challenge types to obtain the certificate:
+   
+   #### Option A: HTTP/TLS-ALPN Challenges (Standard)
+   If your server is publicly accessible from the internet on ports 80 and 443, Caddy will automatically complete HTTP-01 and TLS-ALPN-01 challenges. Run the following command to create the Caddyfile:
    ```bash
    cat << 'EOF' > ~/Caddyfile
    pihole.example.com {
+       # Specify your email to register with Let's Encrypt
+       tls email@example.com
+       
        reverse_proxy 127.0.0.1:8080
    }
    EOF
    ```
+   
+   #### Option B: DNS Challenge (Wildcard or Private/Firewalled Server)
+   If your server is behind a firewall (not exposed to the public internet) or you want to request a wildcard certificate, you can use the DNS-01 challenge.
+   
+   *Note: Using the DNS-01 challenge requires a Caddy build that includes your DNS provider's plugin module (e.g. Cloudflare, Route53, GoDaddy). You can build a custom Caddy binary with plugins using `xcaddy`.*
+   
+   ```bash
+   cat << 'EOF' > ~/Caddyfile
+   pihole.example.com {
+       tls {
+           # Specify your DNS provider and API credentials
+           dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+       }
+       
+       reverse_proxy 127.0.0.1:8080
+   }
+   EOF
+   ```
+
+   #### Option C: Let's Encrypt Staging (For Testing & Avoiding Rate Limits)
+   To test your configuration without hitting Let's Encrypt's production rate limits, you can explicitly configure Caddy to use the Let's Encrypt staging ACME directory:
+   
+   ```bash
+   cat << 'EOF' > ~/Caddyfile
+   pihole.example.com {
+       tls {
+           issuer acme {
+               dir https://acme-staging-v02.api.letsencrypt.org/directory
+               email email@example.com
+           }
+       }
+       
+       reverse_proxy 127.0.0.1:8080
+   }
+   EOF
+   ```
+
+   > [!TIP]
+   > **Auto-Renewal**: Caddy automatically enables auto-renewal for Let's Encrypt certificates. By default, Caddy attempts to renew certificates when they have 30 days of validity remaining. No cron jobs or systemd timers are needed.
 
 * **Local Domain (Internal CA)**
   
