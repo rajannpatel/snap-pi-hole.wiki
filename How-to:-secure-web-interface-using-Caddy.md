@@ -49,7 +49,7 @@ Choose the configuration blueprint below that matches your network environment:
   
    Use this option if you own a public domain name pointing to this server. Caddy will automatically handle the HTTP challenge, obtain a publicly-trusted certificate, and renew it. Run the following command to create the file:
    ```bash
-   cat << 'EOF' > ~/Caddyfile
+   cat << 'EOF' > /var/snap/caddy/current/Caddyfile
    pihole.example.com {
        reverse_proxy 127.0.0.1:8080
    }
