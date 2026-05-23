@@ -1,0 +1,11 @@
+extends: existence
+message: "Bold list items must not contain colons, must be followed by a newline, and their descriptions must be indented by 3 spaces relative to the bullet."
+level: error
+scope: raw
+nonword: true
+tokens:
+  # Check for colons inside or outside bold text in a bullet point
+  - '^\s*([\-\*\+]|\d+\.)\s*\*\*[^*:]*:[^*]*\*\*.*$'
+  - '^\s*([\-\*\+]|\d+\.)\s*\*\*[^*]*\*\*:\s*.*$'
+  # Check for same-line description text (no newline) after bold text
+  - '^\s*([\-\*\+]|\d+\.)\s*\*\*[^*]*\*\*\s+[a-zA-Z0-9].*$'
