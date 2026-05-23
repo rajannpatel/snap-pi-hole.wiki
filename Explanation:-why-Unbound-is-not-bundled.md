@@ -7,10 +7,10 @@ Here are the technical and security reasons driving this decision:
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[1. INDEPENDENT SECURITY UPDATES](#1-independent-security-updates)**
-- **[2. SEPARATION OF CONCERNS: SHRINK THE BLAST RADIUS](#2-separation-of-concerns-shrink-the-blast-radius)**
-- **[3. CONFIGURATION COMPLEXITY](#3-configuration-complexity)**
-- **[4. UPSTREAM ALIGNMENT](#4-upstream-alignment)**
+- **[INDEPENDENT SECURITY UPDATES](#1-independent-security-updates)**<br><sub>DECOUPLED PATCHING FOR CORE UTILITIES</sub><br>
+- **[SEPARATION OF CONCERNS](#2-separation-of-concerns-shrink-the-blast-radius)**<br><sub>SHRINK THE BLAST RADIUS OF SECURITY VULNERABILITIES</sub><br>
+- **[CONFIGURATION COMPLEXITY](#3-configuration-complexity)**<br><sub>AVOID BINDING ISSUES AND PORT COLLISIONS</sub><br>
+- **[UPSTREAM ALIGNMENT](#4-upstream-alignment)**<br><sub>FOLLOWING PI-HOLE'S RECOMMENDED ARCHITECTURE</sub><br>
 
 </details>
 

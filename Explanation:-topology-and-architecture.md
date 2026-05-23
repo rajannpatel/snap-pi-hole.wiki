@@ -3,8 +3,8 @@ This page provides visual topology diagrams illustrating how the [Pi-hole snap](
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[HOST OS INTEGRATION](#host-os-integration)**
-- **[NETWORK TRAFFIC FLOW](#network-traffic-flow)**
+- **[HOST OS INTEGRATION](#host-os-integration)**<br><sub>CONFINEMENT PATHS AND RUNTIME STATE</sub><br>
+- **[NETWORK TRAFFIC FLOW](#network-traffic-flow)**<br><sub>DNS RESOLUTION AND PORT 53 INTERCEPTIONS</sub><br>
 
 </details>
 

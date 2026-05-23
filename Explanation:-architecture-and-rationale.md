@@ -2,9 +2,9 @@
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[WHY A SNAP?](#why-a-snap)**
-- **[ARCHITECTURE](#architecture)**
-- **[REMAINING WORK AND OUT OF SCOPE](#remaining-work-and-out-of-scope)**
+- **[WHY A SNAP?](#why-a-snap)**<br><sub>BENEFITS OF IMMUTABILITY AND EASY ROLLBACKS</sub><br>
+- **[ARCHITECTURE](#architecture)**<br><sub>CONFINEMENT PATHS AND LOGICAL COMPONENT FLOW</sub><br>
+- **[REMAINING WORK AND OUT OF SCOPE](#remaining-work-and-out-of-scope)**<br><sub>PLANNED ENHANCEMENTS AND EXCLUSIONS</sub><br>
 
 </details>
 

@@ -3,11 +3,11 @@ This guide explains how to secure the Pi-hole web admin console with SSL/TLS usi
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[1. PREREQUISITES](#1-prerequisites)**
-- **[2. RECONFIGURE PI-HOLE](#2-reconfigure-pi-hole)**
-- **[3. PREPARE THE CADDYFILE](#3-prepare-the-caddyfile)**
-- **[4. ADAPT AND APPLY CONFIGURATION](#4-adapt-and-apply-configuration)**
-- **[5. VERIFICATION](#5-verification)**
+- **[PREREQUISITES](#1-prerequisites)**<br><sub>REQUIRED SNAP PACKAGES</sub><br>
+- **[RECONFIGURE PI-HOLE](#2-reconfigure-pi-hole)**<br><sub>PORT BINDING AND CONFIG DATABASE</sub><br>
+- **[PREPARE THE CADDYFILE](#3-prepare-the-caddyfile)**<br><sub>CHALLENGES AND DOMAIN BLUEPRINTS</sub><br>
+- **[ADAPT AND APPLY CONFIGURATION](#4-adapt-and-apply-configuration)**<br><sub>JSON INGESTION AND HOT RELOADS</sub><br>
+- **[VERIFICATION](#5-verification)**<br><sub>VERIFY SERVICE STATUS AND HTTPS</sub><br>
 
 </details>
 

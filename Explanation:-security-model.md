@@ -3,10 +3,10 @@ This page outlines the strict security architecture of the [Pi-hole snap](https:
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[STRICT CONFINEMENT](#strict-confinement)**
-- **[APPARMOR AND SECCOMP](#apparmor-and-seccomp)**
-- **[INTERFACE PLUGS](#interface-plugs)**
-- **[READ-ONLY SQUASHFS](#read-only-squashfs)**
+- **[STRICT CONFINEMENT](#strict-confinement)**<br><sub>SECURITY BOUNDARIES AND ISOLATION</sub><br>
+- **[APPARMOR AND SECCOMP](#apparmor-and-seccomp)**<br><sub>KERNEL-LEVEL CONTROLS AND SYSTEM CALLS</sub><br>
+- **[INTERFACE PLUGS](#interface-plugs)**<br><sub>CONNECTING SERVICES TO THE HOST OS</sub><br>
+- **[READ-ONLY SQUASHFS](#read-only-squashfs)**<br><sub>IMMUTABLE FILESYSTEM PROTECTION</sub><br>
 
 </details>
 

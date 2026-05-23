@@ -5,12 +5,12 @@ By the end of this tutorial, you will have packaged a local build of the snap an
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[KEY TERMS AND TECHNOLOGIES](#key-terms-and-technologies)**
-- **[CHOOSE YOUR PATHWAY](#choose-your-pathway)**
-- **[PATH A: AUTOMATED PACKAGING & TESTING (RECOMMENDED FOR LINUX)](#path-a-automated-packaging--testing-recommended-for-linux)**
-- **[PATH B: ISOLATED VM PACKAGING & TESTING (RECOMMENDED FOR MACOS/WINDOWS)](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**
-- **[SHARED FOLDERS AND IDE INTEGRATION](#shared-folders-and-ide-integration)**
-- **[NEXT STEPS](#next-steps)**
+- **[KEY TERMS AND TECHNOLOGIES](#key-terms-and-technologies)**<br><sub>CORE CONCEPTS AND PLATFORM TERMINOLOGY</sub><br>
+- **[CHOOSE YOUR PATHWAY](#choose-your-pathway)**<br><sub>SELECT A PACKAGING METHOD FOR YOUR HOST OS</sub><br>
+- **[AUTOMATED PACKAGING & TESTING](#path-a-automated-packaging--testing-recommended-for-linux)**<br><sub>RECOMMENDED WORKFLOW FOR LINUX HOSTS</sub><br>
+- **[ISOLATED VM PACKAGING & TESTING](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**<br><sub>RECOMMENDED WORKFLOW FOR MACOS AND WINDOWS</sub><br>
+- **[SHARED FOLDERS AND IDE INTEGRATION](#shared-folders-and-ide-integration)**<br><sub>MAP SOURCE REPOS TO DEVELOP IN REAL TIME</sub><br>
+- **[NEXT STEPS](#next-steps)**<br><sub>CONTRIBUTING TO UPSTREAM WIKI AND REPO</sub><br>
 
 </details>
 

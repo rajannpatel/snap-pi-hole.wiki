@@ -6,11 +6,11 @@
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[PREREQUISITES](#prerequisites)**
-- **[AUTOMATED DEPLOYMENT VIA cloud-init](#automated-deployment-via-cloud-init)**
-- **[MANUAL INSTALLATION PATHWAY](#manual-installation-pathway)**
-- **[ACCESS THE DASHBOARD](#access-the-dashboard)**
-- **[TEARING DOWN](#tearing-down)**
+- **[PREREQUISITES](#prerequisites)**<br><sub>LAUNCHING THE VIRTUAL MACHINE</sub><br>
+- **[AUTOMATED DEPLOYMENT](#automated-deployment-via-cloud-init)**<br><sub>ZERO-TOUCH BOOTSTRAPPING WITH cloud-init</sub><br>
+- **[MANUAL INSTALLATION](#manual-installation-pathway)**<br><sub>STEP-BY-STEP SNAP DEPLOYMENT</sub><br>
+- **[ACCESS THE DASHBOARD](#access-the-dashboard)**<br><sub>LOCATING THE VM IP AND LOGGING IN</sub><br>
+- **[TEARING DOWN](#tearing-down)**<br><sub>CLEANING UP VM RESOURCES</sub><br>
 
 </details>
 

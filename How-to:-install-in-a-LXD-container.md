@@ -3,12 +3,12 @@
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[DEPLOYMENT OPTIONS](#deployment-options)**
-- **[PREREQUISITES](#prerequisites)**
-- **[AUTOMATED DEPLOYMENT VIA cloud-init](#automated-deployment-via-cloud-init)**
-- **[MANUAL INSTALLATION PATHWAY](#manual-installation-pathway)**
-- **[ACCESS THE DASHBOARD](#access-the-dashboard)**
-- **[TEARING DOWN](#tearing-down)**
+- **[DEPLOYMENT OPTIONS](#deployment-options)**<br><sub>CHOOSE MANUAL OR AUTOMATED METHODS</sub><br>
+- **[PREREQUISITES](#prerequisites)**<br><sub>HOST SYSTEM AND LXD PREPARATION</sub><br>
+- **[AUTOMATED DEPLOYMENT](#automated-deployment-via-cloud-init)**<br><sub>DECLARATIVE CONTAINER PROVISIONING</sub><br>
+- **[MANUAL INSTALLATION](#manual-installation-pathway)**<br><sub>CONTAINER LAUNCH AND PORT MAPPINGS</sub><br>
+- **[ACCESS THE DASHBOARD](#access-the-dashboard)**<br><sub>VERIFY SERVICE AND REACH WEB CONSOLE</sub><br>
+- **[TEARING DOWN](#tearing-down)**<br><sub>REMOVING LXD RESOURCES CLEANLY</sub><br>
 
 </details>
 

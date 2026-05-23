@@ -3,16 +3,16 @@ This tutorial guides through the process of configuring a fresh [Ubuntu](https:/
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[KEY TERMS AND TECHNOLOGIES](#key-terms-and-technologies)**
-- **[PREREQUISITES](#prerequisites)**
-- **[INSTALL THE SNAP](#install-the-snap)**
-- **[FREE UP PORT 53](#free-up-port-53)**
-- **[CONNECT INTERFACES](#connect-interfaces)**
-- **[START THE DAEMON](#start-the-daemon)**
-- **[VERIFY PORT AVAILABILITY](#verify-port-availability)**
-- **[ACCESS THE DASHBOARD](#access-the-dashboard)**
-- **[MANAGE AUTOMATED TASKS](#manage-automated-tasks)**
-- **[NEXT STEPS](#next-steps)**
+- **[KEY TERMS AND TECHNOLOGIES](#key-terms-and-technologies)**<br><sub>CORE CONCEPTS AND TERMINOLOGY</sub><br>
+- **[PREREQUISITES](#prerequisites)**<br><sub>SYSTEM REQUIREMENTS AND PREPARATION</sub><br>
+- **[INSTALL THE SNAP](#install-the-snap)**<br><sub>DOWNLOAD AND DEPLOY FROM STABLE CHANNEL</sub><br>
+- **[FREE UP PORT 53](#free-up-port-53)**<br><sub>RESOLVE SYSTEMD-RESOLVED PORT CONFLICTS</sub><br>
+- **[CONNECT INTERFACES](#connect-interfaces)**<br><sub>GRANT SANDBOX PERMISSIONS</sub><br>
+- **[START THE DAEMON](#start-the-daemon)**<br><sub>BOOTSTRAP THE SYSTEM SERVICES</sub><br>
+- **[VERIFY PORT AVAILABILITY](#verify-port-availability)**<br><sub>CHECK DNS RESOLVER BINDINGS</sub><br>
+- **[ACCESS THE DASHBOARD](#access-the-dashboard)**<br><sub>WEB INTERFACE LOGIN AND PASSWORD SETUP</sub><br>
+- **[MANAGE AUTOMATED TASKS](#manage-automated-tasks)**<br><sub>CRON JOBS AND GRAVITY UPDATES</sub><br>
+- **[NEXT STEPS](#next-steps)**<br><sub>ADDITIONAL GUIDES AND RESOURCES</sub><br>
 
 </details>
 

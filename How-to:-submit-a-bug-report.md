@@ -6,9 +6,9 @@ Instead, the snap provides a dedicated diagnostic tool called `pihole.snapdebug`
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[WHEN AND WHY TO USE `PIHOLE.SNAPDEBUG`](#when-and-why-to-use-piholesnapdebug)**
-- **[HOW TO GENERATE THE DIAGNOSTIC DUMP](#how-to-generate-the-diagnostic-dump)**
-- **[HOW TO RAISE AN ISSUE ON GITHUB](#how-to-raise-an-issue-on-github)**
+- **[WHEN AND WHY TO USE `PIHOLE.SNAPDEBUG`](#when-and-why-to-use-piholesnapdebug)**<br><sub>DIAGNOSING APPARMOR DENIALS AND CRASHES</sub><br>
+- **[HOW TO GENERATE THE DIAGNOSTIC DUMP](#how-to-generate-the-diagnostic-dump)**<br><sub>CREATE SANITIZED LOG ARCHIVES</sub><br>
+- **[HOW TO RAISE AN ISSUE ON GITHUB](#how-to-raise-an-issue-on-github)**<br><sub>PROVIDE DUMPS TO UPSTREAM MAINTAINERS</sub><br>
 
 </details>
 

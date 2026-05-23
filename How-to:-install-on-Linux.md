@@ -5,12 +5,12 @@ This guide explains how to install and configure the [Pi-hole snap](https://snap
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[DEPLOYMENT OPTIONS](#deployment-options)**
-- **[PREREQUISITES](#prerequisites)**
-- **[FREE UP PORT 53](#free-up-port-53)**
-- **[INSTALL AND CONNECT](#install-and-connect)**
-- **[START AND CONFIGURE](#start-and-configure)**
-- **[AUTOMATED DEPLOYMENT](#automated-deployment)**
+- **[DEPLOYMENT OPTIONS](#deployment-options)**<br><sub>SELECT HOST OR CONTAINER METHOD</sub><br>
+- **[PREREQUISITES](#prerequisites)**<br><sub>VERIFY SYSTEM ARCHITECTURE AND PORTS</sub><br>
+- **[FREE UP PORT 53](#free-up-port-53)**<br><sub>RESOLVE SYSTEMD-RESOLVED CONFLICTS</sub><br>
+- **[INSTALL AND CONNECT](#install-and-connect)**<br><sub>DEPLOY FROM SNAP STORE AND GRANT INTERFACES</sub><br>
+- **[START AND CONFIGURE](#start-and-configure)**<br><sub>INITIALIZE DATABASE AND CONFIGURE FTL</sub><br>
+- **[AUTOMATED DEPLOYMENT](#automated-deployment)**<br><sub>NON-INTERACTIVE INSTALLATION FLOWS</sub><br>
 
 </details>
 

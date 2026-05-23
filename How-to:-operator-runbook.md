@@ -3,10 +3,10 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[ALERT: PI-HOLE FAILED TO START](#alert-pi-hole-failed-to-start)**
-- **[ALERT: DHCP LEASES FAILING](#alert-dhcp-leases-failing)**
-- **[ALERT: APPARMOR DENIALS DETECTED](#alert-apparmor-denials-detected)**
-- **[OPERATIONAL: ROTATING PASSWORDS](#operational-rotating-passwords)**
+- **[ALERT: PI-HOLE FAILED TO START](#alert-pi-hole-failed-to-start)**<br><sub>PORT BINDING AND CONFLICT RESOLUTION</sub><br>
+- **[ALERT: DHCP LEASES FAILING](#alert-dhcp-leases-failing)**<br><sub>DETECT DHCP SERVER OVERLAPS</sub><br>
+- **[ALERT: APPARMOR DENIALS DETECTED](#alert-apparmor-denials-detected)**<br><sub>SOLVING SECURITY CONFINEMENT ISSUES</sub><br>
+- **[OPERATIONAL: ROTATING PASSWORDS](#operational-rotating-passwords)**<br><sub>RESET ADMIN PANEL ACCESS</sub><br>
 
 </details>
 
