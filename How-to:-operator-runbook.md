@@ -3,17 +3,17 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Alert: Pi-hole failed to start](#alert-pi-hole-failed-to-start)**<br><sub>Port binding and conflict resolution</sub><br>
-- **[Alert: DHCP leases failing](#alert-dhcp-leases-failing)**<br><sub>Detect DHCP server overlaps</sub><br>
-- **[Alert: AppArmor denials detected](#alert-apparmor-denials-detected)**<br><sub>Solving security confinement issues</sub><br>
-- **[Operational: rotating passwords](#operational-rotating-passwords)**<br><sub>Reset admin panel access</sub><br>
+- **[Alert - Pi-hole failed to start](#alert---pi-hole-failed-to-start)**<br><sub>Port binding and conflict resolution</sub><br>
+- **[Alert - DHCP leases failing](#alert---dhcp-leases-failing)**<br><sub>Detect DHCP server overlaps</sub><br>
+- **[Alert - AppArmor denials detected](#alert---apparmor-denials-detected)**<br><sub>Solving security confinement issues</sub><br>
+- **[Operational - rotating passwords](#operational---rotating-passwords)**<br><sub>Reset admin panel access</sub><br>
 
 </details>
 
 ---
 
-<a name="alert-pi-hole-failed-to-start"></a>
-## Alert: Pi-hole failed to start
+<a name="alert---pi-hole-failed-to-start"></a>
+## Alert - Pi-hole failed to start
 
 **Symptoms**: `snap logs pihole-by-rajannpatel` shows "daemon failed to start" or DNS resolution drops.
 
@@ -34,8 +34,8 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
    sudo snap start pihole-by-rajannpatel.pihole-ftl
    ```
 
-<a name="alert-dhcp-leases-failing"></a>
-## Alert: DHCP leases failing
+<a name="alert---dhcp-leases-failing"></a>
+## Alert - DHCP leases failing
 
 **Symptoms**: Pi-hole DHCP is enabled, but clients are not receiving IP addresses.
 
@@ -51,8 +51,8 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
    sudo snap restart pihole-by-rajannpatel.pihole-ftl
    ```
 
-<a name="alert-apparmor-denials-detected"></a>
-## Alert: AppArmor denials detected
+<a name="alert---apparmor-denials-detected"></a>
+## Alert - AppArmor denials detected
 
 **Symptoms**: A specific feature works upstream but fails silently in the [snap](https://snapcraft.io/store).
 
@@ -67,8 +67,8 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
    ```
 3. If denials are detected, the feature requires accessing a host path that is strictly denied by the snap's AppArmor profile. File an issue on the GitHub repository containing the denial log so a new plug or layout exception can be added.
 
-<a name="operational-rotating-passwords"></a>
-## Operational: rotating passwords
+<a name="operational---rotating-passwords"></a>
+## Operational - rotating passwords
 
 **Symptoms**: An administrator left the company or a secret was compromised.
 

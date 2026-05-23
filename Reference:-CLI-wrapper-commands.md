@@ -1,16 +1,15 @@
-
 This page outlines the behavior of the `pihole` CLI command provided by the [snap](https://snapcraft.io/store).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[THE PIHOLE CLI WRAPPER](#the-pihole-cli-wrapper)**<br><sub>Understanding snap confined commands</sub><br>
+- **[The Pi-hole CLI wrapper](#the-pi-hole-cli-wrapper)**<br><sub>Wrapper commands and invocation map</sub><br>
 
 </details>
 
 ---
 
-<a name="the-pihole-cli-wrapper"></a>
+<a name="the-pi-hole-cli-wrapper"></a>
 ## The Pi-hole CLI wrapper
 
 The official Pi-hole ecosystem includes a massive `pihole` bash script. Because snaps are confined and immutable, several of these subcommands do not make sense (e.g., you cannot "update" the pi-hole software using its bash script; you must use `snap refresh`). 

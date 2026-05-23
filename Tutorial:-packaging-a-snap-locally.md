@@ -7,8 +7,8 @@ By the end of this tutorial, you will have packaged a local build of the snap an
 
 - **[Key terms and technologies](#key-terms-and-technologies)**<br><sub>Core concepts and platform terminology</sub><br>
 - **[Choose your pathway](#choose-your-pathway)**<br><sub>Select a packaging method for your host os</sub><br>
-- **[AUTOMATED PACKAGING & TESTING](#path-a-automated-packaging--testing-recommended-for-linux)**<br><sub>Recommended workflow for linux hosts</sub><br>
-- **[ISOLATED VM PACKAGING & TESTING](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**<br><sub>Recommended workflow for macos and windows</sub><br>
+- **[Path A: Automated packaging & testing (Recommended for Linux)](#path-a-automated-packaging--testing-recommended-for-linux)**<br><sub>Recommended workflow for linux hosts</sub><br>
+- **[Path B: Isolated VM packaging & testing (Recommended for macOS/Windows)](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**<br><sub>Recommended workflow for macos and windows</sub><br>
 - **[Shared folders and IDE integration](#shared-folders-and-ide-integration)**<br><sub>Map source repositories to develop in real time</sub><br>
 - **[Next steps](#next-steps)**<br><sub>Contributing to upstream wiki and repository</sub><br>
 
@@ -278,12 +278,14 @@ When developing and packaging the snap inside a virtual machine (such as `snap-p
 To synchronize source code between the host operating system and the Multipass VM, use the mount command.
 
 1. **Clone the repository on the host machine**
+   
    Clone the repository to a local directory on the host computer:
    ```bash
    git clone https://github.com/rajannpatel/snap-pi-hole.git /path/to/host/snap-pi-hole
    ```
 
 2. **Mount the directory to the VM**
+   
    Mount the host directory to a path inside the virtual machine:
    ```bash
    multipass mount /path/to/host/snap-pi-hole snap-packager-vm:/home/ubuntu/snap-pi-hole
@@ -291,6 +293,7 @@ To synchronize source code between the host operating system and the Multipass V
    This mount ensures that any file edits made on the host are immediately reflected inside the VM.
 
 3. **Verify the mount**
+   
    List the files inside the VM to confirm the mount is active:
    ```bash
    multipass exec snap-packager-vm -- ls /home/ubuntu/snap-pi-hole
@@ -312,6 +315,7 @@ With the directory mounted, developers can interact with the git checkout using 
 For a more integrated experience, use the **Remote - SSH** extension in VS Code to run the editor environment directly inside the VM.
 
 1. **Generate and copy SSH keys**
+   
    To allow secure connection from the host to the VM without a password, add the host SSH public key to the VM:
    ```bash
    # Retrieve the public key contents from the host (typically ~/.ssh/id_rsa.pub or ~/.ssh/id_ed25519.pub)
@@ -320,12 +324,14 @@ For a more integrated experience, use the **Remote - SSH** extension in VS Code 
    ```
 
 2. **Get the VM IP address**
+   
    Find the internal IP address of the virtual machine:
    ```bash
    multipass info snap-packager-vm
    ```
 
 3. **Configure SSH on the host**
+   
    Add a host configuration entry in the host SSH configuration file (typically `~/.ssh/config`):
    ```text
    Host snap-packager-vm
@@ -335,6 +341,7 @@ For a more integrated experience, use the **Remote - SSH** extension in VS Code 
    ```
 
 4. **Connect VS Code**
+   
    - Install the **Remote - SSH** extension in VS Code.
    - Click the Remote Explorer icon, select `snap-packager-vm`, and open the `/home/ubuntu/snap-pi-hole` directory.
    - This setup permits running git, terminal commands, and editor tools directly within the VM environment.
