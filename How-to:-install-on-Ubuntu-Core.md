@@ -9,6 +9,7 @@ Ubuntu Core is a transaction-based, minimal operating system designed for IoT an
 - **[Install and connect](#install-and-connect)**<br><sub>Deploy from snap store and grant interfaces</sub><br>
 - **[Start and configure](#start-and-configure)**<br><sub>Initialize database and configure FTL</sub><br>
 - **[Automated deployment](#automated-deployment)**<br><sub>Non-interactive installation flows</sub><br>
+- **[Custom Ubuntu Core images](#custom-ubuntu-core-images)**<br><sub>Pre-configured and board-specific provisioning</sub><br>
 
 </details>
 
@@ -114,3 +115,134 @@ Finally, access the web dashboard at `http://<your-host-ip>/admin`.
 ## Automated deployment
 
 For automated deployments (such as provisioning an Ubuntu Core instance on KVM, Multipass, or bare-metal edge devices), all the above installation and configuration steps can be automated using cloud-init. For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+
+---
+
+<a name="custom-ubuntu-core-images"></a>
+## Custom Ubuntu Core images
+
+While standard prebuilt Ubuntu Core images are sufficient for evaluation, local development, and basic deployments, certain production use cases require building a custom Ubuntu Core image using `ubuntu-image`.
+
+### Scenarios requiring custom images
+
+You must build a custom Ubuntu Core image if a deployment falls into any of the following scenarios:
+
+* **Air-gapped or offline deployments**
+
+   Official prebuilt images must download the Pi-hole snap from the Snap Store over the network on initial boot. In air-gapped, offline, or factory-flashing environments, you need a custom image with the Pi-hole snap pre-installed on the boot media to ensure immediate out-of-the-box functionality.
+* **Pre-configured connections and settings**
+
+   Pi-hole relies on several manual interface connections (e.g. `network-observe`, `system-observe`, `network-control`, and `firewall-control`) to handle diagnostics and DHCP services. Manually running `snap connect` commands on a fleet of devices is not scalable. Building a custom image with a custom gadget snap allows you to auto-connect these interfaces and define default configurations on boot.
+* **Custom SBCs or industrial gateway hardware**
+
+   Canonical only provides prebuilt images for standard x86_64 and reference Raspberry Pi hardware. If you are deploying Pi-hole on custom Single Board Computers (SBCs) or industrial IoT gateways (such as BeagleBone, Odroid, or proprietary hardware), you must compile a custom kernel and gadget snap, then build a custom image tailored to that hardware.
+
+### Image build process
+
+To build a custom Ubuntu Core image containing the Pi-hole snap, follow these steps:
+
+1. **Install prerequisites**
+   
+   Install the required snap development tools on an Ubuntu host system:
+   ```bash
+   sudo snap install --classic snapcraft
+   sudo snap install --classic ubuntu-image
+   ```
+
+2. **Create the model assertion**
+   
+   A model assertion is a signed JSON-like document defining the target architecture, base system (`core26`), essential system snaps (snapd, gadget, kernel), and any pre-installed application snaps.
+   
+   Ubuntu Core enforces security constraints depending on the model `grade`:
+   * **`signed`**
+   
+      The default production grade. No unasserted (unsigned) snaps or snaps not mentioned in the model can be used. Every snap fetched from the Snap Store must include its official `id` field.
+   * **`dangerous`**
+   
+      The development grade. Relax constraints to allow local, unasserted snaps for custom development. The `id` fields can be omitted.
+   
+   To create the model definition:
+   
+   1. Retrieve the developer ID (required for `authority-id` and `brand-id`):
+      ```bash
+      snapcraft login
+      snapcraft whoami
+      ```
+   2. Retrieve the official snap IDs for the target packages if building a production `signed` image:
+      ```bash
+      # Retrieve the snap ID (e.g. 2jrR40wTkMgV4rH1ixNcpRNYCINMDe6t for pihole-by-rajannpatel)
+      snap info pihole-by-rajannpatel | grep snap-id
+      ```
+   3. Create a model definition file named `model.json`. The following template is configured for a production-ready `signed` build on a Raspberry Pi 4/5:
+      ```json
+      {
+          "type": "model",
+          "series": "16",
+          "model": "pihole-ubuntu-core-26",
+          "architecture": "arm64",
+          "base": "core26",
+          "grade": "signed",
+          "authority-id": "<your-developer-id>",
+          "brand-id": "<your-developer-id>",
+          "snaps": [
+              {
+                  "name": "snapd",
+                  "type": "snapd",
+                  "default-channel": "latest/stable",
+                  "id": "PMrrV4ml8uWuEUDBT8dSGnKUYbevVhc4"
+              },
+              {
+                  "name": "core26",
+                  "type": "base",
+                  "default-channel": "latest/stable",
+                  "id": "cUqM61hRuZAJYmIS898Ux66VY61gBbZf"
+              },
+              {
+                  "name": "pi",
+                  "type": "gadget",
+                  "default-channel": "26/stable",
+                  "id": "YbGa9O3dAXl88YLI6Y1bGG74pwBxZyKg"
+              },
+              {
+                  "name": "pi-kernel",
+                  "type": "kernel",
+                  "default-channel": "26/stable",
+                  "id": "jeIuP6tfFrvAdic8DMWqHmoaoukAPNbJ"
+              },
+              {
+                  "name": "console-conf",
+                  "type": "app",
+                  "default-channel": "26/stable",
+                  "id": "ASctKBEHzVt3f1pbZLoekCvcigRjtuqw"
+              },
+              {
+                  "name": "pihole-by-rajannpatel",
+                  "type": "app",
+                  "default-channel": "latest/stable",
+                  "id": "2jrR40wTkMgV4rH1ixNcpRNYCINMDe6t"
+              }
+          ],
+          "timestamp": "2026-05-23T12:00:00+00:00"
+      }
+      ```
+      *(Note: Generate the `timestamp` using `date -Iseconds --utc`. If building a local development image, change `grade` to `"dangerous"` and omit the `id` fields.)*
+
+3. **Sign the model assertion**
+   
+   The model must be cryptographically signed by the registered snap developer key before it can be used to compile the image:
+   ```bash
+   # Register a GPG key if one is not already registered
+   snapcraft register-key <key-name>
+
+   # Sign the model assertion
+   cat model.json | snap sign -k <key-name> > pihole.model
+   ```
+
+4. **Compile the image**
+   
+   Run the `ubuntu-image` tool with the signed model assertion to compile a bootable disk image:
+   ```bash
+   sudo ubuntu-image snap pihole.model
+   ```
+   
+   This generates a `.img` file (e.g. `pihole-ubuntu-core-26.img`), which you can flash directly onto the target storage media (SD card, eMMC, or SSD) using `dd` or flash tools like Raspberry Pi Imager.
