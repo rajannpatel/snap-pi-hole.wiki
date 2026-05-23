@@ -60,7 +60,7 @@ Choose the configuration blueprint below that matches your network environment:
   
    Use this option if you access Pi-hole using a local domain (e.g. `pihole.local`). Caddy will act as an internal Certificate Authority to issue self-signed certificates. Run the following command to create the file:
    ```bash
-   cat << 'EOF' > ~/Caddyfile
+   cat << 'EOF' > /var/snap/caddy/current/Caddyfile
    pihole.local {
        tls internal
        reverse_proxy 127.0.0.1:8080
@@ -80,7 +80,7 @@ Because the Caddy snap runs within a strict security sandbox on Ubuntu Core and 
 
 ```bash
 # Pass the adapted Caddyfile configuration directly into caddy's config property
-sudo snap set caddy config="$(/snap/bin/caddy adapt --config ~/Caddyfile)"
+sudo snap set caddy config="$(sudo /snap/bin/caddy adapt --config /var/snap/caddy/current/Caddyfile)"
 ```
 
 Upon setting this property, the Caddy snap wrapper will automatically ingest the JSON payload, apply it to the running daemon, and initiate a hot reload (without dropping active connections).
