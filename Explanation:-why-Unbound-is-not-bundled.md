@@ -8,7 +8,7 @@ Here are the technical and security reasons driving this decision:
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[Independent security updates](#independent-security-updates)**<br><sub>Decoupled patching for core utilities</sub><br>
-- **[Separation of concerns: shrink the blast radius](#separation-of-concerns-shrink-the-blast-radius)**<br><sub>Shrink the blast radius of security vulnerabilities</sub><br>
+- **[Separation of concerns - shrink the blast radius](#separation-of-concerns-shrink-the-blast-radius)**<br><sub>Shrink the blast radius of security vulnerabilities</sub><br>
 - **[Configuration complexity](#configuration-complexity)**<br><sub>Avoid binding issues and port collisions</sub><br>
 - **[Upstream alignment](#upstream-alignment)**<br><sub>Following pi-hole's recommended architecture</sub><br>
 
@@ -25,7 +25,7 @@ Here are the technical and security reasons driving this decision:
 <!-- vale Canonical.000-US-spellcheck = YES -->
 
 <a name="separation-of-concerns-shrink-the-blast-radius"></a>
-## Separation of concerns: shrink the blast radius
+## Separation of concerns - shrink the blast radius
 
 Strict confinement relies on AppArmor profiles to isolate applications. By running `unbound` as a separate deb package, it runs under its own AppArmor profile and user permissions. If `unbound` is ever compromised, the attacker is contained within that specific boundary and does not automatically gain access to Pi-hole's Gravity database, web admin secrets, or the rest of the Pi-hole environment. 
 

@@ -80,7 +80,7 @@ Multipass is a lightweight VM manager for macOS, Windows, and Linux. It is the r
 
 1. **Launch the instance**
    
-    Pass your cloud-init YAML file directly to the Multipass CLI:
+   Pass your cloud-init YAML file directly to the Multipass CLI:
     ```bash
     # To launch an Ubuntu Core 24 instance:
     multipass launch --name pihole-core-vm --cpus 4 --memory 8G --cloud-init cloud-init.yaml core24
@@ -92,14 +92,14 @@ Multipass is a lightweight VM manager for macOS, Windows, and Linux. It is the r
 
 2. **Find the IP address**
    
-    Verify the instance is running and query its IP address:
+   Verify the instance is running and query its IP address:
     ```bash
     multipass list
     ```
 
 3. **Access the dashboard**
    
-    Open your web browser and navigate to `http://<vm-ip>/admin`.
+   Open your web browser and navigate to `http://<vm-ip>/admin`.
 
 ### Pathway B: LXD (Linux system containers)
 
@@ -107,14 +107,14 @@ LXD is a high-performance system container manager designed for density and low-
 
 1. **Initialize the container**
    
-    Create a container shell mapping using the Ubuntu LTS image:
+   Create a container shell mapping using the Ubuntu LTS image:
     ```bash
     lxc init ubuntu:lts pihole-container
     ```
 
 2. **Inject the cloud-init metadata**
    
-    Set the container's `user.user-data` property to match the cloud-init configuration:
+   Set the container's `user.user-data` property to match the cloud-init configuration:
     ```bash
     # Inject the configuration
     curl -fsSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml | lxc config set pihole-container user.user-data -
@@ -122,14 +122,14 @@ LXD is a high-performance system container manager designed for density and low-
 
 3. **Launch the container**
    
-    Start the container to trigger the cloud-init installer:
+   Start the container to trigger the cloud-init installer:
     ```bash
     lxc start pihole-container
     ```
 
 4. **Free port 53 on the host machine**
    
-    To route external DNS queries, disable the host machine's `systemd-resolved` stub listener on port 53:
+   To route external DNS queries, disable the host machine's `systemd-resolved` stub listener on port 53:
     ```bash
     sudo mkdir -p /etc/systemd/resolved.conf.d
     printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
@@ -138,7 +138,7 @@ LXD is a high-performance system container manager designed for density and low-
 
 5. **Proxy traffic to the container**
    
-    Map ports 80, 443, and 53 from the host machine directly to the LXD container's localhost interface:
+   Map ports 80, 443, and 53 from the host machine directly to the LXD container's localhost interface:
     ```bash
     lxc config device add pihole-container pihole-port-80-tcp proxy listen=tcp:0.0.0.0:80 connect=tcp:127.0.0.1:80
     lxc config device add pihole-container pihole-port-443-tcp proxy listen=tcp:0.0.0.0:443 connect=tcp:127.0.0.1:443
@@ -151,10 +151,13 @@ LXD is a high-performance system container manager designed for density and low-
 cloud-init is natively integrated into almost all public cloud platforms. When launching a new virtual machine instance (such as Amazon EC2, Azure Virtual Machines, or Google Compute Engine):
 
 1. **Select an image**
+   
    Choose a supported Ubuntu LTS or Ubuntu Core image.
 
 2. **Provide user data**
+   
    Paste the contents of `cloud-init.yaml` into the "User data" or "Custom data" field during the instance configuration workflow.
 
 3. **Configure firewall rules**
+   
    Ensure the security group or firewall rules permit inbound traffic on ports 53 (DNS) and 80 (HTTP) to allow clients to access the Pi-hole service.

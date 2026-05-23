@@ -5,14 +5,14 @@ scope: raw
 nonword: true
 tokens:
   # 1. Colon immediately before the closing bold tag
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?):\*\*'
+  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?):\*\*'
   # 2. Colon followed by space inside the bold tag
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?):[ \t](.*?)\*\*'
+  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?):[ \t](.*?)\*\*'
   # 3. Colon outside the bold tag or outside backticks
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*:'
+  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*:'
   # 4. Text continuing on the same line after the bold tag (ignoring <br>)
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*[ \t]+[^\n\r<]+'
+  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*[ \t]+[^\n\r<]+'
   # 5. Missing blank line: Flags if the immediate next line contains text instead of a blank line
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*[ \t]*\r?\n[ \t]*[a-zA-Z0-9]'
+  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*[ \t]*\r?\n[ \t]*[a-zA-Z0-9]'
   # 6. Next paragraph is not indented by exactly 3 spaces
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*[ \t]*\r?\n[ \t]*\r?\n(?: [^ \n]|  [^ \n]|    +|\t)'
+  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*[ \t]*\r?\n[ \t]*\r?\n(?: [^ \n]|  [^ \n]|    +|\t)'

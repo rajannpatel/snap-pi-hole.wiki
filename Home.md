@@ -28,10 +28,13 @@ The lifecycle of your Pi-hole deployment is organized into three phases: Day 0, 
 Day 0 focuses on planning, architecture, and selecting the right environment for your deployment goals. 
 
 * **Public cloud deployments**
+   
    Security-focused engineers and IaC engineers often choose public cloud providers (such as Google Cloud Platform's Free Tier) for enterprise-grade privacy, stringent security compliance, zero hardware costs, and high-performance global networks with ultra-low latency to public DNS resolvers.
 * **Edge and home lab deployments**
+   
    Ubuntu LTS and Core administrators might prefer on-premise hardware like Raspberry Pis or local LXD containers for complete control, dedicated host networking, and data sovereignty.
 * **Tinkering and learning**
+   
    Administrators testing the waters can choose a local virtual environment managed by Multipass. This is ideal for quickly learning about Pi-hole without altering your network.
 
 ### 🚀 Day 1: Deploy and provision
