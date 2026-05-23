@@ -1,3 +1,7 @@
+🏠 **[[Home]]**
+
+---
+
 | | Legend |
 | :---: | :--- |
 | 🎓 | Learning-oriented to teach concepts |
