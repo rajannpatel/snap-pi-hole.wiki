@@ -26,24 +26,40 @@ Installing the Pi-hole [snap](https://snapcraft.io/store) directly on a Linux ho
 Installing directly on the host operating system provides the most straightforward network configuration. This is the ideal setup for dedicated servers (such as a Raspberry Pi or home server) where Pi-hole acts as the primary network resource.
 
 **Advantages:**
-- **Simplified networking:** Avoids port forwarding, NAT routing, or container bridge configurations.
-- **Direct hardware access:** Requires no command translation or proxy configuration.
-- **Minimal overhead:** Executes natively with zero containerisation layers.
+- **Simplified networking**
+
+   Avoids port forwarding, NAT routing, or container bridge configurations.
+- **Direct hardware access**
+
+   Requires no command translation or proxy configuration.
+- **Minimal overhead**
+
+   Executes natively with zero containerisation layers.
 
 **Disadvantages:**
-- **Resource conflicts:** May conflict with existing host services that bind to port 53 (DNS) or port 80 (HTTP).
+- **Resource conflicts**
+
+   May conflict with existing host services that bind to port 53 (DNS) or port 80 (HTTP).
 
 ### LXD container installation
 
 Installing inside an LXD container isolates the Pi-hole environment from the host operating system, making it suitable for multi-purpose servers.
 
 **Advantages:**
-- **Environment isolation:** Separates Pi-hole and its dependencies from other services on the host.
-- **No port conflicts:** Allows other applications on the host to use ports 53 and 80, as the container has its own IP address.
-- **Snapshot and migration support:** Simplifies backups, cloning, and migrating the instance to other hosts.
+- **Environment isolation**
+
+   Separates Pi-hole and its dependencies from other services on the host.
+- **No port conflicts**
+
+   Allows other applications on the host to use ports 53 and 80, as the container has its own IP address.
+- **Snapshot and migration support**
+
+   Simplifies backups, cloning, and migrating the instance to other hosts.
 
 **Disadvantages:**
-- **Networking complexity:** Requires setting up proxy devices or network bridges to allow external clients to access the DNS service.
+- **Networking complexity**
+
+   Requires setting up proxy devices or network bridges to allow external clients to access the DNS service.
 
 <a name="prerequisites"></a>
 ## Prerequisites

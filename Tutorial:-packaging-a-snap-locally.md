@@ -47,12 +47,12 @@ If you are new to packaging applications or working with virtual environments, y
 
 Depending on your host operating system and development preferences, select one of the following two paths:
 
-* **Path A: Automated packaging & testing**
+* **Path A**
 
-   Recommended if your host computer runs Linux. This path installs development tools directly on your system and runs a unified developer script [`test_multipass.sh`](https://github.com/rajannpatel/snap-pi-hole/blob/main/test_multipass.sh) to automate VM provisioning, linting, building, and verification.
-* **Path B: Isolated VM packaging & testing**
+   Automated packaging & testing (recommended if your host computer runs Linux). This path installs development tools directly on your system and runs a unified developer script [`test_multipass.sh`](https://github.com/rajannpatel/snap-pi-hole/blob/main/test_multipass.sh) to automate VM provisioning, linting, building, and verification.
+* **Path B**
 
-   Required if your host computer runs Windows or macOS (where Snapcraft cannot build Linux snaps natively). This path uses one dedicated virtual machine to compile the snap and a second clean virtual machine to verify it, keeping your host system completely free of development dependencies.
+   Isolated VM packaging & testing (required if your host computer runs Windows or macOS where Snapcraft cannot build Linux snaps natively). This path uses one dedicated virtual machine to compile the snap and a second clean virtual machine to verify it, keeping your host system completely free of development dependencies.
 
 ---
 
@@ -100,15 +100,33 @@ Start the developer wizard by running the script:
 ### 4. What the script does
 
 Once launched, the interactive script guides you through the process:
-1. **Pre-flight Check**: Scans your host system to verify which dependencies (Multipass, Snapcraft, ShellCheck, BATS) are installed.
-2. **Background Launch**: Starts launching the target Multipass VM in the background immediately to save time.
-3. **Local Linting & Unit Tests**: Offers to run ShellCheck and BATS unit tests in the foreground on your host while the VM boots.
-4. **Clean & Build**: Prompts you to build the snap. It runs `snapcraft clean` and `snapcraft` to compile the source code into a `.snap` file.
-5. **Transfer & Installation**: Transfers the newly built snap file into the running VM and installs it.
-6. **Interface Connection**: Automatically connects security interfaces (like network-observe and network-bind).
-7. **Alias Configuration**: Sets up command aliases so you can run standard `pihole` commands directly in the VM shell.
-8. **DNS Stub Resolver Handling**: Disables conflicting DNS listeners on the VM and starts the Pi-hole FTL service.
-9. **Success Summary**: Prints the IP address of the VM, the admin console URL, and asks if you would like to keep the VM running or delete it.
+1. **Pre-flight Check**
+
+   Scans your host system to verify which dependencies (Multipass, Snapcraft, ShellCheck, BATS) are installed.
+2. **Background Launch**
+
+   Starts launching the target Multipass VM in the background immediately to save time.
+3. **Local Linting & Unit Tests**
+
+   Offers to run ShellCheck and BATS unit tests in the foreground on your host while the VM boots.
+4. **Clean & Build**
+
+   Prompts you to build the snap. It runs `snapcraft clean` and `snapcraft` to compile the source code into a `.snap` file.
+5. **Transfer & Installation**
+
+   Transfers the newly built snap file into the running VM and installs it.
+6. **Interface Connection**
+
+   Automatically connects security interfaces (like network-observe and network-bind).
+7. **Alias Configuration**
+
+   Sets up command aliases so you can run standard `pihole` commands directly in the VM shell.
+8. **DNS Stub Resolver Handling**
+
+   Disables conflicting DNS listeners on the VM and starts the Pi-hole FTL service.
+9. **Success Summary**
+
+   Prints the IP address of the VM, the admin console URL, and asks if you would like to keep the VM running or delete it.
 
 ### 5. Verify DNS resolution
 
