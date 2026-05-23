@@ -29,10 +29,10 @@ Day 0 focuses on planning, architecture, and selecting the right environment for
 
 * **Public cloud deployments**
    
-   Security-focused engineers and IaC engineers often choose public cloud providers (such as Google Cloud Platform's Free Tier) for enterprise-grade privacy, stringent security compliance, zero hardware costs, and high-performance global networks with ultra-low latency to public DNS resolvers.
+   Cost sensitive users that don't want to buy their own hardware or self host will want to use Google Cloud Platform's Free Tier for enterprise-grade service on a budget of $0. Other benefits include, stringent security compliance, zero hardware costs, and high-performance global networks with ultra-low latency to public DNS resolvers.
 * **Edge and home lab deployments**
    
-   Ubuntu LTS and Core administrators might prefer on-premise hardware like Raspberry Pis or local LXD containers for complete control, dedicated host networking, and data sovereignty.
+   Ubuntu LTS and Ubuntu Core users might prefer on-premise hardware like Raspberry Pis or local LXD containers for complete control, dedicated host networking, and data sovereignty.
 * **Tinkering and learning**
    
    Administrators testing the waters can choose a local virtual environment managed by Multipass. This is ideal for quickly learning about Pi-hole without altering your network.
@@ -43,7 +43,7 @@ Day 1 is about executing your deployment strategy. Select the guide that matches
 
 - **Automated cloud deployment**
 
-   [[Install using cloud-init|How-to:-install-using-cloud-init]] for IaC-driven provisioning on public clouds or virtualization environments.
+   [[Install using cloud-init|How-to:-install-using-cloud-init]] for IaC-driven provisioning on public clouds or other virtualization environments.
 - **Direct host deployment**
 
    [[Install on Linux|How-to:-install-on-Linux]] for dedicated hardware.
