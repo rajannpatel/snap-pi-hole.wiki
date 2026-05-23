@@ -23,27 +23,50 @@ It is a strictly confined, native [snap](https://snapcraft.io/store) package for
 
 <a name="mascot-journey"><img alt="machine" width="250" src="./images/choose-journey.png" /></a>
 
-Select the deployment guide that matches your goals and environment:
+The lifecycle of your Pi-hole deployment is organized into three phases: Day 0, Day 1, and Day 2. Whether you are an **Infrastructure as Code (IaC) engineer**, a **security-focused professional**, or an **Ubuntu administrator**, this framework guides you from initial design to long-term maintenance.
 
-- **Tinkering, learning, and experimenting**
+### 🌅 Day 0: Design and architecture
 
-   If you are learning about Pi-hole, testing snaps, or experimenting with configuration options in a local virtual environment managed by [Multipass](https://multipass.run/), follow the [[Install using Multipass|How-to:-install-using-Multipass]] guide. This setup is optimized for local desktop environments (macOS, Windows, or Linux) and is not intended for running a production network service.
+Day 0 focuses on planning, architecture, and selecting the right environment for your deployment goals. 
 
-- **Uptime and enterprise-grade service**
+* **Public cloud deployments**
+  Security-focused engineers and IaC engineers often choose public cloud providers (such as Google Cloud Platform's Free Tier) for enterprise-grade privacy, stringent security compliance, zero hardware costs, and high-performance global networks with ultra-low latency to public DNS resolvers.
+* **Edge and home lab deployments**
+  Ubuntu LTS and Core administrators might prefer on-premise hardware like Raspberry Pis or local LXD containers for complete control, dedicated host networking, and data sovereignty.
+* **Tinkering and learning**
+  Administrators testing the waters can choose a local virtual environment managed by Multipass. This is ideal for quickly learning about Pi-hole without altering your network.
 
-   If you are deploying Pi-hole as a persistent, high-availability DNS service for your network, select one of the following production-ready methods:
-  - **Direct host deployment**
+### 🚀 Day 1: Deploy and provision
 
-     Install the snap directly on a dedicated server (such as a Raspberry Pi or server instance) for the most straightforward networking configuration. Refer to the [[Install on Linux|How-to:-install-on-Linux]] guide.
-  - **Ubuntu Core deployment**
+Day 1 is about executing your deployment strategy. Select the guide that matches your Day 0 decisions:
 
-     Install the snap on Ubuntu Core, a minimal, transaction-based operating system designed for IoT and edge devices. Refer to the [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]] guide.
-  - **Isolated container deployment**
+- **Automated cloud deployment**
 
-     Install the snap inside an [LXD](https://canonical.com/lxd) container to isolate the environment from the host operating system while maintaining native performance. Refer to the [[Install in a LXD container|How-to:-install-in-a-LXD-container]] guide.
-  - **Automated cloud deployment**
+   [[Install using cloud-init|How-to:-install-using-cloud-init]] for IaC-driven provisioning on public clouds or virtualization environments.
+- **Direct host deployment**
 
-     Automate the provisioning of your instance on public cloud providers (such as AWS, Azure, or GCP) or local virtualization environments using [cloud-init](https://canonical.com/cloud-init). Refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+   [[Install on Linux|How-to:-install-on-Linux]] for dedicated hardware.
+- **Ubuntu Core deployment**
+
+   [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]] for IoT and edge devices.
+- **Isolated container deployment**
+
+   [[Install in a LXD container|How-to:-install-in-a-LXD-container]] for secure separation.
+- **Local virtual environment**
+
+   [[Install using Multipass|How-to:-install-using-Multipass]] for development and testing.
+
+### 🛠️ Day 2: Operations and maintenance
+
+Day 2 encompasses the ongoing, day-to-day management of your Pi-hole service. 
+
+Because the Pi-hole snap provides automatic, transactional background updates with built-in rollbacks, the burden of OS-level dependency conflicts and manual software updates is largely eliminated. This allows administrators to focus on higher-level operations:
+
+- Securing the web interface with SSL/TLS (Caddy)
+- Configuring DHCP settings
+- Monitoring the operator `runbook` and system telemetry
+- Executing routine backups and restores
+- Integrating custom configurations
 
 <a name="how-does-it-work"></a>
 ## How does it work?
@@ -112,7 +135,7 @@ The snap exposes standard Pi-hole commands to the host system as snap applicatio
 
 ### Transactional updates
 
-The `snapd` service manages updates transactionally in the background. If a snap update fails or disrupts the service, the system automatically rolls back to the previous known-good version. This mechanism maintains DNS uptime without requiring manual intervention or manual execution of update scripts.
+The `snapd` service manages updates `transactionally` in the background. If a snap update fails or disrupts the service, the system automatically rolls back to the previous known-good version. This mechanism maintains DNS uptime without requiring manual intervention or manual execution of update scripts.
 
 <a name="who-is-it-for"></a>
 ## Who is it for?
@@ -125,10 +148,10 @@ The `snapd` service manages updates transactionally in the background. If a snap
    Deploying the snap simplifies server provisioning when using cloud-init or other automation tools. It reduces deployment to a single command (`snap install pi-hole`), avoids interactive prompts, and guarantees a consistent filesystem state across all instances.
 * **Administrators requiring automated maintenance**
 
-   The `snapd` daemon updates the software transactionally in the background. It includes built-in rollback capabilities if an update fails. This eliminates the need to manually execute `pihole -up` and prevents OS-level dependency conflicts.
+   The `snapd` daemon updates the software `transactionally` in the background. It includes built-in rollback capabilities if an update fails. This eliminates the need to manually execute `pihole -up` and prevents OS-level dependency conflicts.
 * **Security-focused engineers**
 
-   The snap operates under strict confinement. AppArmor and cgroups sandbox the application, ensuring that vulnerabilities within the Pi-hole web interface or DNS engine cannot compromise the host operating system.
+   The snap operates under strict confinement. AppArmor and `cgroups` sandbox the application, ensuring that vulnerabilities within the Pi-hole web interface or DNS engine cannot compromise the host operating system.
 
 <a name="why-choose-the-pi-hole-snap"></a>
 ## Why choose the Pi-hole snap?
