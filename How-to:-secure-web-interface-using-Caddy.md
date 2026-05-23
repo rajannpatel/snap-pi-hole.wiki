@@ -80,8 +80,8 @@ Because the Caddy snap runs within a strict security sandbox on Ubuntu Core and 
 
 ```bash
 # Pass the adapted Caddyfile configuration directly into caddy's config property
-sudo /snap/bin/caddy fmt --overwrite ~/Caddyfile
 sudo cp /home/ubuntu/Caddyfile /var/snap/caddy/current/Caddyfile
+sudo /snap/bin/caddy fmt --overwrite /var/snap/caddy/current/Caddyfile
 sudo snap set caddy config="$(sudo /snap/bin/caddy adapt --config /var/snap/caddy/current/Caddyfile)"
 ```
 
