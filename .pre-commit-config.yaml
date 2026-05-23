@@ -7,3 +7,11 @@ repos:
         # This regex matches any .md file in the root directory only
         files: ^[^/]+\.md$
         args: [--minAlertLevel=error]
+  - repo: local
+    hooks:
+      - id: check-toc
+        name: Check TOC and Headers Match
+        entry: python3 .hooks/check_toc.py
+        language: python
+        files: ^[^/]+\.md$
+        types: [markdown]
