@@ -4,12 +4,12 @@ level: error
 scope: raw
 nonword: true
 tokens:
-  # 1. Colon immediately before the closing bold tag
-  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?):\*\*'
-  # 2. Colon followed by space inside the bold tag
-  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?):[ \t](.*?)\*\*'
-  # 3. Colon outside the bold tag or outside backticks
-  - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*:'
+  # 1. Colon immediately before the closing bold tag (excluding markdown links/brackets and newlines)
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\r\n\[\]]*:\*\*'
+  # 2. Colon followed by space inside the bold tag (excluding markdown links/brackets and newlines)
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\r\n\[\]]*:[ \t][^*\r\n\[\]]*\*\*'
+  # 3. Colon outside the bold tag (excluding markdown links/brackets and newlines)
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\r\n\[\]]*\*\*:'
   # 4. Text continuing on the same line after the bold tag (ignoring <br>)
   - '^([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*[ \t]+[^\n\r<]+'
   # 5. Missing blank line: Flags if the immediate next line contains text instead of a blank line
