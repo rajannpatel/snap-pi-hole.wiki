@@ -1,5 +1,3 @@
-*This documentation follows [Diátaxis](https://diataxis.fr/):*
-
 | | Legend |
 | :---: | :--- |
 | 🎓 | Learning-oriented to teach concepts |
@@ -46,3 +44,6 @@
 - 💡 [[Release pipelines and channels|Explanation:-release-pipelines-and-channels]]
 - 🛠️ [[Submit a bug report|How-to:-submit-a-bug-report]]
 - 🛠️ [[Contribute to the wiki|How-to:-contribute-to-the-wiki]]
+
+
+*This documentation follows [Diátaxis](https://diataxis.fr/)*
