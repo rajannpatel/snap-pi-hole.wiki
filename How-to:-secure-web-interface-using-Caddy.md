@@ -68,8 +68,8 @@ Choose the configuration blueprint below that matches your network environment:
    EOF
    ```
    
-   >[!NOTE]
-   > When using `tls internal`, your browser will flag the connection as untrusted by default. To resolve this, you must export Caddy's root CA certificate from `/var/snap/caddy/common/caddy/pki/authorities/local/root.crt` and install it as a trusted root certificate authority on your client devices.
+> [!NOTE]
+> When using `tls internal`, your browser will flag the connection as untrusted by default. To resolve this, you must export Caddy's root CA certificate from `/var/snap/caddy/common/caddy/pki/authorities/local/root.crt` and install it as a trusted root certificate authority on your client devices.
 
 ---
 
