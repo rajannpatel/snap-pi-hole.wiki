@@ -5,7 +5,9 @@ This page details the network ports required for the [Pi-hole snap](https://snap
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[Port requirements](#port-requirements)**<br><sub>List of required network ports</sub><br>
-- **[Firewall configuration](#firewall-configuration)**<br><sub>ufw configuration examples</sub><br>
+- **[Firewall configuration](#firewall-configuration)**<br><sub>Managing firewall rules on Ubuntu LTS and Ubuntu Core</sub><br>
+- **[Ubuntu LTS](#ubuntu-lts)**<br><sub>ufw configuration examples</sub><br>
+- **[Ubuntu Core](#ubuntu-core)**<br><sub>Confinement-based security and packet filtering</sub><br>
 
 </details>
 
@@ -30,6 +32,7 @@ The Pi-hole [snap](https://snapcraft.io/store) requires specific ports to be ope
 
 How you manage firewall rules and network access depends on whether your host system runs **Ubuntu LTS** (traditional server/desktop variants) or **Ubuntu Core**.
 
+<a name="ubuntu-lts"></a>
 ### Ubuntu LTS (Server or Desktop)
 
 If you are using Uncomplicated Firewall (`ufw`) on an **Ubuntu LTS** host, you must explicitly allow incoming traffic to these ports so devices on your network can reach Pi-hole.
@@ -61,6 +64,7 @@ sudo ufw enable
 sudo ufw status
 ```
 
+<a name="ubuntu-core"></a>
 ### Ubuntu Core
 
 A traditional firewall tool like `ufw` **does not exist or run on Ubuntu Core**.
