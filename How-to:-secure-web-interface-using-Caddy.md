@@ -87,6 +87,13 @@ sudo snap set caddy config="$(sudo /snap/bin/caddy adapt --config /var/snap/cadd
 
 Upon setting this property, the Caddy snap wrapper will automatically ingest the JSON payload, apply it to the running daemon, and initiate a hot reload (without dropping active connections).
 
+The Caddy service is not enabled, configure it to run automatically at system boot:
+
+```bash
+# Enable and start the Caddy background service
+sudo snap start --enable caddy.server
+```
+
 ---
 
 <a name="5-verification"></a>
