@@ -18,7 +18,7 @@ The Pi-hole snap requires specific ports to be open and available on your host s
 
 | Port | Protocol | Purpose |
 |------|----------|---------|
-| `53` | TCP/UDP  | **DNS Queries.** This is the core service port. Without port 53, Pi-hole cannot resolve domain names for clients. |
+| `53` | TCP/UDP  | **DNS Queries.** This is the primary service port. Without port 53, Pi-hole cannot resolve domain names for clients. |
 | `80` | TCP      | **Web Dashboard.** Required to access the Pi-hole admin interface. |
 | `67` | UDP      | **DHCP Server (IPv4).** Only required if you enable Pi-hole's built-in DHCP server. |
 | `546`| UDP      | **DHCP Server (IPv6).** Only required if you enable Pi-hole's built-in DHCPv6 server. |

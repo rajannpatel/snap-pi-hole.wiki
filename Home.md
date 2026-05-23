@@ -37,7 +37,7 @@ The Pi-hole snap packages the `pihole-FTL` DNS engine, the web admin interface, 
 
 ### Background services
 
-The snap package defines the core components of Pi-hole as systemd-managed snap services:
+The snap package defines the primary components of Pi-hole as systemd-managed snap services:
 
 * **`pihole-FTL`**
 
@@ -57,7 +57,7 @@ The Pi-hole snap operates under strict confinement. It cannot read from or write
   - **`network-bind`**: Allows the `pihole-FTL` daemon to bind to host network interfaces to listen for inbound DNS (port 53) and web dashboard (port 80/443) traffic.
 
 * **Manual Interface Connections (Action Required by Administrator):**
-  - **`network-observe`**: Required for core CLI diagnostics. Allows status reporting commands (like `pihole status`) to query network ports and interface state.
+  - **`network-observe`**: Required for primary CLI diagnostics. Allows status reporting commands (like `pihole status`) to query network ports and interface state.
   - **`system-observe` / `hardware-observe` / `mount-observe`**: Optional telemetry. Allows the web dashboard to query host memory, CPU load, and disk statistics.
   - **`time-control` / `process-control`**: Optional performance enhancements. Used for NTP clock syncing (DNSSEC validation) and elevating DNS thread scheduler priority.
   - **`network-control` / `firewall-control`**: Optional DHCP features. Permits `pihole-FTL` to manage IP leases, broadcast DHCP packets, and set firewall rules.
@@ -106,7 +106,7 @@ Snaps provide a comprehensive, multi-layered approach to software distribution t
 
 - **System Integrity**
 
-   The snap is a tamper-proof, GPG-signed, and compressed read-only filesystem image. Unlike traditional packages, it is mounted rather than unpacked on disk, preventing accidental mutations to the core binaries.
+   The snap is a tamper-proof, GPG-signed, and compressed read-only filesystem image. Unlike traditional packages, it is mounted rather than unpacked on disk, preventing accidental mutations to the packaged binaries.
 - **Safe & Reliable Updates**
 
    Updates are fully transactional. If a Pi-hole update breaks your network's DNS, you have clear rollback capabilities to safely return to the previous stable state (`snap revert pihole`).

@@ -38,7 +38,7 @@ To function, the Pi-hole snap requests specific "plugs" to punch tiny, auditable
 | `network-bind` | Allows binding to physical host network interfaces to listen for inbound port 53/80 traffic. | Yes |
 | `network-observe` | Allows Pi-hole to observe system network interfaces, routing tables, and query socket info (critical for diagnostics). | No |
 | `system-observe` | Allows the Pi-hole dashboard to read total system memory/CPU stats, and allows the diagnostic tool to read `dmesg`. | No |
-| `hardware-observe` | Allows the Pi-hole dashboard to read CPU core counts and hardware temperature sensors. | No |
+| `hardware-observe` | Allows the Pi-hole dashboard to read CPU metrics and hardware temperature sensors. | No |
 | `mount-observe` | Allows the Pi-hole dashboard to display accurate disk space usage for the root filesystem. | No |
 | `time-control` | Allows Pi-hole's embedded NTP client to actively manage and sync the host's system clock (critical for DNSSEC). | No |
 | `process-control` | Allows the FTL daemon to set its own scheduler priority to `-10` for faster DNS resolution under high load. | No |
@@ -52,5 +52,5 @@ To support diagnostic and status tools (like `pihole.status`, `pihole.health`, a
 
 <a name="read-only-squashfs"></a>
 ## Read-only SquashFS
-The Pi-hole binaries and core scripts are shipped as a compressed `.squashfs` image. This image is mounted **read-only** by the kernel. 
+The Pi-hole binaries and runtime scripts are shipped as a compressed `.squashfs` image. This image is mounted **read-only** by the kernel. 
 Even as the root user, it is physically impossible to modify the `pihole-FTL` binary or inject malware into the application code on disk. The only writable locations are the specific data directories mapped to `/var/snap/pihole/common/` (for logs) and `/var/snap/pihole/current/` (for databases and config).

@@ -54,7 +54,7 @@ Snaps update automatically, which means broken updates cannot be tolerated. Stri
 
 Traditional updates via `apt` or bash scripts unpack files directly onto the host filesystem. A power loss or network drop during an update can leave the system in a corrupted, "half-installed" state.
 - The Pi-hole snap avoids this entirely because snap packages are compressed, read-only `squashfs` images.
-- An update is a matter of downloading the new image and atomically pivoting a mount point. It is impossible for the core binaries to exist in a partially installed state. The transaction either completes 100%, or 0%.
+- An update is a matter of downloading the new image and atomically pivoting a mount point. It is impossible for the packaged binaries to exist in a partially installed state. The transaction either completes 100%, or 0%.
 
 <a name="recovery-tooling"></a>
 ### 5. Recovery tooling
