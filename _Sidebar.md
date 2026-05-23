@@ -1,6 +1,6 @@
 *This documentation follows [Diátaxis](https://diataxis.fr/):*
 
-| Icon | Purpose |
+|  | Purpose |
 | --- | --- |
 | 🎓 | Learning-oriented to teach concepts |
 | 🛠️ | Goal-oriented to achieve tasks |
