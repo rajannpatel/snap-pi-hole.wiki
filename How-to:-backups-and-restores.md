@@ -3,7 +3,7 @@ This guide explains how to back up and restore your [Pi-hole snap](https://snapc
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Manual backups](#manual-backups)**<br><sub>Using [snap](https://snapcraft.io/store) save</sub><br>
+- **[Manual backups](#manual-backups)**<br><sub>Using `snap save`</sub><br>
 - **[Automatic snapshots](#automatic-snapshots)**<br><sub>Pre-refresh archives</sub><br>
 
 </details>
@@ -13,7 +13,7 @@ This guide explains how to back up and restore your [Pi-hole snap](https://snapc
 <a name="manual-backups"></a>
 ## Manual backups
 
-The snap ecosystem provides a native, robust mechanism for capturing the state of an application. You can take a complete snapshot of your Pi-hole configuration, database, and logs at any time.
+The [snap](https://snapcraft.io/store) ecosystem provides a native, robust mechanism for capturing the state of an application. You can take a complete snapshot of your Pi-hole configuration, database, and logs at any time.
 
 ### Creating a snapshot
 To create a manual backup, use the `snap save` command:
