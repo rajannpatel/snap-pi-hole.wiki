@@ -34,7 +34,9 @@ Pi-hole relies heavily on SQLite databases (e.g., `gravity.db`, `macvendor.db`, 
 ### 3. Refresh rollback validation
 
 Snaps update automatically, which means broken updates cannot be tolerated. Strict validation checks are utilized during the update transaction:
-- **Zero Downtime** (`refresh-mode: endure`)
+- **Zero Downtime**
+   
+   Configured using `refresh-mode: endure`.
 
    The old FTL daemon continues to serve DNS queries completely uninterrupted while the new snap downloads and initializes.
 - **Health Checks**

@@ -38,10 +38,18 @@ Pi-hole v6 collapsed its old multi-process architecture (FTL + lighttpd + PHP + 
 
 The snap consists of four build parts defined in `snapcraft.yaml`:
 
-1. **`ftl`**  -  clones the `pi-hole/FTL` repository and builds the DNS daemon natively using CMake.
-2. **`pi_hole`**  -  pulls the `pi-hole/pi-hole` repository (the `pihole` CLI and supporting bash scripts) and stages it under `/opt/pihole`. Source-level patches applied during the build adapt internal commands for strict confinement, swapping out host-level daemon/service commands (`service`/`systemctl`), redirecting PID files to writable directories, and neutralizing unauthorized `chown` and `git` calls.
-3. **`web`**  -  pulls the `pi-hole/web` repository into `$SNAP/var/www/html/admin`, which is then served by FTL's embedded CivetWeb server instance.
-4. **`wrappers`**  -  copies the custom launcher scripts (`launcher-ftl` and `launcher-pihole`) into the snap.
+1. **`ftl`**
+   
+   Clones the `pi-hole/FTL` repository and builds the DNS daemon natively using CMake.
+2. **`pi_hole`**
+   
+   Pulls the `pi-hole/pi-hole` repository (the `pihole` CLI and supporting bash scripts) and stages it under `/opt/pihole`. Source-level patches applied during the build adapt internal commands for strict confinement, swapping out host-level daemon/service commands (`service`/`systemctl`), redirecting PID files to writable directories, and neutralizing unauthorized `chown` and `git` calls.
+3. **`web`**
+   
+   Pulls the `pi-hole/web` repository into `$SNAP/var/www/html/admin`, which is then served by FTL's embedded CivetWeb server instance.
+4. **`wrappers`**
+   
+   Copies the custom launcher scripts (`launcher-ftl` and `launcher-pihole`) into the snap.
 
 ### Path remapping
 
