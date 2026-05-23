@@ -9,7 +9,8 @@
 
 ---
 
-### 🌅 Day 0: Design and architecture
+### Day 0
+#### 🌅 Design and architecture
 - 🎓 [[Getting started with the Pi-hole snap|Tutorial:-getting-started]]
 - 🛠️ [[Supported deployment patterns|How-to:-supported-deployment-patterns]]
 - 💡 [[Architecture and rationale|Explanation:-architecture-and-rationale]]
@@ -19,14 +20,16 @@
 - 📚 [[Networking compatibility|Reference:-networking-compatibility]]
 - 📚 [[Supported systems|Reference:-supported-systems]]
 
-### 🚀 Day 1: Deploy and provision
+### Day 1
+#### 🚀 Deploy and provision
 - 🛠️ [[Install on Linux|How-to:-install-on-Linux]]
 - 🛠️ [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]]
 - 🛠️ [[Install in a LXD container|How-to:-install-in-a-LXD-container]]
 - 🛠️ [[Install using cloud-init|How-to:-install-using-cloud-init]]
 - 🛠️ [[Install using Multipass|How-to:-install-using-Multipass]]
 
-### 🛠️ Day 2: Operations and maintenance
+### Day 2
+#### 🛠️ Operations and maintenance
 - 🛠️ [[Operator runbook|How-to:-operator-runbook]]
 - 🛠️ [[Backups and restores|How-to:-backups-and-restores]]
 - 🛠️ [[Secure web interface using Caddy|How-to:-secure-web-interface-using-Caddy]]
@@ -37,7 +40,7 @@
 - 📚 [[Native configuration|Reference:-native-configuration]]
 - 📚 [[CLI wrapper commands|Reference:-CLI-wrapper-commands]]
 
-### 🧑‍💻 Development
+#### 🧑‍💻 Development
 - 🎓 [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally]]
 - 💡 [[Build-time scripting and patches|Explanation:-build-time-scripting-and-patches]]
 - 💡 [[Release pipelines and channels|Explanation:-release-pipelines-and-channels]]
