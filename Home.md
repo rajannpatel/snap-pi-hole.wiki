@@ -35,6 +35,9 @@ Select the deployment guide that matches your goals and environment:
   - **Direct host deployment**
 
      Install the snap directly on a dedicated server (such as a Raspberry Pi or server instance) for the most straightforward networking configuration. Refer to the [[Install on Linux|How-to:-install-on-Linux]] guide.
+  - **Ubuntu Core deployment**
+
+     Install the snap on Ubuntu Core, a minimal, transaction-based operating system designed for IoT and edge devices. Refer to the [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]] guide.
   - **Isolated container deployment**
 
      Install the snap inside an [LXD](https://canonical.com/lxd) container to isolate the environment from the host operating system while maintaining native performance. Refer to the [[Install in a LXD container|How-to:-install-in-a-LXD-container]] guide.

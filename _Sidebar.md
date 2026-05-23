@@ -4,6 +4,7 @@
 
 ### 🛠️ How-to guides
 - [[Install on Linux|How-to:-install-on-Linux]]
+- [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]]
 - [[Install in a LXD container|How-to:-install-in-a-LXD-container]]
 - [[Install using Multipass|How-to:-install-using-Multipass]]
 - [[Install using cloud-init|How-to:-install-using-cloud-init]]
