@@ -3,18 +3,18 @@ This guide explains how to secure the Pi-hole web admin console with SSL/TLS usi
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[PREREQUISITES](#1-prerequisites)**<br><sub>REQUIRED SNAP PACKAGES</sub><br>
-- **[RECONFIGURE PI-HOLE](#2-reconfigure-pi-hole)**<br><sub>PORT BINDING AND CONFIG DATABASE</sub><br>
-- **[PREPARE THE CADDYFILE](#3-prepare-the-caddyfile)**<br><sub>CHALLENGES AND DOMAIN BLUEPRINTS</sub><br>
-- **[ADAPT AND APPLY CONFIGURATION](#4-adapt-and-apply-configuration)**<br><sub>JSON INGESTION AND HOT RELOADS</sub><br>
-- **[VERIFICATION](#5-verification)**<br><sub>VERIFY SERVICE STATUS AND HTTPS</sub><br>
+- **[Prerequisites](#prerequisites)**<br><sub>Required snap packages</sub><br>
+- **[Reconfigure Pi-hole](#reconfigure-pi-hole)**<br><sub>Port binding and config database</sub><br>
+- **[Prepare the Caddyfile](#prepare-the-caddyfile)**<br><sub>Challenges and domain blueprints</sub><br>
+- **[Adapt and apply configuration](#adapt-and-apply-configuration)**<br><sub>json ingestion and hot reloads</sub><br>
+- **[Verification](#verification)**<br><sub>Verify service status and HTTPS</sub><br>
 
 </details>
 
 ---
 
-<a name="1-prerequisites"></a>
-## 1. Prerequisites
+<a name="prerequisites"></a>
+## Prerequisites
 
 Ensure you have both the Pi-hole and Caddy snaps installed on your target system:
 ```bash
@@ -24,8 +24,8 @@ sudo snap install caddy
 
 ---
 
-<a name="2-reconfigure-pi-hole"></a>
-## 2. Reconfigure Pi-hole
+<a name="reconfigure-pi-hole"></a>
+## Reconfigure Pi-hole
 
 By default, Pi-hole binds to port 80 on all network interfaces. To avoid port conflicts with Caddy (which binds to ports 80 and 443 to handle SSL validation and redirection), you must configure Pi-hole to listen only on localhost on a non-standard port.
 
@@ -38,8 +38,8 @@ sudo snap set pihole-by-rajannpatel ftl.webserver.port=8080
 
 ---
 
-<a name="3-prepare-the-caddyfile"></a>
-## 3. Prepare the Caddyfile
+<a name="prepare-the-caddyfile"></a>
+## Prepare the Caddyfile
 
 Create a standard text configuration file named `Caddyfile` in your home directory (e.g., `~/Caddyfile`), which is fully writable on both Ubuntu LTS and Ubuntu Core. Since Ubuntu Core does not include a text editor by default, you can redirect multi-line input directly from the terminal (using `cat << 'EOF'`) to create the file.
 
@@ -67,7 +67,7 @@ Choose the configuration blueprint below that matches your network environment:
    #### Option B: DNS Challenge (Wildcard or Private/Firewalled Server)
    If your server is behind a firewall (not exposed to the public internet) or you want to request a wildcard certificate, you can use the DNS-01 challenge.
    
-   *Note: Using the DNS-01 challenge requires a Caddy build that includes your DNS provider's plugin module (e.g. Cloudflare, Route53, GoDaddy). You can build a custom Caddy binary with plugins using `xcaddy`.*
+   *Note: Using the DNS-01 challenge requires a Caddy build that includes your DNS provider's plugin module (e.g. Cloudflare, Route 53, GoDaddy). You can build a custom Caddy binary with plugins using `xcaddy`.*
    
    ```bash
    cat << 'EOF' > ~/Caddyfile
@@ -83,7 +83,7 @@ Choose the configuration blueprint below that matches your network environment:
    ```
 
    #### Option C: Let's Encrypt Staging (For Testing & Avoiding Rate Limits)
-   To test your configuration without hitting Let's Encrypt's production rate limits, you can explicitly configure Caddy to use the Let's Encrypt staging ACME directory:
+   To test your configuration without hitting Let's Encrypt production rate limits, you can explicitly configure Caddy to use the Let's Encrypt staging ACME directory:
    
    ```bash
    cat << 'EOF' > ~/Caddyfile
@@ -120,8 +120,8 @@ Choose the configuration blueprint below that matches your network environment:
 
 ---
 
-<a name="4-adapt-and-apply-configuration"></a>
-## 4. Adapt and apply configuration
+<a name="adapt-and-apply-configuration"></a>
+## Adapt and apply configuration
 
 Because the Caddy snap runs within a strict security sandbox on Ubuntu Core and LTS, it stores and consumes configuration via the snap configuration database in JSON format. Rather than manually writing complex JSON, you can use Caddy's built-in `adapt` utility to convert and apply your `Caddyfile` in a single command:
 
@@ -143,8 +143,8 @@ sudo snap start --enable caddy.server
 
 ---
 
-<a name="5-verification"></a>
-## 5. Verification
+<a name="verification"></a>
+## Verification
 
 1. Check the status of the Caddy snap to ensure it is running:
    ```bash

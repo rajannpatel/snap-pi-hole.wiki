@@ -3,12 +3,8 @@ How the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) operates as a
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[ENVIRONMENTAL RESILIENCY](#environmental-resiliency)**<br><sub>DOCKER, KUBERNETES, VMS, AND BARE METAL</sub><br>
-- **[AGGRESSIVE CONFLICT MANAGEMENT](#aggressive-conflict-management)**<br><sub>HOW THE [SNAP](https://snapcraft.io/store) DETECTS AND REMEDIATES ISSUES</sub><br>
-  > <sub>[SYSTEMD-RESOLVED & LOCALHOST RESOLVERS](#systemd-resolved--localhost-resolvers)</sub><br>
-  > <sub>[DNSMASQ & NETWORKMANAGER](#dnsmasq--networkmanager)</sub><br>
-  > <sub>[DHCP OVERLAP](#dhcp-overlap)</sub><br>
-  > <sub>[ROUTER DNS LOOPS](#router-dns-loops)</sub><br>
+- **[Environmental resiliency](#environmental-resiliency)**<br><sub>Docker, kubernetes, VMs, and bare metal</sub><br>
+- **[Aggressive conflict management](#aggressive-conflict-management)**<br><sub>How the [snap](https://snapcraft.io/store) detects and remediates issues</sub><br>
 
 </details>
 

@@ -2,9 +2,9 @@
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[WHY A SNAP?](#why-a-snap)**<br><sub>BENEFITS OF IMMUTABILITY AND EASY ROLLBACKS</sub><br>
-- **[ARCHITECTURE](#architecture)**<br><sub>CONFINEMENT PATHS AND LOGICAL COMPONENT FLOW</sub><br>
-- **[REMAINING WORK AND OUT OF SCOPE](#remaining-work-and-out-of-scope)**<br><sub>PLANNED ENHANCEMENTS AND EXCLUSIONS</sub><br>
+- **[Why a snap?](#why-a-snap)**<br><sub>Benefits of immutability and easy rollbacks</sub><br>
+- **[Architecture](#architecture)**<br><sub>Confinement paths and logical component flow</sub><br>
+- **[Remaining work and out of scope](#remaining-work-and-out-of-scope)**<br><sub>Planned enhancements and exclusions</sub><br>
 
 </details>
 
@@ -50,8 +50,12 @@ Rather than patching Pi-hole's C code and bash scripts to understand snap-specif
 ### The `launcher-ftl` wrapper
 
 Before executing the daemon, the `launcher-ftl` script performs two critical runtime tasks:
-1. **Conflict Detection:** It proactively detects if the host's the `systemd-resolved` local DNS resolver service stub-listener is conflicting on port 53, printing a copy-pasteable fix if true.
-2. **Configuration Seeding:** It seeds an empty `pihole.toml` file into the data directory so FTL can populate it with safe defaults on its first start.
+1. **Conflict Detection**
+
+   It proactively detects if the host's the `systemd-resolved` local DNS resolver service stub-listener is conflicting on port 53, printing a copy-pasteable fix if true.
+2. **Configuration Seeding**
+
+   It seeds an empty `pihole.toml` file into the data directory so FTL can populate it with safe defaults on its first start.
 
 <a name="remaining-work-and-out-of-scope"></a>
 ## Remaining work and out of scope
@@ -64,7 +68,7 @@ The following items are officially out of scope for this snap package:
 
    Use a reverse proxy (like Nginx or Caddy) on the host. While FTL's embedded server handles HTTPS in v6, managing certificates directly inside a strictly confined snap introduces friction that is ultimately not worth it.
 
-**Remaining project milestones:**
+**Remaining project milestones**
 - [ ] **Republish pihole-by-rajannpatel to pihole in [snapcraft](https://snapcraft.io/).io, once the name dispute is resolved**
 - [ ] **End-to-end LAN verification.** Run the snap against a [Ubuntu LTS](https://ubuntu.com/) and [Ubuntu Core](https://ubuntu.com/core) on a populated network for a week before flipping the `snapcraft.yaml` grade to `stable`.
 - [ ] **Subcommand verification by execution.** Extend the CI smoke test to execute every single `pihole` subcommand and verify its output. Only a subset of commands have been included today.

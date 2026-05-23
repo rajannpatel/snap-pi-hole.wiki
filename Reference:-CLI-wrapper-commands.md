@@ -4,10 +4,7 @@ This page outlines the behavior of the `pihole` CLI command provided by the [sna
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[THE PIHOLE CLI WRAPPER](#the-pihole-cli-wrapper)**<br><sub>UNDERSTANDING SNAP CONFINED COMMANDS</sub><br>
-  > <sub>[BLOCKED COMMANDS](#blocked-commands)<br>COMMANDS THAT REQUIRE SNAP EQUIVALENTS</sub><br>
-  > <sub>[SUPPORTED COMMANDS](#supported-commands)<br>PASS-THROUGH COMMANDS</sub><br>
-  > <sub>[ENTERPRISE DIAGNOSTICS](#enterprise-diagnostics)<br>CONFINEMENT AND OS HEALTH CHECKS</sub><br>
+- **[THE PIHOLE CLI WRAPPER](#the-pihole-cli-wrapper)**<br><sub>Understanding snap confined commands</sub><br>
 
 </details>
 

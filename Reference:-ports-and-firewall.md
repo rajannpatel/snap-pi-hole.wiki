@@ -4,8 +4,8 @@ This page details the network ports required for the [Pi-hole snap](https://snap
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[PORT REQUIREMENTS](#port-requirements)**<br><sub>LIST OF REQUIRED NETWORK PORTS</sub><br>
-- **[FIREWALL CONFIGURATION](#firewall-configuration)**<br><sub>UFW CONFIGURATION EXAMPLES</sub><br>
+- **[Port requirements](#port-requirements)**<br><sub>List of required network ports</sub><br>
+- **[Firewall configuration](#firewall-configuration)**<br><sub>ufw configuration examples</sub><br>
 
 </details>
 

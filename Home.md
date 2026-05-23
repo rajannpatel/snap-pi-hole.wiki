@@ -1,11 +1,11 @@
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[WHAT IS THE PI-HOLE SNAP?](#what-is-the-pi-hole-snap)**<br><sub>IMMUTABLE NETWORK AD BLOCKER</sub><br>
-- **[CHOOSE YOUR JOURNEY](#choose-your-journey)**<br><sub>TUTORIALS, HOW-TO GUIDES, AND REFERENCE</sub><br>
-- **[HOW DOES IT WORK?](#how-does-it-work)**<br><sub>STRICT CONFINEMENT AND SYSTEM INTEGRATION</sub><br>
-- **[WHO IS IT FOR?](#who-is-it-for)**<br><sub>HOME LABS AND ENTERPRISE EDGE DEPLOYMENTS</sub><br>
-- **[WHY CHOOSE THE PI-HOLE SNAP?](#why-choose-the-pi-hole-snap)**<br><sub>AUTOMATIC UPDATES AND SECURITY</sub><br>
+- **[What is the Pi-hole snap?](#what-is-the-pi-hole-snap)**<br><sub>Immutable network ad blocker</sub><br>
+- **[Choose your journey](#choose-your-journey)**<br><sub>Tutorials, how-to guides, and reference</sub><br>
+- **[How does it work?](#how-does-it-work)**<br><sub>Strict confinement and system integration</sub><br>
+- **[Who is it for?](#who-is-it-for)**<br><sub>Home labs and enterprise edge deployments</sub><br>
+- **[Why choose the Pi-hole snap?](#why-choose-the-pi-hole-snap)**<br><sub>Automatic updates and security</sub><br>
 
 </details>
 

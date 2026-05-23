@@ -3,9 +3,9 @@ This document explains the CI/CD pipelines, release channels, and the process fo
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[UPSTREAM UPDATES](#upstream-updates)**<br><sub>GITHUB ACTIONS CRON JOB</sub><br>
-- **[THE PUBLISH PIPELINE](#the-publish-pipeline)**<br><sub>BUILD AND DYNAMIC ROUTING</sub><br>
-- **[MANUAL PROMOTIONS](#manual-promotions)**<br><sub>EXPLICIT CHANNEL OVERRIDES</sub><br>
+- **[Upstream updates](#upstream-updates)**<br><sub>GitHub actions cron job</sub><br>
+- **[The publish pipeline](#the-publish-pipeline)**<br><sub>Build and dynamic routing</sub><br>
+- **[Manual promotions](#manual-promotions)**<br><sub>Explicit channel overrides</sub><br>
 
 </details>
 

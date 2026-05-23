@@ -3,18 +3,10 @@ This page explains the build-time scripting, source-level patches, and patch-rot
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[SANDBOX COMPATIBILITY CHALLENGE](#sandbox-compatibility-challenge)**<br>
-  > <sub>[CONFINEMENT UTILITY STAGING](#confinement-utility-staging)</sub><br>
-- **[BUILD-TIME SCRIPT PATCHING](#build-time-script-patching)**
-  > <sub>[SERVICE CONTROL REDIRECTION](#service-control-redirection)</sub><br>
-  > <sub>[PID FILE REDIRECTION](#pid-file-redirection)</sub><br>
-  > <sub>[REPOSITORY FILES AND DATABASE MIGRATIONS REDIRECTION](#repository-files-and-database-migrations-redirection)</sub><br>
-  > <sub>[WEB DASHBOARD GRAVITY UPDATE REDIRECTION](#web-dashboard-gravity-update-redirection)</sub><br>
-  > <sub>[SCOPE AND VARIABLE COLLISION RESOLUTION](#scope-and-variable-collision-resolution)</sub><br>
-  > <sub>[GIT AND PRIVILEGED OPERATION NEUTRALISATION](#git-and-privileged-operation-neutralisation)</sub><br>
-- **[PATCH-ROT GUARDS](#patch-rot-guards)**
-- **[DYNAMIC VERSION PROPAGATION](#dynamic-version-propagation)**<br>
-  > <sub>[FTL DIRTY VERSION SUFFIX](#the-ftl-dirty-version-suffix)</sub><br>
+- **[Sandbox compatibility challenge](#sandbox-compatibility-challenge)**<br><sub></sub><br>
+- **[Build-time script patching](#build-time-script-patching)**<br><sub></sub><br>
+- **[Patch-rot guards](#patch-rot-guards)**<br><sub></sub><br>
+- **[Dynamic version propagation](#dynamic-version-propagation)**<br><sub></sub><br>
 
 </details>
 

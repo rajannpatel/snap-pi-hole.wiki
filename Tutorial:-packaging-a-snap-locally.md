@@ -5,12 +5,12 @@ By the end of this tutorial, you will have packaged a local build of the snap an
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[KEY TERMS AND TECHNOLOGIES](#key-terms-and-technologies)**<br><sub>CORE CONCEPTS AND PLATFORM TERMINOLOGY</sub><br>
-- **[CHOOSE YOUR PATHWAY](#choose-your-pathway)**<br><sub>SELECT A PACKAGING METHOD FOR YOUR HOST OS</sub><br>
-- **[AUTOMATED PACKAGING & TESTING](#path-a-automated-packaging--testing-recommended-for-linux)**<br><sub>RECOMMENDED WORKFLOW FOR LINUX HOSTS</sub><br>
-- **[ISOLATED VM PACKAGING & TESTING](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**<br><sub>RECOMMENDED WORKFLOW FOR MACOS AND WINDOWS</sub><br>
-- **[SHARED FOLDERS AND IDE INTEGRATION](#shared-folders-and-ide-integration)**<br><sub>MAP SOURCE REPOS TO DEVELOP IN REAL TIME</sub><br>
-- **[NEXT STEPS](#next-steps)**<br><sub>CONTRIBUTING TO UPSTREAM WIKI AND REPO</sub><br>
+- **[Key terms and technologies](#key-terms-and-technologies)**<br><sub>Core concepts and platform terminology</sub><br>
+- **[Choose your pathway](#choose-your-pathway)**<br><sub>Select a packaging method for your host os</sub><br>
+- **[AUTOMATED PACKAGING & TESTING](#path-a-automated-packaging--testing-recommended-for-linux)**<br><sub>Recommended workflow for linux hosts</sub><br>
+- **[ISOLATED VM PACKAGING & TESTING](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**<br><sub>Recommended workflow for macos and windows</sub><br>
+- **[Shared folders and IDE integration](#shared-folders-and-ide-integration)**<br><sub>Map source repositories to develop in real time</sub><br>
+- **[Next steps](#next-steps)**<br><sub>Contributing to upstream wiki and repository</sub><br>
 
 </details>
 
@@ -82,7 +82,7 @@ sudo apt install -y git bats shellcheck
 Clone the source code to your machine and change into the project directory:
 
 > [!NOTE]
-> **Forking the repository:** To contribute changes back to the project, first fork the repository on GitHub and clone the fork instead of the upstream repository. This ensures that changes can be pushed to a personal repository to open a pull request.
+> **Forking the repository** To contribute changes back to the project, first fork the repository on GitHub and clone the fork instead of the upstream repository. This ensures that changes can be pushed to a personal repository to open a pull request.
 
 ```bash
 git clone https://github.com/rajannpatel/snap-pi-hole.git
@@ -178,7 +178,7 @@ Run the following commands from your host terminal to clone, test, and package t
    Clone the source code repository:
    
    > [!NOTE]
-   > **Forking the repository:** To contribute changes back to the project, first fork the repository on GitHub and clone the fork instead of the upstream repository. This ensures that changes can be pushed to a personal repository to open a pull request.
+   > **Forking the repository** To contribute changes back to the project, first fork the repository on GitHub and clone the fork instead of the upstream repository. This ensures that changes can be pushed to a personal repository to open a pull request.
    
    ```bash
    multipass exec snap-packager-vm -- git clone https://github.com/rajannpatel/snap-pi-hole.git

@@ -3,8 +3,8 @@ This guide explains how to automate the installation and configuration of the [P
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[CONFIGURATION BLUEPRINT](#configuration-blueprint)**<br><sub>YAML CONFIGURATION STRUCTURE</sub><br>
-- **[PROVISIONING PATHWAYS](#provisioning-pathways)**<br><sub>Multipass, LXD, and public cloud</sub><br>
+- **[Configuration blueprint](#configuration-blueprint)**<br><sub>yaml configuration structure</sub><br>
+- **[Provisioning pathways](#provisioning-pathways)**<br><sub>Multipass, LXD, and public cloud</sub><br>
 
 </details>
 

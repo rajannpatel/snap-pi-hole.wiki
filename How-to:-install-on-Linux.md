@@ -5,12 +5,12 @@ This guide explains how to install and configure the [Pi-hole snap](https://snap
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[DEPLOYMENT OPTIONS](#deployment-options)**<br><sub>SELECT HOST OR CONTAINER METHOD</sub><br>
-- **[PREREQUISITES](#prerequisites)**<br><sub>VERIFY SYSTEM ARCHITECTURE AND PORTS</sub><br>
-- **[FREE UP PORT 53](#free-up-port-53)**<br><sub>RESOLVE SYSTEMD-RESOLVED CONFLICTS</sub><br>
-- **[INSTALL AND CONNECT](#install-and-connect)**<br><sub>DEPLOY FROM SNAP STORE AND GRANT INTERFACES</sub><br>
-- **[START AND CONFIGURE](#start-and-configure)**<br><sub>INITIALIZE DATABASE AND CONFIGURE FTL</sub><br>
-- **[AUTOMATED DEPLOYMENT](#automated-deployment)**<br><sub>NON-INTERACTIVE INSTALLATION FLOWS</sub><br>
+- **[Deployment options](#deployment-options)**<br><sub>Select host or container method</sub><br>
+- **[Prerequisites](#prerequisites)**<br><sub>Verify system architecture and ports</sub><br>
+- **[Free up port 53](#free-up-port-53)**<br><sub>Resolve systemd-resolved conflicts</sub><br>
+- **[Install and connect](#install-and-connect)**<br><sub>Deploy from snap store and grant interfaces</sub><br>
+- **[Start and configure](#start-and-configure)**<br><sub>Initialize database and configure ftl</sub><br>
+- **[Automated deployment](#automated-deployment)**<br><sub>Non-interactive installation flows</sub><br>
 
 </details>
 
@@ -25,7 +25,7 @@ Installing the Pi-hole [snap](https://snapcraft.io/store) directly on a Linux ho
 
 Installing directly on the host operating system provides the most straightforward network configuration. This is the ideal setup for dedicated servers (such as a Raspberry Pi or home server) where Pi-hole acts as the primary network resource.
 
-**Advantages:**
+**Advantages**
 - **Simplified networking**
 
    Avoids port forwarding, NAT routing, or container bridge configurations.
@@ -36,7 +36,7 @@ Installing directly on the host operating system provides the most straightforwa
 
    Executes natively with zero containerisation layers.
 
-**Disadvantages:**
+**Disadvantages**
 - **Resource conflicts**
 
    May conflict with existing host services that bind to port 53 (DNS) or port 80 (HTTP).
@@ -45,7 +45,7 @@ Installing directly on the host operating system provides the most straightforwa
 
 Installing inside an LXD container isolates the Pi-hole environment from the host operating system, making it suitable for multi-purpose servers.
 
-**Advantages:**
+**Advantages**
 - **Environment isolation**
 
    Separates Pi-hole and its dependencies from other services on the host.
@@ -56,7 +56,7 @@ Installing inside an LXD container isolates the Pi-hole environment from the hos
 
    Simplifies backups, cloning, and migrating the instance to other hosts.
 
-**Disadvantages:**
+**Disadvantages**
 - **Networking complexity**
 
    Requires setting up proxy devices or network bridges to allow external clients to access the DNS service.
@@ -94,7 +94,7 @@ sudo snap install pihole-by-rajannpatel
 ```
 
 > [!IMPORTANT]
-> **Command Aliases:** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
+> **Command Aliases** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
 > ```bash
 > sudo snap alias pihole-by-rajannpatel.pihole pihole
 > sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system

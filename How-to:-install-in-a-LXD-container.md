@@ -3,12 +3,12 @@
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[DEPLOYMENT OPTIONS](#deployment-options)**<br><sub>CHOOSE MANUAL OR AUTOMATED METHODS</sub><br>
-- **[PREREQUISITES](#prerequisites)**<br><sub>HOST SYSTEM AND LXD PREPARATION</sub><br>
-- **[AUTOMATED DEPLOYMENT](#automated-deployment-via-cloud-init)**<br><sub>DECLARATIVE CONTAINER PROVISIONING</sub><br>
-- **[MANUAL INSTALLATION](#manual-installation-pathway)**<br><sub>CONTAINER LAUNCH AND PORT MAPPINGS</sub><br>
-- **[ACCESS THE DASHBOARD](#access-the-dashboard)**<br><sub>VERIFY SERVICE AND REACH WEB CONSOLE</sub><br>
-- **[TEARING DOWN](#tearing-down)**<br><sub>REMOVING LXD RESOURCES CLEANLY</sub><br>
+- **[Deployment options](#deployment-options)**<br><sub>Choose manual or automated methods</sub><br>
+- **[Prerequisites](#prerequisites)**<br><sub>Host system and LXD preparation</sub><br>
+- **[Automated deployment via cloud-init](#automated-deployment-via-cloud-init)**<br><sub>Declarative container provisioning</sub><br>
+- **[Manual installation pathway](#manual-installation-pathway)**<br><sub>Container launch and port mappings</sub><br>
+- **[Access the dashboard](#access-the-dashboard)**<br><sub>Verify service and reach web console</sub><br>
+- **[Tearing down](#tearing-down)**<br><sub>Removing LXD resources cleanly</sub><br>
 
 </details>
 
@@ -23,25 +23,41 @@ Installing the Pi-hole [snap](https://snapcraft.io/store) directly on a Linux ho
 
 Installing directly on the host operating system provides the most straightforward network configuration. This is the ideal setup for dedicated servers (such as a Raspberry Pi or home server) where Pi-hole acts as the primary network resource.
 
-**Advantages:**
-- **Simplified networking:** Avoids port forwarding, NAT routing, or container bridge configurations.
-- **Direct hardware access:** Requires no command translation or proxy configuration.
-- **Minimal overhead:** Executes natively with zero containerisation layers.
+**Advantages**
+- **Simplified networking**
 
-**Disadvantages:**
-- **Resource conflicts:** May conflict with existing host services that bind to port 53 (DNS) or port 80 (HTTP).
+   Avoids port forwarding, NAT routing, or container bridge configurations.
+- **Direct hardware access**
+
+   Requires no command translation or proxy configuration.
+- **Minimal overhead**
+
+   Executes natively with zero containerisation layers.
+
+**Disadvantages**
+- **Resource conflicts**
+
+   May conflict with existing host services that bind to port 53 (DNS) or port 80 (HTTP).
 
 ### LXD container installation
 
 Installing inside an LXD container isolates the Pi-hole environment from the host operating system, making it suitable for multi-purpose servers.
 
-**Advantages:**
-- **Environment isolation:** Separates Pi-hole and its dependencies from other services on the host.
-- **No port conflicts:** Allows other applications on the host to use ports 53 and 80, as the container has its own IP address.
-- **Snapshot and migration support:** Simplifies backups, cloning, and migrating the instance to other hosts.
+**Advantages**
+- **Environment isolation**
 
-**Disadvantages:**
-- **Networking complexity:** Requires setting up proxy devices or network bridges to allow external clients to access the DNS service.
+   Separates Pi-hole and its dependencies from other services on the host.
+- **No port conflicts**
+
+   Allows other applications on the host to use ports 53 and 80, as the container has its own IP address.
+- **Snapshot and migration support**
+
+   Simplifies backups, cloning, and migrating the instance to other hosts.
+
+**Disadvantages**
+- **Networking complexity**
+
+   Requires setting up proxy devices or network bridges to allow external clients to access the DNS service.
 
 ---
 

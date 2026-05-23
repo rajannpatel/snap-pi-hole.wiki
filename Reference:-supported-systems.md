@@ -4,8 +4,8 @@ Operating systems and CPU architectures officially supported by the [Pi-hole sna
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[OPERATING SYSTEMS](#operating-systems)**<br><sub>ANY LINUX DISTRO WITH snapd</sub><br>
-- **[CPU ARCHITECTURES](#cpu-architectures)**<br><sub>ANY ARCHITECTURE SUPPORTED BY UBUNTU</sub><br>
+- **[Operating systems](#operating-systems)**<br><sub>Any Linux distribution with snapd</sub><br>
+- **[CPU architectures](#cpu-architectures)**<br><sub>Any architecture supported by ubuntu</sub><br>
 
 </details>
 

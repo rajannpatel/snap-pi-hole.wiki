@@ -3,16 +3,16 @@ This tutorial guides through the process of configuring a fresh [Ubuntu](https:/
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[KEY TERMS AND TECHNOLOGIES](#key-terms-and-technologies)**<br><sub>CORE CONCEPTS AND TERMINOLOGY</sub><br>
-- **[PREREQUISITES](#prerequisites)**<br><sub>SYSTEM REQUIREMENTS AND PREPARATION</sub><br>
-- **[INSTALL THE SNAP](#install-the-snap)**<br><sub>DOWNLOAD AND DEPLOY FROM STABLE CHANNEL</sub><br>
-- **[FREE UP PORT 53](#free-up-port-53)**<br><sub>RESOLVE SYSTEMD-RESOLVED PORT CONFLICTS</sub><br>
-- **[CONNECT INTERFACES](#connect-interfaces)**<br><sub>GRANT SANDBOX PERMISSIONS</sub><br>
-- **[START THE DAEMON](#start-the-daemon)**<br><sub>BOOTSTRAP THE SYSTEM SERVICES</sub><br>
-- **[VERIFY PORT AVAILABILITY](#verify-port-availability)**<br><sub>CHECK DNS RESOLVER BINDINGS</sub><br>
-- **[ACCESS THE DASHBOARD](#access-the-dashboard)**<br><sub>WEB INTERFACE LOGIN AND PASSWORD SETUP</sub><br>
-- **[MANAGE AUTOMATED TASKS](#manage-automated-tasks)**<br><sub>CRON JOBS AND GRAVITY UPDATES</sub><br>
-- **[NEXT STEPS](#next-steps)**<br><sub>ADDITIONAL GUIDES AND RESOURCES</sub><br>
+- **[Key terms and technologies](#key-terms-and-technologies)**<br><sub>Core concepts and terminology</sub><br>
+- **[Prerequisites](#prerequisites)**<br><sub>System requirements and preparation</sub><br>
+- **[Install the snap](#install-the-snap)**<br><sub>Download and deploy from stable channel</sub><br>
+- **[Free up port 53](#free-up-port-53)**<br><sub>Resolve systemd-resolved port conflicts</sub><br>
+- **[Connect interfaces](#connect-interfaces)**<br><sub>Grant sandbox permissions</sub><br>
+- **[Start the daemon](#start-the-daemon)**<br><sub>Bootstrap the system services</sub><br>
+- **[Verify port availability](#verify-port-availability)**<br><sub>Check DNS resolver bindings</sub><br>
+- **[Access the dashboard](#access-the-dashboard)**<br><sub>Web interface login and password setup</sub><br>
+- **[Manage automated tasks](#manage-automated-tasks)**<br><sub>Cron jobs and gravity updates</sub><br>
+- **[Next steps](#next-steps)**<br><sub>Additional guides and resources</sub><br>
 
 </details>
 

@@ -3,12 +3,7 @@ This page explains how the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannp
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[ENTERPRISE UPDATE GUARANTEES](#enterprise-update-guarantees)**<br><sub>MIGRATIONS, ROLLBACKS, AND RECOVERY</sub><br>
-  > <sub>[CONFIG SCHEMA MIGRATIONS](#config-schema-migrations)</sub><br>
-  > <sub>[DATABASE MIGRATIONS](#database-migrations)</sub><br>
-  > <sub>[REFRESH ROLLBACK VALIDATION](#refresh-rollback-validation)</sub><br>
-  > <sub>[PARTIAL-FAILURE RECOVERY](#partial-failure-recovery)</sub><br>
-  > <sub>[RECOVERY TOOLING](#recovery-tooling)</sub><br>
+- **[Enterprise update guarantees](#enterprise-update-guarantees)**<br><sub>Migrations, rollbacks, and recovery</sub><br>
 
 </details>
 
@@ -39,7 +34,7 @@ Pi-hole relies heavily on SQLite databases (e.g., `gravity.db`, `macvendor.db`, 
 ### 3. Refresh rollback validation
 
 Snaps update automatically, which means broken updates cannot be tolerated. Strict validation checks are utilized during the update transaction:
-- **Zero Downtime (`refresh-mode: endure`)**
+- **Zero Downtime** (`refresh-mode: endure`)
 
    The old FTL daemon continues to serve DNS queries completely uninterrupted while the new snap downloads and initializes.
 - **Health Checks**

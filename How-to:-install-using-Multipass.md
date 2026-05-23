@@ -1,16 +1,16 @@
 [Multipass](https://multipass.run/) is a lightweight virtual machine manager for macOS, Windows, and Linux. It allows you to quickly launch and manage [Ubuntu](https://ubuntu.com/) virtual machines locally—making it the ideal platform for testing and developing the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) across different environments.
 
 > [!WARNING]
-> **Tinkering and development only:** Multipass virtual machine IP addresses are not static by default. This guide is intended for installing Pi-hole into a virtual machine on a Windows, macOS, or Linux desktop for learning, tinkering, and experimenting. It is not well suited for running a persistent, production network service.
+> **Tinkering and development only** Multipass virtual machine IP addresses are not static by default. This guide is intended for installing Pi-hole into a virtual machine on a Windows, macOS, or Linux desktop for learning, tinkering, and experimenting. It is not well suited for running a persistent, production network service.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[PREREQUISITES](#prerequisites)**<br><sub>LAUNCHING THE VIRTUAL MACHINE</sub><br>
-- **[AUTOMATED DEPLOYMENT](#automated-deployment-via-cloud-init)**<br><sub>ZERO-TOUCH BOOTSTRAPPING WITH cloud-init</sub><br>
-- **[MANUAL INSTALLATION](#manual-installation-pathway)**<br><sub>STEP-BY-STEP SNAP DEPLOYMENT</sub><br>
-- **[ACCESS THE DASHBOARD](#access-the-dashboard)**<br><sub>LOCATING THE VM IP AND LOGGING IN</sub><br>
-- **[TEARING DOWN](#tearing-down)**<br><sub>CLEANING UP VM RESOURCES</sub><br>
+- **[Prerequisites](#prerequisites)**<br><sub>Launching the virtual machine</sub><br>
+- **[Automated deployment via cloud-init](#automated-deployment-via-cloud-init)**<br><sub>Zero-touch bootstrapping with cloud-init</sub><br>
+- **[Manual installation pathway](#manual-installation-pathway)**<br><sub>Step-by-step snap deployment</sub><br>
+- **[Access the dashboard](#access-the-dashboard)**<br><sub>Locating the VM IP and logging in</sub><br>
+- **[Tearing down](#tearing-down)**<br><sub>Cleaning up VM resources</sub><br>
 
 </details>
 

@@ -4,10 +4,10 @@ This guide explains how to migrate an existing Pi-hole configuration to the conf
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[MIGRATION TYPES](#migration-types)**<br><sub>APT DEPENDENCIES VS INSTALL SCRIPT</sub><br>
-- **[UNDERSTANDING THE PATHS](#understanding-the-paths)**<br><sub>CONFINED DATA DIRECTORIES</sub><br>
-- **[MIGRATION STEPS](#migration-steps)**<br><sub>HOW TO COPY YOUR CONFIGURATION</sub><br>
-- **[UPGRADES](#upgrades)**<br><sub>MIGRATING TO V6 CONFIGURATION SYNTAX</sub><br>
+- **[Migration types](#migration-types)**<br><sub>Apt dependencies vs install script</sub><br>
+- **[Understanding the paths](#understanding-the-paths)**<br><sub>Confined data directories</sub><br>
+- **[Migration steps](#migration-steps)**<br><sub>How to copy your configuration</sub><br>
+- **[Upgrades](#upgrades)**<br><sub>Migrating to v6 configuration syntax</sub><br>
 
 </details>
 
@@ -32,18 +32,22 @@ This means a snap command running inside confinement cannot "see" your host's co
 <a name="migration-steps"></a>
 ## Migration steps
 
-1. **Install the snap:** Do not start the daemon yet!
+1. **Install the snap**
+
+   Do not start the daemon yet!
    ```bash
    sudo snap install pihole-by-rajannpatel
    ```
 
-2. **Copy your existing configuration:**
+2. **Copy your existing configuration**
+
    Copy the contents of your host's `/etc/pihole/` into the snap's equivalent data directory:
    ```bash
    sudo cp -a /etc/pihole/. /var/snap/pihole/current/etc/pihole/
    ```
 
-3. **Start the Snap Daemon:**
+3. **Start the Snap Daemon**
+
    Enable and start the snap daemon:
    ```bash
    sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
