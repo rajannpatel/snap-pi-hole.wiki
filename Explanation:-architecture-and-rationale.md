@@ -16,7 +16,7 @@
 
 The official upstream Pi-hole install path is `curl … | bash`. While convenient, this script mutates the host machine extensively: it adds new users, edits `/etc/resolv.conf`, drops files all over `/etc` and `/opt`, installs a long list of distro-level package dependencies, and configures raw `systemd` units. Uninstalling it reliably is notoriously hard, upgrades occasionally break, and the blast radius if anything in the script misbehaves is the whole system.
 
-A snap fixes most of that:
+A [snap](https://snapcraft.io/store) fixes most of that:
 
 - **Atomic install and rollback**
 
@@ -65,6 +65,6 @@ The following items are officially out of scope for this snap package:
    Use a reverse proxy (like Nginx or Caddy) on the host. While FTL's embedded server handles HTTPS in v6, managing certificates directly inside a strictly confined snap introduces friction that is ultimately not worth it.
 
 **Remaining project milestones:**
-- [ ] **Republish pihole-by-rajannpatel to pihole in snapcraft.io, once the name dispute is resolved**
+- [ ] **Republish pihole-by-rajannpatel to pihole in [snapcraft](https://snapcraft.io/).io, once the name dispute is resolved**
 - [ ] **End-to-end LAN verification.** Run the snap against a [Ubuntu LTS](https://ubuntu.com/) and [Ubuntu Core](https://ubuntu.com/core) on a populated network for a week before flipping the `snapcraft.yaml` grade to `stable`.
 - [ ] **Subcommand verification by execution.** Extend the CI smoke test to execute every single `pihole` subcommand and verify its output. Only a subset of commands have been included today.

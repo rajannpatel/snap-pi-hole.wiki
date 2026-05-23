@@ -19,7 +19,7 @@ This page contains reference materials for configuring the [Pi-hole snap](https:
 <a name="native-snap-configuration"></a>
 ## Native snap configuration
 
-The Pi-hole snap acts as a transparent configuration proxy for the underlying `pihole-FTL` daemon. You can manage **any** configuration key available in upstream Pi-hole natively using `snap set` by prefixing the key with `ftl.`.
+The Pi-hole [snap](https://snapcraft.io/store) acts as a transparent configuration proxy for the underlying `pihole-FTL` daemon. You can manage **any** configuration key available in upstream Pi-hole natively using `snap set` by prefixing the key with `ftl.`.
 
 The snap's `configure` hook dynamically translates `snap set` keys into FTL's configuration syntax (`/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`) and delegates all validation to the daemon itself. If the daemon is running when a setting is updated, the hook automatically restarts it.
 

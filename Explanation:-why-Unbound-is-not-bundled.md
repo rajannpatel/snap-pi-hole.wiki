@@ -21,7 +21,7 @@ Here are the technical and security reasons driving this decision:
 ## 1. Independent security updates
 
 <!-- vale Canonical.000-US-spellcheck = NO -->
-`unbound` is a complex, internet-facing DNS resolver maintained by NLnet Labs, whereas Pi-hole is maintained by the Pi-hole team. If a zero-day vulnerability is discovered in `unbound`, it is critical to apply the upstream security patch immediately. If it were bundled into the snap, users would be forced to wait for a manual rebuild, test, and publish of a new Pi-hole snap to deliver the `unbound` security fix. Keeping them separate allows users to receive automated `unbound` updates directly from their OS's security repositories.
+`unbound` is a complex, internet-facing DNS resolver maintained by NLnet Labs, whereas Pi-hole is maintained by the Pi-hole team. If a zero-day vulnerability is discovered in `unbound`, it is critical to apply the upstream security patch immediately. If it were bundled into the [snap](https://snapcraft.io/store), users would be forced to wait for a manual rebuild, test, and publish of a new Pi-hole snap to deliver the `unbound` security fix. Keeping them separate allows users to receive automated `unbound` updates directly from their OS's security repositories.
 <!-- vale Canonical.000-US-spellcheck = YES -->
 
 <a name="2-separation-of-concerns-shrink-the-blast-radius"></a>

@@ -17,7 +17,7 @@
 <a name="deployment-options"></a>
 ## Deployment options
 
-Installing the Pi-hole snap directly on a Linux host is the preferred deployment method, followed by installing it inside an LXD container.
+Installing the Pi-hole [snap](https://snapcraft.io/store) directly on a Linux host is the preferred deployment method, followed by installing it inside an LXD container.
 
 ### Direct Linux host installation
 

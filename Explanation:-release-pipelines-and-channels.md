@@ -26,7 +26,7 @@ The project utilizes a single, unified GitHub Actions workflow (`publish.yml`) t
    Validates all shell scripts and hooks using `shellcheck` and runs `bats` unit tests.
 2. **Build**
 
-   Compiles the snap for supported architectures (`amd64` and `arm64` via GitHub runners).
+   Compiles the [snap](https://snapcraft.io/store) for supported architectures (`amd64` and `arm64` via GitHub runners).
 3. **Smoke testing**
 
    Executes a rigorous end-to-end testing suite that validates AppArmor confinement, local DNS resolution, web UI health, gravity updates, and over-the-top data migrations.

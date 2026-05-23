@@ -3,7 +3,7 @@ This guide explains how to back up and restore your [Pi-hole snap](https://snapc
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[MANUAL BACKUPS](#manual-backups)**<br><sub>USING SNAP SAVE</sub><br>
+- **[MANUAL BACKUPS](#manual-backups)**<br><sub>USING [SNAP](https://snapcraft.io/store) SAVE</sub><br>
 - **[AUTOMATIC SNAPSHOTS](#automatic-snapshots)**<br><sub>PRE-REFRESH ARCHIVES</sub><br>
 
 </details>

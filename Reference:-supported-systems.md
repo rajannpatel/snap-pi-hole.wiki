@@ -14,7 +14,7 @@ Operating systems and CPU architectures officially supported by the [Pi-hole sna
 <a name="operating-systems"></a>
 ## Operating systems
 
-The Pi-hole snap is built on the `core26` base snap ([Ubuntu](https://ubuntu.com/) 26.04 LTS minimal base). 
+The Pi-hole [snap](https://snapcraft.io/store) is built on the `core26` base snap ([Ubuntu](https://ubuntu.com/) 26.04 LTS minimal base). 
 
 > [!NOTE]
 > **Why `core26`?** 

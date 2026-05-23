@@ -22,7 +22,7 @@ Because Pi-hole controls DNS for your entire network, automatic updates (refresh
 <a name="config-schema-migrations"></a>
 ### 1. Config schema migrations
 
-When the snap updates in the background, it may pull in a new version of upstream Pi-hole with a different configuration schema. Schema migrations are delegated entirely to the `pihole-FTL` binary. 
+When the [snap](https://snapcraft.io/store) updates in the background, it may pull in a new version of upstream Pi-hole with a different configuration schema. Schema migrations are delegated entirely to the `pihole-FTL` binary. 
 - When the new daemon starts, it reads the existing `pihole.toml` file.
 - If new keys were added in the upstream release, FTL safely injects them with version-controlled default values.
 - If older keys were deprecated, FTL gracefully translates or removes them.

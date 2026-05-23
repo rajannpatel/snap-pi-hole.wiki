@@ -54,7 +54,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 <a name="alert-apparmor-denials-detected"></a>
 ## Alert: AppArmor denials detected
 
-**Symptoms**: A specific feature works upstream but fails silently in the snap.
+**Symptoms**: A specific feature works upstream but fails silently in the [snap](https://snapcraft.io/store).
 
 **Remediation Flow**:
 1. Connect the observe plug to allow dmesg access:

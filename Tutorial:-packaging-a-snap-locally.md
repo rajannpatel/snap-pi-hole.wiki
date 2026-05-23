@@ -1,6 +1,6 @@
-This tutorial guides you through building the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) locally, linting and testing the code, and verifying its functionality on an [Ubuntu](https://ubuntu.com/) instance using Multipass.
+This tutorial guides you through building the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) locally, linting and testing the code, and verifying its functionality on an [Ubuntu](https://ubuntu.com/) instance using [Multipass](https://multipass.run/).
 
-By the end of this tutorial, you will have packaged a local build of the snap and verified its DNS resolution in a clean testing environment.
+By the end of this tutorial, you will have packaged a local build of the [snap](https://snapcraft.io/store) and verified its DNS resolution in a clean testing environment.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -130,7 +130,7 @@ Since macOS and Windows hosts cannot run Snapcraft natively to compile Linux sna
 
 ### 1. Set up your snap packaging environment
 
-Download and run the installer for your operating system from the [Multipass website](https://multipass.run/).
+Download and run the installer for your operating system from the Multipass website.
 
 Once installed, open your command prompt or terminal and launch a virtual machine named `snap-packager-vm`:
 

@@ -10,7 +10,7 @@ This guide explains how to automate the installation and configuration of the [P
 
 ---
 
-`cloud-init` is the industry-standard multi-distribution method for cross-platform cloud instance initialization. It is well suited for deploying Pi-hole on public clouds (such as Amazon Web Services, Microsoft Azure, and Google Cloud Platform), as well as local virtualization and container platforms like [Multipass](https://multipass.run/) and [LXD](https://canonical.com/lxd). It allows automatic bootstrapping and configuration of the Pi-hole snap environment on boot—completely hands-off.
+`cloud-init` is the industry-standard multi-distribution method for cross-platform cloud instance initialization. It is well suited for deploying Pi-hole on public clouds (such as Amazon Web Services, Microsoft Azure, and Google Cloud Platform), as well as local virtualization and container platforms like [Multipass](https://multipass.run/) and [LXD](https://canonical.com/lxd). It allows automatic bootstrapping and configuration of the Pi-hole [snap](https://snapcraft.io/store) environment on boot—completely hands-off.
 
 The standard blueprint configuration (`cloud-init.yaml`) works seamlessly on both [Ubuntu LTS](https://ubuntu.com/)/Server and [Ubuntu Core](https://ubuntu.com/core).
 
@@ -22,7 +22,7 @@ The standard blueprint configuration (`cloud-init.yaml`) works seamlessly on bot
 Save the following YAML structure as `cloud-init.yaml`. This configuration sets up systemd-resolved to free port 53, installs the Pi-hole snap, maps convenience aliases, and connects the required network-observe interface:
 
 <details>
-<summary>&ensp;VIEW CLOUD-INIT.YAML<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+<summary>&ensp;VIEW [CLOUD-INIT](https://canonical.com/cloud-init).YAML<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 ```yaml
 #cloud-config

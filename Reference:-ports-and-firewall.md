@@ -14,7 +14,7 @@ This page details the network ports required for the [Pi-hole snap](https://snap
 <a name="port-requirements"></a>
 ## Port requirements
 
-The Pi-hole snap requires specific ports to be open and available on your host system.
+The Pi-hole [snap](https://snapcraft.io/store) requires specific ports to be open and available on your host system.
 
 | Port | Protocol | Purpose |
 |------|----------|---------|

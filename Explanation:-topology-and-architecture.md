@@ -13,7 +13,7 @@ This page provides visual topology diagrams illustrating how the [Pi-hole snap](
 <a name="host-os-integration"></a>
 ## Host OS integration
 
-The following diagram illustrates the strict isolation boundary between the host OS and the snap. The `layout` directive in `snapcraft.yaml` transparently maps Pi-hole's hardcoded paths to the snap's writable directories.
+The following diagram illustrates the strict isolation boundary between the host OS and the [snap](https://snapcraft.io/store). The `layout` directive in `snapcraft.yaml` transparently maps Pi-hole's hardcoded paths to the snap's writable directories.
 
 ```mermaid
 graph TD

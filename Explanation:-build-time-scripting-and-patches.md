@@ -27,7 +27,7 @@ Inside a strictly confined sandbox, applications run in an isolated AppArmor and
 
 However, upstream Pi-hole internal shell scripts (such as `piholeLogFlush.sh`, `piholeDebug.sh`, and `gravity.sh`) contain hardcoded calls to `systemctl`, `service`, and `chown`, and make assumptions about filesystem paths like `/run/pihole-FTL.pid`. Running these scripts unmodified inside confinement leads to permissions failures and broken operations.
 
-Rather than maintaining a full upstream fork of the Pi-hole bash scripts, the snap uses a build-time "patch-in-place" strategy during the `override-pull` stage of the `pi_hole` part.
+Rather than maintaining a full upstream fork of the Pi-hole bash scripts, the [snap](https://snapcraft.io/store) uses a build-time "patch-in-place" strategy during the `override-pull` stage of the `pi_hole` part.
 
 ### Confinement utility staging (Core26 AppArmor and PATH restrictions)
 

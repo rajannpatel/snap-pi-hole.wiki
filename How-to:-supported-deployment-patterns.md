@@ -48,7 +48,7 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 **Architecture**:
 - Pi-hole handles both DNS (Port 53) and DHCP (Ports 67/546).
 - The existing router's DHCP server MUST be disabled to prevent IP address conflicts.
-- The snap requires elevated plugs to broadcast DHCP packets.
+- The [snap](https://snapcraft.io/store) requires elevated plugs to broadcast DHCP packets.
 
 **Implementation**:
 ```bash

@@ -14,7 +14,7 @@
 <a name="what-is-the-pi-hole-snap"></a>
 ## What is the Pi-hole snap?
 
-It is a strictly confined, native snap package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
+It is a strictly confined, native [snap](https://snapcraft.io/store) package for [Pi-hole](https://pi-hole.net), the network-wide ad-blocking DNS sinkhole. It packages Pi-hole's DNS resolver, DHCP server, and web admin interface into a single, immutable package.
 
 <a name="choose-your-journey"></a>
 ## Choose your journey

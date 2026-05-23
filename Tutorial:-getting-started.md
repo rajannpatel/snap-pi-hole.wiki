@@ -1,4 +1,4 @@
-This tutorial guides through the process of configuring a fresh Ubuntu machine as a network-wide ad blocker using the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
+This tutorial guides through the process of configuring a fresh [Ubuntu](https://ubuntu.com/) machine as a network-wide ad blocker using the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -21,7 +21,7 @@ This tutorial guides through the process of configuring a fresh Ubuntu machine a
 <a name="key-terms-and-technologies"></a>
 ## Key terms and technologies
 
-If you are new to Ubuntu, snaps, or networking, here are the main concepts and tools you will encounter in this tutorial:
+If you are new to Ubuntu, [snaps](https://snapcraft.io/store), or networking, here are the main concepts and tools you will encounter in this tutorial:
 
 * **Snap**
 
@@ -276,7 +276,7 @@ The snap daemon automatically retrieves and installs updates in the background. 
 
 Now that you have your Pi-hole snap up and running on a standard Ubuntu machine, you might want to explore dedicated or production-grade deployment patterns:
 
-* **Deploy on a dedicated appliance with Ubuntu Core**
+* **Deploy on a dedicated appliance with [Ubuntu Core](https://ubuntu.com/core)**
   
    If you want to run Pi-hole as a secure, transaction-safe, read-only appliance on embedded hardware (like a Raspberry Pi), use a pre-built Ubuntu Core image, flash it to the device, and then install the Pi-hole snap. If you prefer to customize the setup, you can learn how to build your own custom, production-ready Ubuntu Core system image by following the official [Ubuntu Core: Build your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/) tutorial.
 
