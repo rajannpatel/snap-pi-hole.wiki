@@ -4,9 +4,9 @@ level: error
 scope: raw
 nonword: true
 tokens:
-  # 1. Colon immediately before the closing bold tag (e.g. - **Title:**)
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*]*:\*\*'
-  # 2. Colon followed by space inside the bold tag (e.g. - **Title: Description**)
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*]*:[ \t][^*]*\*\*'
-  # 3. Colon outside the bold tag (e.g. - **Title**: Description)
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*]*\*\*:'
+  # 1. Colon immediately before the closing bold tag (excluding markdown links/brackets)
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*:\*\*'
+  # 2. Colon followed by space inside the bold tag (excluding markdown links/brackets)
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*:[ \t][^*\[\]]*\*\*'
+  # 3. Colon outside the bold tag (excluding markdown links/brackets)
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*\*\*:'
