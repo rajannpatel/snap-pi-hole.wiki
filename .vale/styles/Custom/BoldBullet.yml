@@ -10,3 +10,5 @@ tokens:
   - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*:[ \t][^*\[\]]*\*\*'
   # 3. Colon outside the bold tag (excluding markdown links/brackets)
   - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*\*\*:'
+  # 4. Text continuing on the same line after the bold tag
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*\*\*[ \t]+[^\n\r<]+'
