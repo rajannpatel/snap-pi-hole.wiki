@@ -4,11 +4,13 @@ level: error
 scope: raw
 nonword: true
 tokens:
-  # 1. Colon immediately before the closing bold tag (excluding markdown links/brackets)
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*:\*\*'
-  # 2. Colon followed by space inside the bold tag (excluding markdown links/brackets)
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*:[ \t][^*\[\]]*\*\*'
-  # 3. Colon outside the bold tag (excluding markdown links/brackets)
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*\*\*:'
-  # 4. Text continuing on the same line after the bold tag
-  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*\[\]]*\*\*[ \t]+[^\n\r<]+'
+  # 1. Colon immediately before the closing bold tag
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?):\*\*'
+  # 2. Colon followed by space inside the bold tag
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?):[ \t](.*?)\*\*'
+  # 3. Colon outside the bold tag or outside backticks
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*:'
+  # 4. Text continuing on the same line after the bold tag (ignoring <br>)
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*[ \t]+[^\n\r<]+'
+  # 5. Next line not indented by exactly 3 spaces (matches 0, 1, 2, 4+ spaces or tabs)
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*(.*?)\*\*(?:[ \t]*\r?\n)(?: [^ \n]|  [^ \n]|    +|\t|[^ \t\r\n<])'
