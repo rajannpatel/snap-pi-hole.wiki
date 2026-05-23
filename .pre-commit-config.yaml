@@ -15,3 +15,9 @@ repos:
         language: python
         files: ^[^/]+\.md$
         types: [markdown]
+      - id: check-snapcraft-links
+        name: Check Snapcraft Link Formatting
+        entry: python3 .hooks/audit_snapcraft.py
+        language: python
+        files: ^[^/]+\.md$
+        types: [markdown]
