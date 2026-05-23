@@ -1,6 +1,6 @@
-This tutorial guides you through building the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) locally, linting and testing the code, and verifying its functionality on an [Ubuntu](https://ubuntu.com/) instance using [Multipass](https://multipass.run/).
+This tutorial guides you through building the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) locally, linting and testing the code, and verifying its functionality on an [Ubuntu](https://ubuntu.com/) instance using Multipass.
 
-By the end of this tutorial, you will have packaged a local build of the [snap](https://snapcraft.io/store) and verified its DNS resolution in a clean testing environment.
+By the end of this tutorial, you will have packaged a local build of the snap and verified its DNS resolution in a clean testing environment.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -21,13 +21,13 @@ By the end of this tutorial, you will have packaged a local build of the [snap](
 
 If you are new to packaging applications or working with virtual environments, you will encounter several tools throughout this tutorial:
 
-* **Snap**
+* **[Snap](https://snapcraft.io/store)**
 
    A secure, confined software package designed to run consistently across many Linux distributions.
 * **[Snapcraft](https://snapcraft.io/)**
 
    The build tool and command-line utility used to compile and bundle source code into a `.snap` file.
-* **Multipass**
+* **[Multipass](https://multipass.run/)**
 
    A lightweight tool developed by Canonical that lets you launch and manage clean, isolated Ubuntu virtual machines (VMs) with a single command.
 * **Git**

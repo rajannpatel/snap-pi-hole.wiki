@@ -21,9 +21,9 @@ This tutorial guides through the process of configuring a fresh [Ubuntu](https:/
 <a name="key-terms-and-technologies"></a>
 ## Key terms and technologies
 
-If you are new to Ubuntu, [snaps](https://snapcraft.io/store), or networking, here are the main concepts and tools you will encounter in this tutorial:
+If you are new to Ubuntu, snaps, or networking, here are the main concepts and tools you will encounter in this tutorial:
 
-* **Snap**
+* **[Snap](https://snapcraft.io/store)**
 
    A secure, confined software package that bundles an application and all its dependencies, ensuring consistent behavior across Linux distributions.
 * **Pi-hole**

@@ -21,12 +21,10 @@ PRODUCTS = [
 SKIPPED_PRODUCTS = {"snapd"}
 
 def check_already_linked(content, product_name, homepage):
-    # Check if there is a markdown link pointing to the homepage URL (ignoring trailing slash)
     homepage_clean = homepage.rstrip('/')
     pattern_md_url = rf'\[[^\]]+\]\({re.escape(homepage_clean)}/?\)'
     if re.search(pattern_md_url, content, re.IGNORECASE):
         return True
-        
     return False
 
 def clean_links(content):
@@ -66,11 +64,59 @@ def process_file(filepath):
             elif product_name == "snaps":
                 replaced_products.add("snap")
 
-    # Step 3: Line-by-line linking of the first occurrence only
     lines = cleaned_content.split('\n')
+    in_code_block = False
+    
+    # --- PASS 1: Identify and link definitions like * **Product** ---
+    new_lines = []
+    for line in lines:
+        if line.strip().startswith('```'):
+            in_code_block = not in_code_block
+            new_lines.append(line)
+            continue
+            
+        if in_code_block or line.strip().startswith('#'):
+            new_lines.append(line)
+            continue
+            
+        # Check if line matches definition list item like: * **Product**
+        updated_line = line
+        for product_name, homepage in PRODUCTS:
+            if product_name in replaced_products:
+                continue
+                
+            # Match '* **Product**' or '  * **Product**'
+            pattern_key_term = rf'^(\s*\*\s+\*\*)({re.escape(product_name)})(\*\*)\s*$'
+            compiled_pattern = re.compile(pattern_key_term, re.IGNORECASE)
+            match = compiled_pattern.match(updated_line)
+            
+            if match:
+                prefix = match.group(1)
+                matched_text = match.group(2)
+                suffix = match.group(3)
+                
+                updated_line = f"{prefix}[{matched_text}]({homepage}){suffix}"
+                
+                # Mark as replaced
+                replaced_products.add(product_name)
+                if product_name == "Ubuntu Core":
+                    replaced_products.add("Ubuntu")
+                elif product_name == "Ubuntu Server":
+                    replaced_products.add("Ubuntu")
+                elif product_name == "Ubuntu LTS":
+                    replaced_products.add("Ubuntu")
+                elif product_name == "snap":
+                    replaced_products.add("snaps")
+                elif product_name == "snaps":
+                    replaced_products.add("snap")
+                    
+        new_lines.append(updated_line)
+        
+    lines = new_lines
     in_code_block = False
     new_lines = []
     
+    # --- PASS 2: Link first mention on the remaining plain text ---
     for line in lines:
         if line.strip().startswith('```'):
             in_code_block = not in_code_block
@@ -100,7 +146,7 @@ def process_file(filepath):
         for pattern in protected_patterns:
             temp_line = re.sub(pattern, add_placeholder, temp_line)
             
-        # Perform replacements for each product
+        # Perform replacements for remaining products
         for product_name, homepage in PRODUCTS:
             if product_name in replaced_products:
                 continue
