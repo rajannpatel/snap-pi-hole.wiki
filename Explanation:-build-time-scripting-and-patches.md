@@ -130,20 +130,20 @@ During the `override-build` stage of the `pi_hole` part, the snap dynamic versio
 
 1. **Tag resolution**
    
-    The build script resolves the Git tags for `ftl`, `web`, and `pi_hole` components.
+   The build script resolves the Git tags for `ftl`, `web`, and `pi_hole` components.
 2. **Template generation**
    
-    A versions template is generated at `advanced/Scripts/templates/versions` listing the exact versions and branch names for the build (e.g. `CORE_VERSION`, `WEB_VERSION`, `FTL_VERSION`).
+   A versions template is generated at `advanced/Scripts/templates/versions` listing the exact versions and branch names for the build (e.g. `CORE_VERSION`, `WEB_VERSION`, `FTL_VERSION`).
 3. **Registration**
    
-    The snap version is registered using `craftctl set version`.
+   The snap version is registered using `craftctl set version`.
 4. **Runtime seeding and updates**
    
-    To ensure versions profile information is always present and matches the current snap version (even after refreshes/updates or container rebuilds), the versions template (`/opt/pihole/templates/versions`) is copied to `${SNAP_DATA}/etc/pihole/versions` in the following phases:
-    - At installation time via the `install` snap hook.
-    - At upgrade/refresh time via the `post-refresh` snap hook.
-    - On every daemon startup via `launcher-ftl`.
-    - On every CLI command invocation via `launcher-pihole`.
+   To ensure versions profile information is always present and matches the current snap version (even after refreshes/updates or container rebuilds), the versions template (`/opt/pihole/templates/versions`) is copied to `${SNAP_DATA}/etc/pihole/versions` in the following phases:
+   - At installation time via the `install` snap hook.
+   - At upgrade/refresh time via the `post-refresh` snap hook.
+   - On every daemon startup via `launcher-ftl`.
+   - On every CLI command invocation via `launcher-pihole`.
 
 ---
 

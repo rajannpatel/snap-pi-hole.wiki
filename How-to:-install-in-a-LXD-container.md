@@ -176,15 +176,15 @@ lxc exec pihole-container -- sudo pihole setpassword
 
 1. **Get the container IP address**
    
-    From your host machine's terminal, list your containers:
-    ```bash
-    lxc list pihole-container
-    ```
-    Note the IPv4 address listed for your container (e.g. `10.123.45.67`).
+   From your host machine's terminal, list your containers:
+   ```bash
+   lxc list pihole-container
+   ```
+   Note the IPv4 address listed for your container (e.g. `10.123.45.67`).
 
 2. **Open the web dashboard**
    
-    Open your host machine's web browser and navigate to `http://<container-ip>/admin` (or `http://<host-ip>/admin` if using the proxy devices).
+   Open your host machine's web browser and navigate to `http://<container-ip>/admin` (or `http://<host-ip>/admin` if using the proxy devices).
 
 ---
 
