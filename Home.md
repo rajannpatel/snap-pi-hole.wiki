@@ -21,14 +21,22 @@ It is a strictly confined, native [snap](https://snapcraft.io/store) package for
 
 Select the deployment guide that matches your goals and environment:
 
-- **Tinkering, learning, and experimenting:**
-  If you are learning about Pi-hole, testing snaps, or experimenting with configuration options in a local virtual environment managed by [Multipass](https://multipass.run/), follow the [[Install using Multipass|How-to:-install-using-Multipass]] guide. This setup is optimized for local desktop environments (macOS, Windows, or Linux) and is not intended for running a production network service.
+- **Tinkering, learning, and experimenting**
 
-- **Uptime and enterprise-grade service:**
-  If you are deploying Pi-hole as a persistent, high-availability DNS service for your network, select one of the following production-ready methods:
-  - **Direct host deployment:** Install the snap directly on a dedicated server (such as a Raspberry Pi or server instance) for the most straightforward networking configuration. Refer to the [[Install on Linux|How-to:-install-on-Linux]] guide.
-  - **Isolated container deployment:** Install the snap inside an [LXD](https://canonical.com/lxd) container to isolate the environment from the host operating system while maintaining native performance. Refer to the [[Install in a LXD container|How-to:-install-in-a-LXD-container]] guide.
-  - **Automated cloud deployment:** Automate the provisioning of your instance on public cloud providers (such as AWS, Azure, or GCP) or local virtualization environments using [cloud-init](https://canonical.com/cloud-init). Refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+   If you are learning about Pi-hole, testing snaps, or experimenting with configuration options in a local virtual environment managed by [Multipass](https://multipass.run/), follow the [[Install using Multipass|How-to:-install-using-Multipass]] guide. This setup is optimized for local desktop environments (macOS, Windows, or Linux) and is not intended for running a production network service.
+
+- **Uptime and enterprise-grade service**
+
+   If you are deploying Pi-hole as a persistent, high-availability DNS service for your network, select one of the following production-ready methods:
+  - **Direct host deployment**
+
+     Install the snap directly on a dedicated server (such as a Raspberry Pi or server instance) for the most straightforward networking configuration. Refer to the [[Install on Linux|How-to:-install-on-Linux]] guide.
+  - **Isolated container deployment**
+
+     Install the snap inside an [LXD](https://canonical.com/lxd) container to isolate the environment from the host operating system while maintaining native performance. Refer to the [[Install in a LXD container|How-to:-install-in-a-LXD-container]] guide.
+  - **Automated cloud deployment**
+
+     Automate the provisioning of your instance on public cloud providers (such as AWS, Azure, or GCP) or local virtualization environments using [cloud-init](https://canonical.com/cloud-init). Refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
 
 <a name="how-does-it-work"></a>
 ## How does it work?
@@ -42,7 +50,7 @@ The snap package defines the primary components of Pi-hole as systemd-managed sn
 * **`pihole-FTL`**
 
    Resolves DNS queries and executes domain blocking.
-* **Web server** 
+* **Web server**
 
    Serves the administrative dashboard.
 
@@ -52,15 +60,29 @@ When you install the snap, `snapd` registers these services. The services start 
 
 The Pi-hole snap operates under strict confinement. It cannot read from or write to the host operating system without explicit permission. The snap uses interfaces (plugs and slots) to access necessary system resources, categorized into auto-connected and manually connected interfaces:
 
-* **Auto-Connected Interfaces (No Administrator Action Required):**
-  - **`network`**: Allows the snap to function as a network client, forwarding unresolved DNS queries to upstream DNS servers.
-  - **`network-bind`**: Allows the `pihole-FTL` daemon to bind to host network interfaces to listen for inbound DNS (port 53) and web dashboard (port 80/443) traffic.
+* **Auto-Connected Interfaces (No Administrator Action Required)**
 
-* **Manual Interface Connections (Action Required by Administrator):**
-  - **`network-observe`**: Required for primary CLI diagnostics. Allows status reporting commands (like `pihole status`) to query network ports and interface state.
-  - **`system-observe` / `hardware-observe` / `mount-observe`**: Optional telemetry. Allows the web dashboard to query host memory, CPU load, and disk statistics.
-  - **`time-control` / `process-control`**: Optional performance enhancements. Used for NTP clock syncing (DNSSEC validation) and elevating DNS thread scheduler priority.
-  - **`network-control` / `firewall-control`**: Optional DHCP features. Permits `pihole-FTL` to manage IP leases, broadcast DHCP packets, and set firewall rules.
+   - **`network`**
+
+      Allows the snap to function as a network client, forwarding unresolved DNS queries to upstream DNS servers.
+   - **`network-bind`**
+
+      Allows the `pihole-FTL` daemon to bind to host network interfaces to listen for inbound DNS (port 53) and web dashboard (port 80/443) traffic.
+
+* **Manual Interface Connections (Action Required by Administrator)**
+
+   - **`network-observe`**
+
+      Required for primary CLI diagnostics. Allows status reporting commands (like `pihole status`) to query network ports and interface state.
+   - **`system-observe` / `hardware-observe` / `mount-observe`**
+
+      Optional telemetry. Allows the web dashboard to query host memory, CPU load, and disk statistics.
+   - **`time-control` / `process-control`**
+
+      Optional performance enhancements. Used for NTP clock syncing (DNSSEC validation) and elevating DNS thread scheduler priority.
+   - **`network-control` / `firewall-control`**
+
+      Optional DHCP features. Permits `pihole-FTL` to manage IP leases, broadcast DHCP packets, and set firewall rules.
 
 Because the snap is strictly confined, administrators must resolve host-level port conflicts (such as `systemd-resolved` occupying port 53) before DNS traffic can reach the Pi-hole snap.
 
