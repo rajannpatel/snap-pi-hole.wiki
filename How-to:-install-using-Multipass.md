@@ -7,7 +7,7 @@
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[PREREQUISITES](#prerequisites)**
-- **[AUTOMATED DEPLOYMENT VIA CLOUD-INIT](#automated-deployment-via-cloud-init)**
+- **[AUTOMATED DEPLOYMENT VIA cloud-init](#automated-deployment-via-cloud-init)**
 - **[MANUAL INSTALLATION PATHWAY](#manual-installation-pathway)**
 - **[ACCESS THE DASHBOARD](#access-the-dashboard)**
 - **[TEARING DOWN](#tearing-down)**

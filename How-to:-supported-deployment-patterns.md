@@ -5,7 +5,7 @@ Enterprise deployments require standardized patterns. This page outlines the thr
 
 - **[PATTERN A: STANDALONE DNS FORWARDER](#pattern-a-standalone-dns-forwarder)**
 - **[PATTERN B: EDGE DHCP SERVER](#pattern-b-edge-dhcp-server)**
-- **[PATTERN C: CLOUD-INIT AUTOMATED REPLICA](#pattern-c-cloud-init-automated-replica)**
+- **[PATTERN C: cloud-init AUTOMATED REPLICA](#pattern-c-cloud-init-automated-replica)**
 
 </details>
 
@@ -86,7 +86,7 @@ sudo snap set pihole ftl.dhcp.ipv4.router="192.168.1.1"
 
 **Architecture**:
 - Pi-hole is automatically installed and configured upon boot.
-- The `cloud-init` configuration defines the required commands, including installing the package, aliasing commands, and connecting interfaces.
+- The [cloud-init](https://canonical.com/cloud-init) configuration defines the required commands, including installing the package, aliasing commands, and connecting interfaces.
 
 **Implementation**:
 For a step-by-step guide on setting up this pattern, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.

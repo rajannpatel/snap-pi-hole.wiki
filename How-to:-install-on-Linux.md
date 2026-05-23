@@ -152,4 +152,4 @@ Finally, access the web dashboard at `http://<your-host-ip>/admin`.
 <a name="automated-deployment"></a>
 ## Automated deployment
 
-For automated deployments (such as provisioning an instance on [Ubuntu Core](https://ubuntu.com/core), KVM, [Multipass](https://multipass.run/), or bare-metal edge devices), all the above installation and configuration steps can be automated using `cloud-init`. For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+For automated deployments (such as provisioning an instance on [Ubuntu Core](https://ubuntu.com/core), KVM, [Multipass](https://multipass.run/), or bare-metal edge devices), all the above installation and configuration steps can be automated using [cloud-init](https://canonical.com/cloud-init). For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.

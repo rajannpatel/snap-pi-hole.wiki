@@ -5,7 +5,7 @@
 
 - **[DEPLOYMENT OPTIONS](#deployment-options)**
 - **[PREREQUISITES](#prerequisites)**
-- **[AUTOMATED DEPLOYMENT VIA CLOUD-INIT](#automated-deployment-via-cloud-init)**
+- **[AUTOMATED DEPLOYMENT VIA cloud-init](#automated-deployment-via-cloud-init)**
 - **[MANUAL INSTALLATION PATHWAY](#manual-installation-pathway)**
 - **[ACCESS THE DASHBOARD](#access-the-dashboard)**
 - **[TEARING DOWN](#tearing-down)**
@@ -77,7 +77,7 @@ Before starting, ensure you have LXD installed and initialized on your host syst
 <a name="automated-deployment-via-cloud-init"></a>
 ## Automated deployment via cloud-init
 
-The fastest way to get a pre-configured Pi-hole container running is to launch the container using a `cloud-init` configuration blueprint:
+The fastest way to get a pre-configured Pi-hole container running is to launch the container using a [cloud-init](https://canonical.com/cloud-init) configuration blueprint:
 
 ```bash
 lxc launch ubuntu:lts pihole-container --config user.user-data="$(curl -sSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml)"

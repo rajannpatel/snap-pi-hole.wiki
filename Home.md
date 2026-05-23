@@ -91,7 +91,7 @@ The `snapd` service manages updates transactionally in the background. If a snap
    The snap provides a native deployment method for Ubuntu Server and Ubuntu Core. Because Ubuntu Core relies exclusively on snaps, this package serves as the primary method for running Pi-hole natively on those edge devices.
 * **Infrastructure as Code (IaC) engineers**
 
-   Deploying the snap simplifies server provisioning when using `cloud-init` or other automation tools. It reduces deployment to a single command (`snap install pi-hole`), avoids interactive prompts, and guarantees a consistent filesystem state across all instances.
+   Deploying the snap simplifies server provisioning when using cloud-init or other automation tools. It reduces deployment to a single command (`snap install pi-hole`), avoids interactive prompts, and guarantees a consistent filesystem state across all instances.
 * **Administrators requiring automated maintenance**
 
    The `snapd` daemon updates the software transactionally in the background. It includes built-in rollback capabilities if an update fails. This eliminates the need to manually execute `pihole -up` and prevents OS-level dependency conflicts.
