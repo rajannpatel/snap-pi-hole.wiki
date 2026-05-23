@@ -80,7 +80,7 @@ Because the Caddy snap runs within a strict security sandbox on Ubuntu Core and 
 
 ```bash
 # Pass the adapted Caddyfile configuration directly into caddy's config property
-sudo snap set caddy config="$(sudo caddy adapt --config ~/Caddyfile)"
+sudo snap set caddy config="$(/snap/bin/caddy adapt --config ~/Caddyfile)"
 ```
 
 Upon setting this property, the Caddy snap wrapper will automatically ingest the JSON payload, apply it to the running daemon, and initiate a hot reload (without dropping active connections).
