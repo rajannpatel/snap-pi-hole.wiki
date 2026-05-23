@@ -4,8 +4,8 @@ level: error
 scope: raw
 nonword: true
 tokens:
-  # Check for colons inside or outside bold text in a bullet point
-  - '^\s*([\-\*\+]|\d+\.)\s*\*\*[^*:]*:[^*]*\*\*.*$'
-  - '^\s*([\-\*\+]|\d+\.)\s*\*\*[^*]*\*\*:\s*.*$'
-  # Check for same-line description text (no newline) after bold text
-  - '^\s*([\-\*\+]|\d+\.)\s*\*\*[^*]*\*\*\s+[a-zA-Z0-9].*$'
+  # Check for colons inside or outside bold text in a bullet point (using horizontal spaces [ \t])
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*:]*:[^*]*\*\*'
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*]*\*\*:'
+  # Check for same-line description text (no newline) after bold text (using horizontal spaces [ \t])
+  - '^[ \t]*([\-\*\+]|\d+\.)[ \t]+\*\*[^*]*\*\*[ \t]+[^ \t\r\n]'
