@@ -32,7 +32,7 @@
 #### 🛠️ Operations and maintenance
 - 🛠️ [[Operator runbook|How-to:-operator-runbook]]
 - 🛠️ [[Backups and restores|How-to:-backups-and-restores]]
-- 🛠️ [[Secure web interface using Caddy|How-to:-secure-web-interface-using-Caddy]]
+- 🛠️ [[SSL for web interface using Caddy|How-to:-SSL-for-web-interface-using-Caddy]]
 - 🛠️ [[Configure DHCP|How-to:-configure-DHCP]]
 - 🛠️ [[Migrate from an existing install|How-to:-migrate-from-an-existing-install]]
 - 💡 [[Refresh behavior and updates|Explanation:-refresh-behavior-and-updates]]
