@@ -54,6 +54,17 @@ To function, the Pi-hole snap requests specific "plugs" to punch tiny, auditable
 Interface connections are established at the snap level, but permissions must be explicitly passed down to individual snap applications (commands) that need them. 
 To support diagnostic and status tools (like `pihole.status`, `pihole.health`, and `pihole.check-system`), the `network-observe` and `system-observe` plugs are declared on both the service daemon and these specific CLI apps. This permits tools like `ss` (part of the staged `iproute2` package) to open Netlink routing sockets (`AF_NETLINK`/`NETLINK_ROUTE`) and read system logs without sandbox policy violations.
 
+The disconnection of these plugs has direct operational consequences for both the administrative dashboard and diagnostic tools:
+
+* **Client MAC and Vendor Discovery**
+
+   The `pihole-FTL` daemon continuously monitors the local network's ARP cache (by reading `/proc/net/arp` and utilizing Netlink sockets) to map client IP addresses to their corresponding hardware MAC addresses and vendor names. Without the `network-observe` plug connected, `pihole-FTL` is denied access to this mapping. As a result, the Network tab in the Pi-hole Admin Console will not fully populate, and you will be unable to group, filter, or identify clients by their MAC addresses.
+
+* **Diagnostic Port and Socket Verification**
+
+   Diagnostic commands bundled with the snap—including `pihole status`, `pihole.check-system`, and `pihole.snapdebug`—query active network socket states by scanning `/proc/net/tcp` and `/proc/net/udp` to verify whether DNS (port 53) or HTTP (ports 80/8123) services are properly bound and listening. If `network-observe` is not connected, the kernel's AppArmor confinement will immediately block these socket scans and trigger security denials, causing the diagnostic commands to report failures or abort.
+
+
 <a name="read-only-squashfs"></a>
 ## Read-only SquashFS
 The Pi-hole binaries and runtime scripts are shipped as a compressed `.squashfs` image. This image is mounted **read-only** by the kernel. 

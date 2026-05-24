@@ -30,6 +30,10 @@ Pi-hole's hardest deployment problems historically stem from network bindings ac
 
 Enterprise appliances do not fail silently. The Pi-hole snap employs aggressive diagnostic tooling (`sudo pihole.health`) and runtime hooks to detect, validate, and remediate network conflicts before they take your network offline.
 
+> [!IMPORTANT]
+> To probe active socket states (such as scanning `/proc/net/tcp` and `/proc/net/udp` to verify port bindings), these diagnostic tools require the manual `network-observe` interface to be connected. If `network-observe` remains disconnected, AppArmor profile policies will block access to these directories, resulting in diagnostic check failures and security denials.
+
+
 <a name="systemd-resolved--localhost-resolvers"></a>
 ### `systemd-resolved` & localhost resolvers
 Modern Ubuntu LTS deployments bind a local `systemd-resolved` stub listener to `127.0.0.53:53`.
