@@ -57,7 +57,7 @@ Day 1 is about executing your deployment strategy. Select the guide that matches
 
    [[Install using Multipass|How-to:-install-using-Multipass]] for development and testing.
 
-### 🛠️ Day 2: Operations and maintenance
+### ⚙️ Day 2: Operations and maintenance
 
 Day 2 encompasses the ongoing, day-to-day management of your Pi-hole service. 
 

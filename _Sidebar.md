@@ -31,7 +31,7 @@
 - 🛠️ [[Install using Multipass|How-to:-install-using-Multipass]]
 
 ### Day 2
-#### 🛠️ Operations and maintenance
+#### ⚙️ Operations and maintenance
 - 🛠️ [[Operator runbook|How-to:-operator-runbook]]
 - 🛠️ [[Backups and restores|How-to:-backups-and-restores]]
 - 🛠️ [[SSL for web interface using Caddy|How-to:-SSL-for-web-interface-using-Caddy]]
