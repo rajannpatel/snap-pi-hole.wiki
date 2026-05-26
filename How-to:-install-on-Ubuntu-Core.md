@@ -121,7 +121,7 @@ For automated deployments (such as provisioning an Ubuntu Core instance on KVM, 
 <a name="custom-ubuntu-core-images"></a>
 ## Custom Ubuntu Core images
 
-While standard prebuilt Ubuntu Core images are sufficient for evaluation, local development, and basic deployments, certain production use cases require building a custom Ubuntu Core image using `ubuntu-image`.
+While standard prebuilt Ubuntu Core images are sufficient for evaluation, local development, and basic deployments, certain production use cases require building a custom Ubuntu Core image using `ubuntu-image`. For a step-by-step tutorial, refer to the [Ubuntu Core tutorial on building your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/).
 
 ### Scenarios requiring custom images
 

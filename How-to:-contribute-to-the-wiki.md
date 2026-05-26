@@ -67,9 +67,9 @@ Vale parses `.vale.ini` to understand which styles and rules to apply to differe
 
 ## 📏 Style Guide & Linter Rules
 
-The wiki enforces standard formatting rules, structural guidelines (based on the Diataxis framework), and custom style requirements.
+The wiki enforces standard formatting rules, structural guidelines (based on the Diátaxis framework), and custom style requirements.
 
-### 1. Diataxis Information Architecture Rules
+### 1. Diátaxis Information Architecture Rules
 Depending on the type of guide, specific rules are activated to maintain the correct tone:
 * **How-to Guides**
    
