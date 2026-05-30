@@ -24,7 +24,7 @@ sudo snap set pihole-by-rajannpatel \
     ftl.dhcp.ipv4.range.end="192.0.2.150" \
     ftl.dhcp.ipv4.router="192.0.2.1" \
     ftl.dhcp.leaseTime="24h" \
-    ftl.dhcp.domain="lan"
+    ftl.dns.domain.name="lan"
 ```
 
 Once configured, verify that your devices are receiving IP addresses from the Pi-hole host.
