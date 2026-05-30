@@ -17,18 +17,28 @@ Because Pi-hole controls DNS for your entire network, automatic updates (refresh
 <a name="config-schema-migrations"></a>
 ### 1. Config schema migrations
 
-When the [snap](https://snapcraft.io/store) updates in the background, it may pull in a new version of upstream Pi-hole with a different configuration schema. Schema migrations are delegated entirely to the `pihole-FTL` binary. 
-- When the new daemon starts, it reads the existing `pihole.toml` file.
-- If new keys were added in the upstream release, FTL safely injects them with version-controlled default values.
-- If older keys were deprecated, FTL gracefully translates or removes them.
-This guarantees the configuration file remains perfectly synchronized with the running daemon without manual intervention.
+When the [snap](https://snapcraft.io/store) updates in the background, it may pull in a new version of upstream Pi-hole with a different configuration schema. Schema migrations are handled at two levels:
+- **Snap-Level Key Migration**
+   
+   The snap's `configure` hook translates deprecated or renamed snap configuration keys (e.g., `dns.dnssec` -> `dns.dnssec_enabled`) within the `snapctl` database automatically before applying them.
+- **FTL-Level Schema Management**
+   
+   Once configuration is applied, the `pihole-FTL` binary manages the schema for the config file. It reads the existing `pihole.toml` file, injects new keys with safe version-controlled defaults, and translates/deprecates obsolete options.
+This guarantees configuration consistency across updates without manual intervention.
 
 <a name="database-migrations"></a>
 ### 2. Database (DB) migrations
 
 Pi-hole relies heavily on SQLite databases (e.g., `gravity.db`, `macvendor.db`, and query logs). 
-- FTL natively handles its own internal database schema migrations. 
-- On startup, if FTL detects an older database schema version, it runs transactional SQLite `ALTER TABLE` and migration scripts to safely upgrade the database to the required schema.
+- **Offline Migrations**
+   
+   During a snap refresh, prior to starting the service, the `post-refresh` hook executes the database schema migrations offline by invoking `launcher-pihole -g`.
+- **Validation**
+   
+   If the offline database migration check fails (e.g., due to database corruption), the hook aborts immediately to trigger an automatic rollback.
+- **FTL Native Upgrades**
+   
+   Once the service is healthy, FTL continues to handle any internal operational database migrations natively.
 
 <a name="refresh-rollback-validation"></a>
 ### 3. Refresh rollback validation
@@ -44,7 +54,7 @@ Snaps update automatically, which means broken updates cannot be tolerated. Stri
    After the new snap starts, the `post-refresh` hook verifies the integrity of the migration. It queries the new daemon for local DNS resolution (`pi.hole`).
 - **Automatic Rollbacks**
 
-   If the DB migration fails, if FTL crashes due to a configuration syntax error, or if the DNS health check fails, the hook exits with an error. Snapd intercepts this failure and **instantly rolls back** the system to the previous working snap revision.
+   If the offline database migration fails, if FTL crashes due to a configuration syntax error, or if the DNS health check fails, the hook exits with an error. Snapd intercepts this failure and **instantly rolls back** the system to the previous working snap revision.
 
 <a name="partial-failure-recovery"></a>
 ### 4. Partial-failure recovery
