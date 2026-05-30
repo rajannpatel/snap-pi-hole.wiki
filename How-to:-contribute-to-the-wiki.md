@@ -120,13 +120,13 @@ A set of custom rules is enforced in this repository under `.vale/styles/Custom/
     Connect the network-observe interface...
     ```
   *  *Correct:*
-    ```markdown
-    ---
-    #### Required for status and diagnostics
-    ---
-    
-    Connect the network-observe interface...
-    ```
+     ```markdown
+     ---
+     #### Required for status and diagnostics
+     ---
+     
+     Connect the network-observe interface...
+     ```
 * **Table of Contents (TOC)**
    
    Enforced by the `Custom.TOC` & `Custom.NoExternalLinksInTOC` rules.
