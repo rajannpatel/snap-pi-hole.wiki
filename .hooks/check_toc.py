@@ -15,12 +15,18 @@ def check_file(filepath):
         print(f"Error reading {filepath}: {e}")
         return False
     
+    filename = os.path.basename(filepath)
+    if filename == '_Sidebar.md':
+        return True
+    
     # Extract TOC entries
     # The TOC entries look like: - **[Title](#anchor)**
     # Search inside the <details> block with TABLE OF CONTENTS
     toc_match = re.search(r'<summary>.*?TABLE OF CONTENTS.*?</summary>(.*?)</details>', content, re.DOTALL | re.IGNORECASE)
     if not toc_match:
-        return True # No TOC found, nothing to check
+        print(f"\n[FAIL] {filepath}")
+        print("  - Table of Contents (TOC) is missing. All documentation pages must contain a Table of Contents block.")
+        return False
         
     toc_text = toc_match.group(1)
     toc_entries = []
