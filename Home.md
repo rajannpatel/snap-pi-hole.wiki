@@ -121,7 +121,7 @@ Because the snap is strictly confined, administrators must resolve host-level po
 
 ### Filesystem layout
 
-The snap daemon mounts the snap daemon mounts the snap (`$SNAP`) as a read-only filesystem. Consequently, Pi-hole does not write data to traditional directories like `/etc/pihole` or `/var/log`.
+The snap daemon mounts the snap (`$SNAP`) as a read-only filesystem. Consequently, Pi-hole does not write data to traditional directories like `/etc/pihole` or `/var/log`.
 
 * **Immutable binaries**
 
