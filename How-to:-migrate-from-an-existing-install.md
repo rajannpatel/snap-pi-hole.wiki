@@ -43,7 +43,7 @@ This means a snap command running inside confinement cannot "see" your host's co
 
    Copy the contents of your host's `/etc/pihole/` into the snap's equivalent data directory:
    ```bash
-   sudo cp -a /etc/pihole/. /var/snap/pihole/current/etc/pihole/
+   sudo cp -a /etc/pihole/. /var/snap/pihole-by-rajannpatel/current/etc/pihole/
    ```
 
 3. **Start the Snap Daemon**

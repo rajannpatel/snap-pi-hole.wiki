@@ -14,16 +14,17 @@ sudo snap connect pihole-by-rajannpatel:firewall-control
 
 ## 2. Configure DHCP settings
 
-Use the `snap set` command to configure your DHCP ranges. The snap's configuration hook will automatically map these keys into `/var/snap/pihole/current/etc/pihole/pihole.toml` and restart the daemon.
+Use the `snap set` command to configure your DHCP ranges. The snap's configuration hook will automatically map these keys into `/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml` and restart the daemon.
 
 ```bash
-sudo snap set pihole \
-    dhcp-enabled=true \
-    dhcp-start=192.0.2.50 \
-    dhcp-end=192.0.2.150 \
-    dhcp-router=192.0.2.1 \
-    dhcp-leasetime=24 \
-    dhcp-domain=lan
+sudo snap set pihole-by-rajannpatel \
+    ftl.dhcp.active=true \
+    ftl.dhcp.ipv4.active=true \
+    ftl.dhcp.ipv4.range.start="192.0.2.50" \
+    ftl.dhcp.ipv4.range.end="192.0.2.150" \
+    ftl.dhcp.ipv4.router="192.0.2.1" \
+    ftl.dhcp.leaseTime="24h" \
+    ftl.dhcp.domain="lan"
 ```
 
 Once configured, verify that your devices are receiving IP addresses from the Pi-hole host.

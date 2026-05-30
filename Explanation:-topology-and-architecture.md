@@ -33,8 +33,8 @@ The following section describes the strict isolation boundary between the host O
     - `/opt/pihole/` — Operational scripts.
     - `/var/www/html/` — The web administration user interface.
   - **Writable Mounts** — Stores persistent runtime configuration and diagnostics.
-    - `/etc/pihole/` (mapped to `/var/snap/pihole/current/etc/pihole/` on the host).
-    - `/var/log/pihole/` (mapped to `/var/snap/pihole/common/var/log/pihole/` on the host).
+    - `/etc/pihole/` (mapped to `/var/snap/pihole-by-rajannpatel/current/etc/pihole/` on the host).
+    - `/var/log/pihole/` (mapped to `/var/snap/pihole-by-rajannpatel/common/var/log/pihole/` on the host).
 
 ### Host OS integration mapping
 
@@ -44,8 +44,8 @@ The following section describes the strict isolation boundary between the host O
 | **AppArmor Module** | Kernel Sandbox Enforcement | N/A | Restricts file access, system calls, and capabilities of the snap processes. |
 | **Host Network Stack** | Network Socket | Read/Write | Exposed inside the sandbox via the `network-bind` plug to listen on port 53. |
 | **Squashfs Image Mount** | `/` (Sandbox Root) | Read-Only | Houses immutable runtime files (`bin/pihole-FTL`, scripts, and admin UI files). |
-| `/var/snap/pihole/current/etc/pihole/` | `/etc/pihole/` | Read/Write | Persistent directory for configuration files (e.g., `setupVars.conf`, `gravity.db`). |
-| `/var/snap/pihole/common/var/log/pihole/` | `/var/log/pihole/` | Read/Write | Persistent directory for log output (e.g., `pihole-FTL.log`, `pihole.log`). |
+| `/var/snap/pihole-by-rajannpatel/current/etc/pihole/` | `/etc/pihole/` | Read/Write | Persistent directory for configuration files (e.g., `setupVars.conf`, `gravity.db`). |
+| `/var/snap/pihole-by-rajannpatel/common/var/log/pihole/` | `/var/log/pihole/` | Read/Write | Persistent directory for log output (e.g., `pihole-FTL.log`, `pihole.log`). |
 
 <a name="network-traffic-flow"></a>
 ## Network traffic flow

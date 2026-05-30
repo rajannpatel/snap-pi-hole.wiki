@@ -18,7 +18,7 @@ The [snap](https://snapcraft.io/store) ecosystem provides a native, robust mecha
 ### Creating a snapshot
 To create a manual backup, use the `snap save` command:
 ```bash
-sudo snap save pihole
+sudo snap save pihole-by-rajannpatel
 ```
 This will output a Snapshot ID, which you can use to identify the backup.
 
@@ -41,7 +41,7 @@ These automatic archives are stored securely within the snap's data directory.
 ### Locating automatic archives
 You can find these automatic backups in the common data directory:
 ```bash
-ls -l /var/snap/pihole/common/backups/
+ls -l /var/snap/pihole-by-rajannpatel/common/backups/
 ```
 
 ### Restoring an automatic archive
@@ -52,7 +52,7 @@ If a refresh goes wrong and you need to manually extract data from an automatic 
    ```
 2. Extract the archive over the current configuration directory:
    ```bash
-   sudo tar -xzf /var/snap/pihole/common/backups/pihole-pre-refresh-v6.4.2.tar.gz -C /var/snap/pihole/current/etc/pihole/
+   sudo tar -xzf /var/snap/pihole-by-rajannpatel/common/backups/pihole-pre-refresh-v6.4.2.tar.gz -C /var/snap/pihole-by-rajannpatel/current/etc/pihole/
    ```
 3. Start the snap daemon:
    ```bash

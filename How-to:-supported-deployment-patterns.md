@@ -73,11 +73,11 @@ sudo snap connect pihole-by-rajannpatel:firewall-control
 sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 
 # Enable DHCP natively via snap set
-sudo snap set pihole ftl.dhcp.active=true
-sudo snap set pihole ftl.dhcp.ipv4.active=true
-sudo snap set pihole ftl.dhcp.ipv4.range.start="192.168.1.100"
-sudo snap set pihole ftl.dhcp.ipv4.range.end="192.168.1.200"
-sudo snap set pihole ftl.dhcp.ipv4.router="192.168.1.1"
+sudo snap set pihole-by-rajannpatel ftl.dhcp.active=true
+sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.active=true
+sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.range.start="192.168.1.100"
+sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.range.end="192.168.1.200"
+sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.router="192.168.1.1"
 ```
 
 <a name="pattern-c-cloud-init-automated-replica"></a>

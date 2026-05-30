@@ -72,4 +72,4 @@ In the rare event that an administrator makes a catastrophic manual error (e.g.,
    Before a new snap revision is allowed to execute *any* migration code, the `pre-refresh` hook safely snapshots your entire `/etc/pihole` data directory (including databases and configuration) into a `.tar.gz` archive. You always have a manual restore point prior to the last update.
 - **Snap Snapshots**
 
-   Administrators can manually create full state backups at any time using `snap save pihole`. This creates a compressed archive of the entire data directory that can be safely exported to another machine or restored using `snap restore pihole`.
+   Administrators can manually create full state backups at any time using `snap save pihole-by-rajannpatel`. This creates a compressed archive of the entire data directory that can be safely exported to another machine or restored using `snap restore pihole-by-rajannpatel`.

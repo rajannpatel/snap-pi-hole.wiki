@@ -21,11 +21,11 @@ The snap provides a wrapper (`snap/local/launcher-pihole`) that intercepts these
 
 | Blocked Command                  | Use Instead                       |
 |----------------------------------|-----------------------------------|
-| `pihole -up` / `updatePihole`    | `sudo snap refresh pihole`        |
-| `pihole updatechecker`           | `sudo snap refresh pihole`        |
-| `pihole checkout <branch>`       | `sudo snap refresh pihole`        |
-| `pihole -r` / `repair`           | `sudo snap revert pihole`         |
-| `pihole uninstall`               | `sudo snap remove pihole`         |
+| `pihole -up` / `updatePihole`    | `sudo snap refresh pihole-by-rajannpatel`        |
+| `pihole updatechecker`           | `sudo snap refresh pihole-by-rajannpatel`        |
+| `pihole checkout <branch>`       | `sudo snap refresh pihole-by-rajannpatel`        |
+| `pihole -r` / `repair`           | `sudo snap revert pihole-by-rajannpatel`         |
+| `pihole uninstall`               | `sudo snap remove pihole-by-rajannpatel`         |
 
 <a name="supported-commands"></a>
 ### Supported commands

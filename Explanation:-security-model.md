@@ -21,7 +21,7 @@ Unlike traditional `apt` installations or Docker containers running with `--net=
 When the snap is installed, `snapd` automatically generates a bespoke AppArmor profile and a seccomp system-call filter specifically for Pi-hole.
 - **AppArmor**
 
-   Denies read/write access to everything outside of `/var/snap/pihole/`. If Pi-hole is compromised, the attacker cannot read `/etc/shadow` or pivot to the host OS.
+   Denies read/write access to everything outside of `/var/snap/pihole-by-rajannpatel/`. If Pi-hole is compromised, the attacker cannot read `/etc/shadow` or pivot to the host OS.
 - **Seccomp**
 
    Drops potentially dangerous kernel system calls (like `ptrace` or raw socket creation beyond what is explicitly permitted by the `network` plug), neutralizing many exploit chains before they reach the kernel.
@@ -68,4 +68,4 @@ The disconnection of these plugs has direct operational consequences for both th
 <a name="read-only-squashfs"></a>
 ## Read-only SquashFS
 The Pi-hole binaries and runtime scripts are shipped as a compressed `.squashfs` image. This image is mounted **read-only** by the kernel. 
-Even as the root user, it is physically impossible to modify the `pihole-FTL` binary or inject malware into the application code on disk. The only writable locations are the specific data directories mapped to `/var/snap/pihole/common/` (for logs) and `/var/snap/pihole/current/` (for databases and config).
+Even as the root user, it is physically impossible to modify the `pihole-FTL` binary or inject malware into the application code on disk. The only writable locations are the specific data directories mapped to `/var/snap/pihole-by-rajannpatel/common/` (for logs) and `/var/snap/pihole-by-rajannpatel/current/` (for databases and config).
