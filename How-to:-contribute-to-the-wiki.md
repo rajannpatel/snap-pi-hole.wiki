@@ -98,7 +98,7 @@ A set of custom rules is enforced in this repository under `.vale/styles/Custom/
    Enforced by the `Custom.BoldColon` rule.
   * Boldface text must not end with a colon inside the formatting tags.
   * ❌ *Incorrect:* <b>Example:</b> This is a test. (Or bold text ending with a colon inside the formatting tags).
-  *  *Correct:* `**Example**: This is a test.`
+  * ✅ *Correct:* `**Example**: This is a test.`
 * **Bold Bullets**
    
    Enforced by the `Custom.BoldBullet` rule.
@@ -108,7 +108,7 @@ A set of custom rules is enforced in this repository under `.vale/styles/Custom/
    Enforced by the `Custom.SnapcraftLink` rule.
   * Links referencing the snap store website must link the domain name `snapcraft.io` in its entirety. Do not link just the word `snapcraft` and leave the `.io` outside of the link syntax.
   * ❌ *Incorrect:* `\[snapcraft\]\(https://snapcraft.io\).io`
-  *  *Correct:* `[snapcraft.io](https://snapcraft.io)`
+  * ✅ *Correct:* `[snapcraft.io](https://snapcraft.io)`
 * **H4 Heading Separators**
    
    Enforced by the `Custom.H4Sandwich` rule.
@@ -119,14 +119,14 @@ A set of custom rules is enforced in this repository under `.vale/styles/Custom/
     #### Required for status and diagnostics
     Connect the network-observe interface...
     ```
-  *  *Correct:*
-     ```markdown
-     ---
-     #### Required for status and diagnostics
-     ---
-     
-     Connect the network-observe interface...
-     ```
+  * ✅ *Correct:*
+    ```markdown
+    ---
+    #### Required for status and diagnostics
+    ---
+    
+    Connect the network-observe interface...
+    ```
 * **Table of Contents (TOC)**
    
    Enforced by the `Custom.TOC` & `Custom.NoExternalLinksInTOC` rules.
