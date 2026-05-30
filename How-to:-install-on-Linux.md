@@ -1,5 +1,3 @@
-# Install on Linux
-
 This guide explains how to install and configure the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) on any Linux distribution.
 
 <details>

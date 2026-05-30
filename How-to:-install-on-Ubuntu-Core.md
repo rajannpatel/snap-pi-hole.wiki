@@ -1,5 +1,3 @@
-# Install on Ubuntu Core
-
 Ubuntu Core is a transaction-based, minimal operating system designed for IoT and edge devices. It runs snaps exclusively, making it an excellent platform for deploying the strictly confined Pi-hole snap.
 
 <details>

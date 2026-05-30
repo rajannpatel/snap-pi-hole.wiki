@@ -1,5 +1,3 @@
-# Configure DHCP
-
 If you wish to use Pi-hole as your network's DHCP server, you need to grant the [snap](https://snapcraft.io/store) elevated network privileges and configure the DHCP variables.
 
 <details>

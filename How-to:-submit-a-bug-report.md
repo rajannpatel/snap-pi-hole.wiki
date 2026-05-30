@@ -1,5 +1,3 @@
-# How-to: submit a bug report
-
 When you encounter an issue, crash, or unexpected behavior with the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel), gathering the correct diagnostic information is critical for developers to identify the root cause quickly. Because the [snap](https://snapcraft.io/store) operates under strict AppArmor confinement, standard upstream troubleshooting commands (like `pihole -d`) may not capture the necessary context.
 
 Instead, the snap provides a dedicated diagnostic tool called `pihole.snapdebug`.

@@ -1,5 +1,3 @@
-# How to contribute to the wiki
-
 Welcome! This guide outlines the steps required to set up a local environment for contributing to this wiki documentation. To maintain high prose quality and structure across all pages, this repository uses **pre-commit** hooks and the **Vale** prose linter.
 
 <details>
@@ -139,6 +137,20 @@ A set of custom rules is enforced in this repository under `.vale/styles/Custom/
     ---
     
     Connect the network-observe interface...
+    ```
+* **H1 Heading Restriction**
+   
+   Enforced by the `check-toc` pre-commit hook.
+  * Documentation pages (excluding `_Sidebar.md`) must not start with an H1 header (`# Heading`). The page title is determined by the wiki page name; pages should begin directly with their introductory text.
+  * ❌ *Incorrect:*
+    ```markdown
+    # How to contribute to the wiki
+    
+    Welcome! This guide outlines...
+    ```
+  * ✅ *Correct:*
+    ```markdown
+    Welcome! This guide outlines...
     ```
 * **Table of Contents (TOC)**
    
