@@ -50,8 +50,10 @@ Below is the complete reference of all configuration parameters available under 
 
 <!-- vale off -->
 
+---
 <a name="dns-settings"></a>
 #### DNS settings
+---
 
 Settings governing the DNS resolution, upstream forwarders, cache policies, and blocking rules.
 
@@ -1089,11 +1091,9 @@ sudo snap get pihole-by-rajannpatel ftl.dns.upstreams
 ```
 
 ---
-
----
-
 <a name="dhcp-settings"></a>
 #### DHCP settings
+---
 
 Configuration parameters for FTL's built-in DHCP server.
 
@@ -1372,11 +1372,9 @@ sudo snap get pihole-by-rajannpatel ftl.dhcp.start
 ```
 
 ---
-
----
-
 <a name="ntp-settings"></a>
 #### NTP settings
+---
 
 Configuration parameters for FTL's built-in network time protocol server.
 
@@ -1632,11 +1630,9 @@ sudo snap get pihole-by-rajannpatel ftl.ntp.sync.server
 ```
 
 ---
-
----
-
 <a name="resolver-settings"></a>
 #### Resolver settings
+---
 
 Configuration parameters for internal resolver engine behavior.
 
@@ -1754,11 +1750,9 @@ true
 ```
 
 ---
-
----
-
 <a name="database-settings"></a>
 #### Database settings
+---
 
 Configuration parameters for long-term and short-term query logging databases.
 
@@ -1922,11 +1916,9 @@ true
 ```
 
 ---
-
----
-
 <a name="web-server-settings"></a>
 #### Web server settings
+---
 
 Settings for CivetWeb and REST API server configurations.
 
@@ -2665,11 +2657,9 @@ sudo snap get pihole-by-rajannpatel ftl.webserver.tls.validity
 ```
 
 ---
-
----
-
 <a name="file-path-settings"></a>
 #### File path settings
+---
 
 Path assignments for databases, capture files, and daemon logs.
 
@@ -2856,11 +2846,9 @@ sudo snap get pihole-by-rajannpatel ftl.files.tmp_db
 ```
 
 ---
-
----
-
 <a name="miscellaneous-settings"></a>
 #### Miscellaneous settings
+---
 
 Privacy thresholds, startup delays, system load checking, and nice priorities.
 
@@ -3185,11 +3173,9 @@ false
 ```
 
 ---
-
----
-
 <a name="debugging-settings"></a>
 #### Debugging settings
+---
 
 Granular debugging selectors to output specific logs.
 
@@ -3926,8 +3912,6 @@ sudo snap get pihole-by-rajannpatel ftl.debug.webserver
 ```text
 false
 ```
-
----
 
 <!-- vale on -->
 

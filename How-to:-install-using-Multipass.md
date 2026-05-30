@@ -40,7 +40,9 @@ To deploy on [Ubuntu Core](https://ubuntu.com/core) 24, follow the steps below b
 > [!NOTE]
 > Ubuntu Core instances automatically reboot immediately after they are provisioned, which is often unexpected. This reboot requires the polling loop in Step 2 to wait for the VM to become fully operational and finish the snap installation.
 
+---
 #### Linux and macOS
+---
 
 Run the following commands:
 
@@ -62,7 +64,9 @@ until multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/
 multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
 ```
 
+---
 #### Windows
+---
 
 On Windows, run the launch command and the PowerShell-specific polling statement:
 

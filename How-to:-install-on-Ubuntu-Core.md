@@ -62,13 +62,19 @@ The following interfaces are automatically connected by `snapd` during installat
 ### Manual interface connections
 The remaining plug connections are not auto-connected. Connect them manually depending on the deployment requirements:
 
+---
 #### Required for status and diagnostics
+---
+
 Connect the `network-observe` interface to allow diagnostic tools (like `pihole status` and `pihole.check-system`) to inspect local sockets and query routing parameters:
 ```bash
 sudo snap connect pihole-by-rajannpatel:network-observe
 ```
 
+---
 #### Optional telemetry (Web Console status)
+---
+
 Connect these interfaces to allow the web administrator console to read and display host CPU load, RAM usage, and disk capacity metrics:
 ```bash
 sudo snap connect pihole-by-rajannpatel:system-observe
@@ -76,7 +82,10 @@ sudo snap connect pihole-by-rajannpatel:hardware-observe
 sudo snap connect pihole-by-rajannpatel:mount-observe
 ```
 
+---
 #### Optional system optimizations
+---
+
 * **`time-control`**
  
    Allows the embedded NTP client to sync the host clock (critical for verifying DNSSEC signature validity).
@@ -88,7 +97,10 @@ sudo snap connect pihole-by-rajannpatel:time-control
 sudo snap connect pihole-by-rajannpatel:process-control
 ```
 
+---
 #### Optional DHCP server features
+---
+
 Connect these interfaces to use Pi-hole as the local DHCP server to allocate IP leases:
 ```bash
 sudo snap connect pihole-by-rajannpatel:network-control

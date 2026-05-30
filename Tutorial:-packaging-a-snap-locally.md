@@ -303,7 +303,10 @@ To synchronize source code between the host operating system and the Multipass V
 
 With the directory mounted, developers can interact with the git checkout using their host editor or configure a remote workspace.
 
+---
 #### Host-based editing
+---
+
 - Open the local folder `/path/to/host/snap-pi-hole` directly in VS Code, IntelliJ, or other host editors.
 - Edit code, manage git branches, and view diffs natively on the host machine.
 - Run builds or execute BATS tests inside the VM terminal via Multipass commands:
@@ -311,7 +314,10 @@ With the directory mounted, developers can interact with the git checkout using 
   multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && snapcraft"
   ```
 
+---
 #### Remote development (VS Code)
+---
+
 For a more integrated experience, use the **Remote - SSH** extension in VS Code to run the editor environment directly inside the VM.
 
 1. **Generate and copy SSH keys**
