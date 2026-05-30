@@ -19,6 +19,18 @@ def check_file(filepath):
     if filename == '_Sidebar.md':
         return True
     
+    # Check if the page starts with an H1 header
+    lines = content.splitlines()
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if stripped.startswith('#') and not stripped.startswith('##'):
+            print(f"\n[FAIL] {filepath}")
+            print(f"  - Page begins with an H1 header: '{stripped}'. Pages must not start with an H1 header.")
+            return False
+        break  # Only check the first non-empty line
+    
     # Extract TOC entries
     # The TOC entries look like: - **[Title](#anchor)**
     # Search inside the <details> block with TABLE OF CONTENTS
