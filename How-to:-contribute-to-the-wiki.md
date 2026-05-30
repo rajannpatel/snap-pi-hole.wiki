@@ -102,7 +102,31 @@ A set of custom rules is enforced in this repository under `.vale/styles/Custom/
 * **Bold Bullets**
    
    Enforced by the `Custom.BoldBullet` rule.
-  * List items starting with a bold header must not contain colons (either inside or outside the bold tags), must be followed by a newline, and descriptions must be indented by exactly 3 spaces relative to the bullet.
+  * List items starting with a bold header must not contain colons (either inside or outside the bold tags), must be followed by a newline and a blank line, and descriptions must be indented by exactly 3 spaces relative to the bullet.
+* **Snapcraft Link Formatting**
+   
+   Enforced by the `Custom.SnapcraftLink` rule.
+  * Links referencing the snap store website must link the domain name `snapcraft.io` in its entirety. Do not link just the word `snapcraft` and leave the `.io` outside of the link syntax.
+  * ❌ *Incorrect:* `\[snapcraft\]\(https://snapcraft.io\).io`
+  *  *Correct:* `[snapcraft.io](https://snapcraft.io)`
+* **H4 Heading Separators**
+   
+   Enforced by the `Custom.H4Sandwich` rule.
+  * All H4 headings (`####`) must be sandwiched immediately between horizontal rule separators (`---`). There must be no blank lines or text between the horizontal rules and the heading itself (with the exception of optional HTML anchors like `<a name="..."></a>` placed immediately above the heading). This rule does not apply to `_Sidebar.md` to prevent navigation clutter.
+  * ❌ *Incorrect:*
+    ```markdown
+    
+    #### Required for status and diagnostics
+    Connect the network-observe interface...
+    ```
+  *  *Correct:*
+    ```markdown
+    ---
+    #### Required for status and diagnostics
+    ---
+    
+    Connect the network-observe interface...
+    ```
 * **Table of Contents (TOC)**
    
    Enforced by the `Custom.TOC` & `Custom.NoExternalLinksInTOC` rules.
