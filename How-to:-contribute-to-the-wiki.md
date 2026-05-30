@@ -2,8 +2,19 @@
 
 Welcome! This guide outlines the steps required to set up a local environment for contributing to this wiki documentation. To maintain high prose quality and structure across all pages, this repository uses **pre-commit** hooks and the **Vale** prose linter.
 
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[🛠️ Step-by-Step Setup](#step-by-step-setup)**<br><sub>Configure the local development environment</sub><br>
+- **[⚙️ How the Configurations Work](#how-the-configurations-work)**<br><sub>Explanation of pre-commit and Vale configurations</sub><br>
+- **[📏 Style Guide & Linter Rules](#style-guide--linter-rules)**<br><sub>Formatting, Diátaxis, and custom rules</sub><br>
+- **[🔍 Local Verification](#local-verification)**<br><sub>Verify files before submitting contributions</sub><br>
+
+</details>
+
 ---
 
+<a name="step-by-step-setup"></a>
 ## 🛠️ Step-by-Step Setup
 
 Follow these steps to configure the local development environment:
@@ -40,6 +51,7 @@ This ensures that running `git commit` triggers the linter to check modified fil
 
 ---
 
+<a name="how-the-configurations-work"></a>
 ## ⚙️ How the Configurations Work
 
 ### Pre-commit Configuration (`.pre-commit-config.yaml`)
@@ -65,6 +77,7 @@ Vale parses `.vale.ini` to understand which styles and rules to apply to differe
 
 ---
 
+<a name="style-guide--linter-rules"></a>
 ## 📏 Style Guide & Linter Rules
 
 The wiki enforces standard formatting rules, structural guidelines (based on the Diátaxis framework), and custom style requirements.
@@ -129,12 +142,14 @@ A set of custom rules is enforced in this repository under `.vale/styles/Custom/
     ```
 * **Table of Contents (TOC)**
    
-   Enforced by the `Custom.TOC` & `Custom.NoExternalLinksInTOC` rules.
+   Enforced by the `Custom.TOC`, `Custom.NoExternalLinksInTOC` rules, and the `check-toc` pre-commit hook.
+  * All documentation pages (excluding `_Sidebar.md`) must contain a Table of Contents block defined inside `<details>` tags.
   * TOC items must be unnumbered links and must be followed by a subtext description on the next line.
-  * External links (`http://` or `https://`) are prohibited within the Table of Contents block (defined inside `<details>` tags). TOC items must point to internal document headers.
+  * External links (`http://` or `https://`) are prohibited within the Table of Contents block. TOC items must point to internal document headers.
 
 ---
 
+<a name="local-verification"></a>
 ## 🔍 Local Verification
 
 Verify the work locally before committing:
