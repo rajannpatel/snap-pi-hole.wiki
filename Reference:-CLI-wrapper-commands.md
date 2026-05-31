@@ -30,13 +30,24 @@ The snap provides a wrapper (`snap/local/launcher-pihole`) that intercepts these
 <a name="supported-commands"></a>
 ### Supported commands
 
-Everything else seamlessly passes through to the upstream `pihole` script. You can use standard commands like:
-- `sudo pihole status`
-- `sudo pihole -g`
-- `sudo pihole setpassword`
-- `sudo pihole tail`
-- `sudo pihole reloaddns`
-- `sudo pihole -d` / `tricorder` (Note: Limited functionality inside confined snap. Use `sudo pihole.snapdebug` instead)
+All other commands pass through directly to the upstream `pihole` script. Because the snap uses strict confinement and restricts writing to secure system paths, commands are categorized by privilege requirements:
+
+**Read-Only Commands (Allowed Without `sudo`)**
+Unprivileged users can execute basic read-only or informational commands:
+* `pihole -h` / `pihole --help` / `pihole help`
+* `pihole -v` / `pihole --version` / `pihole version`
+* `pihole status`
+* `pihole -q <domain>` / `pihole query <domain>`
+
+**Administrative Commands (Require `sudo`)**
+Commands that modify the configuration, update databases, or restart services must be run with root privileges (using `sudo`). If run without `sudo`, the wrapper intercepts the invocation and displays a descriptive error message. Examples include:
+* `sudo pihole -g` / `sudo pihole gravity`
+* `sudo pihole setpassword`
+* `sudo pihole allow <domain>` / `sudo pihole whitelist <domain>`
+* `sudo pihole deny <domain>` / `sudo pihole blacklist <domain>`
+* `sudo pihole tail`
+* `sudo pihole reloaddns`
+* `sudo pihole -d` / `sudo pihole debug` (Note: Confinement limits debug diagnostics. Use `sudo pihole.snapdebug` instead)
 
 <a name="enterprise-diagnostics"></a>
 ### Enterprise diagnostics
