@@ -1,4 +1,4 @@
-This tutorial guides you through the process of configuring a fresh Ubuntu LTS machine as a network-wide ad blocker using the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
+This tutorial guides you through the process of configuring a fresh Ubuntu LTS or Ubuntu Core machine as a network-wide ad blocker using the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -21,7 +21,7 @@ This tutorial guides you through the process of configuring a fresh Ubuntu LTS m
 <a name="key-terms-and-technologies"></a>
 ## Key terms and technologies
 
-If you are new to Ubuntu LTS, snaps, or networking, here are the main concepts and tools you will encounter in this tutorial:
+If you are new to Ubuntu LTS, Ubuntu Core, snaps, or networking, here are the main concepts and tools you will encounter in this tutorial:
 
 * **[Snap](https://snapcraft.io/store)**
 
@@ -40,7 +40,7 @@ If you are new to Ubuntu LTS, snaps, or networking, here are the main concepts a
    A security sandbox that isolates the snap. Snaps use "plugs" (requests) and "slots" (permissions) to securely interact with the host system.
 * **systemd-resolved**
 
-   The local DNS resolver service on modern Ubuntu LTS systems that occupies port 53 by default and must be disabled to allow Pi-hole to run.
+   The local DNS resolver service on modern Ubuntu LTS systems (Ubuntu Core has this disabled/unconfigured by default) that occupies port 53 by default and must be disabled to allow Pi-hole to run.
 
 ---
 
@@ -48,7 +48,7 @@ If you are new to Ubuntu LTS, snaps, or networking, here are the main concepts a
 ## Prerequisites
 
 Before starting, ensure the following requirements are met:
-- A computer running Ubuntu LTS (Server or Desktop).
+- A computer running Ubuntu LTS (Server or Desktop) or Ubuntu Core.
 - Access to a terminal with administrative privileges.
 - An active internet connection.
 
@@ -80,15 +80,10 @@ sudo snap install pihole-by-rajannpatel
 
 ### Configure aliases
 
-Because the snap is published under the developer namespace `pihole-by-rajannpatel` rather than the generic `pihole` name, commands are prefixed to prevent naming conflicts. To use the standard `pihole` commands, map the aliases manually:
+Because the snap is published under the developer namespace `pihole-by-rajannpatel` rather than the generic `pihole` name, commands are prefixed to prevent naming conflicts. To use the standard `pihole` commands, map the alias manually:
 
 ```bash
 sudo snap alias pihole-by-rajannpatel.pihole pihole
-sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
-sudo snap alias pihole-by-rajannpatel.health pihole.health
-sudo snap alias pihole-by-rajannpatel.status pihole.status
-sudo snap alias pihole-by-rajannpatel.debug pihole.debug
-sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 ```
 
 - **`snap alias`**
@@ -266,9 +261,9 @@ This utility scans the system ports, identifies any applications blocking the re
 <a name="access-the-dashboard"></a>
 ## Access the dashboard
 
-Open a web browser and navigate to `http://<machine-ip>/admin`, replacing `<machine-ip>` with the actual IP address of the Ubuntu LTS host.
+Open a web browser and navigate to `http://<machine-ip>/admin`, replacing `<machine-ip>` with the actual IP address of the Ubuntu LTS or Ubuntu Core host.
 
-To begin blocking advertisements across the network, configure the local router or individual client devices to use the IP address of the Ubuntu LTS host as the primary DNS server.
+To begin blocking advertisements across the network, configure the local router or individual client devices to use the IP address of the Ubuntu LTS or Ubuntu Core host as the primary DNS server.
 
 ---
 
@@ -294,7 +289,7 @@ The snap daemon automatically retrieves and installs updates in the background. 
 <a name="next-steps"></a>
 ## Next steps
 
-Now that you have your Pi-hole snap up and running on a standard Ubuntu LTS machine, you might want to explore dedicated or production-grade deployment patterns:
+Now that you have your Pi-hole snap up and running on a standard Ubuntu LTS or Ubuntu Core machine, you might want to explore dedicated or production-grade deployment patterns:
 
 * **Deploy on a dedicated appliance with [Ubuntu Core](https://ubuntu.com/core)**
   

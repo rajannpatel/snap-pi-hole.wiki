@@ -31,7 +31,7 @@ Because snaps bundle all of their necessary dependencies and run securely isolat
 
 ### OS-agnostic behavior
 
-Once installed, the Pi-hole snap functions identically across all Linux distributions. Configuration, logs, and data are stored in the exact same confined snap paths regardless of whether you are running Arch Linux or Ubuntu LTS/Core. The built-in commands (like `pihole -g` or `pihole.snapdebug`) behave exactly the same way.
+Once installed, the Pi-hole snap functions identically across all Linux distributions. Configuration, logs, and data are stored in the exact same confined snap paths regardless of whether you are running Arch Linux or Ubuntu LTS/Core. The built-in commands (like `pihole -g` or `pihole snap-debug`) behave exactly the same way.
 
 The only host-specific consideration is freeing up port 53. The tutorial instructions specifically outline how to disable the `systemd-resolved` stub listener, which is the default DNS resolver on modern Ubuntu LTS releases. If you are using a different Linux distribution or network manager (such as `NetworkManager`'s internal `dnsmasq` plugin, or `systemd-networkd`), you will need to find the equivalent steps for your specific OS to ensure port 53 is free before starting the Pi-hole snap.
 

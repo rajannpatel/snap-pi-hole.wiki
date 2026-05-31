@@ -95,11 +95,6 @@ sudo snap install pihole-by-rajannpatel
 > **Command Aliases** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
 > ```bash
 > sudo snap alias pihole-by-rajannpatel.pihole pihole
-> sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
-> sudo snap alias pihole-by-rajannpatel.health pihole.health
-> sudo snap alias pihole-by-rajannpatel.status pihole.status
-> sudo snap alias pihole-by-rajannpatel.debug pihole.debug
-> sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 > ```
 
 ### Auto-connected interfaces
@@ -112,7 +107,7 @@ The following interfaces are automatically connected by `snapd` during installat
    Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
 * **`network-observe`**
 
-   Allows diagnostic tools (like `pihole status` and `pihole.check-system`) to inspect local sockets and query routing parameters.
+   Allows diagnostic tools (like `pihole status` and `pihole snap-check`) to inspect local sockets and query routing parameters.
 
 ### Manual interface connections
 The remaining plug connections are not auto-connected. Connect them manually depending on your needs:

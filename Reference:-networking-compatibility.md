@@ -28,7 +28,7 @@ Pi-hole's hardest deployment problems historically stem from network bindings ac
 <a name="aggressive-conflict-management"></a>
 ## Aggressive conflict management
 
-Enterprise appliances do not fail silently. The Pi-hole snap employs aggressive diagnostic tooling (`sudo pihole.health`) and runtime hooks to detect, validate, and remediate network conflicts before they take your network offline.
+Enterprise appliances do not fail silently. The Pi-hole snap employs aggressive diagnostic tooling (`sudo pihole snap-check`) and runtime hooks to detect, validate, and remediate network conflicts before they take your network offline.
 
 > [!IMPORTANT]
 > To probe active socket states (such as scanning `/proc/net/tcp` and `/proc/net/udp` to verify port bindings), these diagnostic tools require the `network-observe` interface. This interface is automatically connected upon installation. If the interface is disconnected, AppArmor profile policies will block access to these directories, resulting in diagnostic check failures and security denials.
@@ -52,7 +52,7 @@ Modern Ubuntu LTS deployments bind a local `systemd-resolved` stub listener to `
 If your host utilizes `NetworkManager` with the `dnsmasq` plugin enabled, or runs a rogue `dnsmasq` package, port 53 will be hijacked.
 - **Detection**
 
-   Running `sudo pihole.health` probes `0.0.0.0:53` via both TCP and UDP (`/proc/net/udp` hex parsing).
+   Running `sudo pihole snap-check` probes `0.0.0.0:53` via both TCP and UDP (`/proc/net/udp` hex parsing).
 - **Validation**
 
    It differentiates between Pi-hole's own legitimate sockets and third-party hijacking.
@@ -65,7 +65,7 @@ If your host utilizes `NetworkManager` with the `dnsmasq` plugin enabled, or run
 Enabling Pi-hole's internal DHCP server while the host router or an `isc-dhcp-server` package is already broadcasting on the subnet will fracture your network IP leasing.
 - **Detection**
 
-   `pihole.health` actively scans `/proc/net/udp` for processes binding to ports `67` (DHCPv4) and `546` (DHCPv6).
+   `pihole snap-check` actively scans `/proc/net/udp` for processes binding to ports `67` (DHCPv4) and `546` (DHCPv6).
 - **Validation**
 
    It proactively flags these bindings as critical warnings *before* an administrator attempts to enable the Pi-hole DHCP service.
@@ -81,7 +81,7 @@ A common configuration error involves pointing Pi-hole's upstream DNS back at th
    FTL's upstream architecture inherently detects repeated query loops dynamically.
 - **Validation**
 
-   Upstream reachability is continuously monitored and can be audited via `sudo pihole.diagnostics`.
+   Upstream reachability is continuously monitored and can be audited via `sudo pihole snap-check`.
 - **Remediation**
 
    FTL gracefully rate-limits looping clients and flags the exact anomalous behavior in the Web Admin dashboard, preventing network-wide denial-of-service events.

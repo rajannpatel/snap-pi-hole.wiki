@@ -41,11 +41,7 @@ snap:
     
     # 2. Configure convenience aliases
     - [alias, pihole-by-rajannpatel.pihole, pihole]
-    - [alias, pihole-by-rajannpatel.check-system, pihole.check-system]
-    - [alias, pihole-by-rajannpatel.health, pihole.health]
-    - [alias, pihole-by-rajannpatel.status, pihole.status]
-    - [alias, pihole-by-rajannpatel.debug, pihole.debug]
-    - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
+    
     
     # 3. Connect optional telemetry plugs
     # - [connect, pihole-by-rajannpatel:system-observe]
