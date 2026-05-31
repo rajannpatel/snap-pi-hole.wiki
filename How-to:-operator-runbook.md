@@ -20,7 +20,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
 **Remediation Flow**:
 1. Run the enterprise diagnostic tool:
    ```bash
-   sudo pihole.health
+   sudo pihole snap-check
    ```
 2. Check for port 53 conflicts. If the `systemd-resolved` local DNS resolver service is flagged, disable the stub listener:
    ```bash
@@ -45,7 +45,7 @@ This runbook provides explicit step-by-step remediation flows for common alerts 
    sudo snap connect pihole-by-rajannpatel:network-control
    sudo snap connect pihole-by-rajannpatel:firewall-control
    ```
-2. Run `sudo pihole.health` to check for DHCP overlap. If port 67/546 is flagged as "in use", another DHCP server (like the host's `isc-dhcp-server`) is stealing packets. Stop the host service.
+2. Run `sudo pihole snap-check` to check for DHCP overlap. If port 67/546 is flagged as "in use", another DHCP server (like the host's `isc-dhcp-server`) is stealing packets. Stop the host service.
 3. Restart the daemon to apply plug changes:
    ```bash
    sudo snap restart pihole-by-rajannpatel.pihole-ftl

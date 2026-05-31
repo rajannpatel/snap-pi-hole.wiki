@@ -47,14 +47,14 @@ Commands that modify the configuration, update databases, or restart services mu
 * `sudo pihole deny <domain>` / `sudo pihole blacklist <domain>`
 * `sudo pihole tail`
 * `sudo pihole reloaddns`
-* `sudo pihole -d` / `sudo pihole debug` (Note: Confinement limits debug diagnostics. Use `sudo pihole.snapdebug` instead)
+* `sudo pihole -d` / `sudo pihole debug` (Note: Confinement limits debug diagnostics. Use `sudo pihole snap-debug` instead)
 
 <a name="enterprise-diagnostics"></a>
 ### Enterprise diagnostics
 
-To meet enterprise appliance expectations, the snap provides custom diagnostic wrappers (`pihole.health`, `pihole.check-system`, and `pihole.snapdebug`) specifically engineered to troubleshoot snap confinement, networking, and OS-level conflicts that upstream tools cannot see.
+To meet enterprise appliance expectations, the snap integrates custom diagnostic commands (`pihole snap-check` and `pihole snap-debug`) directly into the `pihole` CLI. These are specifically engineered to troubleshoot snap confinement, networking, and OS-level conflicts that upstream tools cannot see.
 
-Running `sudo pihole.snapdebug` generates a comprehensive, copy-pasteable system profile for GitHub issues. It captures:
+Running `sudo pihole snap-debug` generates a comprehensive, copy-pasteable system profile for GitHub issues. It captures:
 - **Interface Connection State**
 
    Validates that critical plugs (`network-bind`) are physically connected to the host via snapd.
@@ -71,4 +71,4 @@ Running `sudo pihole.snapdebug` generates a comprehensive, copy-pasteable system
 
    Tails the last 30 lines of the `pihole-FTL.log`.
 
-(The `pihole.health` and `pihole.check-system` commands run the exact same checks, but only print the port/interface/confinement summaries without dumping the logs or configs).
+(The `pihole snap-check` command runs the exact same checks, but only prints the port/interface/confinement summaries without dumping the logs or configs).

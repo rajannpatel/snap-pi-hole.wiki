@@ -256,7 +256,7 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 To verify that port 53 and port 80 are available for Pi-hole, run the built-in diagnostic tool:
 
 ```bash
-sudo pihole.check-system
+sudo pihole snap-check
 ```
 
 This utility scans the system ports, identifies any applications blocking the required ports, and provides remediation commands.
