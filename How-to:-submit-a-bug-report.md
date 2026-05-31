@@ -23,7 +23,7 @@ You should use `pihole snap-debug` whenever you experience:
 - Missing configuration files or permission errors.
 
 **Why use it instead of `pihole -d`?**
-The upstream `pihole -d` command relies on host-level commands (`ip route`, `systemctl status`) that fail silently inside the snap's sandbox. The `snap-debug` tool is engineered specifically for the snap environment. It gathers:
+The upstream `pihole -d` command relies on host-level commands (`ip route`, `systemctl status`) that fail silently inside the snap's sandbox. The `pihole snap-debug` tool is engineered specifically for the snap environment. It gathers:
 - **Interface State**
 
    Verifies that snapd has granted the necessary network and system observation permissions.
@@ -62,7 +62,7 @@ You can expect the command to print a structured text output detailing the statu
 ### Interpreting the output
 A healthy diagnostic run should predominantly display `[OK]` markers next to all critical system components. 
 
-If you see a `[FAIL]` or `[WARN]` marker, `snap-debug` will proactively provide you with the exact remediation steps necessary to fix the problem directly in your terminal. For example:
+If you see a `[FAIL]` or `[WARN]` marker, `pihole snap-debug` will proactively provide you with the exact remediation steps necessary to fix the problem directly in your terminal. For example:
 - **`[FAIL] gravity.db is missing`**
 
    Means your adlist database was not built. The tool will instruct you to run `sudo pihole -g`.
@@ -76,7 +76,7 @@ If you see a `[FAIL]` or `[WARN]` marker, `snap-debug` will proactively provide 
 
    Means FTL failed to start because another service holds the DNS port. Follow the provided instructions to disable it.
 
-Always follow the suggested remediations provided by `snap-debug` before opening a bug report, as it covers the vast majority of common deployment mistakes.
+Always follow the suggested remediations provided by `pihole snap-debug` before opening a bug report, as it covers the vast majority of common deployment mistakes.
 
 <a name="how-to-raise-an-issue-on-github"></a>
 ## How to raise an issue on GitHub
@@ -101,7 +101,7 @@ Once you have generated the diagnostic dump, follow these steps to file a bug re
 
 5. **Paste the Dump**
    
-   Paste the copied `snapdebug` output into the issue description. Use code blocks (\`\`\`) to format it cleanly.
+   Paste the copied `pihole snap-debug` output into the issue description. Use code blocks (\`\`\`) to format it cleanly.
 
 6. **Submit**
    

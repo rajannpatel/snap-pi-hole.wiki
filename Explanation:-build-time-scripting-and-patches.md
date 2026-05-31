@@ -33,7 +33,7 @@ To run successfully under strict confinement on a `core26` base, the snap cannot
 
 * **Socket Status Checks (`ss`)**
   
-   The `pihole status` script and check-system diagnostics call the socket statistics tool `ss`. Because snaps search the system PATH, and `ss` was not staged inside the snap, execution resolved to the host's `/usr/bin/ss` or the base's `/usr/bin/ss`, which is blocked by the AppArmor sandbox.
+   The `pihole status` script and `pihole snap-check` diagnostics call the socket statistics tool `ss`. Because snaps search the system PATH, and `ss` was not staged inside the snap, execution resolved to the host's `/usr/bin/ss` or the base's `/usr/bin/ss`, which is blocked by the AppArmor sandbox.
    
    To resolve this, the snap stages the `iproute2` package, bundling `ss` locally within the snap at `$SNAP/usr/sbin/ss`.
 

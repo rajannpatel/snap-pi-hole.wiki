@@ -142,11 +142,6 @@ sudo snap install pihole-by-rajannpatel
 Map convenience command aliases:
 ```bash
 sudo snap alias pihole-by-rajannpatel.pihole pihole
-sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
-sudo snap alias pihole-by-rajannpatel.health pihole.health
-sudo snap alias pihole-by-rajannpatel.status pihole.status
-sudo snap alias pihole-by-rajannpatel.debug pihole.debug
-sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 ```
 
 ### 6. Connect interfaces

@@ -133,11 +133,6 @@ lxc exec pihole-container -- sudo snap install pihole-by-rajannpatel
 Map convenience command aliases inside the container:
 ```bash
 lxc exec pihole-container -- sudo snap alias pihole-by-rajannpatel.pihole pihole
-lxc exec pihole-container -- sudo snap alias pihole-by-rajannpatel.check-system pihole.check-system
-lxc exec pihole-container -- sudo snap alias pihole-by-rajannpatel.health pihole.health
-lxc exec pihole-container -- sudo snap alias pihole-by-rajannpatel.status pihole.status
-lxc exec pihole-container -- sudo snap alias pihole-by-rajannpatel.debug pihole.debug
-lxc exec pihole-container -- sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 ```
 
 ### 5. Connect interfaces

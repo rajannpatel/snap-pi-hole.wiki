@@ -19,7 +19,7 @@ Pi-hole's hardest deployment problems historically stem from network bindings ac
 |-------------|------------------------------|
 | **Bare Metal** | No messy `apt` dependencies conflicting with host libraries. The snap binds directly to the physical network interface without polluting the host OS filesystem. |
 | **Docker** | Installing Pi-hole via Docker often leads to MACvLAN headaches, bridge routing issues, and `--net=host` security compromises. The snap runs natively on the host kernel with strict AppArmor confinement, eliminating Docker networking abstraction layers while remaining containerized. |
-| **Kubernetes** | While K8s uses CoreDNS internally, running Pi-hole as a network-wide DNS sinkhole on a K8s node often causes catastrophic port 53 collisions. The snap’s `check-system` tooling proactively detects Kubelet/CoreDNS port hijacking before allowing FTL to start. |
+| **Kubernetes** | While K8s uses CoreDNS internally, running Pi-hole as a network-wide DNS sinkhole on a K8s node often causes catastrophic port 53 collisions. The snap’s `pihole snap-check` tooling proactively detects Kubelet/CoreDNS port hijacking before allowing FTL to start. |
 | **VMs / Hypervisors** | Hypervisors ([LXD](https://canonical.com/lxd), KVM) spawn rogue `dnsmasq` instances on virtual bridges (e.g., `virbr0`). The snap allows you to restrict Pi-hole's listening behavior (`ftl.dns.listeningMode`) natively via `snap set`, gracefully sidestepping VM bridge collisions. |
 | **Snaps** | The snap acts as a single, atomic network appliance. Rollbacks, upgrades, and configurations are transactional, guaranteeing that the network's primary DNS infrastructure is never left in a corrupted state. |
 
