@@ -232,14 +232,7 @@ To verify that your packaged snap behaves correctly under strict confinement, te
    multipass exec pihole-vm -- sudo snap install "/home/ubuntu/$SNAP_FILE" --dangerous
    ```
 
-4. **Connect security interfaces**
-   
-   Connect the diagnostic plug to allow the snap to inspect socket status:
-   ```bash
-   multipass exec pihole-vm -- sudo snap connect pihole-by-rajannpatel:network-observe
-   ```
-
-5. **Disable conflicting resolvers and start the service**
+4. **Disable conflicting resolvers and start the service**
    
    Ubuntu runs a default resolver stub listener on port 53. Disable the stub resolver and start the Pi-hole service:
    ```bash
@@ -252,7 +245,7 @@ To verify that your packaged snap behaves correctly under strict confinement, te
    multipass exec pihole-vm -- sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
    ```
 
-6. **Verify DNS resolution**
+5. **Verify DNS resolution**
    
    Perform a test lookup using `dig` against the local DNS server inside the testing VM:
    ```bash

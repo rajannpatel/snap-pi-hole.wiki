@@ -40,7 +40,7 @@ To function, the Pi-hole snap requests specific "plugs" to punch tiny, auditable
 |------|---------|-----------------|
 | `network` | Allows binding to loopback and establishing outbound connections (upstream DNS). | Yes |
 | `network-bind` | Allows binding to physical host network interfaces to listen for inbound port 53/80 traffic. | Yes |
-| `network-observe` | Allows Pi-hole to observe system network interfaces, routing tables, and query socket info (critical for diagnostics). | No |
+| `network-observe` | Allows Pi-hole to observe system network interfaces, routing tables, and query socket info (critical for diagnostics). | Yes |
 | `system-observe` | Allows the Pi-hole dashboard to read total system memory/CPU stats, and allows the diagnostic tool to read `dmesg`. | No |
 | `hardware-observe` | Allows the Pi-hole dashboard to read CPU metrics and hardware temperature sensors. | No |
 | `mount-observe` | Allows the Pi-hole dashboard to display accurate disk space usage for the root filesystem. | No |

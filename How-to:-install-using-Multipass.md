@@ -150,11 +150,6 @@ sudo snap alias pihole-by-rajannpatel.snapdebug pihole.snapdebug
 ```
 
 ### 6. Connect interfaces
-Connect the diagnostics interface:
-```bash
-sudo snap connect pihole-by-rajannpatel:network-observe
-```
-
 *(Optional)* Connect additional system observation or optimization interfaces:
 ```bash
 sudo snap connect pihole-by-rajannpatel:system-observe

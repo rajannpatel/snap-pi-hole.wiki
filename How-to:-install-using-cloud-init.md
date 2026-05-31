@@ -19,7 +19,7 @@ The standard blueprint configuration (`cloud-init.yaml`) works seamlessly on bot
 <a name="configuration-blueprint"></a>
 ## Configuration blueprint
 
-Save the following YAML structure as `cloud-init.yaml`. This configuration sets up systemd-resolved to free port 53, installs the Pi-hole snap, maps convenience aliases, and connects the required network-observe interface:
+Save the following YAML structure as `cloud-init.yaml`. This configuration sets up systemd-resolved to free port 53, installs the Pi-hole snap, and maps convenience aliases:
 
 <details>
 <summary>&ensp;VIEW cloud-init.YAML<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -47,15 +47,12 @@ snap:
     - [alias, pihole-by-rajannpatel.debug, pihole.debug]
     - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
     
-    # 3. Connect required diagnostics plug
-    - [connect, pihole-by-rajannpatel:network-observe]
-    
-    # 4. Connect optional telemetry plugs
+    # 3. Connect optional telemetry plugs
     # - [connect, pihole-by-rajannpatel:system-observe]
     # - [connect, pihole-by-rajannpatel:hardware-observe]
     # - [connect, pihole-by-rajannpatel:mount-observe]
     
-    # 5. Connect optional optimization plugs
+    # 4. Connect optional optimization plugs
     # - [connect, pihole-by-rajannpatel:time-control]
     # - [connect, pihole-by-rajannpatel:process-control]
 

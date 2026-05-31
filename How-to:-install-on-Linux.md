@@ -110,18 +110,12 @@ The following interfaces are automatically connected by `snapd` during installat
 * **`network-bind`**
 
    Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+* **`network-observe`**
+
+   Allows diagnostic tools (like `pihole status` and `pihole.check-system`) to inspect local sockets and query routing parameters.
 
 ### Manual interface connections
 The remaining plug connections are not auto-connected. Connect them manually depending on your needs:
-
----
-#### Required for status and diagnostics
----
-
-Connect the `network-observe` interface to allow diagnostic tools (like `pihole status` and `pihole.check-system`) to inspect local sockets and query routing parameters:
-```bash
-sudo snap connect pihole-by-rajannpatel:network-observe
-```
 
 ---
 #### Optional telemetry (Web Console status)

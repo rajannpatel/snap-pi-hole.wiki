@@ -101,12 +101,12 @@ The Pi-hole snap operates under strict confinement. It cannot read from or write
    - **`network-bind`**
 
       Allows the `pihole-FTL` daemon to bind to host network interfaces to listen for inbound DNS (port 53) and web dashboard (port 80/443) traffic.
-
-* **Manual Interface Connections (Action Required by Administrator)**
-
    - **`network-observe`**
 
       Required for primary CLI diagnostics. Allows status reporting commands (like `pihole status`) to query network ports and interface state.
+
+* **Manual Interface Connections (Action Required by Administrator)**
+
    - **`system-observe` / `hardware-observe` / `mount-observe`**
 
       Optional telemetry. Allows the web dashboard to query host memory, CPU load, and disk statistics.

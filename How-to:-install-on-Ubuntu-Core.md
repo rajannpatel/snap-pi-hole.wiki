@@ -56,18 +56,12 @@ The following interfaces are automatically connected by `snapd` during installat
 * **`network-bind`**
  
    Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+* **`network-observe`**
+
+   Allows diagnostic tools (like `pihole status` and `pihole.check-system`) to inspect local sockets and query routing parameters.
 
 ### Manual interface connections
 The remaining plug connections are not auto-connected. Connect them manually depending on the deployment requirements:
-
----
-#### Required for status and diagnostics
----
-
-Connect the `network-observe` interface to allow diagnostic tools (like `pihole status` and `pihole.check-system`) to inspect local sockets and query routing parameters:
-```bash
-sudo snap connect pihole-by-rajannpatel:network-observe
-```
 
 ---
 #### Optional telemetry (Web Console status)
@@ -142,7 +136,7 @@ You must build a custom Ubuntu Core image if a deployment falls into any of the 
    Official prebuilt images must download the Pi-hole snap from the Snap Store over the network on initial boot. In air-gapped, offline, or factory-flashing environments, you need a custom image with the Pi-hole snap pre-installed on the boot media to ensure immediate out-of-the-box functionality.
 * **Pre-configured connections and settings**
 
-   Pi-hole relies on several manual interface connections (e.g. `network-observe`, `system-observe`, `network-control`, and `firewall-control`) to handle diagnostics and DHCP services. Manually running `snap connect` commands on a fleet of devices is not scalable. Building a custom image with a custom gadget snap allows you to auto-connect these interfaces and define default configurations on boot.
+   Pi-hole relies on several manual interface connections (e.g. `system-observe`, `network-control`, and `firewall-control`) to handle diagnostics and DHCP services. Manually running `snap connect` commands on a fleet of devices is not scalable. Building a custom image with a custom gadget snap allows you to auto-connect these interfaces and define default configurations on boot.
 * **Custom SBCs or industrial gateway hardware**
 
    Canonical only provides prebuilt images for standard x86_64 and reference Raspberry Pi hardware. If you are deploying Pi-hole on custom Single Board Computers (SBCs) or industrial IoT gateways (such as BeagleBone, Odroid, or proprietary hardware), you must compile a custom kernel and gadget snap, then build a custom image tailored to that hardware.

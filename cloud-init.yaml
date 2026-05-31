@@ -20,15 +20,12 @@ snap:
     - [alias, pihole-by-rajannpatel.debug, pihole.debug]
     - [alias, pihole-by-rajannpatel.snapdebug, pihole.snapdebug]
     
-    # 3. Connect required diagnostics plug
-    - [connect, pihole-by-rajannpatel:network-observe]
-    
-    # 4. Connect optional telemetry plugs
+    # 3. Connect optional telemetry plugs
     # - [connect, pihole-by-rajannpatel:system-observe]
     # - [connect, pihole-by-rajannpatel:hardware-observe]
     # - [connect, pihole-by-rajannpatel:mount-observe]
     
-    # 5. Connect optional optimization plugs
+    # 4. Connect optional optimization plugs
     # - [connect, pihole-by-rajannpatel:time-control]
     # - [connect, pihole-by-rajannpatel:process-control]
 
