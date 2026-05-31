@@ -106,6 +106,13 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 sudo pihole setpassword
 ```
 
+> [!NOTE]
+> **Why does the snap daemon install in a disabled state?**
+> The service is intentionally disabled on initial installation (`install-mode: disable`) rather than starting automatically. This ensures:
+> 1. **Port 53 Collision Prevention**: It prevents the daemon from crash-looping on hosts where `systemd-resolved` or another local resolver is already binding port 53.
+> 2. **Sandbox Interface Configuration**: It allows the operator to configure manual interface connections (such as `system-observe` or `network-control`) before the daemon boots.
+> 3. **Web Dashboard Security**: It allows the administrator to set the web admin password (`sudo pihole setpassword`) before the web server is exposed to the local network.
+
 Finally, access the web dashboard at `http://<your-host-ip>/admin`.
 
 ---
