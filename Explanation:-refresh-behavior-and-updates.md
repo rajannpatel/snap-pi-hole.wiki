@@ -4,6 +4,7 @@ This page explains how the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannp
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[Enterprise update guarantees](#enterprise-update-guarantees)**<br><sub>Migrations, rollbacks, and recovery</sub><br>
+- **[Automated gravity updates](#automated-gravity-updates)**<br><sub>Weekly blocklist sync and timer customization</sub><br>
 
 </details>
 
@@ -73,3 +74,38 @@ In the rare event that an administrator makes a catastrophic manual error (e.g.,
 - **Snap Snapshots**
 
    Administrators can manually create full state backups at any time using `snap save pihole-by-rajannpatel`. This creates a compressed archive of the entire data directory that can be safely exported to another machine or restored using `snap restore pihole-by-rajannpatel`.
+
+---
+
+<a name="automated-gravity-updates"></a>
+## Automated gravity updates
+
+By default, the Pi-hole snap automatically updates its gravity blocklist database weekly. This execution is scheduled every Sunday between 3:00 AM and 5:00 AM using a native snap timer:
+```yaml
+timer: sun,03:00~05:00
+```
+
+### Customizing the update schedule
+
+Snap application timers are static within the snap package and cannot be modified using `snap set` (any attempts to modify timer configuration keys will be rejected by the snap's `configure` hook). 
+
+To customize the gravity update schedule, you must define a `systemd` drop-in override for the timer unit on the host:
+
+1. Create a drop-in override configuration file:
+   ```bash
+   sudo mkdir -p /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d
+   printf '[Timer]\nOnCalendar=\nOnCalendar=Mon *-*-* 02:00:00\nRandomizedDelaySec=0\n' | \
+     sudo tee /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d/override.conf
+   ```
+   *(Note: The empty `OnCalendar=` entry is required to clear the snap's default timer before adding the new one, as multiple `OnCalendar` entries are additive).*
+
+2. Reload `systemd` and restart the timer unit:
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl restart snap.pihole-by-rajannpatel.gravity-sync.timer
+   ```
+
+3. Verify the active timer schedule:
+   ```bash
+   systemctl list-timers 'snap.pihole-by-rajannpatel.gravity-sync.timer'
+   ```
