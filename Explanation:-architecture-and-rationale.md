@@ -58,12 +58,14 @@ Rather than patching Pi-hole's C code and bash scripts to understand snap-specif
 ### The `launcher-ftl` wrapper
 
 Before executing the daemon, the `launcher-ftl` script performs two critical runtime tasks:
-1. **Conflict Detection**
+1. **Configuration Seeding**
 
-   It proactively detects if the host's the `systemd-resolved` local DNS resolver service stub-listener is conflicting on port 53, printing a copy-pasteable fix if true.
-2. **Configuration Seeding**
+   On first start it seeds a default `pihole.toml` into the data directory with upstream DNS servers already configured, so FTL can resolve adlist domains during the initial Gravity sync. On a fresh install it also seeds the default Steven Black blocklist and builds Gravity once FTL is answering queries.
+2. **Configuration Sync**
 
-   It seeds an empty `pihole.toml` file into the data directory so FTL can populate it with safe defaults on its first start.
+   It runs `config-sync` to push the contents of `pihole.toml` back into the `snapctl` property store, keeping `pihole.toml` the single source of truth (see [Native snap configuration](Reference:-native-configuration#native-snap-configuration)).
+
+The launcher does **not** pre-flight port 53. If the port is occupied FTL logs a clear `EADDRINUSE` error visible via `snap logs`; the `pihole snap-check` diagnostic separately reports `systemd-resolved` stub-listener conflicts and prints a copy-pasteable fix.
 
 <a name="remaining-work-and-out-of-scope"></a>
 ## Remaining work and out of scope
