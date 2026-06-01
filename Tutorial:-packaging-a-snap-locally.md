@@ -72,9 +72,9 @@ sudo snap install multipass
 # Install Snapcraft to compile and package the snap
 sudo snap install snapcraft --classic
 
-# Install git, bats, and shellcheck for version control, testing, and linting
+# Install git, bats, shellcheck, and pre-commit for version control, testing, linting, and hooks
 sudo apt update
-sudo apt install -y git bats shellcheck
+sudo apt install -y git bats shellcheck pre-commit
 ```
 
 ### 2. Clone the repository
@@ -89,7 +89,15 @@ git clone https://github.com/rajannpatel/snap-pi-hole.git
 cd snap-pi-hole
 ```
 
-### 3. Run the interactive script
+### 3. Set up pre-commit hooks
+
+Register the pre-commit hook to automatically run ShellCheck on modified shell files before committing:
+
+```bash
+pre-commit install
+```
+
+### 4. Run the interactive script
 
 Start the developer wizard by running the script:
 
@@ -97,7 +105,7 @@ Start the developer wizard by running the script:
 ./test_multipass.sh
 ```
 
-### 4. What the script does
+### 5. What the script does
 
 Once launched, the interactive script guides you through the process:
 1. **Pre-flight Check**
@@ -128,7 +136,7 @@ Once launched, the interactive script guides you through the process:
 
    Prints the IP address of the VM, the admin console URL, and asks if you would like to keep the VM running or delete it.
 
-### 5. Verify DNS resolution
+### 6. Verify DNS resolution
 
 Open a second terminal window on your host and perform a DNS lookup against the IP address printed by the script:
 
@@ -161,9 +169,9 @@ multipass launch lts --name snap-packager-vm --cpus 4 --memory 8G
 Run the following commands to install Git, ShellCheck, BATS, and Snapcraft inside the newly created virtual machine:
 
 ```bash
-# Update package lists and install git, bats, and shellcheck
+# Update package lists and install git, bats, shellcheck, and pre-commit
 multipass exec snap-packager-vm -- sudo apt update
-multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck
+multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck pre-commit
 
 # Install snapcraft package builder inside the VM
 multipass exec snap-packager-vm -- sudo snap install snapcraft --channel=9.x/candidate --classic
@@ -173,15 +181,16 @@ multipass exec snap-packager-vm -- sudo snap install snapcraft --channel=9.x/can
 
 Run the following commands from your host terminal to clone, test, and package the snap package inside the VM:
 
-1. **Clone the repository**
+1. **Clone the repository and set up hooks**
    
-   Clone the source code repository:
+   Clone the source code repository and register the pre-commit hook to automatically run ShellCheck on modified shell files before committing:
    
    > [!NOTE]
    > **Forking the repository** To contribute changes back to the project, first fork the repository on GitHub and clone the fork instead of the upstream repository. This ensures that changes can be pushed to a personal repository to open a pull request.
    
    ```bash
    multipass exec snap-packager-vm -- git clone https://github.com/rajannpatel/snap-pi-hole.git
+   multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && pre-commit install"
    ```
 
 2. **Lint and test the code**
