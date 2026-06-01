@@ -9,6 +9,7 @@ This guide explains how to install and configure the [Pi-hole snap](https://snap
 - **[Install and connect](#install-and-connect)**<br><sub>Deploy from snap store and grant interfaces</sub><br>
 - **[Start and configure](#start-and-configure)**<br><sub>Initialize database and configure ftl</sub><br>
 - **[Automated deployment](#automated-deployment)**<br><sub>Non-interactive installation flows</sub><br>
+- **[Uninstall](#uninstall)**<br><sub>Remove the snap and restore host DNS settings</sub><br>
 
 </details>
 
@@ -175,3 +176,22 @@ Finally, access the web dashboard at `http://<your-host-ip>/admin`.
 ## Automated deployment
 
 For automated deployments (such as provisioning an instance on [Ubuntu Core](https://ubuntu.com/core), KVM, [Multipass](https://multipass.run/), or bare-metal edge devices), all the above installation and configuration steps can be automated using [cloud-init](https://canonical.com/cloud-init). For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+
+---
+
+<a name="uninstall"></a>
+## Uninstall
+
+To remove the Pi-hole snap and restore the host's default DNS settings:
+
+1. Remove the snap package:
+   ```bash
+   sudo snap remove pihole-by-rajannpatel
+   ```
+
+2. Clean up host systemd-resolved settings:
+   Because strict snap confinement prevents the snap from modifying host configuration during removal, you must manually remove the `systemd-resolved` drop-in config and restart the resolver on the host:
+   ```bash
+   sudo rm -f /etc/systemd/resolved.conf.d/pihole.conf
+   sudo systemctl restart systemd-resolved
+   ```
