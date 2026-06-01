@@ -3967,9 +3967,10 @@ You can inspect the active snap configuration parameters at any time using `snap
 
 * **Inspect the gravity update schedule**
    
-   Inspect the cron-equivalent automated gravity update schedule:
+   The gravity update runs from a static snapd-managed `systemd` timer. Inspect
+   its next run and current schedule with `systemctl`:
    ```bash
-   sudo snap get pihole-by-rajannpatel timer.gravity-sync.schedule
+   systemctl list-timers 'snap.pihole-by-rajannpatel.gravity-sync.timer'
    ```
 
 ---
@@ -4028,9 +4029,29 @@ This architecture guarantees safe backward compatibility and automated schema mi
 
 In a traditional Pi-hole installation, the gravity database is updated weekly via a cron job. The snap mimics this behavior natively using a snapd timer service (`gravity-sync`).
 
-By default, the snap automatically updates gravity every Sunday between 3:00 AM and 5:00 AM. 
+By default, the snap automatically updates gravity every Sunday between 3:00 AM and 5:00 AM.
 
-You can completely customize this schedule natively through snapd using `snap set`. For example, to change the update schedule to Mondays at 2:00 AM:
+Snap application timers are **static**: they are baked into the snap at build time and cannot be changed with `snap set` (the snap's `configure` hook rejects any `timer.*` key for this reason). To customize the schedule, override the snapd-managed `systemd` timer on the host with a drop-in.
+
+> [!IMPORTANT]
+> `systemd` treats `OnCalendar=` as **additive**. You must reset it with an empty `OnCalendar=` line before setting your own value, otherwise gravity will run on *both* the default and your new schedule.
+
+For example, to move the update to Mondays at 2:00 AM:
 ```bash
-sudo snap set pihole-by-rajannpatel timer.gravity-sync.schedule="mon,02:00"
+sudo mkdir -p /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d
+printf '[Timer]\nOnCalendar=\nOnCalendar=Mon *-*-* 02:00:00\nRandomizedDelaySec=0\n' | \
+  sudo tee /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d/override.conf
+sudo systemctl daemon-reload
+sudo systemctl restart snap.pihole-by-rajannpatel.gravity-sync.timer
+```
+
+Confirm the new schedule took effect:
+```bash
+systemctl list-timers 'snap.pihole-by-rajannpatel.gravity-sync.timer'
+```
+
+The drop-in lives in a `.d/` directory that snapd does not overwrite, so the override persists across `snap refresh`. To revert to the default schedule, delete the drop-in and reload:
+```bash
+sudo rm -r /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d
+sudo systemctl daemon-reload
 ```
