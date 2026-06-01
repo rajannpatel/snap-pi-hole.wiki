@@ -3927,8 +3927,13 @@ sudo snap set pihole-by-rajannpatel ftl.webserver.port=8123
 
 To configure multiple upstream DNS servers, including IPv4 and IPv6 (maps to `dns.upstreams` in FTL):
 ```bash
-sudo snap set pihole-by-rajannpatel ftl.dns.upstreams="8.8.8.8,1.1.1.1,2001:4860:4860::8888,2001:4860:4860::8844"
+sudo snap set pihole-by-rajannpatel ftl.dns.upstreams='["8.8.8.8","1.1.1.1","2001:4860:4860::8888","2001:4860:4860::8844"]'
 ```
+
+> [!IMPORTANT]
+> **Formatting Array Configuration Options**
+> 
+> Upstream FTL v6 requires all array parameters (such as `dns.upstreams`, `dns.hosts`, `dns.revServers`, or `dhcp.hosts`) to be specified as JSON array strings. Using comma-separated lists is unsupported and will trigger configuration validation failures.
 
 To configure DNS interface binding behavior (maps to `dns.listeningMode` in FTL):
 ```bash
