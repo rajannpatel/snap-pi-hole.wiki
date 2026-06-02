@@ -67,6 +67,9 @@ Running `sudo pihole snap-debug` generates a comprehensive, copy-pasteable syste
 - **Configuration Dump**
 
    Safely prints the `pihole.toml` configuration state (with redacted passwords).
+- **Log Scanner**
+
+   Scans active log files (`FTL.log`, `pihole.log`) for critical runtime errors such as SQLite database locking/corruption, circular DNS loops, or upstream timeouts, providing instant remediation steps.
 - **Daemon Logs**
 
    Tails the last 30 lines of the `pihole-FTL.log`.

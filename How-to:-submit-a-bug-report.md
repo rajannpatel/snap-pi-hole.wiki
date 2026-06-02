@@ -75,6 +75,15 @@ If you see a `[FAIL]` or `[WARN]` marker, `pihole snap-debug` will proactively p
 - **`[FAIL] Port 53 - Another DNS server is binding`**
 
    Means FTL failed to start because another service holds the DNS port. Follow the provided instructions to disable it.
+- **`[FAIL] SQLite database locking/corruption detected`**
+
+   Means the internal SQLite database (e.g., `gravity.db`) has been locked or corrupted. Follow the provided instructions to stop the service and run integrity/vacuum checks.
+- **`[WARN] Potential DNS Loop detected`**
+
+   Means there is a circular DNS reference between your Pi-hole and your router. Verify your network's DNS hierarchy and 'Conditional Forwarding' settings.
+- **`[WARN] Upstream DNS timeouts detected`**
+
+   Means Pi-hole is failing to receive replies from its upstream DNS resolvers. Check host outbound connectivity, firewall settings, or local clock synchronization (crucial for DNSSEC).
 
 Always follow the suggested remediations provided by `pihole snap-debug` before opening a bug report, as it covers the vast majority of common deployment mistakes.
 
