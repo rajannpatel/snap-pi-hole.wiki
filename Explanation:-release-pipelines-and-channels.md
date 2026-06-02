@@ -4,7 +4,7 @@ This document explains the CI/CD pipelines, release channels, and the process fo
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[Upstream updates](#upstream-updates)**<br><sub>GitHub actions cron job</sub><br>
-- **[The publish pipeline](#the-publish-pipeline)**<br><sub>Build and dynamic routing</sub><br>
+- **[The CI/CD pipeline](#the-cicd-pipeline)**<br><sub>Build and dynamic routing</sub><br>
 - **[Manual promotions](#manual-promotions)**<br><sub>Explicit channel overrides</sub><br>
 
 </details>
@@ -14,12 +14,12 @@ This document explains the CI/CD pipelines, release channels, and the process fo
 <a name="upstream-updates"></a>
 ## Upstream updates
 
-A GitHub Actions workflow runs daily to check for new releases in the upstream Pi-hole repositories (`pi-hole/FTL`, `pi-hole/pi-hole`, and `pi-hole/web`). If a new release is found, it automatically creates a Pull Request to update the `snapcraft.yaml` with the latest tags. When this PR is merged to `main`, it automatically triggers the primary publish pipeline.
+A GitHub Actions workflow runs daily to check for new releases in the upstream Pi-hole repositories (`pi-hole/FTL`, `pi-hole/pi-hole`, and `pi-hole/web`). If a new release is found, it automatically creates a Pull Request to update the `snapcraft.yaml` with the latest tags. When this PR is merged to `main`, it automatically triggers the primary CI/CD pipeline.
 
-<a name="the-publish-pipeline"></a>
-## The publish pipeline
+<a name="the-cicd-pipeline"></a>
+## The CI/CD pipeline
 
-The project utilizes a single, unified GitHub Actions workflow (`publish.yml`) to handle building, testing, and releasing. It triggers automatically on every push to the `main` branch.
+The project utilizes a single, unified GitHub Actions workflow (`cicd.yml`) to handle building, testing, and releasing. It triggers automatically on every push to the `main` branch.
 
 1. **Linting and unit tests**
 
@@ -49,6 +49,6 @@ The project utilizes a single, unified GitHub Actions workflow (`publish.yml`) t
 <a name="manual-promotions"></a>
 ## Manual promotions
 
-While the publish pipeline handles automated routing based on semantic versioning, maintainers can also use the **Promote pipeline** (`promote.yml`). 
+While the CI/CD pipeline handles automated routing based on semantic versioning, maintainers can also use the **Promote pipeline** (`promote.yml`). 
 
 Triggered manually via the GitHub Actions UI, this workflow allows a maintainer to explicitly promote a known-good snap revision from one channel (e.g., `candidate`) to another (e.g., `stable`) without requiring a fresh rebuild.
