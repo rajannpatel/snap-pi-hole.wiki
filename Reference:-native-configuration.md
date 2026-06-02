@@ -32,6 +32,11 @@ The Pi-hole [snap](https://snapcraft.io/store) acts as a transparent configurati
 
 The snap's `configure` hook dynamically translates `snap set` keys into FTL's configuration syntax (`/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`) and delegates all validation to the daemon itself. If the daemon is running when a setting is updated, the hook automatically restarts it.
 
+> [!NOTE]
+> **`snap set` vs. `pihole-FTL --config`**
+> * **`snap set` (Recommended)**: The standard, public-facing administrative interface. Configuring settings via `snap set` triggers the snap's `configure` hook, which performs input validation via the daemon, updates the snap's state database, writes the settings to `pihole.toml`, and automatically restarts the daemon if it is running to apply the changes immediately.
+> * **`pihole-FTL --config` (Low-Level)**: A utility exposed directly by the FTL binary. It modifies `pihole.toml` directly but **bypasses the snap's lifecycle hooks**. This means changes will not immediately synchronize to the snap database (meaning `snap get` won't show the updated value until the next service startup or snap upgrade), and the daemon will not be automatically restarted. It is primarily used internally by the snap setup wizard to seed configuration before the service is started.
+
 <a name="configuration-reference"></a>
 ### Configuration reference
 
