@@ -46,6 +46,7 @@
 - 🎓 [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally]]
 - 💡 [[Build-time scripting and patches|Explanation:-build-time-scripting-and-patches]]
 - 💡 [[Release pipelines and channels|Explanation:-release-pipelines-and-channels]]
+- 💡 [[Software Bill of Materials|Explanation:-software-bill-of-materials]]
 - 🛠️ [[Submit a bug report|How-to:-submit-a-bug-report]]
 - 🛠️ [[Contribute to the wiki|How-to:-contribute-to-the-wiki]]
 
