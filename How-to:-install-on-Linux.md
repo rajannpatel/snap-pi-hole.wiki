@@ -73,12 +73,36 @@ Before starting, ensure that the snap daemon (`snapd`) is installed and running 
 <a name="free-up-port-53"></a>
 ## Free up port 53
 
-Many Linux distributions (including Ubuntu and Debian) run a local DNS resolver service, such as `systemd-resolved`, which binds to port 53 by default. You must disable this resolver listener to allow the Pi-hole snap to bind to port 53:
+Many Linux distributions run a local DNS resolver service that binds to port 53 by default, which will conflict with Pi-hole FTL. Follow the steps below for your init system to free up port 53:
+
+### systemd distributions
+
+On systemd-based distributions (such as Ubuntu, Debian, Fedora, RHEL, Rocky Linux, or AlmaLinux), a local stub resolver service named `systemd-resolved` typically listens on port 53. If active, configure a drop-in override to disable its stub listener:
 
 ```bash
-sudo mkdir -p /etc/systemd/resolved.conf.d
-printf '[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
-sudo systemctl restart systemd-resolved
+if systemctl is-active --quiet systemd-resolved; then
+    sudo mkdir -p /etc/systemd/resolved.conf.d
+    printf '[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
+    sudo systemctl restart systemd-resolved
+elif sudo ss -tulpn | grep -q ":53 "; then
+    echo "Error: Port 53 conflict detected. Identify and stop the conflicting service:"
+    sudo ss -tulpn | grep :53
+fi
+```
+
+### non-systemd distributions
+
+On non-systemd distributions (such as Alpine Linux, Void Linux, Devuan, MX Linux, or Gentoo), `systemd-resolved` is not present. If port 53 is occupied, it is typically being bound by another service like `dnsmasq`, `unbound`, or `named`.
+
+Identify and stop the conflicting listener using `ss`:
+
+```bash
+if command -v ss >/dev/null 2>&1 && sudo ss -tulpn | grep -q ":53 "; then
+    echo "Error: Port 53 conflict detected. Identify and stop the conflicting service:"
+    echo ""
+    sudo ss -tulpn | grep :53
+    echo ""
+fi
 ```
 
 ---
