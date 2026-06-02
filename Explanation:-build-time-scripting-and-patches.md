@@ -23,6 +23,34 @@ Rather than maintaining a full upstream fork of the Pi-hole bash scripts, the [s
 
 ### Confinement utility staging (Core26 AppArmor and PATH restrictions)
 
+---
+#### Shell scripting standards and integrity guards
+---
+
+To prevent runtime failure within strictly confined environments, the snap's custom launchers, hook scripts, and helper scripts adhere to a strict quality baseline:
+
+* **Strict Error & Variable Handling (`set -eu`)**
+  
+   All runtime wrappers and hooks are configured with `set -eu` (or `set -euo pipefail` for Bash scripts). This enforces two behaviors:
+   - `-e`: Immediate script termination upon any unhandled command failure.
+   - `-u`: Treatment of unset variables as errors, preventing scripts from executing commands with incomplete paths or empty arguments.
+
+* **Preventing Unquoted Variable Expansion**
+  
+   All variables susceptible to unquoted word-splitting or pathname expansion must be enclosed in double quotes. This prevents expansion bugs (e.g., handling spaces in filenames or paths) that could lead to unexpected behavior inside the sandbox.
+
+* **Static Analysis with `shellcheck -x`**
+  
+   Every shell script inside the repository must pass ShellCheck validation. The linting rules run with the `-x` (check external commands/follow sources) flag enabled. This ensures that:
+   - Sourced environment files and script dependencies are parsed and validated.
+   - Script interactions with external utilities are checked for compatibility under the confined PATH.
+
+* **YAML Structure Validation (`yamllint`)**
+  
+   To prevent syntax discrepancies or schema errors, `snapcraft.yaml` is validated automatically via `yamllint` (using `relaxed` configurations with `line-length` checks disabled) during pre-commit checks and CI validation.
+
+### Confinement utility staging (Core26 AppArmor and PATH restrictions)
+
 To run successfully under strict confinement on a `core26` base, the snap cannot rely on the host or the base snap for standard system command execution:
 
 * **Rust-coreutils Execution Denials**
