@@ -41,7 +41,7 @@ These automatic archives are stored securely within the snap's data directory.
 ### Locating automatic archives
 You can find these automatic backups in the common data directory:
 ```bash
-ls -l /var/snap/pihole-by-rajannpatel/common/backups/
+ls -l /var/snap/pihole-by-rajannpatel/common/snapshots/
 ```
 
 ### Restoring an automatic archive
@@ -52,7 +52,7 @@ If a refresh goes wrong and you need to manually extract data from an automatic 
    ```
 2. Extract the archive over the current configuration directory:
    ```bash
-   sudo tar -xzf /var/snap/pihole-by-rajannpatel/common/backups/pihole-pre-refresh-v6.4.2.tar.gz -C /var/snap/pihole-by-rajannpatel/current/etc/pihole/
+   sudo tar -xzf /var/snap/pihole-by-rajannpatel/common/snapshots/pihole-backup-YYYYMMDDHHMMSS.tar.gz -C /var/snap/pihole-by-rajannpatel/current/etc/pihole/
    ```
 3. Start the snap daemon:
    ```bash
