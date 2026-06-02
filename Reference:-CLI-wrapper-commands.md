@@ -72,6 +72,16 @@ Unlike the native upstream command (which tries to reinstall system packages, ma
 | **Web Admin Password** | Configures default random password. | Prompts to set a password securely using the safe, native `pihole setpassword` CLI wrapper (optional, but highly recommended). |
 | **Auto-Start Activation** | Installs systemd services globally. | Prompts to enable and start the sandboxed `pihole-ftl` daemon using `snapctl`. |
 
+---
+#### Interactive recovery and wizard completion
+---
+
+If a prerequisite fails (e.g. port conflict or disconnected required plug), the wizard displays a block of remediation commands. To allow seamless recovery, the wizard dynamically appends the correct re-entry command directly to the remediation block:
+- If the `pihole` command alias is enabled, the block ends with `sudo pihole -r`.
+- If the alias is not enabled, the block ends with `sudo pihole-by-rajannpatel.pihole -r`.
+
+Upon successful completion, the wizard advises the operator on how to access the admin interface (e.g. `in a web browser, go to http://<Pi-hole-IP>/admin`) and lists all active host network interfaces.
+
 <a name="enterprise-diagnostics"></a>
 ### Enterprise diagnostics
 
