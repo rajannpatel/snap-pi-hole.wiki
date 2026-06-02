@@ -31,8 +31,8 @@ To run successfully under strict confinement on a `core26` base, the snap cannot
 
    To bypass this, the FTL part's build step (`snap/local/build/ftl-override-build.sh`) resolves each required command and copies the `multicall` target into `$SNAP/usr/bin/` as an individually-named real file (the `multicall` dispatches on `argv[0]`, so a copy named `timeout` behaves as `timeout`). Standard shell commands (`mkdir`, `cp`, `rm`, `timeout`, `truncate`, `mktemp`, …) then execute cleanly from a path the sandbox permits.
 
-   > [!NOTE]
-   > This copy loop  -  not `stage-packages: coreutils`  -  is the source of the snap's coreutils. The `coreutils` package was investigated as a reproducible replacement (issue tracked during the June 2026 review) and **reclassified as insufficient**: building with the copy loop removed left `$SNAP/usr/bin` with no coreutils at all (the deb contributes only `usr/share/doc/coreutils` on `core26`), which breaks the patched upstream scripts that call `$SNAP/usr/bin/{timeout,truncate,mktemp}` by absolute path. Because the build step runs inside the pinned `core26` build instance, the copy is reproducible. A build-time guard in `ftl-override-build.sh` now fails the build if those binaries do not land, so this cannot silently regress.
+> [!NOTE]
+> This copy loop  -  not `stage-packages: coreutils`  -  is the source of the snap's coreutils. The `coreutils` package was investigated as a reproducible replacement (issue tracked during the June 2026 review) and **reclassified as insufficient**: building with the copy loop removed left `$SNAP/usr/bin` with no coreutils at all (the deb contributes only `usr/share/doc/coreutils` on `core26`), which breaks the patched upstream scripts that call `$SNAP/usr/bin/{timeout,truncate,mktemp}` by absolute path. Because the build step runs inside the pinned `core26` build instance, the copy is reproducible. A build-time guard in `ftl-override-build.sh` now fails the build if those binaries do not land, so this cannot silently regress.
 
 * **Socket Status Checks (`ss`)**
   
