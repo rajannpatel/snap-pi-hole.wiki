@@ -112,6 +112,12 @@ Start the developer wizard by running the script:
 ./test_multipass.sh
 ```
 
+> [!TIP]
+> **Running Lint and Tests Directly**: If you only want to run static analysis (`shellcheck`) and unit tests (`bats`) with coverage without launching or managing virtual machines, you can run the non-interactive linter directly:
+> ```bash
+> ./test_multipass.sh --lint
+> ```
+
 ### 5. What the script does
 
 Once launched, the interactive script guides you through the process:
@@ -364,7 +370,7 @@ For a more integrated experience, use the **Remote - SSH** extension in VS Code 
 <a name="viewing-code-coverage"></a>
 ## Viewing code coverage
 
-When you run BATS tests with `kcov` (either via `test_multipass.sh` or manually), a coverage report is compiled inside the `coverage/` directory:
+When you run BATS tests with `kcov` (either by running the non-interactive linter `./test_multipass.sh --lint`, using the interactive wizard, or running it manually), a coverage report is compiled inside the `coverage/` directory:
 
 1. **Locate the Report**
    
