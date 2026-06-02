@@ -15,7 +15,7 @@ This page explains the automated Software Bill of Materials (SBOM) generation pi
 <a name="software-bill-of-materials"></a>
 ## Software Bill of Materials (SBOM)
 
-To maintain a secure and auditable packaging pipeline, the Pi-hole snap automatically generates and maintains a Software Bill of Materials (SBOM) for each release. 
+To maintain a secure and auditable packaging pipeline, the Pi-hole snap automatically generates and maintains a Software Bill of Materials (SBOM) for each release.
 
 An SBOM is a structured record containing all components, package dependencies, library versions, and licensing metadata integrated within the compiled snap package.
 
@@ -24,37 +24,55 @@ An SBOM is a structured record containing all components, package dependencies, 
 <a name="architecture-generation-pipeline"></a>
 ## Architecture & generation pipeline
 
-The SBOM is generated automatically on every push or release to the `main` branch:
+The SBOM is generated automatically on every push or release to the `main` branch using a multi-stage compilation, metadata injection, and license enrichment pipeline:
 
-```mermaid
-graph TD
-    A[Push to main] --> B[GitHub Actions Runner]
-    B --> C[Compile Snap via Snapcraft]
-    C --> D[Unsquash Snap Package]
-    D --> E[Scan Directory via syft]
-    E --> F[Generate CycloneDX JSON SBOM]
-    F --> G[Upload as Build Artifact]
-    F --> H[Publish alongside release assets]
+| Pipeline Stage | Action / Component | Input / Source | Output / Artifact | Purpose |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Metadata Injection** | `snapcraft` prime | `snapcraft.yaml` config | `.snap` SquashFS package | Bundles staged packages and injects compile-time `/var/lib/dpkg/status` into the snap payload. |
+| **2. Extraction** | `unsquashfs` extraction | Compiled `.snap` file | Unpacked snap directory (`extracted-snap/`) | Extracts the read-only snap filesystem to make the `dpkg` status and package documentation directories readable on the runner. |
+| **3. Cataloging Scan** | `syft` scan | Unpacked snap directory | Raw CycloneDX JSON (`sbom-<arch>.json`) | Inspects the directory using the `dpkg` cataloger to build a raw database of staged packages and versions. |
+| **4. License Enrichment** | `enrich_sbom.py` parsing | Raw CycloneDX JSON | Enriched CycloneDX JSON | Traverses `/usr/share/doc/<package>/copyright` files using DEP-5 parsing and regex heuristics to inject missing package licenses dynamically. |
+| **5. Frontend Rendering** | Client-side Loader | Enriched CycloneDX JSON | Interactive Dashboard (`docs/sbom/`) | Loads and displays the completed SBOM dataset dynamically inside the Vanilla Framework-themed web client. |
+
+
+### 1. Stage-Package Metadata Injection
+Snaps are isolated filesystems containing only the binaries and configuration required for execution. By default, package manager databases (like `/var/lib/dpkg/status`) are discarded by Snapcraft. To ensure that scanning tools can resolve staged `.deb` dependency lists, the compile-time `dpkg` database is injected back into the snap payload during the `prime` stage of the `wrappers` part in `snapcraft.yaml`:
+```yaml
+override-prime: |
+  craftctl default
+  mkdir -p "$SNAPCRAFT_PRIME/var/lib/dpkg"
+  if [ -f /var/lib/dpkg/status ]; then
+    cp /var/lib/dpkg/status "$SNAPCRAFT_PRIME/var/lib/dpkg/status"
+  fi
 ```
 
-1. **Snap Compilation**
-   
-   The workflow compiles the SquashFS `.snap` package using Snapcraft inside the standard build job for each target architecture (`amd64` and `arm64`).
+### 2. Unpacking the Snap
+Since the resulting snap is a compressed read-only filesystem, the runner extracts it using `unsquashfs` to expose the staged OS libraries, FTL binaries, and web assets alongside the newly injected `/var/lib/dpkg/status` registry database.
 
-2. **Unpacking the Snap**
-   
-   Since the resulting snap is a compressed read-only filesystem, the runner extracts it using `unsquashfs` to expose the staged OS libraries, FTL binaries, and web assets.
+### 3. `syft` Static Analysis
+The extracted directory is scanned using the **[`syft`](https://github.com/anchore/syft)** package scanner. Because the `dpkg` status database is present in the filesystem, `syft`'s default `dpkg` cataloger parses the file and registers all staged system packages, their exact installed versions, and dependencies.
 
-3. **`syft` Static Analysis**
-   
-   The extracted files are scanned using the **[`syft`](https://github.com/anchore/syft)** package scanner. The tool identifies:
-   * Staged OS packages (`stage-packages` like `libssl`, `libuv`, `libgmp`).
-   * Compiled FTL binaries and associated libraries.
-   * Node/Web administrative package dependencies.
+### 4. Runner-Side Dynamic License Enrichment
+Many Debian packages do not register a `License` field inside `/var/lib/dpkg/status`. To resolve these without hardcoding brittle mappings, the runner-side helper script `enrich_sbom.py` dynamically extracts licenses from the package's copyright records inside the uncompressed snap tree (`usr/share/doc/<package>/copyright`):
 
-4. **`SBOM` Output Format**
-   
-   The scanner outputs the results as a standard **`CycloneDX` JSON** document named `sbom-amd64.json` or `sbom-arm64.json`.
+- **DEP-5 Machine-Readable Parsing**
+
+   Searches the copyright file for standard DEP-5 header blocks (e.g. `License: <license_id>`).
+
+- **Heuristic Keyword Classification**
+
+   If no DEP-5 header is present, it scans the copyright text using regular expression patterns for common legal statements (GPL, LGPL, MIT, Apache, BSD, MPL, OpenSSL, `zlib`) to output the correct SPDX license identifier.
+
+- **Execution**
+
+   Run directly on the runner right after the `syft` scan:
+
+  ```bash
+  python3 snap/local/build/enrich_sbom.py sbom-${{ matrix.arch }}.json extracted-snap
+  ```
+
+### 5. `SBOM` Output & Dashboard Presentation
+The scanner outputs the results as a standard **`CycloneDX` JSON** document named `sbom-amd64.json` or `sbom-arm64.json`. These documents are consumed by the interactive **SBOM Explorer** dashboard in `docs/sbom/index.html` which is styled using Canonical's **Vanilla Framework** design system.
 
 ---
 
