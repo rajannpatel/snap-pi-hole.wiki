@@ -67,7 +67,7 @@ Unlike the native upstream command (which tries to reinstall system packages, ma
 | **Package Re-installation** | Re-downloads/re-installs package dependencies via apt/yum. | Skipped (snap packages and binaries are immutable). |
 | **Command Alias Check** | N/A | Proactively checks if the `pihole` command alias is set, offering the exact host commands to configure it if missing. |
 | **Host Port 53 Check** | Fails silently or crashes if port 53 is already bound. | Scans for port 53 conflicts (e.g. systemd-resolved) and outputs the systemd drop-in override commands to resolve them on the host. |
-| **Interface Plugs Check** | N/A | Scans for disconnected required interfaces (e.g., `network-bind`) and outputs `snap connect` commands to authorize them. |
+| **Interface Plugs Check** | N/A | Scans for disconnected required interfaces (e.g., `network-bind`) and optional interfaces (e.g., `system-observe`), providing clear host connection commands and describing the features they enable. |
 | **Upstream DNS Menu** | Prompts for a single provider or IP. | Interactive menu listing popular providers (Cloudflare, Quad9, Google, AdGuard) or custom comma-separated IP lists, saved using `snapctl`. |
 | **Web Admin Password** | Configures default random password. | Prompts to set a password securely using the safe, native `pihole setpassword` CLI wrapper (optional, but highly recommended). |
 | **Auto-Start Activation** | Installs systemd services globally. | Prompts to enable and start the sandboxed `pihole-ftl` daemon using `snapctl`. |
