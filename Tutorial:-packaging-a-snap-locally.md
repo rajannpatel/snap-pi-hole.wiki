@@ -10,6 +10,7 @@ By the end of this tutorial, you will have packaged a local build of the snap an
 - **[Path A: Automated packaging & testing (Recommended for Linux)](#path-a-automated-packaging--testing-recommended-for-linux)**<br><sub>Recommended workflow for linux hosts</sub><br>
 - **[Path B: Isolated VM packaging & testing (Recommended for macOS/Windows)](#path-b-isolated-vm-packaging--testing-recommended-for-macoswindows)**<br><sub>Recommended workflow for macos and windows</sub><br>
 - **[Shared folders and IDE integration](#shared-folders-and-ide-integration)**<br><sub>Map source repositories to develop in real time</sub><br>
+- **[Viewing code coverage](#viewing-code-coverage)**<br><sub>Locate and open local HTML coverage metrics</sub><br>
 - **[Next steps](#next-steps)**<br><sub>Contributing to upstream wiki and repository</sub><br>
 
 </details>
@@ -39,6 +40,12 @@ If you are new to packaging applications or working with virtual environments, y
 * **BATS (Bash Automated Testing System)**
 
    A testing framework for Bash scripts used to run unit and integration test suites.
+* **`yamllint`**
+
+   A linter for YAML files that checks for syntax validity, key repetition, and cosmetic issues like formatting and indentation.
+* **`kcov`**
+
+   A code coverage tool for compiled languages, Python, and shell scripts. It analyzes execution paths during unit testing to report which lines of code were executed.
 
 ---
 
@@ -72,9 +79,9 @@ sudo snap install multipass
 # Install Snapcraft to compile and package the snap
 sudo snap install snapcraft --classic
 
-# Install git, bats, shellcheck, and pre-commit for version control, testing, linting, and hooks
+# Install git, bats, shellcheck, pre-commit, yamllint, and kcov for linting, testing, and coverage analysis
 sudo apt update
-sudo apt install -y git bats shellcheck pre-commit
+sudo apt install -y git bats shellcheck pre-commit yamllint kcov
 ```
 
 ### 2. Clone the repository
@@ -169,9 +176,9 @@ multipass launch lts --name snap-packager-vm --cpus 4 --memory 8G
 Run the following commands to install Git, ShellCheck, BATS, and Snapcraft inside the newly created virtual machine:
 
 ```bash
-# Update package lists and install git, bats, shellcheck, and pre-commit
+# Update package lists and install git, bats, shellcheck, pre-commit, yamllint, and kcov
 multipass exec snap-packager-vm -- sudo apt update
-multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck pre-commit
+multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck pre-commit yamllint kcov
 
 # Install snapcraft package builder inside the VM
 multipass exec snap-packager-vm -- sudo snap install snapcraft --channel=9.x/candidate --classic
@@ -195,9 +202,9 @@ Run the following commands from your host terminal to clone, test, and package t
 
 2. **Lint and test the code**
    
-   Run the static analysis tool and unit test suites:
+   Run the static analysis tool, unit test suites, and generate coverage reports:
    ```bash
-   multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && shellcheck \$(grep -rl '^#!/.*sh' snap/local/runtime/ snap/local/build/ snap/hooks/) && bats -r tests/"
+   multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && shellcheck -x \$(grep -rl '^#!/.*sh' snap/local/runtime/ snap/local/build/ snap/hooks/) && mkdir -p coverage && kcov --include-path=\$PWD/snap/local,\$PWD/snap/hooks --dump-summary \$PWD/coverage bats -r tests/unit/"
    ```
    Confirm that all test cases finish successfully with `0 failures`.
 
@@ -353,6 +360,25 @@ For a more integrated experience, use the **Remote - SSH** extension in VS Code 
    - Install the **Remote - SSH** extension in VS Code.
    - Click the Remote Explorer icon, select `snap-packager-vm`, and open the `/home/ubuntu/snap-pi-hole` directory.
    - This setup permits running git, terminal commands, and editor tools directly within the VM environment.
+
+<a name="viewing-code-coverage"></a>
+## Viewing code coverage
+
+When you run BATS tests with `kcov` (either via `test_multipass.sh` or manually), a coverage report is compiled inside the `coverage/` directory:
+
+1. **Locate the Report**
+   
+   The reports are stored in static HTML format inside the repository directory at `coverage/index.html`.
+
+2. **Open in Browser**
+   
+   Double-click the `coverage/index.html` file or run:
+   ```bash
+   xdg-open coverage/index.html
+   ```
+   This opens a line-by-line coverage view highlighting executed vs missed lines for launcher wrappers, setup diagnostics, and hooks.
+
+---
 
 <a name="next-steps"></a>
 ## Next steps
