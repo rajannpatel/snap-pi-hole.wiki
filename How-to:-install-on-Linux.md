@@ -65,8 +65,91 @@ Installing inside an LXD container isolates the Pi-hole environment from the hos
 
 Before starting, ensure that the snap daemon (`snapd`) is installed and running on the host system.
 
-- **Ubuntu LTS (Desktop/Server)**: `snapd` is pre-installed by default. (On Ubuntu Core, `snapd` is the core foundation of the operating system and is always present).
-- **Other Linux distributions (Debian, Fedora, Arch Linux, etc.)**: If `snapd` is not already installed, refer to the [official snapd installation guide](https://snapcraft.io/docs/installing-snapd) for detailed instructions on how to set it up for your specific distribution.
+### Install snapd
+
+Choose your Linux distribution below to install `snapd`:
+
+<details>
+<summary>&ensp;<b>Ubuntu / Linux Mint / Pop!_OS / KDE neon</b></summary>
+
+`snapd` is pre-installed by default on Ubuntu and its flavor derivatives. If it was removed, you can reinstall it running:
+```bash
+sudo apt update
+sudo apt install -y snapd
+```
+</details>
+
+<details>
+<summary>&ensp;<b>Debian / Raspberry Pi OS</b></summary>
+
+```bash
+sudo apt update
+sudo apt install -y snapd
+```
+*Note: A logout/login or reboot is recommended after installation to ensure your PATH is updated.*
+</details>
+
+<details>
+<summary>&ensp;<b>RHEL / Rocky Linux / AlmaLinux</b></summary>
+
+Install `snapd` by enabling the EPEL repository:
+```bash
+sudo dnf install -y epel-release
+sudo dnf install -y snapd
+sudo systemctl enable --now snapd.socket
+```
+*Note: A logout/login or reboot is required to update your system's PATH variables.*
+</details>
+
+<details>
+<summary>&ensp;<b>Fedora</b></summary>
+
+```bash
+sudo dnf install -y snapd
+```
+*Note: A logout/login or reboot is recommended after installation to ensure your PATH is updated.*
+</details>
+
+<details>
+<summary>&ensp;<b>Arch Linux / Manjaro</b></summary>
+
+`snapd` is available in the Arch User Repository (AUR). Build it manually:
+```bash
+git clone https://aur.archlinux.org/snapd.git
+cd snapd
+makepkg -si
+sudo systemctl enable --now snapd.socket
+```
+Alternatively, you can install it using an AUR helper:
+```bash
+yay -S snapd
+sudo systemctl enable --now snapd.socket
+```
+</details>
+
+<details>
+<summary>&ensp;<b>openSUSE</b></summary>
+
+Add the official snappy repository and install `snapd`:
+```bash
+# For openSUSE Leap 15.5:
+sudo zypper addrepo --refresh https://download.opensuse.org/repositories/system:snappy/openSUSE_Leap_15.5/system:snappy.repo
+sudo zypper install -y snapd
+sudo systemctl enable --now snapd
+```
+*(Replace `openSUSE_Leap_15.5` in the URL with your respective version, such as `openSUSE_Tumbleweed` or `openSUSE_Leap_15.6` if using a different release).*
+</details>
+
+<details>
+<summary>&ensp;<b>Alpine Linux</b></summary>
+
+Enable the community repository in `/etc/apk/repositories`, then run:
+```bash
+sudo apk add snapd
+sudo rc-update add snapd
+sudo rc-service snapd start
+```
+</details>
 
 ---
 
