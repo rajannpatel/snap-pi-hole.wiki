@@ -154,7 +154,15 @@ sudo snap connect pihole-by-rajannpatel:firewall-control
 <a name="start-and-configure"></a>
 ## Start and configure
 
-Enable the daemon and set the web administration password:
+To set up or repair your Pi-hole snap installation, run the interactive configuration wizard:
+
+```bash
+sudo pihole -r
+```
+
+This wizard will automatically perform system prerequisite checks (detecting port 53 conflicts and disconnected plugs), configure your upstream DNS servers, prompt you to set a web admin password (optional, but highly recommended), and enable/start the `pihole-ftl` service.
+
+Alternatively, you can manually enable the daemon and set the password:
 
 ```bash
 sudo snap start --enable pihole-by-rajannpatel.pihole-ftl

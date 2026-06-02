@@ -4,6 +4,8 @@ This page outlines the behavior of the `pihole` CLI command provided by the [sna
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[The Pi-hole CLI wrapper](#the-pi-hole-cli-wrapper)**<br><sub>Wrapper commands and invocation map</sub><br>
+- **[Custom setup/repair wizard](#setup-wizard)**<br><sub>Interactive setup wizard deviations</sub><br>
+- **[Enterprise diagnostics](#enterprise-diagnostics)**<br><sub>Confinement and runtime debug tools</sub><br>
 
 </details>
 
@@ -24,7 +26,6 @@ The snap provides a wrapper (`snap/local/launcher-pihole`) that intercepts these
 | `pihole -up` / `updatePihole`    | `sudo snap refresh pihole-by-rajannpatel`        |
 | `pihole updatechecker`           | `sudo snap refresh pihole-by-rajannpatel`        |
 | `pihole checkout <branch>`       | `sudo snap refresh pihole-by-rajannpatel`        |
-| `pihole -r` / `repair`           | `sudo snap revert pihole-by-rajannpatel`         |
 | `pihole uninstall`               | `sudo snap remove pihole-by-rajannpatel`         |
 
 <a name="supported-commands"></a>
@@ -42,12 +43,34 @@ Unprivileged users can execute basic read-only or informational commands:
 **Administrative Commands (Require `sudo`)**
 Commands that modify the configuration, update databases, or restart services must be run with root privileges (using `sudo`). If run without `sudo`, the wrapper intercepts the invocation and displays a descriptive error message. Examples include:
 * `sudo pihole -g` / `sudo pihole gravity`
+* `sudo pihole -r` / `sudo pihole repair` (Runs the custom interactive setup and configuration wizard)
 * `sudo pihole setpassword`
 * `sudo pihole allow <domain>` / `sudo pihole whitelist <domain>`
 * `sudo pihole deny <domain>` / `sudo pihole blacklist <domain>`
 * `sudo pihole tail`
 * `sudo pihole reloaddns`
 * `sudo pihole -d` / `sudo pihole debug` (Note: Confinement limits debug diagnostics. Use `sudo pihole snap-debug` instead)
+
+<a name="setup-wizard"></a>
+### Custom setup/repair wizard
+
+To handle strict sandbox confinement, the snap-specific `pihole -r` / `pihole repair` command executes a custom interactive setup wizard (`snap-setup`) instead of the upstream bash script.
+
+---
+#### Deviations from native `pihole -r`
+---
+
+Unlike the native upstream command (which tries to reinstall system packages, manage web servers directly, and configure native network interfaces), the snap version is tailored to be container-safe and host-aware:
+
+| Feature / Step | Native `pihole -r` | Snap `pihole -r` |
+| :--- | :--- | :--- |
+| **Package Re-installation** | Re-downloads/re-installs package dependencies via apt/yum. | Skipped (snap packages and binaries are immutable). |
+| **Command Alias Check** | N/A | Proactively checks if the `pihole` command alias is set, offering the exact host commands to configure it if missing. |
+| **Host Port 53 Check** | Fails silently or crashes if port 53 is already bound. | Scans for port 53 conflicts (e.g. systemd-resolved) and outputs the systemd drop-in override commands to resolve them on the host. |
+| **Interface Plugs Check** | N/A | Scans for disconnected required interfaces (e.g., `network-bind`) and outputs `snap connect` commands to authorize them. |
+| **Upstream DNS Menu** | Prompts for a single provider or IP. | Interactive menu listing popular providers (Cloudflare, Quad9, Google, AdGuard) or custom comma-separated IP lists, saved using `snapctl`. |
+| **Web Admin Password** | Configures default random password. | Prompts to set a password securely using the safe, native `pihole setpassword` CLI wrapper (optional, but highly recommended). |
+| **Auto-Start Activation** | Installs systemd services globally. | Prompts to enable and start the sandboxed `pihole-ftl` daemon using `snapctl`. |
 
 <a name="enterprise-diagnostics"></a>
 ### Enterprise diagnostics
