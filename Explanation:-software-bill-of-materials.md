@@ -36,15 +36,16 @@ The SBOM is generated automatically on every push or release to the `main` branc
 
 
 ### 1. Stage-Package Metadata Injection
-Snaps are isolated filesystems containing only the binaries and configuration required for execution. By default, package manager databases (like `/var/lib/dpkg/status`) are discarded by Snapcraft. To ensure that scanning tools can resolve staged `.deb` dependency lists, the compile-time `dpkg` database is injected back into the snap payload during the `prime` stage of the `wrappers` part in `snapcraft.yaml`:
+Snaps are isolated filesystems containing only the binaries and configuration required for execution. By default, package manager databases (like `/var/lib/dpkg/status`) are discarded by Snapcraft. To ensure that scanning tools can resolve staged `.deb` dependency lists, the compile-time `dpkg` database is injected back into the snap payload.
+
+To avoid including "ghost" build-time dependencies that exist only inside the build container but are never packaged (e.g. `gcc`, `cmake`, `git`), a filter script `filter_dpkg_status.py` is executed during the `prime` stage of the `wrappers` part in `snapcraft.yaml`:
 ```yaml
 override-prime: |
   craftctl default
-  mkdir -p "$SNAPCRAFT_PRIME/var/lib/dpkg"
-  if [ -f /var/lib/dpkg/status ]; then
-    cp /var/lib/dpkg/status "$SNAPCRAFT_PRIME/var/lib/dpkg/status"
-  fi
+  python3 "$CRAFT_PROJECT_DIR/snap/local/build/filter_dpkg_status.py" "$SNAPCRAFT_PRIME"
 ```
+
+The filter script cross-references every package inside the host's `/var/lib/dpkg/status` file against the staging/prime directories under `$SNAPCRAFT_PRIME/usr/share/doc/`. It preserves only packages that have their documentation or copyright folders staged inside the snap filesystem.
 
 ### 2. Unpacking the Snap
 Since the resulting snap is a compressed read-only filesystem, the runner extracts it using `unsquashfs` to expose the staged OS libraries, FTL binaries, and web assets alongside the newly injected `/var/lib/dpkg/status` registry database.
