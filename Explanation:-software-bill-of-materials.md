@@ -116,3 +116,28 @@ You can parse the `CycloneDX` JSON to list all operating system packages built i
 # Extract the list of packages and versions using jq
 jq '.components[] | {name: .name, version: .version}' sbom-amd64.json
 ```
+
+## Local Previewing and Testing
+A helper script `tests/scripts/local-preview.sh` is provided in the repository to generate BATS unit test coverage reports (using `kcov`) and Software Bill of Materials (SBOM) reports locally.
+
+- **Run BATS Coverage (`kcov`)**
+
+   Executes BATS unit tests through `kcov` locally and applies the Vanilla Framework CSS stylesheet overrides:
+   ```bash
+   ./tests/scripts/local-preview.sh kcov
+   ```
+
+- **Generate local SBOM**
+
+   Extracts the local `.snap` file, generates the CycloneDX JSON using `syft`, and runs the dynamic license enrichment step:
+   ```bash
+   ./tests/scripts/local-preview.sh sbom
+   ```
+
+- **Run both steps**
+
+   Generates both the coverage report and the SBOM report:
+   ```bash
+   ./tests/scripts/local-preview.sh all
+   ```
+
