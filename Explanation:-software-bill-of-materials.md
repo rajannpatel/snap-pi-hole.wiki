@@ -62,15 +62,35 @@ Many Debian packages do not register a `License` field inside `/var/lib/dpkg/sta
 
 - **Heuristic Keyword Classification**
 
-   If no DEP-5 header is present, it scans the copyright text using regular expression patterns for common legal statements (GPL, LGPL, MIT, Apache, BSD, MPL, OpenSSL, `zlib`) to output the correct SPDX license identifier.
+   If no DEP-5 header is present, it scans the copyright text using regular expression patterns for common legal statements (GPL, LGPL, MIT, Apache, BSD, MPL, OpenSSL, `zlog`) to output the correct SPDX license identifier.
+
+- **Dynamic Web Frontend Dependency Discovery**
+
+   Reads `var/www/html/admin/package.json` from the extracted snap and injects all npm package `dependencies` as library components. Versions are normalized by stripping leading `^`, `~`, `>=`, `=` characters, and a proper `purl` is generated for each package.
+
+- **FTL Embedded Dependency Discovery**
+
+   Executes `ldd` on the `pihole-FTL` binary to enumerate shared‑library dependencies. For each library, the script resolves the version from the injected `dpkg/status` file, falling back to parsing `changelog.Debian.gz` when the status entry is missing.
+
+- **Version Resolution Fallback**
+
+   When a package is absent from `dpkg/status`, `enrich_sbom.py` parses the first line of the package’s `changelog.Debian.gz` (format `pkgname (version)`) to obtain the version number.
+
+- **Stem‑Matching License Lookup**
+
+   If a direct doc‑directory match fails, the script attempts stem‑matching: it strips a leading `lib` prefix and any numeric suffix from the package name, then matches the resulting stem against candidate doc directories (e.g., `libcurl4` → `curl`).
+
+- **License Guard**
+
+   Components that already contain a non‑empty, non‑`NONE` license entry are not overwritten during enrichment, preserving accurate SPDX identifiers.
 
 - **Execution**
 
    Run directly on the runner right after the `syft` scan:
 
-  ```bash
-  python3 snap/local/build/enrich_sbom.py sbom-${{ matrix.arch }}.json extracted-snap
-  ```
+   ```bash
+   python3 snap/local/build/enrich_sbom.py sbom-${{ matrix.arch }}.json extracted-snap
+   ```
 
 ### 5. `SBOM` Output & Dashboard Presentation
 The scanner outputs the results as a standard **`CycloneDX` JSON** document named `sbom-amd64.json` or `sbom-arm64.json`. These documents are consumed by the interactive **SBOM Explorer** dashboard in `docs/sbom/index.html` which is styled using Canonical's **Vanilla Framework** design system.
