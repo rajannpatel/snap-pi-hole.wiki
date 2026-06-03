@@ -102,9 +102,6 @@ Once you download the `sbom-<arch>.json` file, you can audit the snap's contents
 You can run vulnerability scanners like **[`grype`](https://github.com/anchore/grype)** directly against the JSON file to detect known Common Vulnerabilities and Exposures (CVEs) within the snap's staging layer:
 
 ```bash
-# Install grype scanner
-curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin
-
 # Scan the SBOM file
 grype sbom-amd64.json
 ```
