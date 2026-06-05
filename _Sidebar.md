@@ -49,6 +49,3 @@
 - 💡 [[Software Bill of Materials|Explanation:-software-bill-of-materials]]
 - 🛠️ [[Submit a bug report|How-to:-submit-a-bug-report]]
 - 🛠️ [[Contribute to the wiki|How-to:-contribute-to-the-wiki]]
-
-
-*This documentation follows [Diátaxis](https://diataxis.fr/)*
