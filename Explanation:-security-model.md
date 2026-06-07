@@ -7,6 +7,7 @@ This page outlines the strict security architecture of the [Pi-hole snap](https:
 - **[AppArmor and seccomp](#apparmor-and-seccomp)**<br><sub>Kernel-level controls and system calls</sub><br>
 - **[Interface plugs](#interface-plugs)**<br><sub>Connecting services to the host os</sub><br>
 - **[Read-only SquashFS](#read-only-squashfs)**<br><sub>Immutable filesystem protection</sub><br>
+- **[Vulnerability scanning and updates](#vulnerability-scanning-and-updates)**<br><sub>Automated tracking and patching policy</sub><br>
 
 </details>
 
@@ -69,3 +70,21 @@ The disconnection of these plugs has direct operational consequences for both th
 ## Read-only SquashFS
 The Pi-hole binaries and runtime scripts are shipped as a compressed `.squashfs` image. This image is mounted **read-only** by the kernel. 
 Even as the root user, it is physically impossible to modify the `pihole-FTL` binary or inject malware into the application code on disk. The only writable locations are the specific data directories mapped to `/var/snap/pihole-by-rajannpatel/common/` (for logs) and `/var/snap/pihole-by-rajannpatel/current/` (for databases and config).
+
+<a name="vulnerability-scanning-and-updates"></a>
+## Vulnerability scanning and updates
+
+To maintain a secure and auditable packaging pipeline, the Pi-hole snap enforces the following policies during the automated CI/CD build cycle:
+
+* **Automatic Security Updates at Compile Time**
+
+   During the compilation of each snap revision, the build system automatically pulls the latest security patches from the Ubuntu security archives. This ensures that all underlying staged libraries are kept 100% up-to-date at the time of release.
+
+* **Targeted Vulnerability Tracking**
+
+   Vulnerability tracking is performed by running `osv-scanner` on the generated Software Bill of Materials (SBOM) for each release. 
+
+* **Actionable Reporting Policy**
+
+   To maintain a clean and actionable security posture, reports filter out outstanding, ignored, or needs-triage CVEs. Only CVEs that have a corresponding **Ubuntu Security Notice (USN)** and have been patched are reported. If a CVE does not have a corresponding OS patch notice (USN), it is excluded from the reporting dashboard.
+
