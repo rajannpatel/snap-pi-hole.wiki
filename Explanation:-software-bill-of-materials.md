@@ -54,7 +54,7 @@ Since the resulting snap is a compressed read-only filesystem, the runner extrac
 The extracted directory is scanned using the **[`syft`](https://github.com/anchore/syft)** package scanner. Because the `dpkg` status database is present in the filesystem, `syft`'s default `dpkg` cataloger parses the file and registers all staged system packages, their exact installed versions, and dependencies.
 
 ### 4. Runner-Side Dynamic License Enrichment
-Many Debian packages do not register a `License` field inside `/var/lib/dpkg/status`. To resolve these without hardcoding brittle mappings, the runner-side helper script `enrich_sbom.py` dynamically extracts licenses from the package's copyright records inside the uncompressed snap tree (`usr/share/doc/<package>/copyright`):
+Many Debian packages do not register a `License` field inside `/var/lib/dpkg/status`. To resolve these without using hardcoded mappings, the runner-side helper script `enrich_sbom.py` dynamically extracts licenses from the package's copyright records inside the uncompressed snap tree (`usr/share/doc/<package>/copyright`):
 
 - **DEP-5 Machine-Readable Parsing**
 
@@ -100,7 +100,7 @@ The scanner outputs the results as a standard **`CycloneDX` JSON** document name
 <a name="accessing-and-downloading-the-sbom"></a>
 ## Accessing and downloading the SBOM
 
-The generated SBOMs are kept alongside each CI run:
+The generated SBOM documents are kept alongside each CI run:
 
 1. **GitHub Actions Artifacts**
    * Navigate to the **Actions** tab of the `snap-pi-hole` repository.
@@ -119,7 +119,7 @@ The generated SBOMs are kept alongside each CI run:
 Once you download the `sbom-<arch>.json` file, you can audit the snap's contents or check for security vulnerabilities.
 
 ### 1. Perform Vulnerability Scanning
-You can run vulnerability scanners like **[`grype`](https://github.com/anchore/grype)** directly against the JSON file to detect known Common Vulnerabilities and Exposures (CVEs) within the snap's staging layer:
+You can run vulnerability scanners like **[`grype`](https://github.com/anchore/grype)** directly against the JSON file to detect known Common Vulnerabilities and Exposures (CVE) entries within the snap's staging layer:
 
 ```bash
 # Scan the SBOM file

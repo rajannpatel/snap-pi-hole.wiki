@@ -6,7 +6,7 @@ This guide explains how to secure the Pi-hole web admin console with SSL/TLS usi
 - **[Prerequisites](#prerequisites)**<br><sub>Required snap packages</sub><br>
 - **[Reconfigure Pi-hole](#reconfigure-pi-hole)**<br><sub>Port binding and config database</sub><br>
 - **[Prepare the Caddyfile](#prepare-the-caddyfile)**<br><sub>Challenges and domain blueprints</sub><br>
-- **[Adapt and apply configuration](#adapt-and-apply-configuration)**<br><sub>json ingestion and hot reloads</sub><br>
+- **[Adapt and apply configuration](#adapt-and-apply-configuration)**<br><sub>JSON ingestion and hot reloads</sub><br>
 - **[Verification](#verification)**<br><sub>Verify service status and HTTPS</sub><br>
 
 </details>
