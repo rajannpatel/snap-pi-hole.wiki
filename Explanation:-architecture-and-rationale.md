@@ -76,7 +76,7 @@ The following items are officially out of scope for this snap package:
    This snap is an alternative to the script, not a wrapper around it.
 - **HTTPS for the admin UI**
 
-   Use a reverse proxy (like Nginx or Caddy) on the host. While FTL's embedded server handles HTTPS in v6, managing certificates directly inside a strictly confined snap introduces friction that is ultimately not worth it.
+   [Use a reverse proxy like Caddy](https://github.com/pi-hole/pi-hole/wiki/Installing-Pi-hole-with-HTTPS:-A-step-by-step-guide) or nginx on the host. While FTL's embedded server handles HTTPS in v6, managing certificates directly inside a strictly confined snap introduces friction that is ultimately not worth it.
 
 **Remaining project milestones**
 - [ ] **Republish pihole-by-rajannpatel to pihole in [snapcraft.io](https://snapcraft.io/), once the name dispute is resolved**
