@@ -135,7 +135,7 @@ jq '.components[] | {name: .name, version: .version}' sbom-amd64.json
 ```
 
 ## Local Previewing and Testing
-A helper script `tests/scripts/local-preview.sh` is provided in the repository to generate BATS unit test coverage reports (using `kcov`) and Software Bill of Materials (SBOM) reports locally.
+A helper script `tests/scripts/local-preview.sh` is provided in the repository to generate BATS unit test coverage reports (using `kcov`), Software Bill of Materials (SBOM) reports, and Security Vulnerability reports locally.
 
 - **Run BATS Coverage (`kcov`)**
 
@@ -151,10 +151,18 @@ A helper script `tests/scripts/local-preview.sh` is provided in the repository t
    ./tests/scripts/local-preview.sh sbom
    ```
 
-- **Run both steps**
+- **Generate Vulnerability Report**
 
-   Generates both the coverage report and the SBOM report:
+   Runs `osv-scanner` (or uses a realistic fallback mock dataset) to compile the vulnerability dashboard containing both actionable and unpatched vulnerabilities:
+   ```bash
+   ./tests/scripts/local-preview.sh vuln
+   ```
+
+- **Run all steps**
+
+   Generates the coverage report, the SBOM report, and the vulnerability report:
    ```bash
    ./tests/scripts/local-preview.sh all
    ```
+
 

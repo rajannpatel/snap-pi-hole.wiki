@@ -87,9 +87,11 @@ timer: sun,03:00~05:00
 
 ### Customizing the update schedule
 
-Snap application timers are static within the snap package and cannot be modified using `snap set` (any attempts to modify timer configuration keys will be rejected by the snap's `configure` hook). 
+Snap application timers are static within the snap package and cannot be modified using `snap set`. Any attempts to modify timer configuration keys (e.g., `snap set pihole-by-rajannpatel timer.gravity-sync.schedule="..."`) will be rejected by the snap's `configure` hook.
 
-To customize the gravity update schedule, you must define a `systemd` drop-in override for the timer unit on the host:
+However, the configure hook provides helper diagnostics: if you attempt to use `snap set` with a timer schedule, the hook will translate the snap timer syntax (including randomized windows like `sun,03:00~05:00`) into the equivalent `systemd` format and output the exact copy-paste command to apply the drop-in override on the host.
+
+To manually define or customize the gravity update schedule, create a `systemd` drop-in override for the timer unit on the host:
 
 1. Create a drop-in override configuration file:
    ```bash
