@@ -73,7 +73,14 @@ To run successfully under strict confinement on a `core26` base, the snap cannot
 <a name="build-time-script-patching"></a>
 ## Build-time script patching
 
-The `pi_hole` part in `snapcraft.yaml` executes a sequence of stream edits (`sed`) immediately after downloading the upstream source.
+To adapt upstream source code for sandboxed execution under strict confinement, the build system employs a hybrid patching strategy during the `override-pull` stage (defined in `snap/local/build/pi-hole-override-pull.sh` and `ftl-override-pull.sh`):
+
+* **Unified Patch Files (`.patch`)**
+  
+   File-specific logic modifications (such as service control interception or git feature neutralization) are maintained as unified patches under `snap/local/patches/` and `snap/local/patches/ftl/`. These are applied cleanly using the standard `patch --forward --strip=1` utility.
+* **Global Stream Editing (`sed`)**
+  
+   System-wide replacements (such as hardcoded file path redirects or coreutils staging overrides) that span across multiple upstream files are handled via targeted `sed` operations.
 
 <a name="service-control-redirection"></a>
 ### Service control redirection
@@ -139,9 +146,15 @@ The upstream scripts define `readonly FTL_PID_FILE`. In nested bash subshells wi
 <a name="patch-rot-guards"></a>
 ## Patch-rot guards
 
-Because the source is patched at build time using stream editing, changes to upstream Pi-hole scripts could silently invalidate the target strings of `sed`. If this happens, `sed` would run without making modifications, shipping a broken script.
+Because the source is modified at build time, changes to upstream Pi-hole scripts could silently invalidate patch hunks or `sed` target strings. 
 
-To prevent this "patch-rot", the `override-pull` scriptlet includes strict `grep` assertion guards:
+To prevent this "patch-rot":
+* **Built-in Patch Guards**
+  
+   The `patch` utility is run with strict error handling, so any patch that fails to apply cleanly aborts the build immediately.
+* **Grep Assertion Guards**
+  
+   For global stream edits (`sed`), the `override-pull` scriptlet includes strict `grep` assertion checks:
 
 ```bash
 if grep -nF 'service pihole-FTL' advanced/Scripts/piholeLogFlush.sh; then
