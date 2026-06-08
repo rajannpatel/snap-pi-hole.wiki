@@ -23,7 +23,10 @@ A [snap](https://snapcraft.io/store) fixes most of that:
    Installing and rolling back the snap require only a single command each. If an update breaks your DNS, rolling back takes seconds.
 - **Confined runtime**
 
-   Pi-hole only sees its own data directories and the network. It strictly cannot write to your host's `/etc/resolv.conf` behind your back.
+   Pi-hole only sees its own data directories and the network. It strictly cannot write to your host's `/etc/resolv.conf` behind your back. For a detailed breakdown of the confinement mechanics, see the security model's [Strict Confinement](Explanation:-security-model#strict-confinement).
+- **Confined vulnerability mitigation**
+
+   Even if a bundled library contains an unpatched upstream vulnerability, strict snap confinement mitigates the threat. The daemon operates inside an isolated sandbox with restricted filesystem and process privileges. This prevents a compromised service from accessing host files or executing arbitrary system calls, turning unresolved vulnerabilities into a confined mitigation. For more on how these are tracked, see [Vulnerabilities as confined mitigation](Explanation:-security-model#vulnerabilities-as-confined-mitigation).
 - **Auditable interfaces**
 
    Privileges (like port binding, DHCP network control, and firewall control) are explicit `plugs` that the operator explicitly connects, not implicit side effects of an install script.

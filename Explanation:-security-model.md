@@ -15,7 +15,7 @@ This page outlines the strict security architecture of the [Pi-hole snap](https:
 
 <a name="strict-confinement"></a>
 ## Strict confinement
-Unlike traditional `apt` installations or Docker containers running with `--net=host` and `--privileged`, the Pi-hole [snap](https://snapcraft.io/store) runs under `strict` confinement. This means the daemon has **zero access** to the host filesystem, host processes, or host hardware unless explicitly granted via a plug.
+Unlike traditional `apt` installations or Docker containers running with `--net=host` and `--privileged`, the Pi-hole [snap](https://snapcraft.io/store) runs under `strict` confinement. This means the daemon has **zero access** to the host filesystem, host processes, or host hardware unless explicitly granted via a plug. For the operational design and comparisons to standard host mutations, see [Why a Snap](Explanation:-architecture-and-rationale#why-a-snap).
 
 ### General merits of a Snap package
 
