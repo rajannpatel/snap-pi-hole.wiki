@@ -53,3 +53,6 @@ CVE
 CMake
 pihole
 unpatchable
+unactionable
+Unactionable
+unpatched

@@ -80,11 +80,20 @@ To maintain a secure and auditable packaging pipeline, the Pi-hole snap enforces
 
    During the compilation of each snap revision, the build system automatically pulls the latest security patches from the Ubuntu security archives. This ensures that all underlying staged libraries are kept 100% up-to-date at the time of release.
 
-* **Targeted Vulnerability Tracking**
+* **Comprehensive Vulnerability Tracking**
 
-   Vulnerability tracking is performed by running `osv-scanner` on the generated Software Bill of Materials (SBOM) for each release. 
+   Vulnerability tracking is performed by running `osv-scanner` on the generated Software Bill of Materials (SBOM) for each release. The reporting dashboard surfaces all identified vulnerability matches, classifying them as either Actionable or Mitigated by Confinement.
 
-* **Actionable Reporting Policy**
+* **Confinement and Actionability Policy**
 
-   To maintain a clean and actionable security posture, reports filter out unpatchable, ignored, or needs-triage CVEs. Only patchable CVEs that have a corresponding **Ubuntu Security Notice (USN)** and have been patched are reported. If a CVE does not have a corresponding OS patch notice (USN), it is excluded from the reporting dashboard.
+   Vulnerabilities are categorised based on the availability of patches:
+
+* **Actionable Vulnerabilities (USN Available)**
+
+   Those backed by an official Ubuntu Security Notice (USN). Because all available OS security updates are automatically pulled from the Ubuntu security archives and applied at compile time, new snap releases resolve these vulnerabilities.
+
+* **Unactionable Vulnerabilities (Confined Mitigation)**
+
+   Upstream security matches for which no official USN or system library patch is currently available. While these cannot be patched immediately, **strict snap confinement** mitigates the threat. The daemon is completely sandboxed by custom AppArmor profiles and seccomp filters, and the application filesystem is read-only SquashFS. Even if an unpatched component is compromised, the attacker cannot access the host OS filesystem, invoke arbitrary kernel system calls, or pivot to other system resources.
+
 
