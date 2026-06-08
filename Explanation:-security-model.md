@@ -86,5 +86,5 @@ To maintain a secure and auditable packaging pipeline, the Pi-hole snap enforces
 
 * **Actionable Reporting Policy**
 
-   To maintain a clean and actionable security posture, reports filter out outstanding, ignored, or needs-triage CVEs. Only CVEs that have a corresponding **Ubuntu Security Notice (USN)** and have been patched are reported. If a CVE does not have a corresponding OS patch notice (USN), it is excluded from the reporting dashboard.
+   To maintain a clean and actionable security posture, reports filter out unpatchable, ignored, or needs-triage CVEs. Only patchable CVEs that have a corresponding **Ubuntu Security Notice (USN)** and have been patched are reported. If a CVE does not have a corresponding OS patch notice (USN), it is excluded from the reporting dashboard.
 
