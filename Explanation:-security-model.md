@@ -15,9 +15,9 @@ This page outlines the strict security architecture of the [Pi-hole snap](https:
 
 <a name="strict-confinement"></a>
 ## Strict confinement
-Unlike traditional `apt` installations or Docker containers running with `--net=host` and `--privileged`, the Pi-hole [snap](https://snapcraft.io/store) runs under `strict` confinement. This means the daemon has **zero access** to the host filesystem, host processes, or host hardware unless explicitly granted via a plug. For the operational design and comparisons to standard host mutations, see [Why a Snap](Explanation:-architecture-and-rationale#why-a-snap).
+Unlike traditional `apt` installations or Docker containers running with `--net=host` and `--privileged`, the Pi-hole [snap](https://snapcraft.io/store) runs under `strict` confinement. This means the daemon has **zero access** to the host filesystem, host processes, or host hardware unless explicitly granted via a plug. For the operational design and comparisons to standard host mutations, see [why a snap](Explanation:-architecture-and-rationale#why-a-snap).
 
-### General merits of a Snap package
+### General merits of a snap package
 
 Confinement and containerization in snapd offer several distinct security and management merits:
 
@@ -35,11 +35,11 @@ Confinement and containerization in snapd offer several distinct security and ma
 
 * **Granular administrative control**
 
-   After installing a snap, the root user can optionally grant additional system access the software may require through pre-defined Snap Interfaces by running a single command. Snaps can also be pinned to a revision on a per-machine basis with one command. Both Landscape and the Enterprise Store can independently provide granular control over this self-updating functionality.
+   After installing a snap, the root user can optionally grant additional system access the software may require through pre-defined snap interfaces by running a single command. Snaps can also be pinned to a revision on a per-machine basis with one command. Both Landscape and the Enterprise Store can independently provide granular control over this self-updating functionality.
 
 * **Industry adoption**
 
-   Forward-thinking software publishers have made their applications available as Snap packages. Notable software titles like Microsoft's PowerShell, HashiCorp Vault and Terraform, Docker, and Google, AWS, and Azure SDKs are installable as snap packages.
+   Forward-thinking software publishers have made their applications available as snap packages. Notable software titles like Microsoft's PowerShell, HashiCorp Vault and Terraform, Docker, and Google, AWS, and Azure SDKs are installable as snap packages.
 
 ### Vulnerabilities as confined mitigation
 
