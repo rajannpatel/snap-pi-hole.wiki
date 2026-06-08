@@ -17,6 +17,34 @@ This page outlines the strict security architecture of the [Pi-hole snap](https:
 ## Strict confinement
 Unlike traditional `apt` installations or Docker containers running with `--net=host` and `--privileged`, the Pi-hole [snap](https://snapcraft.io/store) runs under `strict` confinement. This means the daemon has **zero access** to the host filesystem, host processes, or host hardware unless explicitly granted via a plug.
 
+### General merits of a Snap package
+
+Confinement and containerization in snapd offer several distinct security and management merits:
+
+* **Security by design**
+
+   Snaps run in a sandboxed environment, and system access is denied by default. The application is strictly confined, and has granular access only to the areas of the system that are essential for its function, through pre-defined snap interfaces. For example, Canonical's own Livepatch snap application is strictly confined in this manner.
+
+* **Tamper-proof and immutable**
+
+   Snap packages are tamper-proof, GPG-signed, compressed, and read-only filesystems. 
+
+* **Safe self-updating**
+
+   The self-updating functionality is clever enough to roll back to the previous version if the upgrade fails. 
+
+* **Granular administrative control**
+
+   After installing a snap, the root user can optionally grant additional system access the software may require through pre-defined Snap Interfaces by running a single command. Snaps can also be pinned to a revision on a per-machine basis with one command. Both Landscape and the Enterprise Store can independently provide granular control over this self-updating functionality.
+
+* **Industry adoption**
+
+   Forward-thinking software publishers have made their applications available as Snap packages. Notable software titles like Microsoft's PowerShell, HashiCorp Vault and Terraform, Docker, and Google, AWS, and Azure SDKs are installable as snap packages.
+
+### Vulnerabilities as confined mitigation
+
+Under strict confinement, vulnerability management is fundamentally safer. Unresolved or unpatched upstream vulnerabilities (for which no official Ubuntu Security Notice (USN) or library patch is currently available) are effectively neutralized. Instead of presenting an immediate threat to the host system, they are treated as a **confined mitigation**: the sandbox restricts process capabilities and host interactions, ensuring that even if a vulnerable component is compromised, the attacker cannot access host resources, execute arbitrary system calls, or escape the sandbox boundary.
+
 <a name="apparmor-and-seccomp"></a>
 ## AppArmor and seccomp
 When the snap is installed, `snapd` automatically generates a bespoke AppArmor profile and a seccomp system-call filter specifically for Pi-hole.
