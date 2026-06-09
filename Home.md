@@ -152,7 +152,7 @@ The `snapd` service manages updates `transactionally` in the background. If a sn
    The `snapd` daemon updates the software `transactionally` in the background. It includes built-in rollback capabilities if an update fails. This eliminates the need to manually execute `pihole -up` and prevents OS-level dependency conflicts.
 * **Security-focused engineers**
 
-   The snap operates under strict confinement. AppArmor and `cgroups` sandbox the application, ensuring that vulnerabilities within the Pi-hole web interface or DNS engine cannot compromise the host operating system.
+   The snap operates under strict confinement. AppArmor and `cgroups` sandbox the application, ensuring that vulnerabilities within the Pi-hole web interface or DNS engine cannot compromise the host operating system. A live, interactive [Vulnerability Report](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/) is generated for every build, providing detailed confinement mitigation justifications for all detected CVEs.
 
 <a name="why-choose-the-pi-hole-snap"></a>
 ## Why choose the Pi-hole snap?
@@ -167,7 +167,7 @@ Snaps provide a comprehensive, multi-layered approach to software distribution t
    Updates are fully transactional. If a Pi-hole update breaks your network's DNS, you have clear rollback capabilities to safely return to the previous stable state (`snap revert pihole-by-rajannpatel`).
 - **Security by Design**
 
-   The snap security model follows a "deny by default" principle. Pi-hole runs in an isolated AppArmor sandbox, with system access mediated through pre-defined interfaces explicitly controlled by the administrator.
+   The snap security model follows a "deny by default" principle. Pi-hole runs in an isolated AppArmor sandbox, with system access mediated through pre-defined interfaces explicitly controlled by the administrator. Detected vulnerabilities are continuously audited against these sandbox controls and published in the live [Vulnerability Reports](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/).
 - **Long-Term Maintainability**
 
    Snapping Pi-hole decouples it from your underlying OS library versions, effectively solving dependency conflicts "forever in the future" and keeping your host operating system clean.

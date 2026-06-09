@@ -101,27 +101,38 @@ Even as the root user, it is physically impossible to modify the `pihole-FTL` bi
 
 <a name="vulnerability-scanning-and-updates"></a>
 ## Vulnerability scanning and updates
+To maintain a secure and auditable packaging pipeline, the Pi-hole snap enforces automated security updates and runs continuous vulnerability scans on every build, publishing the results to the live [Vulnerability Report](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/).
 
-To maintain a secure and auditable packaging pipeline, the Pi-hole snap enforces the following policies during the automated CI/CD build cycle:
+- **Automatic Security Updates at Compile Time**
+   
+   During the compilation of each snap revision, the build system automatically pulls the latest security patches from the Ubuntu security archives. This ensures that all underlying staged libraries are kept up-to-date at the time of release.
 
-* **Automatic Security Updates at Compile Time**
+- **Comprehensive Vulnerability Tracking**
+   
+   Vulnerability tracking is performed by running Google's `osv-scanner` on the generated Software Bill of Materials (SBOM) for each release. The reporting system runs a custom Python utility that performs a detailed **Confinement Mitigation Analysis** for each CVE:
+   
+   - **Software Bill of Materials (SBOM)**
+     
+      Every release builds CycloneDX SBOMs for the `amd64` and `arm64` architectures using `syft` and enriches them.
+   - **OSV-Scanner**
+     
+      The SBOM is scanned against the Open Source Vulnerability (OSV) database.
+   - **AI-Assisted Confinement Auditing**
+     
+      The scanner's results are analyzed by a Python utility that requests an audit from a Gemini model (via GitHub Models). To ensure the analysis is accurate and grounded, the model is provided with verifiable facts about the build toolchain (GCC compilation, target architectures, base OS) and the exact snap interfaces (plugs) declared in the `snapcraft.yaml` configuration. The utility also scans the snap's custom hooks, patches, and wrapper scripts for any direct call sites of the affected packages, giving the model concrete usage context.
 
-   During the compilation of each snap revision, the build system automatically pulls the latest security patches from the Ubuntu security archives. This ensures that all underlying staged libraries are kept 100% up-to-date at the time of release.
-
-* **Comprehensive Vulnerability Tracking**
-
-   Vulnerability tracking is performed by running `osv-scanner` on the generated Software Bill of Materials (SBOM) for each release. The reporting dashboard surfaces all identified vulnerability matches, classifying them as either Actionable or Mitigated by Confinement.
-
-* **Confinement and Actionability Policy**
-
-   Vulnerabilities are categorised based on the availability of patches:
-
-* **Actionable Vulnerabilities (USN Available)**
-
-   Those backed by an official Ubuntu Security Notice (USN). Because all available OS security updates are automatically pulled from the Ubuntu security archives and applied at compile time, new snap releases resolve these vulnerabilities.
-
-* **Unactionable Vulnerabilities (Confined Mitigation)**
-
-   Upstream security matches for which no official USN or system library patch is currently available. While these cannot be patched immediately, **strict snap confinement** mitigates the threat. The daemon is completely sandboxed by custom AppArmor profiles and seccomp filters, and the application filesystem is read-only SquashFS. Even if an unpatched component is compromised, the attacker cannot access the host OS filesystem, invoke arbitrary kernel system calls, or pivot to other system resources.
+- **Confinement and Actionability Policy**
+   
+   Vulnerabilities are categorised based on the availability of patches and their containment:
+   
+   - **Actionable Vulnerabilities (USN Available)**
+     
+      Those backed by an official Ubuntu Security Notice (USN). Because all available OS security updates are automatically pulled from the Ubuntu security archives and applied at compile time, new snap releases resolve these vulnerabilities.
+   - **Confined Mitigation (No USN Available or Sandbox-Contained)**
+     
+      Upstream security matches for which no official USN or system library patch is currently available. While these cannot be patched immediately, **strict snap confinement** mitigates the threat. The daemon is completely sandboxed by custom AppArmor profiles and seccomp filters, and the application filesystem is read-only SquashFS. Even if an unpatched component is compromised, the attacker cannot access the host OS filesystem, invoke arbitrary kernel system calls, or pivot to other system resources. For these, the interactive report details exactly how the snap's confinement mitigates the risk.
+   - **Residual Risks**
+     
+      Vulnerabilities that present a real, sandbox-escaping, or availability risk (such as DNS engine crashes, cache poisoning, host disk exhaustion, or abuse of host-reaching interfaces like `network-control`).
 
 
