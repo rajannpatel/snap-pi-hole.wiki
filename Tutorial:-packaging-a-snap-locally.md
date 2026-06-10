@@ -79,6 +79,9 @@ sudo snap install multipass
 # Install Snapcraft to compile and package the snap
 sudo snap install snapcraft --classic
 
+# Install the Go-based yq tool for YAML parsing
+sudo snap install yq
+
 # Install git, bats, shellcheck, pre-commit, yamllint, and kcov for linting, testing, and coverage analysis
 sudo apt update
 sudo apt install -y git bats shellcheck pre-commit yamllint kcov
@@ -179,7 +182,7 @@ multipass launch lts --name snap-packager-vm --cpus 4 --memory 8G
 
 ### 2. Install development tools inside the VM
 
-Run the following commands to install Git, ShellCheck, BATS, and Snapcraft inside the newly created virtual machine:
+Run the following commands to install Git, ShellCheck, BATS, Snapcraft, and `yq` inside the newly created virtual machine:
 
 ```bash
 # Update package lists and install git, bats, shellcheck, pre-commit, yamllint, and kcov
@@ -188,6 +191,9 @@ multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck pre-c
 
 # Install snapcraft package builder inside the VM
 multipass exec snap-packager-vm -- sudo snap install snapcraft --channel=9.x/candidate --classic
+
+# Install the Go-based yq tool inside the VM
+multipass exec snap-packager-vm -- sudo snap install yq
 ```
 
 ### 3. Clone and package the snap inside the VM
