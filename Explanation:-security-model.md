@@ -113,26 +113,40 @@ To maintain a secure and auditable packaging pipeline, the Pi-hole snap enforces
    
    - **Software Bill of Materials (SBOM)**
      
-      Every release builds CycloneDX SBOMs for the `amd64` and `arm64` architectures using `syft` and enriches them.
+     Every release builds CycloneDX SBOMs for the `amd64` and `arm64` architectures using `syft` and enriches them.
    - **OSV-Scanner**
      
-      The SBOM is scanned against the Open Source Vulnerability (OSV) database.
+     The SBOM is scanned against the Open Source Vulnerability (OSV) database.
    - **AI-Assisted Confinement Auditing**
      
-      The scanner's results are analyzed by a Python utility that requests an audit from a Gemini model (via GitHub Models). To ensure the analysis is accurate and grounded, the model is provided with verifiable facts about the build toolchain (GCC compilation, target architectures, base OS) and the exact snap interfaces (plugs) declared in the `snapcraft.yaml` configuration. The utility also scans the snap's custom hooks, patches, and wrapper scripts for any direct call sites of the affected packages, giving the model concrete usage context.
+     The scanner's results are analyzed by a Python utility that requests an audit from a Gemini model (via GitHub Models). To ensure the analysis is accurate and grounded, the model is provided with verifiable facts about the build toolchain (GCC compilation, target architectures, base OS) and the exact snap interfaces (plugs) declared in the `snapcraft.yaml` configuration. The utility also scans the snap's custom hooks, patches, and wrapper scripts for any direct call sites of the affected packages, giving the model concrete usage context.
+   - **CycloneDX 1.5 VEX Export**
+     
+     The confinement justifications are compiled into a machine-readable CycloneDX 1.5 VEX (Vulnerability Exploitability eXchange) document per architecture (`vex-<arch>.cdx.json`). Using deterministic UUID serial numbers based on the product name, target architecture, and timestamp, the generator writes the exploitability status of each finding to allow automated auditing tools to ingest the results.
 
 - **Confinement and Actionability Policy**
    
-   Vulnerabilities are categorised based on the availability of patches and their containment:
+   Vulnerabilities are categorised based on the availability of patches and their containment, mapping directly to standardized VEX states:
    
    - **Actionable Vulnerabilities (USN Available)**
      
-      Those backed by an official Ubuntu Security Notice (USN). Because all available OS security updates are automatically pulled from the Ubuntu security archives and applied at compile time, new snap releases resolve these vulnerabilities.
+     Those backed by an official Ubuntu Security Notice (USN). Because all available OS security updates are automatically pulled from the Ubuntu security archives and applied at compile time, new snap releases resolve these vulnerabilities. 
+     * *VEX Mapping*: Marked as `exploitable` with a response of `update`.
    - **Confined Mitigation (No USN Available or Sandbox-Contained)**
      
-      Upstream security matches for which no official USN or system library patch is currently available. While these cannot be patched immediately, **strict snap confinement** mitigates the threat. The daemon is completely sandboxed by custom AppArmor profiles and seccomp filters, and the application filesystem is read-only SquashFS. Even if an unpatched component is compromised, the attacker cannot access the host OS filesystem, invoke arbitrary kernel system calls, or pivot to other system resources. For these, the interactive report details exactly how the snap's confinement mitigates the risk.
+     Upstream security matches for which no official USN or system library patch is currently available. While these cannot be patched immediately, **strict snap confinement** mitigates the threat. The daemon is completely sandboxed by custom AppArmor profiles and seccomp filters, and the application filesystem is read-only SquashFS. Even if an unpatched component is compromised, the attacker cannot access the host OS filesystem, invoke arbitrary kernel system calls, or pivot to other system resources. For these, the interactive report details exactly how the snap's confinement mitigates the risk.
+     * *VEX Mapping*: Marked as `not_affected` with the canonical justification `protected_at_runtime`, accompanied by the detailed AppArmor/seccomp mitigation case in the description detail.
    - **Residual Risks**
      
-      Vulnerabilities that present a real, sandbox-escaping, or availability risk (such as DNS engine crashes, cache poisoning, host disk exhaustion, or abuse of host-reaching interfaces like `network-control`).
+     Vulnerabilities that present a real, sandbox-escaping, or availability risk (such as DNS engine crashes, cache poisoning, host disk exhaustion, or abuse of host-reaching interfaces like `network-control`).
+     * *VEX Mapping*: Marked as `exploitable` with a response of `update` (if a USN is available) or `can_not_fix` (if no fix exists upstream).
+   - **Triage / Lookup Failures**
+     
+     Any vulnerability with an empty analysis or a failed LLM lookup (e.g. due to API rate limits or transient outages) defaults to a safe fallback.
+     * *VEX Mapping*: Marked as `in_triage`. The reporting system never silently claims containment or safety for vulnerabilities without active analysis.
 
-
+> [!WARNING]
+> **Limitations of Automated, AI-Assisted VEX Documents**
+> - **Inherent AI Risks & Fail-Safe Bias**: Confinement mitigation claims are evaluated using an LLM. While there is a risk of classification errors, the prompt is explicitly structured with negative constraints to **fail-safe**: when in doubt, or if a component runs inside a daemon holding host-reaching interfaces, the system defaults to marking findings as `exploitable` or `in_triage`. Thus, while false safety claims (`not_affected`) are highly unlikely, users may see conservative false positives.
+> - **Context-Bound Scope**: The reachability assessment is bounded by the context supplied to the LLM (e.g. snap wrapper scripts, hooks, and build-time variables). It does not perform deep static analysis of the entire compiled upstream C source code tree of the `pihole-FTL` daemon, relying instead on process interface boundaries to establish safety bounds.
+> - **No Human Sign-Off**: Because VEX files are emitted and published automatically during the CI/CD pipeline, they are advisory in nature. They should be used as secondary security context rather than legally-binding or human-verified compliance assertions.

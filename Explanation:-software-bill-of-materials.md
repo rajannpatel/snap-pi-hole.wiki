@@ -5,7 +5,7 @@ This page explains the automated Software Bill of Materials (SBOM) generation pi
 
 - **[Software Bill of Materials (SBOM)](#software-bill-of-materials)**<br><sub>Introduction to the SBOM integration</sub><br>
 - **[Architecture & generation pipeline](#architecture-generation-pipeline)**<br><sub>How the SBOM is compiled in the build matrix</sub><br>
-- **[Accessing and downloading the SBOM](#accessing-and-downloading-the-sbom)**<br><sub>Where to find the generated JSON documents</sub><br>
+- **[Accessing and downloading the SBOM and VEX](#accessing-and-downloading-the-sbom)**<br><sub>Where to find the generated JSON documents</sub><br>
 - **[Verifying & scanning the SBOM](#verifying-scanning-the-sbom)**<br><sub>Using scanning tools to audit packages</sub><br>
 
 </details>
@@ -32,7 +32,8 @@ The SBOM is generated automatically on every push or release to the `main` branc
 | **2. Extraction** | `unsquashfs` extraction | Compiled `.snap` file | Unpacked snap directory (`extracted-snap/`) | Extracts the read-only snap filesystem to make the `dpkg` status and package documentation directories readable on the runner. |
 | **3. Cataloging Scan** | `syft` scan | Unpacked snap directory | Raw CycloneDX JSON (`sbom-<arch>.json`) | Inspects the directory using the `dpkg` cataloger to build a raw database of staged packages and versions. |
 | **4. License Enrichment** | `enrich_sbom.py` parsing | Raw CycloneDX JSON | Enriched CycloneDX JSON | Traverses `/usr/share/doc/<package>/copyright` files using DEP-5 parsing and regex heuristics to inject missing package licenses dynamically. |
-| **5. Frontend Rendering** | Client-side Loader | Enriched CycloneDX JSON | Interactive Dashboard (`docs/sbom/`) | Loads and displays the completed SBOM dataset dynamically inside the Vanilla Framework-themed web client. |
+| **5. VEX Generation** | `summarize_osv_reports.py` | Confinement Analysis & SBOM | CycloneDX VEX JSON (`vex-<arch>.cdx.json`) | Translates the sandbox confinement analysis for detected CVEs into machine-readable exploitability states. |
+| **6. Frontend Rendering** | Client-side Loader | Enriched CycloneDX JSON | Interactive Dashboard (`docs/sbom/`) | Loads and displays the completed SBOM dataset dynamically inside the Vanilla Framework-themed web client. |
 
 
 ### 1. Stage-Package Metadata Injection
@@ -98,18 +99,19 @@ The scanner outputs the results as a standard **`CycloneDX` JSON** document name
 ---
 
 <a name="accessing-and-downloading-the-sbom"></a>
-## Accessing and downloading the SBOM
+## Accessing and downloading the SBOM and VEX
 
-The generated SBOM documents are kept alongside each CI run:
+The generated SBOM and VEX documents are kept alongside each CI run:
 
 1. **GitHub Actions Artifacts**
    * Navigate to the **Actions** tab of the `snap-pi-hole` repository.
    * Click on the workflow run corresponding to the push or release.
    * Scroll down to the **Artifacts** section.
-   * Download the `sbom-amd64` or `sbom-arm64` zip package.
+   * Download the `sbom-amd64`, `sbom-arm64`, or `vulnerability-reports` (containing `vex-<arch>.cdx.json`) zip packages.
 
-2. **Release Assets**
+2. **Release/Dashboard Assets**
    * For tagged releases, the SBOM JSON files are uploaded directly to the release page.
+   * The live [Vulnerability Dashboard](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/) provides direct links to download the `.cdx.json` VEX document for each architecture.
 
 ---
 
@@ -132,6 +134,15 @@ You can parse the `CycloneDX` JSON to list all operating system packages built i
 ```bash
 # Extract the list of packages and versions using jq
 jq '.components[] | {name: .name, version: .version}' sbom-amd64.json
+```
+
+### 3. Vulnerability Exploitability eXchange (VEX)
+In addition to the static SBOM, the pipeline emits a companion CycloneDX 1.5 VEX JSON document (`vex-<arch>.cdx.json`) mapping the snap's confinement analysis to standard VEX states. This lets automated compliance tools programmatically ingest the sandbox exploitability status.
+
+For example, you can query all vulnerabilities and their VEX analysis states, justifications, and responses:
+```bash
+# View VEX states, justifications, and details
+jq '.vulnerabilities[] | {id: .id, state: .analysis.state, justification: .analysis.justification, response: .analysis.response}' vex-amd64.cdx.json
 ```
 
 ## Local Previewing and Testing
