@@ -3,9 +3,9 @@ This document explains the CI/CD pipelines, release channels, and the process fo
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Upstream updates](#upstream-updates)**<br><sub>GitHub actions cron job</sub><br>
-- **[The CI/CD pipeline](#the-cicd-pipeline)**<br><sub>Build and dynamic routing</sub><br>
-- **[Manual promotions](#manual-promotions)**<br><sub>Explicit channel overrides</sub><br>
+- **[Upstream updates](#upstream-updates)**<br><sub>GitHub Actions cron job</sub><br>
+- **[The CI/CD pipeline](#the-cicd-pipeline)**<br><sub>Build and release pipeline</sub><br>
+- **[Straight to Stable release workflow](#straight-to-stable-release-workflow)**<br><sub>Automated delivery model</sub><br>
 
 </details>
 
@@ -14,7 +14,7 @@ This document explains the CI/CD pipelines, release channels, and the process fo
 <a name="upstream-updates"></a>
 ## Upstream updates
 
-A GitHub Actions workflow runs daily to check for new releases in the upstream Pi-hole repositories (`pi-hole/FTL`, `pi-hole/pi-hole`, and `pi-hole/web`). If a new release is found, it automatically creates a Pull Request to update the `snapcraft.yaml` with the latest tags. When this PR is merged to `main`, it automatically triggers the primary CI/CD pipeline.
+A GitHub Actions workflow (`track-upstream-releases.yml`) runs daily to check for new releases in the upstream Pi-hole repositories (`pi-hole/FTL`, `pi-hole/pi-hole`, and `pi-hole/web`). If a new release is found, it automatically creates a Pull Request to update the `snapcraft.yaml` with the latest tags. When this PR is merged to `main`, it automatically triggers the primary CI/CD pipeline.
 
 <a name="the-cicd-pipeline"></a>
 ## The CI/CD pipeline
@@ -30,25 +30,29 @@ The project utilizes a single, unified GitHub Actions workflow (`cicd.yml`) to h
 3. **Smoke testing**
 
    Executes a rigorous end-to-end testing suite that validates AppArmor confinement, local DNS resolution, web UI health, gravity updates, and over-the-top data migrations.
-4. **Dynamic routing**
+4. **Publish to Snap Store**
 
-   If all tests pass, the pipeline dynamically determines which Snap Store channels to publish to by parsing the upstream version string from the snap package:
-   * **`latest/edge`**
+   If all tests pass, the built snaps are released directly to the Snap Store.
 
-      Development builds containing `-alpha` or post-tag commit hashes (e.g., `-g`).
-   * **`latest/beta`**
+<a name="straight-to-stable-release-workflow"></a>
+## Straight to Stable release workflow
 
-      Pre-release builds containing `-beta`.
-   * **`latest/candidate`**
+The project uses a **"straight to stable"** release workflow. Instead of routing builds through developmental channels (such as `edge`, `beta`, or `candidate`) or requiring manual maintainer promotion, every successful run of the CI/CD pipeline on the `main` branch publishes the snap directly to the **`latest/stable`** channel.
 
-      Release candidates containing `-rc`.
-   * **`latest/stable`**
-   
-      Clean release tags (e.g., `v6.4.2`). The pipeline automatically publishes stable releases to all channels (stable, candidate, beta, and edge) simultaneously.
+This delivery model features the following characteristics:
 
-<a name="manual-promotions"></a>
-## Manual promotions
+* **Automatic Upstream Syncing**
 
-While the CI/CD pipeline handles automated routing based on semantic versioning, maintainers can also use the **Promote pipeline** (`promote.yml`). 
+   When upstream releases stable updates, they are automatically detected by the daily tracker, which triggers the build, test, and release process. Once published to `latest/stable`, the snap will update on user devices automatically via `snapd`'s background refresh mechanism.
 
-Triggered manually via the GitHub Actions UI, this workflow allows a maintainer to explicitly promote a known-good snap revision from one channel (e.g., `candidate`) to another (e.g., `stable`) without requiring a fresh rebuild.
+* **Continuous Integration Guardrails**
+
+   Before any build is released to `latest/stable`, it must pass the comprehensive test suite (linting, unit tests, multi-architecture smoke testing, and distribution compatibility checks). This guarantees that only fully verified builds reach the stable channel.
+
+* **Multi-Architecture Support**
+
+   Builds for primary architectures (`amd64` and `arm64`) are released immediately via the primary pipeline. Other supported architectures (`armhf`, `ppc64el`, `riscv64`, and `s390x`) are built asynchronously on the Launchpad build farm via `launchpad-builds.yml` and are similarly published directly to the `latest/stable` channel upon completion.
+
+* **No Manual Promotion**
+
+   By automating the publishing step directly to the `stable` channel, maintainers do not need to manually promote revisions or run manual promotion workflows.
