@@ -190,7 +190,7 @@ multipass exec snap-packager-vm -- sudo apt update
 multipass exec snap-packager-vm -- sudo apt install -y git bats shellcheck pre-commit yamllint kcov
 
 # Install snapcraft package builder inside the VM
-multipass exec snap-packager-vm -- sudo snap install snapcraft --channel=9.x/candidate --classic
+multipass exec snap-packager-vm -- sudo snap install snapcraft --channel=9.x/stable --classic
 
 # Install the Go-based yq tool inside the VM
 multipass exec snap-packager-vm -- sudo snap install yq
