@@ -61,7 +61,7 @@ To prevent regression and guarantee strict confinement, the automated CI/CD pipe
 
 * **Supervisor cgroup and namespace probes (`snap-exec` and `snapctl`)**
 
-   On newer distributions (such as Ubuntu 26.04 LTS) and cgroups v2-enabled kernels, the internal `snapd` bootstrap launchers query cgroup limits (`/sys/fs/cgroup/.../cpu.max`) and container mount info (`/proc/.../mountinfo`). AppArmor denies these accesses because they are not declared in the application's runtime profile. Since these requests are handled by the host’s read-only supervisor binaries and fail gracefully without affecting payload functions, they are filtered out. To prevent security blind spots, the filters strictly match only these specific files when requested by the `snap-exec` or `snapctl` commands.
+   On newer distributions (such as Ubuntu 26.04 LTS) and cgroups v2-enabled kernels, the internal `snapd` bootstrap launchers and systemd service unit wrappers query cgroup limits (`/sys/fs/cgroup/.../cpu.max` under both `.scope` and `.service` slices) and container mount info (`/proc/.../mountinfo`). AppArmor denies these accesses because they are not declared in the application's runtime profile. Since these requests are handled by the host’s read-only supervisor binaries and fail gracefully without affecting payload functions, they are filtered out. To prevent security blind spots, the filters strictly match only these specific files when requested by the `snap-exec` or `snapctl` commands.
 
 * **Standard DAC permission fallbacks (`dac_read_search`, `dac_override`)**
 
