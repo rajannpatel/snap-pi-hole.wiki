@@ -20,19 +20,19 @@ The following section describes the strict isolation boundary between the host O
 - **Host OS Boundary**
 
    Houses the kernel-level sandboxing control mechanisms.
-  - **`snapd` Daemon** — Initializes and manages the snap container lifecycle.
-  - **AppArmor Module** — Enforces runtime system boundaries and access limits.
-  - **Host Network Stack** — Bridges external host interfaces with the sandbox.
+  - **`snapd` Daemon** - Initializes and manages the snap container lifecycle.
+  - **AppArmor Module** - Enforces runtime system boundaries and access limits.
+  - **Host Network Stack** - Bridges external host interfaces with the sandbox.
 
 - **Snap Sandbox (Pi-hole Context)**
 
    Confines the application daemon runtime.
-  - **Runtime Daemon** — The `pihole-FTL` process.
-  - **Read-Only Squashfs Mount** — Stores immutable application files.
-    - `/bin/pihole-FTL` — The core daemon binary.
-    - `/opt/pihole/` — Operational scripts.
-    - `/var/www/html/` — The web administration user interface.
-  - **Writable Mounts** — Stores persistent runtime configuration and diagnostics.
+  - **Runtime Daemon** - The `pihole-FTL` process.
+  - **Read-Only Squashfs Mount** - Stores immutable application files.
+    - `/bin/pihole-FTL` - The core daemon binary.
+    - `/opt/pihole/` - Operational scripts.
+    - `/var/www/html/` - The web administration user interface.
+  - **Writable Mounts** - Stores persistent runtime configuration and diagnostics.
     - `/etc/pihole/` (mapped to `/var/snap/pihole-by-rajannpatel/current/etc/pihole/` on the host).
     - `/var/log/pihole/` (mapped to `/var/snap/pihole-by-rajannpatel/common/var/log/pihole/` on the host).
 
@@ -72,12 +72,12 @@ When a client queries the network, the traffic bypasses Docker abstractions and 
 
 5. **Resolution Decision**
 
-   - **Case A — Domain Blocked (Adlist Match)**
+   - **Case A - Domain Blocked (Adlist Match)**
      The daemon immediately responds to the client with `0.0.0.0` (or `::` for IPv6). The request is blocked locally, and no external query is made.
-   - **Case B — Domain Allowed (No Match)**
-     1. **Forward Query** — The daemon forwards the query to the configured upstream DNS resolver (e.g., Quad9) over a secure protocol (e.g., DNS-over-TLS on Port 853).
-     2. **Upstream Response** — The upstream resolver returns the resolved IP address to `pihole-FTL`.
-     3. **Client Response** — `pihole-FTL` forwards the resolved IP address back to the local network client.
+   - **Case B - Domain Allowed (No Match)**
+     1. **Forward Query** - The daemon forwards the query to the configured upstream DNS resolver (e.g., Quad9) over a secure protocol (e.g., DNS-over-TLS on Port 853).
+     2. **Upstream Response** - The upstream resolver returns the resolved IP address to `pihole-FTL`.
+     3. **Client Response** - `pihole-FTL` forwards the resolved IP address back to the local network client.
 
 ### DNS resolution steps summary
 
@@ -87,7 +87,7 @@ When a client queries the network, the traffic bypasses Docker abstractions and 
 | **2** | Host Physical Interface | AppArmor Security Filter | Internal | Packet is routed to the listening socket. |
 | **3** | AppArmor Security Filter | `pihole-FTL` (Sandbox) | Internal | AppArmor allows ingress via active `network-bind` plug. |
 | **4** | `pihole-FTL` (Sandbox) | `gravity.db` Database | Local SQL | FTL daemon checks the queried domain. |
-| **5a** | `pihole-FTL` (Sandbox) | Local Network Client | UDP 53 | **Case A (Blocked)** — Instantly returns `0.0.0.0` to block the query. |
-| **5b** | `pihole-FTL` (Sandbox) | Upstream DNS Resolver | TLS 853 / UDP 53 | **Case B (Allowed)** — Forwards query to upstream DNS resolver. |
+| **5a** | `pihole-FTL` (Sandbox) | Local Network Client | UDP 53 | **Case A (Blocked)** - Instantly returns `0.0.0.0` to block the query. |
+| **5b** | `pihole-FTL` (Sandbox) | Upstream DNS Resolver | TLS 853 / UDP 53 | **Case B (Allowed)** - Forwards query to upstream DNS resolver. |
 | **6b** | Upstream DNS Resolver | `pihole-FTL` (Sandbox) | TLS 853 / UDP 53 | Upstream resolver returns the resolved IP address. |
 | **7b** | `pihole-FTL` (Sandbox) | Local Network Client | UDP 53 | FTL daemon returns the resolved IP address to client. |
