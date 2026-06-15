@@ -56,3 +56,7 @@ unpatchable
 unactionable
 Unactionable
 unpatched
+cgroup
+cgroups
+SDKs
+Actionability
