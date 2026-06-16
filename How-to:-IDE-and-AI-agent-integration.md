@@ -34,11 +34,12 @@ Choose one editor for the host desktop experience.
 
 VS Code has mature remote support for WSL and SSH.
 
-* **Linux**: Install via snap:
+* Linux: install via snap:
+
   ```bash
   sudo snap install code --classic
   ```
-* **macOS / Windows**: Download the official installer from the
+* macOS / Windows: download the official installer from the
   [VS Code website](https://code.visualstudio.com/).
 * For remote workflows, install the relevant VS Code extension:
   [WSL](https://code.visualstudio.com/docs/remote/wsl) on Windows, or
@@ -51,11 +52,12 @@ Zed supports SSH and WSL remote development on supported platforms. See the
 and [Zed on Windows documentation](https://zed.dev/docs/windows) for current
 platform-specific behavior.
 
-* **Linux / macOS**:
+* Linux / macOS:
+
   ```bash
   curl https://zed.dev/install.sh | sh
   ```
-* **Windows**: Download the installer from the [Zed website](https://zed.dev/).
+* Windows: download the installer from the [Zed website](https://zed.dev/).
 
 ### Windows command shell
 
@@ -291,13 +293,59 @@ The launch installs the project toolchain in the Workshop container and
 registers the project actions. Your checkout remains in the Linux environment
 and is bind-mounted into the container at `/project`.
 
+### Local Workshop customizations
+
+The committed `workshop.yaml` is the project contract. It contains the SDKs,
+connections, and actions required for every contributor to build, test, install,
+and smoke-test this snap.
+
+Use `.workshop-local/` for personal helpers and notes that should not be
+committed:
+
+- shell scripts that wrap `workshop run snap-pi-hole -- ...`
+- aliases for preferred AI agents, models, or editor workflows
+- local notes about host paths, tokens, or one-off experiments
+- temporary action wrappers while developing a change
+
+Do not put alternate Workshop definition files there. Workshop does not merge a
+local overlay with the committed `workshop.yaml`, and replacing the root
+manifest can hide project failures before review. If the shared Workshop
+environment needs a new SDK, mount, connection, or action, update the committed
+`workshop.yaml` and validate it with the project tests.
+
+The committed Workshop actions are intentionally self-describing:
+
+- `doctor` checks every tool used by the actions, including `yq`.
+- `context` reads the action list from `workshop.yaml` instead of duplicating it.
+- `shellcheck` and `yamllint` fail loudly and only lint the intended project files.
+- `build` and `clean` run Snapcraft through `sudo` because destructive-mode
+  Snapcraft may need host snap privileges.
+- `install` discovers local `.snap` files with shell filename expansion instead
+  of parsing `ls` output.
+- `logs` uses `snap logs -n="${1:-100}"`, which is supported by the snapd version
+  used by the Workshop environment.
+
+Keep secrets out of committed files. Prefer passing tokens and model choices at runtime:
+
+```bash
+workshop run snap-pi-hole --env CLAUDE_MODEL=sonnet -- context
+```
+
+Example local helper script (e.g. `.workshop-local/run.sh`):
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+workshop run snap-pi-hole -- "$@"
+```
+
 ---
 
 <a name="6-configure-ai-coding-agents"></a>
 ## Configure AI coding agents
 
 Use these rules for AI coding agents such as Cline, Cursor, GitHub Copilot,
-Zed Assistant, or other agentic coding tools.
+Zed Assistant, or other coding tools with agent workflows.
 
 ```markdown
 # Agent Execution Rules for snap-pi-hole
