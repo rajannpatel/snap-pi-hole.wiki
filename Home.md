@@ -23,6 +23,13 @@ It is a strictly confined, native [snap](https://snapcraft.io/store) package for
 
 The lifecycle of your Pi-hole deployment is organized into three phases: Day 0, Day 1, and Day 2. Whether you are an **Infrastructure as Code (IaC) engineer**, a **security-focused professional**, or an **Ubuntu administrator**, this framework guides you from initial design to long-term maintenance.
 
+> [!NOTE]
+> Most command examples in this wiki use Bash syntax. On Windows, install
+> [Git for Windows](https://git-scm.com/download/win), open Git Bash, and run
+> host-side commands there unless a guide explicitly labels a command block as
+> `powershell`. Use the Ubuntu WSL terminal for commands that a guide says to
+> run inside WSL2.
+
 ### 🌅 Day 0: Design and architecture
 
 Day 0 focuses on planning, architecture, and selecting the right environment for your deployment goals. 

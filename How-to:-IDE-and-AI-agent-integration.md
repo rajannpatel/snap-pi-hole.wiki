@@ -57,6 +57,15 @@ platform-specific behavior.
   ```
 * **Windows**: Download the installer from the [Zed website](https://zed.dev/).
 
+### Windows command shell
+
+Before running commands from this documentation on Windows, install
+[Git for Windows](https://git-scm.com/download/win) and open **Git Bash**.
+Most command blocks in this wiki use Bash syntax. Use Git Bash for Windows
+host commands, use the Ubuntu WSL terminal for commands that run inside WSL2,
+and use PowerShell only when a command block is explicitly labelled
+`powershell`.
+
 ---
 
 <a name="2-prepare-the-linux-environment"></a>
@@ -105,6 +114,9 @@ For more detail, see the official
 documentation.
 
 ### Windows with WSL2
+
+Start from Git Bash for Windows host commands, then open the Ubuntu WSL terminal
+for the Linux setup commands.
 
 Install Ubuntu on WSL2 using Microsoft's
 [WSL installation guide](https://learn.microsoft.com/windows/wsl/install).
@@ -219,8 +231,8 @@ inside WSL.
 
 For Zed, use its WSL remote workflow from
 [Zed on Windows](https://zed.dev/docs/windows). Avoid running verification from
-PowerShell or `cmd.exe`; run Workshop commands from the WSL terminal attached to
-the project.
+PowerShell or `cmd.exe`; run Windows host commands from Git Bash and Workshop
+commands from the WSL terminal attached to the project.
 
 ### macOS with a Linux VM
 

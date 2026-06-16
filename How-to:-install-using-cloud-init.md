@@ -71,6 +71,10 @@ Deploy your cloud-init configurations using any of the following platforms.
 
 Multipass is a lightweight VM manager for macOS, Windows, and Linux. It is a convenient path for local cloud-init deployment testing:
 
+> [!NOTE]
+> On Windows, install [Git for Windows](https://git-scm.com/download/win) and
+> run these commands from Git Bash. The command examples below use Bash syntax.
+
 1. **Launch the instance**
    
    Pass your cloud-init YAML file directly to the Multipass CLI:

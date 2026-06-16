@@ -20,7 +20,7 @@
 ## Prerequisites
 
 Before starting, ensure you have Multipass installed on your host system:
-* **Windows**: Install via `winget install Canonical.Multipass` or download from the official installer.
+* **Windows**: Install [Git for Windows](https://git-scm.com/download/win), open Git Bash, then install Multipass from the official installer. Most commands in this guide use Bash syntax and should be run from Git Bash on Windows.
 * **macOS**: Install via `brew install --cask multipass` or download from the official installer.
 * **Linux**: Install via [snap](https://snapcraft.io/store): `sudo snap install multipass`.
 
@@ -68,19 +68,19 @@ multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2
 #### Windows
 ---
 
-On Windows, run the launch command and the PowerShell-specific polling statement:
+On Windows, open Git Bash and run the same Bash-style commands:
 
-```powershell
+```bash
 # 1. spin up the Ubuntu Core 26 VM
-multipass launch `
-  --name pihole-vm `
-  --cpus 4 `
-  --memory 8G `
-  --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml `
+multipass launch \
+  --name pihole-vm \
+  --cpus 4 \
+  --memory 8G \
+  --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   core26
 
-# 2. wait until snap installs (Windows PowerShell syntax)
-while (((multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>$null") -join "`n") -notmatch "^installed:") { Start-Sleep -Seconds 5 }; multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/null | grep '^installed:'"
+# 2. wait until snap installs
+until multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/null | grep '^installed:'"; do sleep 5; done
 
 # 3. print the Pi-hole admin URL
 multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'

@@ -111,7 +111,7 @@ documentation.
 > [!IMPORTANT]
 > **Cross-Platform Compatibility (macOS & Windows)**:
 > Canonical Workshop and LXD require Linux container primitives and cannot run natively on macOS or Windows.
-> - **Windows**: Use Ubuntu on WSL2 with systemd enabled, then run the Linux setup commands inside WSL2.
+> - **Windows**: Install [Git for Windows](https://git-scm.com/download/win) and use Git Bash for Windows host commands. Use Ubuntu on WSL2 with systemd enabled, then run the Linux setup commands inside the Ubuntu WSL terminal.
 > - **macOS**: Use a Linux VM, for example with [Multipass](https://canonical.com/multipass/install), then run the Linux setup commands inside that VM.
 >
 > See [[IDE and AI agent setup|How-to:-IDE-and-AI-agent-integration]] for the full cross-platform setup.
