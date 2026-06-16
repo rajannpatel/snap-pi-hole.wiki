@@ -13,7 +13,7 @@ How the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) operates as a
 <a name="environmental-resiliency"></a>
 ## Environmental resiliency
 
-Pi-hole's hardest deployment problems historically stem from network bindings across fragmented Linux ecosystems. The Pi-hole snap alleviates these pains by packaging the entire stack into a strictly confined, immutable image that interacts cleanly with the host network stack via controlled `plugs`.
+Pi-hole's hardest deployment problems historically stem from network bindings across fragmented Linux ecosystems. The Pi-hole snap alleviates these pains by packaging the entire stack into a [strictly confined](https://snapcraft.io/docs/snap-confinement), immutable image that interacts cleanly with the host network stack via controlled `plugs`.
 
 | Environment | How the Snap Alleviates Pain |
 |-------------|------------------------------|
@@ -21,7 +21,7 @@ Pi-hole's hardest deployment problems historically stem from network bindings ac
 | **Docker** | Installing Pi-hole via Docker often leads to MACvLAN headaches, bridge routing issues, and `--net=host` security compromises. The snap runs natively on the host kernel with strict AppArmor confinement, eliminating Docker networking abstraction layers while remaining containerized. |
 | **Kubernetes** | While K8s uses CoreDNS internally, running Pi-hole as a network-wide DNS sinkhole on a K8s node often causes catastrophic port 53 collisions. The snap’s `pihole snap-check` tooling proactively detects Kubelet/CoreDNS port hijacking before allowing FTL to start. |
 | **VMs / Hypervisors** | Hypervisors ([LXD](https://canonical.com/lxd), KVM) spawn rogue `dnsmasq` instances on virtual bridges (e.g., `virbr0`). The snap allows you to restrict Pi-hole's listening behavior (`ftl.dns.listeningMode`) natively via `snap set`, gracefully sidestepping VM bridge collisions. |
-| **Snaps** | The snap acts as a single, atomic network appliance. Rollbacks, upgrades, and configurations are transactional, guaranteeing that the network's primary DNS infrastructure is never left in a corrupted state. |
+| **Snaps** | The snap acts as a single, atomic network appliance. Rollbacks, upgrades, and configurations are transactional, reducing the chance that the network's primary DNS infrastructure is left in a corrupted state. |
 
 ---
 
@@ -31,7 +31,7 @@ Pi-hole's hardest deployment problems historically stem from network bindings ac
 Enterprise appliances do not fail silently. The Pi-hole snap employs aggressive diagnostic tooling (`sudo pihole snap-check`) and runtime hooks to detect, validate, and remediate network conflicts before they take your network offline.
 
 > [!IMPORTANT]
-> To probe active socket states (such as scanning `/proc/net/tcp` and `/proc/net/udp` to verify port bindings), these diagnostic tools require the `network-observe` interface. This interface is automatically connected upon installation. If the interface is disconnected, AppArmor profile policies will block access to these directories, resulting in diagnostic check failures and security denials.
+> To probe active socket states (such as scanning `/proc/net/tcp` and `/proc/net/udp` to verify port bindings), these diagnostic tools require the [`network-observe`](https://snapcraft.io/docs/network-observe-interface) interface. Store installs normally connect this interface, but operators should verify with [`snap connections`](https://snapcraft.io/docs/interface-management) `pihole-by-rajannpatel`. If the interface is disconnected, [AppArmor](https://snapcraft.io/docs/explanation/security/security-policies) profile policies will block access to these directories, resulting in diagnostic check failures and security denials.
 
 
 <a name="systemd-resolved--localhost-resolvers"></a>

@@ -1,4 +1,4 @@
-When you encounter an issue, crash, or unexpected behavior with the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel), gathering the correct diagnostic information is critical for developers to identify the root cause quickly. Because the [snap](https://snapcraft.io/store) operates under strict AppArmor confinement, standard upstream troubleshooting commands (like `pihole -d`) may not capture the necessary context.
+When you encounter an issue, crash, or unexpected behavior with the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel), gathering the correct diagnostic information is critical for developers to identify the root cause quickly. Because the [snap](https://snapcraft.io/store) operates under [strict AppArmor confinement](https://snapcraft.io/docs/snap-confinement), standard upstream troubleshooting commands (like `pihole -d`) may not capture the necessary context.
 
 Instead, the snap provides a dedicated diagnostic tool called `pihole snap-debug`.
 <details>
@@ -26,7 +26,7 @@ You should use `pihole snap-debug` whenever you experience:
 The upstream `pihole -d` command relies on host-level commands (`ip route`, `systemctl status`) that fail silently inside the snap's sandbox. The `pihole snap-debug` tool is engineered specifically for the snap environment. It gathers:
 - **Interface State**
 
-   Verifies that snapd has granted the necessary network and system observation permissions.
+   Verifies that [`snapd`](https://snapcraft.io/docs/tutorials/install-the-daemon) has granted the necessary network and system observation permissions.
 - **Port Collisions**
 
    Detects host-level conflicts (like the `systemd-resolved` local DNS resolver service) blocking Pi-hole from binding to port 53.
@@ -35,7 +35,7 @@ The upstream `pihole -d` command relies on host-level commands (`ip route`, `sys
    Verifies that `gravity.db` is correctly built and has actively enabled adlists populated, and checks the status of `pihole-FTL.db`.
 - **DNS Configuration**
 
-   Parses your `pihole.toml` to guarantee upstream DNS servers are configured (which are strictly required for downloading adlists).
+   Parses your `pihole.toml` to verify upstream DNS servers are configured, which is required for downloading adlists.
 - **Confinement Logs**
 
    Extracts hidden AppArmor `DENIED` messages from your kernel ring buffer (`dmesg`).

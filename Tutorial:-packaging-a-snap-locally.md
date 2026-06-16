@@ -27,10 +27,10 @@ If you are new to packaging applications or working with virtual environments, y
    A secure, confined software package designed to run consistently across many Linux distributions.
 * **[Snapcraft](https://snapcraft.io/)**
 
-   The build tool and command-line utility used to compile and bundle source code into a `.snap` file.
+    The build tool and command-line utility used to compile and bundle source code into a `.snap` file (see the [Snapcraft documentation](https://snapcraft.io/docs)).
 * **[Multipass](https://multipass.run/)**
 
-   A lightweight tool developed by Canonical that lets you launch and manage clean, isolated Ubuntu LTS virtual machines (VMs) with a single command.
+    A lightweight tool developed by Canonical that lets you launch and manage clean, isolated Ubuntu LTS virtual machines (VMs) with a single command (see the [Multipass website](https://multipass.run/)).
 * **Git**
 
    A version control system used to download ("clone") and track the source code repository of this project.
@@ -39,13 +39,13 @@ If you are new to packaging applications or working with virtual environments, y
    A static analysis (linter) tool that automatically scans shell scripts to detect bugs, syntax issues, and style violations.
 * **BATS (Bash Automated Testing System)**
 
-   A testing framework for Bash scripts used to run unit and integration test suites.
+   A testing framework for Bash scripts used to run unit and integration test suites (see [BATS Core](https://bats-core.readthedocs.io/)).
 * **`yamllint`**
 
    A linter for YAML files that checks for syntax validity, key repetition, and cosmetic issues like formatting and indentation.
 * **`kcov`**
 
-   A code coverage tool for compiled languages, Python, and shell scripts. It analyzes execution paths during unit testing to report which lines of code were executed.
+   A code coverage tool for compiled languages, Python, and shell scripts. It analyzes execution paths during unit testing to report which lines of code were executed (see the [code coverage tool on GitHub](https://github.com/SimonKagstrom/kcov)).
 
 ---
 
@@ -76,8 +76,8 @@ Open your terminal and run the following commands to install the required packag
 # Install Multipass to manage virtual machines
 sudo snap install multipass
 
-# Install Snapcraft to compile and package the snap
-sudo snap install snapcraft --classic
+# Install the same Snapcraft major channel used by CI (using classic confinement: https://snapcraft.io/docs/classic-confinement)
+sudo snap install snapcraft --channel=9.x/stable --classic
 
 # Install the Go-based yq tool for YAML parsing
 sudo snap install yq
@@ -135,7 +135,7 @@ Once launched, the interactive script guides you through the process:
    Offers to run ShellCheck and BATS unit tests in the foreground on your host while the VM boots.
 4. **Clean & Build**
 
-   Prompts you to build the snap. It runs `snapcraft clean` and `snapcraft` to compile the source code into a `.snap` file.
+   Prompts you to build the snap. It runs `snapcraft clean` and `snapcraft` to compile the source code into a `.snap` file using the [`core26`](https://snapcraft.io/docs/base-snaps) build environment.
 5. **Transfer & Installation**
 
    Transfers the newly built snap file into the running VM and installs it.

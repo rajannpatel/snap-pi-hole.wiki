@@ -26,7 +26,7 @@ A [snap](https://snapcraft.io/store) fixes most of that:
    Pi-hole only sees its own data directories and the network. It strictly cannot write to your host's `/etc/resolv.conf` behind your back. For a detailed breakdown of the confinement mechanics, see the security model's [Strict Confinement](Explanation:-security-model#strict-confinement).
 - **Confined vulnerability mitigation**
 
-   Even if a bundled library contains an unpatched upstream vulnerability, strict snap confinement mitigates the threat. The daemon operates inside an isolated sandbox with restricted filesystem and process privileges. This prevents a compromised service from accessing host files or executing arbitrary system calls, turning unresolved vulnerabilities into a confined mitigation. For more on how these are tracked, see [Vulnerabilities as confined mitigation](Explanation:-security-model#vulnerabilities-as-confined-mitigation).
+   Even if a bundled library contains an unpatched upstream vulnerability, strict [snap confinement](https://snapcraft.io/docs/snap-confinement) reduces the blast radius. The daemon operates inside an isolated sandbox with restricted filesystem and process privileges, so many conventional host-compromise paths are blocked. This is not a blanket safety claim: availability bugs, DNS correctness bugs, and bugs reachable from apps holding host-reaching interfaces can still carry residual risk. For more on how these are tracked, see [Vulnerabilities as confined mitigation](Explanation:-security-model#vulnerabilities-as-confined-mitigation).
 - **Auditable interfaces**
 
    Privileges (like port binding, DHCP network control, and firewall control) are explicit `plugs` that the operator explicitly connects, not implicit side effects of an install script.
@@ -46,7 +46,7 @@ The snap consists of four build parts defined in `snapcraft.yaml`:
    Clones the `pi-hole/FTL` repository and builds the DNS daemon natively using CMake.
 2. **`pi_hole`**
    
-   Pulls the `pi-hole/pi-hole` repository (the `pihole` CLI and supporting bash scripts) and stages it under `/opt/pihole`. Source-level patches applied during the build adapt internal commands for strict confinement, swapping out host-level daemon/service commands (`service`/`systemctl`), redirecting PID files to writable directories, and neutralizing unauthorized `chown` and `git` calls.
+   Pulls the `pi-hole/pi-hole` repository (the `pihole` CLI and supporting bash scripts) and stages it under `/opt/pihole`. Source-level patches applied during the build adapt internal commands for strict confinement, swapping out host-level daemon/service commands (`service`/`systemctl`), redirecting PID files to writable directories, neutralizing unauthorized `chown` calls, and replacing local git version reads with generated version metadata.
 3. **`web`**
    
    Pulls the `pi-hole/web` repository into `$SNAP/var/www/html/admin`, which is then served by FTL's embedded CivetWeb server instance.
@@ -56,7 +56,11 @@ The snap consists of four build parts defined in `snapcraft.yaml`:
 
 ### Path remapping
 
-Rather than patching Pi-hole's C code and bash scripts to understand snap-specific paths, path remapping is handled entirely by snapd via a `layout:` block in `snapcraft.yaml`. This block seamlessly bind-mounts the upstream-hardcoded paths (like `/etc/pihole`) onto writable directories within the snap's mount namespace (`$SNAP_DATA/etc/pihole`). The C code and bash scripts keep their original paths and work out of the box without environment-variable plumbing.
+Most path compatibility is handled by snapd via a [`layout:`](https://snapcraft.io/docs/snap-layouts) block in `snapcraft.yaml`. This block bind-mounts upstream-hardcoded paths (like `/etc/pihole`) onto writable directories within the snap's mount namespace (`$SNAP_DATA/etc/pihole`). That keeps the C code and bash scripts using their original filesystem paths for configuration, logs, web assets, helper scripts, and repository templates.
+
+Layouts are not the whole adaptation story. Upstream still needs targeted source patches for behavior that cannot be fixed with mount points alone, including PID paths under `/run`, daemon control through `service`/`systemctl`, missing host users, dnsmasq privilege-dropping assumptions, and mbedTLS 3.x API changes. Maintainers should treat the layout block and the patch set as complementary parts of the confinement port.
+
+One important layout edge case is `/usr/local/bin/pihole`. FTL's embedded web API invokes that hardcoded path for dashboard-triggered gravity updates. The snap maps it with `bind-file` rather than `symlink` because `/usr/local` is blocked by snapd's default [AppArmor policy](https://snapcraft.io/docs/explanation/security/security-policies); `bind-file` causes snapd to generate the needed read/execute rules for the mapped launcher.
 
 ### The `launcher-ftl` wrapper
 

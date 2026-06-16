@@ -25,7 +25,7 @@ If you are new to Ubuntu LTS, Ubuntu Core, snaps, or networking, here are the ma
 
 * **[Snap](https://snapcraft.io/store)**
 
-   A secure, confined software package that bundles an application and all its dependencies, ensuring consistent behavior across Linux distributions.
+   A secure, confined software package that bundles an application and all its dependencies, ensuring consistent behavior across Linux distributions (see the official [Snapcraft overview](https://snapcraft.io/docs/snapcraft-overview)).
 * **Pi-hole**
 
    A network-wide ad-blocking DNS sinkhole that blocks advertisements and tracking scripts by intercepting DNS queries.
@@ -37,7 +37,7 @@ If you are new to Ubuntu LTS, Ubuntu Core, snaps, or networking, here are the ma
    The standard virtual communication channel reserved for network DNS queries.
 * **Confinement and interfaces**
 
-   A security sandbox that isolates the snap. Snaps use "plugs" (requests) and "slots" (permissions) to securely interact with the host system.
+   A security sandbox that isolates the snap. Snaps use "plugs" (requests) and "slots" (permissions) to securely interact with the host system via [interfaces](https://snapcraft.io/docs/interface-management).
 * **systemd-resolved**
 
    The local DNS resolver service on modern Ubuntu LTS systems (Ubuntu Core has this disabled/unconfigured by default) that occupies port 53 by default and must be disabled to allow Pi-hole to run.
@@ -80,7 +80,7 @@ sudo snap install pihole-by-rajannpatel
 
 ### Configure aliases
 
-Because the snap is published under the developer namespace `pihole-by-rajannpatel` rather than the generic `pihole` name, commands are prefixed to prevent naming conflicts. To use the standard `pihole` commands, map the alias manually:
+Because the snap is published under the developer namespace `pihole-by-rajannpatel` rather than the generic `pihole` name, commands are prefixed to prevent naming conflicts. To use the standard `pihole` commands, map the [alias](https://snapcraft.io/docs/commands-and-aliases) manually:
 
 ```bash
 sudo snap alias pihole-by-rajannpatel.pihole pihole
@@ -131,24 +131,24 @@ sudo systemctl restart systemd-resolved
 <a name="connect-interfaces"></a>
 ## Connect interfaces
 
-Snaps are strictly confined to protect system security. By default, a confined snap cannot access host resources like network sockets, hardware information, or system files. Access is granted by connecting snap interfaces, which consist of plugs (on the snap side) and slots (on the host system side).
+Snaps are [strictly confined](https://snapcraft.io/docs/snap-confinement) to protect system security. By default, a confined snap cannot access host resources like network sockets, hardware information, or system files. Access is granted by connecting snap [interfaces](https://snapcraft.io/docs/supported-interfaces), which consist of plugs (on the snap side) and slots (on the host system side).
 
-### Auto-connected interfaces
+### Default networking interfaces
 
-The following interfaces are automatically connected by `snapd` during installation. No manual action is required:
+The following [interfaces](https://snapcraft.io/docs/supported-interfaces) are expected for normal DNS and dashboard operation. Store installs usually connect them automatically, but verify the real state with [`snap connections`](https://snapcraft.io/docs/interface-management) `pihole-by-rajannpatel`, especially after local `--dangerous` installs or manual disconnections:
 * **`network`**
 
    Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
 * **`network-bind`**
 
-   Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+   Allows Pi-hole to bind to ports on physical interfaces to serve inbound DNS and Admin Console traffic.
 * **`network-observe`**
 
    Allows the snap to query host network status, identify active network adapters, and inspect local sockets/routing tables for configuration and diagnostics.
 
-### Manual interface connections
+### Feature-specific interface connections
 
-The remaining plug connections are not auto-connected. Connect them manually depending on your needs:
+Connect additional host-reaching permissions only for the deployment features that require them:
 
 ```bash
 # [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
@@ -171,17 +171,17 @@ sudo snap connect pihole-by-rajannpatel:firewall-control
 
 - **`network`**
    
-   This interface is auto-connected.
+   This interface is normally connected for store installs. Verify with `snap connections`.
 
    Allows the snap to make outbound connections to resolve domains.
 - **`network-bind`**
    
-   This interface is auto-connected.
+   This interface is normally connected for store installs. Verify with `snap connections`.
 
    Allows the snap to bind to privileged network ports on the host. These ports include port 53 for DNS query handling, port 80 for HTTP dashboard access, and port 443 for secure HTTPS dashboard access.
 - **`network-observe`**
    
-   This interface is auto-connected.
+   This interface is normally connected for store installs. Verify with `snap connections`.
 
    Allows the snap to query host network status, identify active network adapters (like Ethernet or Wi-Fi), and fetch local routing tables. Pi-hole uses this to determine how to route queries back to local clients and run diagnostics.
 - **`time-control`**
@@ -230,6 +230,8 @@ Enable and start the Pi-hole background service:
 ```bash
 sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 ```
+
+For details, refer to the Snapcraft [services and daemons guide](https://snapcraft.io/docs/services-and-daemons).
 
 > [!NOTE]
 > **Why does the snap daemon install in a disabled state?**

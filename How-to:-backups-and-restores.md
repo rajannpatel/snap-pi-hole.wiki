@@ -13,17 +13,17 @@ This guide explains how to back up and restore your [Pi-hole snap](https://snapc
 <a name="manual-backups"></a>
 ## Manual backups
 
-The [snap](https://snapcraft.io/store) ecosystem provides a native, robust mechanism for capturing the state of an application. You can take a complete snapshot of your Pi-hole configuration, database, and logs at any time.
+The [snap](https://snapcraft.io/store) ecosystem provides a native, robust mechanism for capturing the state of an application using [snapshots](https://snapcraft.io/docs/snapshots). You can take a complete snapshot of your Pi-hole configuration, database, and logs at any time.
 
 ### Creating a snapshot
-To create a manual backup, use the `snap save` command:
+To create a manual backup, use the [`snap save`](https://snapcraft.io/docs/snapshots) command:
 ```bash
 sudo snap save pihole-by-rajannpatel
 ```
 This will output a Snapshot ID, which you can use to identify the backup.
 
 ### Restoring a snapshot
-To restore a previously created snapshot, use the `snap restore` command followed by the Snapshot ID:
+To restore a previously created snapshot, use the [`snap restore`](https://snapcraft.io/docs/snapshots) command followed by the Snapshot ID:
 ```bash
 sudo snap restore <Snapshot-ID>
 ```
@@ -34,9 +34,9 @@ sudo snap restore <Snapshot-ID>
 <a name="automatic-snapshots"></a>
 ## Automatic snapshots
 
-To guarantee safety during updates, the Pi-hole snap employs a `pre-refresh` hook. Before any update is allowed to apply, the snap automatically creates a compressed `.tar.gz` archive of your `/etc/pihole` directory (which includes `pihole.toml`, `gravity.db`, and custom adlists).
+To provide a manual recovery point during updates, the Pi-hole snap employs a `pre-refresh` hook. Snapcraft documents this hook in the [supported snap hooks](https://snapcraft.io/docs/reference/development/supported-snap-hooks) reference. Before the new revision runs migration code, the snap creates a compressed `.tar.gz` archive of its `/etc/pihole` data directory, including `pihole.toml`, `gravity.db`, and custom adlists. The large operational `pihole-FTL.db` query-history database is excluded, and the hook keeps the last three automatic archives.
 
-These automatic archives are stored securely within the snap's data directory.
+These automatic archives are stored in the snap's common data directory.
 
 ### Locating automatic archives
 You can find these automatic backups in the common data directory:
@@ -52,7 +52,7 @@ If a refresh goes wrong and you need to manually extract data from an automatic 
    ```
 2. Extract the archive over the current configuration directory:
    ```bash
-   sudo tar -xzf /var/snap/pihole-by-rajannpatel/common/snapshots/pihole-backup-YYYYMMDDHHMMSS.tar.gz -C /var/snap/pihole-by-rajannpatel/current/etc/pihole/
+   sudo tar -xzf /var/snap/pihole-by-rajannpatel/common/snapshots/pihole-backup-YYYYMMDDHHMMSS.tar.gz -C /var/snap/pihole-by-rajannpatel/current/etc/
    ```
 3. Start the snap daemon:
    ```bash

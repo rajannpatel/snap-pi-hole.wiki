@@ -14,13 +14,13 @@ Operating systems and CPU architectures officially supported by the [Pi-hole sna
 <a name="operating-systems"></a>
 ## Operating systems
 
-The Pi-hole [snap](https://snapcraft.io/store) is built on the `core26` base snap ([Ubuntu LTS](https://ubuntu.com/) 26.04 minimal base). 
+The Pi-hole [snap](https://snapcraft.io/store) is built on the [`core26`](https://snapcraft.io/docs/base-snaps) base snap ([Ubuntu LTS](https://ubuntu.com/) 26.04 minimal base).
 
 > [!NOTE]
 > **Why `core26`?** 
-> Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires mbedTLS ≥ 3.5.0 and Nettle ≥ 3.9. The [Ubuntu Core](https://ubuntu.com/core) 24 snap base (`core24`) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 (`core26`).
+> Pi-hole FTL v6.6.x dropped support for mbedTLS 2.x and now strictly requires mbedTLS >= 3.5.0 and Nettle >= 3.9. The [Ubuntu Core](https://ubuntu.com/core) 24 snap base ([`core24`](https://snapcraft.io/docs/base-snaps)) ships older versions of both libraries, so the package was bumped to Ubuntu Core 26 ([`core26`](https://snapcraft.io/docs/base-snaps)). Maintainers should also be aware of the `core26` Y2038 64-bit `time_t` transition on `armhf`; the snap explicitly stages t64 packages such as `libreadline8t64`, `libuv1t64`, and `libnettle8t64`.
 
-Because snaps bundle all of their necessary dependencies and run securely isolated from the host OS, **the Pi-hole snap works on any Linux distribution that supports snapd**. This includes, but is not limited to:
+Because snaps bundle all of their necessary dependencies and run securely isolated from the host OS, **the Pi-hole snap works on any Linux distribution that supports [snapd](https://snapcraft.io/docs/tutorials/install-the-daemon)**. This includes, but is not limited to:
 - Ubuntu LTS (20.04, 22.04, 24.04, 26.04, and newer)
 - Ubuntu Core (20, 22, 24, 26, and newer)
 - Debian
@@ -28,6 +28,8 @@ Because snaps bundle all of their necessary dependencies and run securely isolat
 - Arch Linux
 - openSUSE
 - Linux Mint
+
+The CI distribution matrix currently exercises the `amd64` snap artifact across Ubuntu LTS, Ubuntu daily/devel, Ubuntu Core, Debian, Debian stable, Fedora, Rocky Linux, AlmaLinux, openSUSE Leap, openSUSE Tumbleweed, and Arch Linux. That matrix verifies cross-distribution install and diagnostics. It is separate from the architecture build matrix.
 
 ### OS-agnostic behavior
 
@@ -40,7 +42,7 @@ The only host-specific consideration is freeing up port 53. The tutorial instruc
 <a name="cpu-architectures"></a>
 ## CPU architectures
 
-The Pi-hole snap is compiled, built, and published for **every hardware architecture supported by Ubuntu**.
+The Pi-hole snap declares Snapcraft [`platforms`](https://snapcraft.io/docs/architectures) for the six main Ubuntu architectures and is built and published for each of them. GitHub-hosted runners build `amd64` and `arm64`; Launchpad [remote builders](https://snapcraft.io/docs/remote-build) produce `armhf`, `ppc64el`, `riscv64`, and `s390x`.
 
 This ensures it can run on a vast range of hardware, including:
 - **`amd64`** 

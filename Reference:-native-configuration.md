@@ -28,20 +28,20 @@ This page contains reference materials for configuring the [Pi-hole snap](https:
 <a name="native-snap-configuration"></a>
 ## Native snap configuration
 
-The Pi-hole [snap](https://snapcraft.io/store) acts as a transparent configuration proxy for the underlying `pihole-FTL` daemon. You can manage **any** configuration key available in upstream Pi-hole natively using `snap set` by prefixing the key with `ftl.`.
+The Pi-hole [snap](https://snapcraft.io/store) acts as a transparent configuration proxy for the underlying `pihole-FTL` daemon. You can manage **any** configuration key available in upstream Pi-hole natively using [`snap set`](https://snapcraft.io/docs/configuration-in-snaps) by prefixing the key with `ftl.`.
 
-The snap's `configure` hook dynamically translates `snap set` keys into FTL's configuration syntax (`/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`) and delegates all validation to the daemon itself. If the daemon is running when a setting is updated, the hook automatically restarts it.
+The snap's [`configure`](https://snapcraft.io/docs/reference/development/supported-snap-hooks) hook dynamically translates `snap set` keys into FTL's configuration syntax (`/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`) and delegates all validation to the daemon itself. If the daemon is running when a setting is updated, the hook automatically restarts it.
 
 > [!NOTE]
 > **`snap set` vs. `pihole-FTL --config`**
-> * **`snap set` (Recommended)**: The standard, public-facing administrative interface. Configuring settings via `snap set` triggers the snap's `configure` hook, which performs input validation via the daemon, updates the snap's state database, writes the settings to `pihole.toml`, and automatically restarts the daemon if it is running to apply the changes immediately.
-> * **`pihole-FTL --config` (Low-Level)**: A utility exposed directly by the FTL binary. It modifies `pihole.toml` directly but **bypasses the snap's lifecycle hooks**. This means changes will not immediately synchronize to the snap database (meaning `snap get` won't show the updated value until the next service startup or snap upgrade), and the daemon will not be automatically restarted. It is primarily used internally by the snap setup wizard to seed configuration before the service is started.
+> * **`snap set` (Recommended)**: The standard, public-facing administrative interface. Configuring settings via [`snap set`](https://snapcraft.io/docs/configuration-in-snaps) triggers the snap's [`configure`](https://snapcraft.io/docs/reference/development/supported-snap-hooks) hook, which performs input validation via the daemon, updates the snap's state database, writes the settings to `pihole.toml`, and automatically restarts the daemon if it is running to apply the changes immediately.
+> * **`pihole-FTL --config` (Low-Level)**: A utility exposed directly by the FTL binary. It modifies `pihole.toml` directly but **bypasses the snap's lifecycle hooks**. This means changes will not immediately synchronize to the snap database (meaning [`snap get`](https://snapcraft.io/docs/configuration-in-snaps) won't show the updated value until the next service startup or snap upgrade), and the daemon will not be automatically restarted. It is primarily used internally by the snap setup wizard to seed configuration before the service is started.
 
 <a name="configuration-reference"></a>
 ### Configuration reference
 
 > [!NOTE]
-> You can get and set **any** configuration key listed below using standard snap commands.
+> You can get and set **any** configuration key listed below using standard snap commands. For general information, see the Snapcraft [configuration guide](https://snapcraft.io/docs/configuration-in-snaps).
 >
 > **Command Template**:
 > - **Set**: `sudo snap set pihole-by-rajannpatel <key>=<value>`
@@ -3952,7 +3952,7 @@ For a comprehensive list of all available configuration keys, consult the [upstr
 <a name="retrieving-configuration-snap-get"></a>
 ### Retrieving configuration (snap get)
 
-You can inspect the active snap configuration parameters at any time using `snap get`.
+You can inspect the active snap configuration parameters at any time using [`snap get`](https://snapcraft.io/docs/configuration-in-snaps).
 
 * **View all custom configurations**
    
@@ -4005,7 +4005,7 @@ Because the snap leverages `pihole-FTL --config` internally to apply these setti
 
 The absolute source-of-truth for the running daemon is the configuration file itself (`/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`).
 
-The configuration mechanism supports **bidirectional synchronization**. Settings set via `snap set` are automatically written to `pihole.toml`. Conversely, if you modify settings directly in `pihole.toml` or via the Pi-hole Web Admin interface, those updates are automatically synchronized back to the snap's `snapctl` property store (which can be read using `snap get`) during service startup and snap upgrades.
+The configuration mechanism supports **bidirectional synchronization**. Settings set via `snap set` are automatically written to `pihole.toml`. Conversely, if you modify settings directly in `pihole.toml` or via the Pi-hole Web Admin interface, those updates are automatically synchronized back to the snap's [`snapctl`](https://snapcraft.io/docs/using-snapctl) property store (which can be read using [`snap get`](https://snapcraft.io/docs/configuration-in-snaps)) during service startup and snap upgrades.
 
 This eliminates conflict reconciliation issues and makes it safe to manage your configuration through either the command line (`snap set`), the Web Admin UI, or direct file editing.
 
@@ -4018,11 +4018,11 @@ To ensure enterprise-grade configuration governance and long-term operational st
 
 When the snap is first installed, it seeds an empty `pihole.toml` file. Upon starting, the daemon detects the empty file and populates it with its own internal, version-controlled safe defaults. 
 
-This architecture guarantees safe backward compatibility and automated schema migration during snap refreshes:
+This architecture provides backward-compatibility and automated schema-migration paths during snap refreshes:
 
 * **Snap-Level Key Migration**
    
-   The snap's `configure` hook automatically detects and translates deprecated or renamed snap-specific keys (e.g. `dns.dnssec` -> `dns.dnssec_enabled`) inside `snapctl` before applying them to the daemon.
+   The snap's [`configure`](https://snapcraft.io/docs/reference/development/supported-snap-hooks) hook automatically detects and translates deprecated or renamed snap-specific keys (e.g., `dns.dnssec` -> `dns.dnssec_enabled`) inside [`snapctl`](https://snapcraft.io/docs/using-snapctl) before applying them to the daemon.
 
 * **FTL-Level Schema Management**
    
@@ -4041,7 +4041,7 @@ In a traditional Pi-hole installation, the gravity database is updated weekly vi
 
 By default, the snap automatically updates gravity every Sunday between 3:00 AM and 5:00 AM.
 
-Snap application timers are **static**: they are baked into the snap at build time and cannot be changed with `snap set` (the snap's `configure` hook rejects any `timer.*` key for this reason). To customize the schedule, override the snapd-managed `systemd` timer on the host with a drop-in.
+Snap application timers are **static**: they are baked into the snap at build time and cannot be changed with `snap set` (the snap's `configure` hook rejects any `timer.*` key for this reason). To customize the schedule, override the snapd-managed `systemd` timer on the host with a drop-in. For formatting details, refer to the Snapcraft [timer format guide](https://snapcraft.io/docs/timer-string-format).
 
 > [!IMPORTANT]
 > `systemd` treats `OnCalendar=` as **additive**. You must reset it with an empty `OnCalendar=` line before setting your own value, otherwise gravity will run on *both* the default and your new schedule.
@@ -4060,7 +4060,7 @@ Confirm the new schedule took effect:
 systemctl list-timers 'snap.pihole-by-rajannpatel.gravity-sync.timer'
 ```
 
-The drop-in lives in a `.d/` directory that snapd does not overwrite, so the override persists across `snap refresh`. To revert to the default schedule, delete the drop-in and reload:
+The drop-in lives in a `.d/` directory that snapd does not overwrite, so the override persists across [`snap refresh`](https://snapcraft.io/docs/managing-updates). To revert to the default schedule, delete the drop-in and reload:
 ```bash
 sudo rm -r /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d
 sudo systemctl daemon-reload

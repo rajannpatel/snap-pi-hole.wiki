@@ -1,4 +1,4 @@
-Ubuntu Core is a transaction-based, minimal operating system designed for IoT and edge devices. It runs snaps exclusively, making it an excellent platform for deploying the strictly confined Pi-hole snap.
+[Ubuntu Core](https://ubuntu.com/core) is a transaction-based, minimal operating system designed for IoT and edge devices. It runs snaps exclusively, making it an excellent platform for deploying the strictly confined Pi-hole snap.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -43,20 +43,20 @@ sudo snap install pihole-by-rajannpatel
 > sudo snap alias pihole-by-rajannpatel.pihole pihole
 > ```
 
-### Auto-connected interfaces
-The following interfaces are automatically connected by `snapd` during installation. No manual action is required:
+### Default networking interfaces
+The following [interfaces](https://snapcraft.io/docs/supported-interfaces) are expected for normal DNS and dashboard operation. Store installs usually connect them automatically, but operators should verify the real state with [`snap connections`](https://snapcraft.io/docs/interface-management) `pihole-by-rajannpatel`, especially after local `--dangerous` installs or manual disconnections:
 * **`network`**
  
    Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
 * **`network-bind`**
  
-   Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+   Allows Pi-hole to bind to ports on physical interfaces to serve inbound DNS and Admin Console traffic.
 * **`network-observe`**
 
    Allows diagnostic tools (like `pihole status` and `pihole snap-check`) to inspect local sockets and query routing parameters.
 
-### Manual interface connections
-The remaining plug connections are not auto-connected. Connect them manually depending on the deployment requirements:
+### Feature-specific interface connections
+Connect additional host-reaching permissions only for the deployment features that require them:
 
 ---
 #### Optional telemetry (Web Console status)
@@ -108,7 +108,7 @@ sudo pihole setpassword
 
 > [!NOTE]
 > **Why does the snap daemon install in a disabled state?**
-> The service is intentionally disabled on initial installation (`install-mode: disable`) rather than starting automatically. This ensures:
+> The service is intentionally disabled on initial installation ([`install-mode: disable`](https://snapcraft.io/docs/services-and-daemons)) rather than starting automatically. This ensures:
 > 1. **Port 53 Collision Prevention**: It prevents the daemon from crash-looping on hosts where `systemd-resolved` or another local resolver is already binding port 53.
 > 2. **Sandbox Interface Configuration**: It allows the operator to configure manual interface connections (such as `system-observe` or `network-control`) before the daemon boots.
 > 3. **Web Dashboard Security**: It allows the administrator to set the web admin password (`sudo pihole setpassword`) before the web server is exposed to the local network.
@@ -120,7 +120,7 @@ Finally, access the web dashboard at `http://<your-host-ip>/admin`.
 <a name="automated-deployment"></a>
 ## Automated deployment
 
-For automated deployments (such as provisioning an Ubuntu Core instance on KVM, Multipass, or bare-metal edge devices), all the above installation and configuration steps can be automated using cloud-init. For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+For automated deployments (such as provisioning an Ubuntu Core instance on KVM, [Multipass](https://multipass.run/), or bare-metal edge devices), all the above installation and configuration steps can be automated using [cloud-init](https://canonical.com/cloud-init). For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
 
 ---
 
@@ -157,7 +157,7 @@ To build a custom Ubuntu Core image containing the Pi-hole snap, follow these st
 
 2. **Create the model assertion**
    
-   A model assertion is a signed JSON-like document defining the target architecture, base system (`core26`), essential system snaps (snapd, gadget, kernel), and any pre-installed application snaps.
+   A model assertion is a signed JSON-like document defining the target architecture, base system (`core26`), essential system snaps (snapd, gadget, kernel), and any pre-installed application snaps. It is one type of snap [assertion](https://snapcraft.io/docs/explanation/security/assertions).
    
    Ubuntu Core enforces security constraints depending on the model `grade`:
    * **`signed`**
@@ -235,7 +235,7 @@ To build a custom Ubuntu Core image containing the Pi-hole snap, follow these st
 
 3. **Sign the model assertion**
    
-   The model must be cryptographically signed by the registered snap developer key before it can be used to compile the image:
+   The model must be cryptographically signed by a registered developer key before it can be used to compile the image. [Brand accounts](https://snapcraft.io/docs/store-brand-accounts) manage the signing keys used for Ubuntu Core infrastructure:
    ```bash
    # Register a GPG key if one is not already registered
    snapcraft register-key <key-name>

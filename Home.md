@@ -74,7 +74,7 @@ Because the Pi-hole snap provides automatic, transactional background updates wi
 
 <a name="mascot-how-works"><img alt="machine" width="250" src="./images/how-works.png" /></a>
 
-The Pi-hole snap packages the `pihole-FTL` DNS engine, the web admin interface, and all dependencies into a single, immutable filesystem. The snap daemon (`snapd`) manages the deployment, isolating the application from the host operating system.
+The Pi-hole snap packages the `pihole-FTL` DNS engine, the web admin interface, and all dependencies into a single, immutable filesystem. The snap daemon ([`snapd`](https://snapcraft.io/docs/tutorials/install-the-daemon)) manages the deployment, isolating the application from the host operating system.
 
 ### Background services
 
@@ -91,21 +91,21 @@ When you install the snap, `snapd` registers these services. The services start 
 
 ### Confinement and interfaces
 
-The Pi-hole snap operates under strict confinement. It cannot read from or write to the host operating system without explicit permission. The snap uses interfaces (plugs and slots) to access necessary system resources, categorized into auto-connected and manually connected interfaces:
+The Pi-hole snap operates under [strict confinement](https://snapcraft.io/docs/snap-confinement). Host access is denied by default except for snap data directories and permissions granted through connected interfaces. The snap declares [interfaces](https://snapcraft.io/docs/interface-management) (plugs and slots) for necessary system resources; operators should verify the actual connection state with `snap connections pihole-by-rajannpatel` because store installs and local `--dangerous` installs can differ.
 
-* **Auto-Connected Interfaces (No Administrator Action Required)**
+* **Expected default networking interfaces**
 
    - **`network`**
 
       Allows the snap to function as a network client, forwarding unresolved DNS queries to upstream DNS servers.
    - **`network-bind`**
 
-      Allows the `pihole-FTL` daemon to bind to host network interfaces to listen for inbound DNS (port 53) and web dashboard (port 80/443) traffic.
+      Allows the `pihole-FTL` daemon to bind to host network interfaces to listen for inbound DNS and web dashboard traffic.
    - **`network-observe`**
 
       Required for primary CLI diagnostics. Allows status reporting commands (like `pihole status`) to query network ports and interface state.
 
-* **Manual Interface Connections (Action Required by Administrator)**
+* **Feature-specific interface connections**
 
    - **`system-observe` / `hardware-observe` / `mount-observe`**
 
@@ -117,42 +117,42 @@ The Pi-hole snap operates under strict confinement. It cannot read from or write
 
       Optional DHCP features. Permits `pihole-FTL` to manage IP leases, broadcast DHCP packets, and set firewall rules.
 
-Because the snap is strictly confined, administrators must resolve host-level port conflicts (such as `systemd-resolved` occupying port 53) before DNS traffic can reach the Pi-hole snap.
+Because the snap is [strictly confined](https://snapcraft.io/docs/snap-confinement), administrators must resolve host-level port conflicts (such as `systemd-resolved` occupying port 53) before DNS traffic can reach the Pi-hole snap.
 
 ### Filesystem layout
 
-The snap daemon mounts the snap (`$SNAP`) as a read-only filesystem. Consequently, Pi-hole does not write data to traditional directories like `/etc/pihole` or `/var/log`.
+The snap daemon mounts the snap (`$SNAP`) as a read-only filesystem. Pi-hole still uses traditional paths inside its mount namespace, but snapd layouts redirect writes to snap-owned data locations on the host.
 
 * **Immutable binaries**
 
-   Executables and default configurations reside in the read-only `/snap/pi-hole/current/` directory.
+   Executables and default configurations reside in the read-only current snap mount, typically `/snap/pihole-by-rajannpatel/current/` for the published package.
 * **Persistent state**
 
-   Writable data, including the `gravity.db` blocklist database, user configurations, and FTL logs, resides in `$SNAP_DATA`. This maps to `/var/snap/pihole-by-rajannpatel/current/` on the host system.
+   Writable configuration and state, including `pihole.toml`, `gravity.db`, and `pihole-FTL.db`, reside in `$SNAP_DATA/etc/pihole`, which maps to `/var/snap/pihole-by-rajannpatel/current/etc/pihole/` on the host. Log files under `/var/log/pihole` are [layout](https://snapcraft.io/docs/snap-layouts)-mounted to `$SNAP_COMMON/var/log/pihole`, which maps to `/var/snap/pihole-by-rajannpatel/common/var/log/pihole/`.
 
 ### Command-line execution
 
-The snap exposes standard Pi-hole commands to the host system as snap applications. Executing a command such as `pihole -g` (to update the gravity database) invokes a wrapper script. This wrapper routes the command securely into the confined snap environment, ensuring it interacts only with authorized files in `$SNAP_DATA`.
+The snap exposes standard Pi-hole commands to the host system as snap applications. Executing a command such as `pihole -g` (to update the gravity database) invokes a wrapper script. This wrapper routes the command securely into the confined snap environment, ensuring it interacts only with authorized snap data and connected host resources.
 
 ### Transactional updates
 
-The `snapd` service manages updates `transactionally` in the background. If a snap update fails or disrupts the service, the system automatically rolls back to the previous known-good version. This mechanism maintains DNS uptime without requiring manual intervention or manual execution of update scripts.
+The [`snapd`](https://snapcraft.io/docs/tutorials/install-the-daemon) service manages [updates](https://snapcraft.io/docs/managing-updates) transactionally in the background. The snap uses refresh hooks, configuration validation, DNS health checks, and [`refresh-mode: endure`](https://snapcraft.io/docs/services-and-daemons) to reduce DNS disruption during refreshes. If the configure hook fails, or DNS validation fails while FTL is active, snapd aborts the refresh and rolls back the revision; transient gravity update failures are warning-only rather than rollback triggers.
 
 <a name="who-is-it-for"></a>
 ## Who is it for?
 
-* **[Ubuntu LTS (Server/Desktop)](https://ubuntu.com/) and [Ubuntu Core](https://ubuntu.com/core) administrators**
+* **[Ubuntu LTS (Server/Desktop)](https://ubuntu.com/) and [Ubuntu Core](https://ubuntu.com/core) administrators** (Ubuntu Core relies exclusively on snaps)
 
    The snap provides a native deployment method for Ubuntu LTS and Ubuntu Core. Because Ubuntu Core relies exclusively on snaps, this package serves as the primary method for running Pi-hole natively on those edge devices.
 * **Infrastructure as Code (IaC) engineers**
 
-   Deploying the snap simplifies server provisioning when using cloud-init or other automation tools. It reduces deployment to a single command (`snap install pihole-by-rajannpatel`), avoids interactive prompts, and guarantees a consistent filesystem state across all instances.
+   Deploying the snap simplifies server provisioning when using cloud-init or other automation tools. It reduces deployment to a single command (`snap install pihole-by-rajannpatel`), avoids interactive prompts, and standardizes filesystem state across instances.
 * **Administrators requiring automated maintenance**
 
-   The `snapd` daemon updates the software `transactionally` in the background. It includes built-in rollback capabilities if an update fails. This eliminates the need to manually execute `pihole -up` and prevents OS-level dependency conflicts.
+   The `snapd` daemon updates the software transactionally in the background, with rollback paths for failed refresh validation. This eliminates the need to manually execute `pihole -up` and reduces OS-level dependency conflicts by shipping the runtime payload inside the snap.
 * **Security-focused engineers**
 
-   The snap operates under strict confinement. AppArmor and `cgroups` sandbox the application, ensuring that vulnerabilities within the Pi-hole web interface or DNS engine cannot compromise the host operating system. A live, interactive [Vulnerability Report](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/) is generated for every build, providing detailed confinement mitigation justifications for all detected CVEs.
+   The snap operates under strict confinement. AppArmor, seccomp, cgroups, read-only SquashFS, and explicit snap interfaces reduce the blast radius of vulnerabilities in the Pi-hole web interface or DNS engine, while still leaving residual risks such as availability bugs or host-reaching interface abuse to be reviewed. The live [Vulnerability Report](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/) publishes SBOM-backed OSV scan results and confinement analysis for the GitHub-built artifacts covered by the main security gate.
 
 <a name="why-choose-the-pi-hole-snap"></a>
 ## Why choose the Pi-hole snap?
@@ -164,13 +164,13 @@ Snaps provide a comprehensive, multi-layered approach to software distribution t
    The snap is a tamper-proof, GPG-signed, and compressed read-only filesystem image. Unlike traditional packages, it is mounted rather than unpacked on disk, preventing accidental mutations to the packaged binaries.
 - **Safe & Reliable Updates**
 
-   Updates are fully transactional. If a Pi-hole update breaks your network's DNS, you have clear rollback capabilities to safely return to the previous stable state (`snap revert pihole-by-rajannpatel`).
+   Updates are fully transactional. If a Pi-hole update breaks your network's DNS, you have clear rollback capabilities to safely return to the previous stable state ([`snap revert`](https://snapcraft.io/docs/managing-updates) `pihole-by-rajannpatel`).
 - **Security by Design**
 
    The snap security model follows a "deny by default" principle. Pi-hole runs in an isolated AppArmor sandbox, with system access mediated through pre-defined interfaces explicitly controlled by the administrator. Detected vulnerabilities are continuously audited against these sandbox controls and published in the live [Vulnerability Reports](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/).
 - **Long-Term Maintainability**
 
-   Snapping Pi-hole decouples it from your underlying OS library versions, effectively solving dependency conflicts "forever in the future" and keeping your host operating system clean.
+   Snapping Pi-hole decouples much of the runtime from the host OS library set. Maintainers still need to rebuild and publish new snap revisions when staged dependencies, the `core26` base, or upstream Pi-hole components require security or compatibility updates.
 - **Built-in Data Protection**
 
-   Snaps include a native backup and restore mechanism (`snap save pihole-by-rajannpatel`). Pre-refresh hooks also automatically back up your Pi-hole configuration and blocklists to ensure your user state is perfectly preserved during updates or rollbacks.
+   Snaps include a native backup and restore mechanism ([`snap save`](https://snapcraft.io/docs/snapshots) `pihole-by-rajannpatel`). Pre-refresh hooks also back up Pi-hole configuration and blocklists under `$SNAP_COMMON/snapshots/`, excluding large operational query-history data such as `pihole-FTL.db`.

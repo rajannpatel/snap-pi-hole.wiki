@@ -1,4 +1,4 @@
-This page outlines the strict security architecture of the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel), detailing how AppArmor, seccomp filters, and interface plugs isolate the daemon from your host OS.
+This page outlines the strict security architecture of the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel), detailing how [AppArmor and seccomp](https://snapcraft.io/docs/explanation/security/security-policies), and [interface plugs](https://snapcraft.io/docs/supported-interfaces) isolate the daemon from your host OS.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -15,7 +15,7 @@ This page outlines the strict security architecture of the [Pi-hole snap](https:
 
 <a name="strict-confinement"></a>
 ## Strict confinement
-Unlike traditional `apt` installations or Docker containers running with `--net=host` and `--privileged`, the Pi-hole [snap](https://snapcraft.io/store) runs under `strict` confinement. This means the daemon has **zero access** to the host filesystem, host processes, or host hardware unless explicitly granted via a plug. For the operational design and comparisons to standard host mutations, see [why a snap](Explanation:-architecture-and-rationale#why-a-snap).
+Unlike traditional `apt` installations or Docker containers running with `--net=host` and `--privileged`, the Pi-hole [snap](https://snapcraft.io/store) runs under [`strict` confinement](https://snapcraft.io/docs/snap-confinement). This means host access is denied by default and must be granted through explicit snap interfaces. For the operational design and comparisons to standard host mutations, see [why a snap](Explanation:-architecture-and-rationale#why-a-snap).
 
 ### General merits of a snap package
 
@@ -23,7 +23,7 @@ Confinement and containerization in snapd offer several distinct security and ma
 
 * **Security by design**
 
-   Snaps run in a sandboxed environment, and system access is denied by default. The application is strictly confined, and has granular access only to the areas of the system that are essential for its function, through pre-defined snap interfaces. For example, Canonical's own Livepatch snap application is strictly confined in this manner.
+   Snaps run in a sandboxed environment, and system access is denied by default. The application is strictly [confined](https://snapcraft.io/docs/snap-confinement), and has granular access only to the areas of the system that are essential for its function, through pre-defined snap interfaces. For example, Canonical's own Livepatch snap application is strictly confined in this manner.
 
 * **Tamper-proof and immutable**
 
@@ -35,7 +35,7 @@ Confinement and containerization in snapd offer several distinct security and ma
 
 * **Granular administrative control**
 
-   After installing a snap, the root user can optionally grant additional system access the software may require through pre-defined snap interfaces by running a single command. Snaps can also be pinned to a revision on a per-machine basis with one command. Both Landscape and the Enterprise Store can independently provide granular control over this self-updating functionality.
+   After installing a snap, the root user can optionally grant additional system access the software may require through pre-defined snap [interfaces](https://snapcraft.io/docs/interface-management) by running a single command. Snaps can also be pinned to a revision on a per-machine basis with one command. Both [Landscape](https://ubuntu.com/landscape) and the Enterprise [Brand Store](https://ubuntu.com/core/services/brand-store) can independently provide granular control over this self-updating functionality.
 
 * **Industry adoption**
 
@@ -43,21 +43,21 @@ Confinement and containerization in snapd offer several distinct security and ma
 
 ### Vulnerabilities as confined mitigation
 
-Under strict confinement, vulnerability management is fundamentally safer. Unresolved or unpatched upstream vulnerabilities (for which no official Ubuntu Security Notice (USN) or library patch is currently available) are effectively neutralized. Instead of presenting an immediate threat to the host system, they are treated as a **confined mitigation**: the sandbox restricts process capabilities and host interactions, ensuring that even if a vulnerable component is compromised, the attacker cannot access host resources, execute arbitrary system calls, or escape the sandbox boundary.
+Under strict confinement, vulnerability management has a narrower blast radius. Unresolved or unpatched upstream vulnerabilities (for which no official Ubuntu Security Notice (USN) or library patch is currently available) are assessed as **confined mitigation** only when the affected code is contained by the snap's real runtime boundary. The sandbox restricts process capabilities and host interactions, but it does not make every finding harmless. Availability issues, DNS cache/correctness issues, data growth, and vulnerabilities reachable from apps holding host-reaching interfaces can still be residual risk and are tracked separately in the vulnerability report.
 
 <a name="apparmor-and-seccomp"></a>
 ## AppArmor and seccomp
-When the snap is installed, `snapd` automatically generates a bespoke AppArmor profile and a seccomp system-call filter specifically for Pi-hole.
+When the snap is installed, [`snapd`](https://snapcraft.io/docs/tutorials/install-the-daemon) automatically generates a bespoke [AppArmor profile and seccomp system-call filter](https://snapcraft.io/docs/explanation/security/security-policies) specifically for Pi-hole.
 - **AppArmor**
 
-   Denies read/write access to everything outside of `/var/snap/pihole-by-rajannpatel/`. If Pi-hole is compromised, the attacker cannot read `/etc/shadow` or pivot to the host OS.
+   Denies read/write access outside the paths and interfaces granted to the snap. The snap can write its own data under `/var/snap/pihole-by-rajannpatel/`, and interface connections may permit specific host observations or controls. Without an interface granting host filesystem access, a compromised daemon cannot read arbitrary host files such as `/etc/shadow`.
 - **Seccomp**
 
    Drops potentially dangerous kernel system calls (like `ptrace` or raw socket creation beyond what is explicitly permitted by the `network` plug), neutralizing many exploit chains before they reach the kernel.
 
 ### CI/CD smoke test validation & benign exceptions
 
-To prevent regression and guarantee strict confinement, the automated CI/CD pipeline runs a zero-tolerance smoke test validating that no unexpected AppArmor security denials (`apparmor="DENIED"`) are generated by the snap during deployment. However, a small list of known benign denials, triggered by system commands gracefully probing optional resources or by the host’s read-only `snapd` packaging supervisor itself, are filtered out using precise, targeted regular expressions to avoid false alarms:
+To prevent regression, the automated CI/CD pipeline runs a zero-tolerance smoke test validating that no unexpected AppArmor security denials (`apparmor="DENIED"`) are generated by the snap during deployment. However, a small list of known benign denials, triggered by system commands gracefully probing optional resources or by the host’s read-only `snapd` packaging supervisor itself, are filtered out using precise, targeted regular expressions to avoid false alarms:
 
 * **Supervisor cgroup and namespace probes (`snap-exec` and `snapctl`)**
 
@@ -78,26 +78,21 @@ To prevent regression and guarantee strict confinement, the automated CI/CD pipe
 
 <a name="interface-plugs"></a>
 ## Interface plugs
-To function, the Pi-hole snap requests specific "plugs" to punch tiny, auditable holes through the AppArmor sandbox. These are divided into two main categories:
-1. **Auto-Connected Plugs (System Managed)**
+To function, the Pi-hole snap requests specific "plugs" to punch auditable holes through the AppArmor sandbox. Some interfaces are routine networking permissions, while others are broad host-reaching permissions that should be connected only for the features that need them. Store auto-connection policy can differ from local `--dangerous` installs, so operators and maintainers should verify real state with `snap connections pihole-by-rajannpatel`.
 
-   These are connected automatically by `snapd` upon installation. The system administrator does not need to run manual connection commands.
-2. **Manual Plugs (Operator Managed)**
-
-   These remain disconnected by default. The administrator must explicitly issue `snap connect` commands to grant these permissions depending on which features are desired.
-
-| Plug | Purpose | Auto-Connected? |
-|------|---------|-----------------|
-| `network` | Allows binding to loopback and establishing outbound connections (upstream DNS). | Yes |
-| `network-bind` | Allows binding to physical host network interfaces to listen for inbound port 53/80 traffic. | Yes |
-| `network-observe` | Allows Pi-hole to observe system network interfaces, routing tables, and query socket info (critical for diagnostics). | Yes |
-| `system-observe` | Allows the Pi-hole dashboard to read total system memory/CPU stats, and allows the diagnostic tool to read `dmesg`. | No |
-| `hardware-observe` | Allows the Pi-hole dashboard to read CPU metrics and hardware temperature sensors. | No |
-| `mount-observe` | Allows the Pi-hole dashboard to display accurate disk space usage for the root filesystem. | No |
-| `time-control` | Allows Pi-hole's embedded NTP client to actively manage and sync the host's system clock (critical for DNSSEC). | No |
-| `process-control` | Allows the FTL daemon to set its own scheduler priority to `-10` for faster DNS resolution under high load. | No |
-| `network-control` | Required only if enabling Pi-hole's DHCP server. Allows configuring network routes and IPs. | No |
-| `firewall-control` | Required only if enabling Pi-hole's DHCP server. Allows configuring iptables/nftables for DHCP. | No |
+| Plug | Purpose | Connection guidance |
+|------|---------|---------------------|
+| [`network`](https://snapcraft.io/docs/network-interface) | Allows outbound connections and normal network access. | Core DNS and web functionality. |
+| [`network-bind`](https://snapcraft.io/docs/network-bind-interface) | Allows binding to host interfaces for inbound DNS and web traffic. | Core DNS and web functionality. |
+| [`network-observe`](https://snapcraft.io/docs/network-observe-interface) | Allows observing network interfaces, routes, and sockets. | Required for diagnostics and fuller network/client views. |
+| [`system-observe`](https://snapcraft.io/docs/system-observe-interface) | Allows reading system-level status such as memory/CPU data and `dmesg` for diagnostics. | Optional diagnostics/dashboard feature. |
+| [`hardware-observe`](https://snapcraft.io/docs/hardware-observe-interface) | Allows reading hardware and sensor information. | Optional dashboard/diagnostic feature. |
+| [`mount-observe`](https://snapcraft.io/docs/mount-observe-interface) | Allows observing mount and disk usage information. | Optional dashboard/diagnostic feature. |
+| [`shared-memory`](https://snapcraft.io/docs/shared-memory-interface) | Gives FTL a private `/dev/shm` namespace for lock files and shared-memory state. | Declared as `private: true`; should not be treated as broad host shared-memory write access. |
+| [`time-control`](https://snapcraft.io/docs/time-control-interface) | Allows FTL's NTP-related functionality to manage host time. | Broad host-reaching permission; connect only when that feature is required. |
+| [`process-control`](https://snapcraft.io/docs/process-control-interface) | Allows process-control operations such as scheduler/priority changes. | Broad host-reaching permission; connect only when operationally justified. |
+| [`network-control`](https://snapcraft.io/docs/network-control-interface) | Allows host network configuration operations. | DHCP server mode only. |
+| [`firewall-control`](https://snapcraft.io/docs/firewall-control-interface) | Allows host firewall rule management. | DHCP server mode only. |
 
 ### Application-level plug assignment
 
@@ -122,28 +117,28 @@ Even as the root user, it is physically impossible to modify the `pihole-FTL` bi
 
 <a name="vulnerability-scanning-and-updates"></a>
 ## Vulnerability scanning and updates
-To maintain a secure and auditable packaging pipeline, the Pi-hole snap enforces automated security updates and runs continuous vulnerability scans on every build, publishing the results to the live [Vulnerability Report](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/).
+To maintain a secure and auditable packaging pipeline, the Pi-hole snap generates SBOMs, runs vulnerability scans for the GitHub-built artifacts, and publishes the results to the live [Vulnerability Report](https://rajannpatel.github.io/snap-pi-hole/vulnerabilities/).
 
 - **Automatic Security Updates at Compile Time**
    
-   During the compilation of each snap revision, the build system automatically pulls the latest security patches from the Ubuntu security archives. This ensures that all underlying staged libraries are kept up-to-date at the time of release.
+   During compilation, staged packages are resolved from Ubuntu package archives for the selected `core26` build environment, with `ua-services: [esm-apps]` enabling Ubuntu Pro/ESM application packages where configured in the build environment. This is a build-time supply-chain control; it is not runtime package management inside the installed snap.
 
 - **Comprehensive Vulnerability Tracking**
    
-   Vulnerability tracking is performed by running Google's `osv-scanner` on the generated Software Bill of Materials (SBOM) for each release. The reporting system runs a custom Python utility that performs a detailed **Confinement Mitigation Analysis** for each CVE:
+   Vulnerability tracking is performed by running Google's `osv-scanner` on the generated Software Bill of Materials (SBOM) for the GitHub-built artifacts. The reporting system runs a custom Python utility that performs a detailed **Confinement Mitigation Analysis** for each CVE:
    
    - **Software Bill of Materials (SBOM)**
      
-     Every release builds CycloneDX SBOMs for the `amd64` and `arm64` architectures using `syft` and enriches them.
+     The main CI workflow builds CycloneDX SBOMs for the GitHub-built `amd64` and `arm64` artifacts using `syft` and enriches them. Launchpad builds for `armhf`, `ppc64el`, `riscv64`, and `s390x` also emit SBOM artifacts, but the main OSV gate is intentionally scoped to the GitHub-built SBOMs.
    - **OSV-Scanner**
      
-     The SBOM is scanned against the Open Source Vulnerability (OSV) database.
+     The SBOMs are scanned against the Open Source Vulnerability (OSV) database. Known vulnerability matches are treated as reportable warnings; scanner execution failures fail the job.
    - **AI-Assisted Confinement Auditing**
      
-     The scanner's results are analyzed by a Python utility that requests an audit from a Gemini model (via GitHub Models). To ensure the analysis is accurate and grounded, the model is provided with verifiable facts about the build toolchain (GCC compilation, target architectures, base OS) and the exact snap interfaces (plugs) declared in the `snapcraft.yaml` configuration. The utility also scans the snap's custom hooks, patches, and wrapper scripts for any direct call sites of the affected packages, giving the model concrete usage context.
+     The scanner's results are analyzed by a Python utility that can use configured LLM providers, currently Gemini and GitHub Models, with cached or fallback confinement explanations when credentials are unavailable. To keep the analysis grounded, the prompt includes verifiable facts about the build toolchain, target architectures, base OS, and the exact snap interfaces declared in `snapcraft.yaml`. The utility also scans the snap's custom hooks, patches, and wrapper scripts for direct call sites of affected packages.
    - **CycloneDX 1.5 VEX Export**
      
-     The confinement justifications are compiled into a machine-readable CycloneDX 1.5 VEX (Vulnerability Exploitability eXchange) document per architecture (`vex-<arch>.cdx.json`). Using deterministic UUID serial numbers based on the product name, target architecture, and timestamp, the generator writes the exploitability status of each finding to allow automated auditing tools to ingest the results.
+     The confinement justifications are compiled into machine-readable CycloneDX 1.5 VEX (Vulnerability Exploitability eXchange) documents for scanned channel/architecture pairs (`vex-<channel>-<arch>.cdx.json`). Using deterministic UUID serial numbers based on the product name, target architecture, and timestamp, the generator writes the exploitability status of each finding to allow automated auditing tools to ingest the results.
 
 - **Confinement and Actionability Policy**
    
@@ -151,11 +146,11 @@ To maintain a secure and auditable packaging pipeline, the Pi-hole snap enforces
    
    - **Actionable Vulnerabilities (USN Available)**
      
-     Those backed by an official Ubuntu Security Notice (USN). Because all available OS security updates are automatically pulled from the Ubuntu security archives and applied at compile time, new snap releases resolve these vulnerabilities. 
+     Those backed by an official Ubuntu Security Notice (USN). Staged packages are resolved from the Ubuntu archives, including enabled security and ESM sources where configured, at build time. A new snap revision must still be built, scanned, published, and refreshed onto hosts before those fixes reach installed systems.
      * *VEX Mapping*: Marked as `exploitable` with a response of `update`.
    - **Confined Mitigation (No USN Available or Sandbox-Contained)**
      
-     Upstream security matches for which no official USN or system library patch is currently available. While these cannot be patched immediately, **strict snap confinement** mitigates the threat. The daemon is completely sandboxed by custom AppArmor profiles and seccomp filters, and the application filesystem is read-only SquashFS. Even if an unpatched component is compromised, the attacker cannot access the host OS filesystem, invoke arbitrary kernel system calls, or pivot to other system resources. For these, the interactive report details exactly how the snap's confinement mitigates the risk.
+     Upstream security matches for which no official USN or system library patch is currently available, or matches whose reachable impact is contained by the actual snap app and interfaces involved. For these, the interactive report details the AppArmor, seccomp, read-only SquashFS, and interface-boundary reasons that reduce or contain the risk.
      * *VEX Mapping*: Marked as `not_affected` with the canonical justification `protected_at_runtime`, accompanied by the detailed AppArmor/seccomp mitigation case in the description detail.
    - **Residual Risks**
      

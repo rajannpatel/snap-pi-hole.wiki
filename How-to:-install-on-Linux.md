@@ -63,7 +63,7 @@ Installing inside an LXD container isolates the Pi-hole environment from the hos
 <a name="prerequisites"></a>
 ## Prerequisites
 
-Before starting, ensure that the snap daemon (`snapd`) is installed and running on the host system.
+Before starting, ensure that the snap daemon ([`snapd`](https://snapcraft.io/docs/tutorials/install-the-daemon)) is installed and running on the host system.
 
 ### Install snapd
 
@@ -200,25 +200,25 @@ sudo snap install pihole-by-rajannpatel
 ```
 
 > [!IMPORTANT]
-> **Command Aliases** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the aliases manually after installation:
+> **Command Aliases** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, you must map the [aliases](https://snapcraft.io/docs/commands-and-aliases) manually after installation:
 > ```bash
 > sudo snap alias pihole-by-rajannpatel.pihole pihole
 > ```
 
-### Auto-connected interfaces
-The following interfaces are automatically connected by `snapd` during installation. No manual action is required:
+### Default networking interfaces
+The following [interfaces](https://snapcraft.io/docs/supported-interfaces) are expected for normal DNS and dashboard operation. Store installs usually connect them automatically, but operators should verify the real state with [`snap connections`](https://snapcraft.io/docs/interface-management) `pihole-by-rajannpatel`, especially after local `--dangerous` installs or manual disconnections:
 * **`network`**
 
    Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
 * **`network-bind`**
 
-   Allows Pi-hole to bind to ports on physical interfaces to serve inbound traffic (DNS on port 53, Admin Console on port 80/443).
+   Allows Pi-hole to bind to ports on physical interfaces to serve inbound DNS and Admin Console traffic.
 * **`network-observe`**
 
    Allows diagnostic tools (like `pihole status` and `pihole snap-check`) to inspect local sockets and query routing parameters.
 
-### Manual interface connections
-The remaining plug connections are not auto-connected. Connect them manually depending on your needs:
+### Feature-specific interface connections
+Connect additional host-reaching permissions only for the deployment features that require them:
 
 ---
 #### Optional telemetry (Web Console status)
@@ -278,7 +278,7 @@ sudo pihole setpassword
 
 > [!NOTE]
 > **Why does the snap daemon install in a disabled state?**
-> The service is intentionally disabled on initial installation (`install-mode: disable`) rather than starting automatically. This ensures:
+> The service is intentionally disabled on initial installation ([`install-mode: disable`](https://snapcraft.io/docs/services-and-daemons)) rather than starting automatically. This ensures:
 > 1. **Port 53 Collision Prevention**: It prevents the daemon from crash-looping on hosts where `systemd-resolved` or another local resolver is already binding port 53.
 > 2. **Sandbox Interface Configuration**: It allows the operator to configure manual interface connections (such as `system-observe` or `network-control`) before the daemon boots.
 > 3. **Web Dashboard Security**: It allows the administrator to set the web admin password (`sudo pihole setpassword`) before the web server is exposed to the local network.

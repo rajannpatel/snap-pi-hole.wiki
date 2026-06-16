@@ -1,4 +1,4 @@
-This page explains how the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) manages automatic updates to meet strict enterprise expectations, ensuring zero downtime and complete data integrity during the process.
+This page explains how the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) manages automatic updates with snapd refresh semantics, service handoff, migration hooks, and manual recovery points.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -13,49 +13,50 @@ This page explains how the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannp
 <a name="enterprise-update-guarantees"></a>
 ## Enterprise update guarantees
 
-Because Pi-hole controls DNS for your entire network, automatic updates (refreshes) must be rock solid. A rigorous update lifecycle has been implemented that natively satisfies enterprise expectations for lifecycle management.
+Because Pi-hole controls DNS for your network, automatic refreshes need explicit lifecycle handling. The snap combines snapd's transactional revision model with Pi-hole-specific hooks for configuration, health checks, snapshots, and recovery.
 
 <a name="config-schema-migrations"></a>
 ### 1. Config schema migrations
 
 When the [snap](https://snapcraft.io/store) updates in the background, it may pull in a new version of upstream Pi-hole with a different configuration schema. Schema migrations are handled at two levels:
 - **Snap-Level Key Migration**
-   
-   The snap's `configure` hook translates deprecated or renamed snap configuration keys (e.g., `dns.dnssec` -> `dns.dnssec_enabled`) within the `snapctl` database automatically before applying them.
+
+   The snap's [`configure`](https://snapcraft.io/docs/reference/development/supported-snap-hooks) hook translates deprecated or renamed snap configuration keys (e.g., `dns.dnssec` -> `dns.dnssec_enabled`) within the [`snapctl`](https://snapcraft.io/docs/using-snapctl) database automatically before applying them.
 - **FTL-Level Schema Management**
-   
+
    Once configuration is applied, the `pihole-FTL` binary manages the schema for the config file. It reads the existing `pihole.toml` file, injects new keys with safe version-controlled defaults, and translates/deprecates obsolete options.
-This guarantees configuration consistency across updates without manual intervention.
+
+This keeps configuration state aligned across updates without requiring administrators to hand-edit migration files.
 
 <a name="database-migrations"></a>
 ### 2. Database (DB) migrations
 
 Pi-hole relies heavily on SQLite databases (e.g., `gravity.db`, `macvendor.db`, and query logs). 
-- **Offline Migrations**
-   
-   During a snap refresh, prior to starting the service, the `post-refresh` hook executes the database schema migrations offline by invoking `launcher-pihole -g`.
+- **Migration attempt**
+
+   During a snap refresh, the `post-refresh` hook invokes `launcher-pihole -g`. Snapcraft documents refresh hooks in the [supported snap hooks](https://snapcraft.io/docs/reference/development/supported-snap-hooks) reference. This exercises gravity database creation and schema updates through the same snap-confined path used by manual `pihole -g` and the weekly `gravity-sync` timer.
 - **Validation**
-   
-   If the offline database migration check fails (e.g., due to database corruption), the hook aborts immediately to trigger an automatic rollback.
+
+   Gravity updates require network access to download adlists, so failures from this step are warning-only. This avoids rolling back an otherwise healthy refresh because of a transient upstream DNS or network outage. A real gravity failure will surface on the next scheduled gravity run or manual `pihole -g`.
 - **FTL Native Upgrades**
-   
+
    Once the service is healthy, FTL continues to handle any internal operational database migrations natively.
 
 <a name="refresh-rollback-validation"></a>
 ### 3. Refresh rollback validation
 
 Snaps update automatically, which means broken updates cannot be tolerated. Strict validation checks are utilized during the update transaction:
-- **Zero Downtime**
-   
-   Configured using `refresh-mode: endure`.
+- **Refresh handoff**
 
-   The old FTL daemon continues to serve DNS queries completely uninterrupted while the new snap downloads and initializes.
+   Configured using [`refresh-mode: endure`](https://snapcraft.io/docs/services-and-daemons).
+
+   The old FTL daemon keeps serving DNS while snapd prepares and starts the new revision. This minimizes the interruption window, but it is not an absolute zero-downtime guarantee: new queries may briefly receive `SERVFAIL` while snapd swaps the running daemon.
 - **Health Checks**
 
-   After the new snap starts, the `post-refresh` hook verifies the integrity of the migration. It queries the new daemon for local DNS resolution (`pi.hole`).
+   After the new snap starts, the `post-refresh` hook verifies local DNS resolution (`pi.hole`) only when the FTL service is actually active. If the service is disabled at install time, manually stopped by the operator, or not active during the hook, DNS validation is skipped to avoid a false rollback.
 - **Automatic Rollbacks**
 
-   If the offline database migration fails, if FTL crashes due to a configuration syntax error, or if the DNS health check fails, the hook exits with an error. Snapd intercepts this failure and **instantly rolls back** the system to the previous working snap revision.
+   The refresh is aborted when the [`configure`](https://snapcraft.io/docs/reference/development/supported-snap-hooks) hook fails or when DNS validation fails while FTL is active. Snapd then rolls back the revision as part of the refresh transaction. Gravity update failures alone do not trigger rollback.
 
 <a name="partial-failure-recovery"></a>
 ### 4. Partial-failure recovery
@@ -70,17 +71,21 @@ Traditional updates via `apt` or bash scripts unpack files directly onto the hos
 In the rare event that an administrator makes a catastrophic manual error (e.g., accidentally deleting the database via the CLI), the snap provides robust recovery tooling:
 - **Pre-refresh Snapshots**
 
-   Before a new snap revision is allowed to execute *any* migration code, the `pre-refresh` hook safely snapshots your entire `/etc/pihole` data directory (including databases and configuration) into a `.tar.gz` archive. You always have a manual restore point prior to the last update.
+   Before the new snap revision executes migration code, the `pre-refresh` hook snapshots the snap's `/etc/pihole` data directory into a `.tar.gz` archive under `$SNAP_COMMON/snapshots/`. Snapcraft documents this hook in the [supported snap hooks](https://snapcraft.io/docs/reference/development/supported-snap-hooks) reference. The large operational `pihole-FTL.db` query-history database is excluded, but configuration and `gravity.db` are preserved. The hook keeps the last three pre-refresh snapshots.
 - **Snap Snapshots**
 
-   Administrators can manually create full state backups at any time using `snap save pihole-by-rajannpatel`. This creates a compressed archive of the entire data directory that can be safely exported to another machine or restored using `snap restore pihole-by-rajannpatel`.
+   Administrators can manually create full state backups at any time using [`snap save`](https://snapcraft.io/docs/snapshots) `pihole-by-rajannpatel`. This creates a compressed archive of the entire data directory that can be safely exported to another machine or restored using [`snap restore`](https://snapcraft.io/docs/snapshots) `pihole-by-rajannpatel`.
+
+### Epoch and data-format migrations
+
+The snap declares [`epoch: 0`](https://snapcraft.io/docs/snap-epochs) today as a documented baseline. Maintainers should bump the epoch only when shipping a revision that changes `pihole.toml`, `gravity.db`, or layout paths in a way that requires guarded migration code. In that case, snapd's epoch rules can hold users on a compatible revision until the migration path is available.
 
 ---
 
 <a name="automated-gravity-updates"></a>
 ## Automated gravity updates
 
-By default, the Pi-hole snap automatically updates its gravity blocklist database weekly. This execution is scheduled every Sunday between 3:00 AM and 5:00 AM using a native snap timer:
+By default, the Pi-hole snap automatically updates its gravity blocklist database weekly. This execution is scheduled every Sunday between 3:00 AM and 5:00 AM using a native snap [timer](https://snapcraft.io/docs/timer-string-format):
 ```yaml
 timer: sun,03:00~05:00
 ```
