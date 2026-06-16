@@ -44,6 +44,8 @@
 
 #### 🧑‍💻 Development
 - 🎓 [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally]]
+- 🛠️ [[IDE and AI agent setup|How-to:-IDE-and-AI-agent-integration]]
+- 📚 [[Legacy VM workflows|Reference:-legacy-VM-workflows]]
 - 💡 [[Build-time scripting and patches|Explanation:-build-time-scripting-and-patches]]
 - 💡 [[Release pipelines and channels|Explanation:-release-pipelines-and-channels]]
 - 💡 [[Software Bill of Materials|Explanation:-software-bill-of-materials]]

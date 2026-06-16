@@ -1,4 +1,4 @@
-[Multipass](https://multipass.run/) is a lightweight virtual machine manager for macOS, Windows, and Linux. It allows you to quickly launch and manage [Ubuntu](https://ubuntu.com/) virtual machines locally, making it the ideal platform for testing and developing the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) across different environments.
+[Multipass](https://multipass.run/) is a lightweight virtual machine manager for macOS, Windows, and Linux. It allows you to quickly launch and manage [Ubuntu](https://ubuntu.com/) virtual machines locally, including Ubuntu Core images. For contributors, Multipass is an external runtime target for Ubuntu Core and strict-confinement verification; Canonical Workshop remains the supported development environment.
 
 > [!WARNING]
 > Multipass virtual machine IP addresses are not static by default. This guide is intended for installing Pi-hole into a virtual machine on a Windows, macOS, or Linux desktop for learning, tinkering, and experimenting. It is only well suited for running a persistent, production network service if you take the time to assign it a static ip address, and are otherwise happy with a single VM as your DNS resolver.
@@ -35,7 +35,7 @@ The fastest way to get a pre-configured Pi-hole instance running is to pass the 
 
 ### Ubuntu Core VM deployment
 
-To deploy on [Ubuntu Core](https://ubuntu.com/core) 24, follow the steps below based on the host operating system.
+To deploy on [Ubuntu Core](https://ubuntu.com/core) 26, follow the steps below based on the host operating system.
 
 > [!NOTE]
 > Ubuntu Core instances automatically reboot immediately after they are provisioned, which is often unexpected. This reboot requires the polling loop in Step 2 to wait for the VM to become fully operational and finish the snap installation.
@@ -47,13 +47,13 @@ To deploy on [Ubuntu Core](https://ubuntu.com/core) 24, follow the steps below b
 Run the following commands:
 
 ```bash
-# 1. spin up the Ubuntu Core 24 VM
+# 1. spin up the Ubuntu Core 26 VM
 multipass launch \
   --name pihole-vm \
   --cpus 4 \
   --memory 8G \
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
-  core24
+  core26
 
 
 # 2. wait until snap installs
@@ -71,13 +71,13 @@ multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2
 On Windows, run the launch command and the PowerShell-specific polling statement:
 
 ```powershell
-# 1. spin up the Ubuntu Core 24 VM
+# 1. spin up the Ubuntu Core 26 VM
 multipass launch `
   --name pihole-vm `
   --cpus 4 `
   --memory 8G `
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml `
-  core24
+  core26
 
 # 2. wait until snap installs (Windows PowerShell syntax)
 while (((multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>$null") -join "`n") -notmatch "^installed:") { Start-Sleep -Seconds 5 }; multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/null | grep '^installed:'"

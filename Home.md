@@ -55,7 +55,7 @@ Day 1 is about executing your deployment strategy. Select the guide that matches
    [[Install in a LXD container|How-to:-install-in-a-LXD-container]] for secure separation.
 - **Local virtual environment**
 
-   [[Install using Multipass|How-to:-install-using-Multipass]] for development and testing.
+   [[Install using Multipass|How-to:-install-using-Multipass]] for learning and isolated runtime testing.
 
 ### ⚙️ Day 2: Operations and maintenance
 

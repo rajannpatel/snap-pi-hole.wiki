@@ -69,7 +69,7 @@ Deploy your cloud-init configurations using any of the following platforms.
 
 ### Pathway A: Multipass (cross-platform VMs)
 
-Multipass is a lightweight VM manager for macOS, Windows, and Linux. It is the recommended path for local testing and multi-platform development:
+Multipass is a lightweight VM manager for macOS, Windows, and Linux. It is a convenient path for local cloud-init deployment testing:
 
 1. **Launch the instance**
    
