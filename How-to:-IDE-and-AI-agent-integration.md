@@ -230,7 +230,7 @@ VS Code opens on Windows while its server, terminal, extensions, and AI tools ru
 inside WSL.
 
 For Zed, use its WSL remote workflow from
-[Zed on Windows](https://zed.dev/docs/windows). Avoid running verification from
+[Zed on Windows](https://zed.dev/docs/windows). Avoid running the  verification loop (mentioned below) from
 PowerShell or `cmd.exe`; run Windows host commands from Git Bash and Workshop
 commands from the WSL terminal attached to the project.
 
