@@ -1,14 +1,13 @@
-This guide walks through a complete editor and AI-agent setup for contributing
-to the Pi-hole snap. It covers installing an IDE, preparing the Linux
-environment that runs Canonical Workshop, cloning your fork in the right
-filesystem, configuring remote workspaces, and teaching coding agents to use the
-Workshop action loop.
+This guide sets up an editor and AI coding agent workflow for contributing to
+the Pi-hole snap. It covers the supported Canonical Workshop path: prepare a
+Linux environment, clone the repository there, connect an editor to that
+workspace, and run project tools through Workshop actions.
 
 Workshop is the supported development environment for this project. It uses
-[LXD](https://documentation.ubuntu.com/lxd/latest/) containers under the hood
-and is managed through the [Canonical Workshop](https://github.com/canonical/workshop)
-CLI. On macOS and Windows, run Workshop inside a Linux environment and connect
-your editor to that environment.
+[LXD](https://documentation.ubuntu.com/lxd/latest/) containers and is managed
+with the [Canonical Workshop](https://github.com/canonical/workshop) CLI. On
+macOS and Windows, run Workshop inside a Linux environment and connect the
+editor to that environment.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -17,7 +16,7 @@ your editor to that environment.
 - **[Prepare the Linux environment](#2-prepare-the-linux-environment)**<br><sub>Linux, WSL2, or macOS VM setup</sub><br>
 - **[Fork and clone the repository](#3-fork-and-clone-the-repository)**<br><sub>Put the checkout in the Linux filesystem</sub><br>
 - **[Open the remote workspace](#4-open-the-remote-workspace)**<br><sub>Connect VS Code or Zed to Linux</sub><br>
-- **[Launch the Workshop environment](#5-launch-the-workshop-environment)**<br><sub>Start the project container</sub><br>
+- **[Launch the Workshop environment](#5-launch-the-workshop-environment)**<br><sub>Start the project workshop</sub><br>
 - **[Configure AI coding agents](#6-configure-ai-coding-agents)**<br><sub>Agent rules for Workshop execution</sub><br>
 - **[Run the verification loop](#7-run-the-verification-loop)**<br><sub>Test and inspect changes</sub><br>
 
@@ -232,9 +231,9 @@ VS Code opens on Windows while its server, terminal, extensions, and AI tools ru
 inside WSL.
 
 For Zed, use its WSL remote workflow from
-[Zed on Windows](https://zed.dev/docs/windows). Avoid running the  verification loop (mentioned below) from
-PowerShell or `cmd.exe`; run Windows host commands from Git Bash and Workshop
-commands from the WSL terminal attached to the project.
+[Zed on Windows](https://zed.dev/docs/windows). Avoid running the verification
+loop from PowerShell or `cmd.exe`; run Windows host commands from Git Bash and
+Workshop commands from the WSL terminal attached to the project.
 
 ### macOS with a Linux VM
 
@@ -299,19 +298,214 @@ The committed `workshop.yaml` is the project contract. It contains the SDKs,
 connections, and actions required for every contributor to build, test, install,
 and smoke-test this snap.
 
-Use `.workshop-local/` for personal helpers and notes that should not be
-committed:
+Use `.workshop-local/` for personal helpers that should not be committed:
 
-- shell scripts that wrap `workshop run snap-pi-hole -- ...`
-- aliases for preferred AI agents, models, or editor workflows
-- local notes about host paths, tokens, or one-off experiments
-- temporary action wrappers while developing a change
+- shell wrappers for `workshop run snap-pi-hole -- ...`
+- agent prompt fragments
+- aliases for editor and terminal workflows
+- host-specific notes, paths, or temporary experiments
 
-Do not put alternate Workshop definition files there. Workshop does not merge a
-local overlay with the committed `workshop.yaml`, and replacing the root
-manifest can hide project failures before review. If the shared Workshop
-environment needs a new SDK, mount, connection, or action, update the committed
-`workshop.yaml` and validate it with the project tests.
+The directory is ignored by this repository's `.gitignore`, so it is safe for
+local-only files. Create it after the first Workshop launch:
+
+```bash
+mkdir -p .workshop-local
+```
+
+Do not put alternate Workshop definition files in `.workshop-local/`. Workshop
+does not merge local overlays with the committed `workshop.yaml`. If the shared
+environment needs a new SDK, mount, connection, or action, update
+`workshop.yaml` and validate the change with the project tests.
+
+### Example: local Workshop runner
+
+Create a small runner when repeated commands need local defaults:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+
+project="snap-pi-hole"
+model="${CLAUDE_MODEL:-sonnet}"
+
+run() {
+  workshop run "$project" --env "CLAUDE_MODEL=$model" -- "$@"
+}
+
+case "${1:-help}" in
+  context)
+    run context
+    ;;
+  lint|test|build|install|smoke|logs|debug|coverage|clean|shellcheck|yamllint)
+    run "$@"
+    ;;
+  quick)
+    run context
+    run test tests/unit/hooks.bats
+    run lint
+    ;;
+  package)
+    run build
+    run install
+    run smoke
+    ;;
+  help|*)
+    cat <<'USAGE'
+Usage: .workshop-local/run.sh <action>
+
+Actions:
+  context              Show repository state and available actions.
+  lint|test|build      Pass through to Workshop.
+  install|smoke|logs   Pass through to Workshop.
+  quick                Run context, focused hooks test, and lint.
+  package              Build, install, and smoke-test the local snap.
+  help                 Show this help.
+
+Environment:
+  CLAUDE_MODEL=haiku .workshop-local/run.sh context
+USAGE
+    ;;
+esac
+```
+
+Save it as `.workshop-local/run.sh`, make it executable, and run it from the
+repository root:
+
+```bash
+chmod +x .workshop-local/run.sh
+.workshop-local/run.sh quick
+.workshop-local/run.sh package
+CLAUDE_MODEL=haiku .workshop-local/run.sh context
+```
+
+### Example: local agent rules
+
+Use a local markdown file as a prompt fragment for Claude Code, Cursor, GitHub
+Copilot, Zed Assistant, Aider, or another coding agent:
+
+````markdown
+# Local agent notes for snap-pi-hole
+
+Preferred editor: Zed over SSH from the host.
+Preferred model: `sonnet` for planning, `haiku` for fast lint/test loops.
+
+Run repository context before planning:
+
+```bash
+.workshop-local/run.sh context
+```
+
+Use these local verification shortcuts:
+- Normal edits:
+
+  ```bash
+  .workshop-local/run.sh quick
+  ```
+
+- Packaging or runtime changes:
+
+  ```bash
+  .workshop-local/run.sh package
+  ```
+- Full pre-submit checks: `workshop run snap-pi-hole -- test` and `workshop run snap-pi-hole -- lint`
+
+Execution rules:
+- Run project tools through Workshop, not directly on the host.
+- Do not run `snapcraft`, `bats`, `shellcheck`, `yamllint`, `pre-commit`,
+  `kcov`, or `node` directly on the host unless the user explicitly asks for a
+  host-only investigation.
+- Keep generated `.snap` files, coverage reports, and local previews out of
+  commits unless the task explicitly asks for them.
+- Respect existing uncommitted changes.
+
+Host tunnel endpoints after `install`:
+- Admin console: `http://localhost:8080/admin`
+- DNS query: `dig @localhost -p 5300 example.com`
+
+Secrets:
+- Do not read, print, or commit API keys or tokens.
+- Pass model choices at runtime, for example:
+  `CLAUDE_MODEL=sonnet .workshop-local/run.sh context`
+````
+
+Point the AI tool at this file when starting a local session. If the tool does
+not support a local prompt file, paste the same guidance into the agent's local
+instructions for this repository.
+
+### Example: local aliases for agent and editor workflows
+
+Keep shell aliases in `.workshop-local/` for the same shortcuts in
+VS Code, Zed, or a terminal attached to the repository:
+
+```bash
+# .workshop-local/agent-aliases.sh
+# Source this from your shell:
+#   source .workshop-local/agent-aliases.sh
+
+w() {
+  workshop run snap-pi-hole -- "$@"
+}
+
+wquick() {
+  .workshop-local/run.sh quick
+}
+
+wpkg() {
+  .workshop-local/run.sh package
+}
+
+wcontext() {
+  .workshop-local/run.sh context | tee .workshop-local/last-context.txt
+}
+
+claude-pihole() {
+  claude --append-system-prompt .workshop-local/agent-rules.md "$@"
+}
+
+aider-pihole() {
+  aider \
+    --read .workshop-local/agent-rules.md \
+    --read CONTRIBUTING.md \
+    "$@"
+}
+```
+
+Adjust the `claude-pihole` and `aider-pihole` functions for the agent command
+and flags installed on the local machine. Keep project checks routed through
+Workshop.
+
+### Example: temporary action wrapper for an experiment
+
+For local debugging, create a short-lived wrapper that combines an existing
+Workshop action with host-side inspection:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+.workshop-local/run.sh install
+
+printf '\n==> Host DNS check\n'
+dig @localhost -p 5300 example.com +time=2 +tries=1
+
+printf '\n==> Workshop service status\n'
+.workshop-local/run.sh logs 200
+```
+
+For example, save this as `.workshop-local/debug-dns-tunnel.sh`, run it while
+investigating DNS tunnel behavior, then remove it:
+
+```bash
+chmod +x .workshop-local/debug-dns-tunnel.sh
+.workshop-local/debug-dns-tunnel.sh
+rm .workshop-local/debug-dns-tunnel.sh
+```
+
+If the behavior should be available to every contributor, move the underlying
+logic into a committed test, script, or Workshop action and update
+`workshop.yaml`.
 
 The committed Workshop actions are intentionally self-describing:
 
@@ -325,18 +519,10 @@ The committed Workshop actions are intentionally self-describing:
 - `logs` uses `snap logs -n="${1:-100}"`, which is supported by the snapd version
   used by the Workshop environment.
 
-Keep secrets out of committed files. Prefer passing tokens and model choices at runtime:
+Keep secrets out of committed files. Pass tokens and model choices at runtime:
 
 ```bash
 workshop run snap-pi-hole --env CLAUDE_MODEL=sonnet -- context
-```
-
-Example local helper script (e.g. `.workshop-local/run.sh`):
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-workshop run snap-pi-hole -- "$@"
 ```
 
 ---
@@ -424,8 +610,8 @@ host:
   dig @localhost -p 5300 example.com
   ```
 
-<!-- vale Canonical.004-Canonical-product-names = no -->
+<!-- vale Canonical.004-Canonical-product-names = NO -->
 For Ubuntu Core or strict-confinement checks, follow the
-[[Host Multipass Ubuntu Core verification|Tutorial:-packaging-a-snap-locally#host-ubuntu-core-verification]]
+[[Host Multipass Ubuntu Core verification|Tutorial:-packaging-a-snap-locally#host-multipass-ubuntu-core-verification]]
 section of the packaging tutorial.
-<!-- vale Canonical.004-Canonical-product-names = yes -->
+<!-- vale Canonical.004-Canonical-product-names = YES -->
