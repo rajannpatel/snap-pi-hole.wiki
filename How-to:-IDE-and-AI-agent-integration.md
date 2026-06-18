@@ -9,6 +9,64 @@ with the [Canonical Workshop](https://github.com/canonical/workshop) CLI. On
 macOS and Windows, run Workshop inside a Linux environment and connect the
 editor to that environment.
 
+
+
+## Quick start
+
+After completing the platform-specific setup in the sections below, the usual
+workflow is:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/snap-pi-hole.git
+cd snap-pi-hole
+
+# 2. Open in your editor
+code .
+# or
+zed .
+
+# 3. In the editor terminal, launch the Workshop environment (one-time)
+workshop launch snap-pi-hole
+
+# 4. Verify everything works
+.workshop-local/run.sh context
+.workshop-local/run.sh doctor
+```
+
+After that, any AI agent you use with this repository automatically loads
+the rules from `.agent-rules.md`. For Zed this is configured in
+`.zed/settings.json`. The agent runs all project tools through Workshop
+inside an isolated LXD container.
+
+### Before you start: configure an AI model
+
+Zed's Assistant requires an API key for the AI model it uses. This is set in
+your global Zed settings (`~/.config/zed/settings.json`), not in the project
+`.zed/settings.json`. For example with OpenRouter:
+
+```json
+{
+  "assistant": {
+    "version": "2",
+    "default_model": {
+      "provider": "open_ai",
+      "model": "deepseek/deepseek-chat-v4-0714"
+    },
+    "providers": {
+      "open_ai": {
+        "api_key": "sk-or-v1-your-key-here",
+        "base_url": "https://openrouter.ai/api/v1"
+      }
+    }
+  }
+}
+```
+
+Zed also supports Anthropic, OpenAI, and Google natively. See the
+[Zed Assistant configuration docs](https://zed.dev/docs/assistant/configuration)
+for details.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
@@ -270,6 +328,21 @@ Connect with VS Code Remote - SSH or Zed SSH remote development, then open:
 /home/ubuntu/Projects/snap-pi-hole
 ```
 
+### Zed terminal
+
+Zed has a built-in terminal that opens at the repository root. To access it:
+
+1. Press **Ctrl+`** (or **Cmd+`** on macOS) to toggle the terminal panel.
+2. Alternatively, open the command palette with **Ctrl+Shift+P** (or
+   **Cmd+Shift+P** on macOS), type `terminal`, and select
+   **workspace: toggle terminal**.
+3. The terminal defaults to the project root directory, so any Workshop
+   commands you run from there target the correct repository.
+
+On Linux, the terminal runs in your host shell. On WSL2, Zed's terminal is
+automatically routed into the WSL environment. On macOS with an SSH remote,
+the terminal connects through the SSH session to the Linux VM.
+
 ---
 
 <a name="5-launch-the-workshop-environment"></a>
@@ -380,59 +453,92 @@ chmod +x .workshop-local/run.sh
 CLAUDE_MODEL=haiku .workshop-local/run.sh context
 ```
 
-### Example: local agent rules
+### Example: agent rules reference
 
-Use a local markdown file as a prompt fragment for Claude Code, Cursor, GitHub
-Copilot, Zed Assistant, Aider, or another coding agent:
+`.agent-rules.md` is committed at the repository root and is the
+single source of truth for AI agent instructions. Its content is shown
+below for reference:
 
 ````markdown
-# Local agent notes for snap-pi-hole
+# Agent Execution Rules for snap-pi-hole
 
-Preferred editor: Zed over SSH from the host.
-Preferred model: `sonnet` for planning, `haiku` for fast lint/test loops.
+## Principle
+The editor and AI agent run in the host development environment, which may
+be Linux, Windows with WSL2, or macOS with a Linux VM. Project tools run in
+the Workshop LXD container. Never install or run project tools directly on
+the host.
 
-Run repository context before planning:
+On Windows with WSL2, shell scripts such as `.workshop-local/run.sh` can be
+run from the WSL terminal inside the editor, or from Windows using `bash`
+provided by Git for Windows. On macOS, connect the editor to the Linux VM
+via SSH and run scripts inside that session. On Linux, run scripts directly
+in the host terminal.
+1. **Read context before planning**
+   `.workshop-local/run.sh context`
 
-```bash
-.workshop-local/run.sh context
+2. **Run all project checks through Workshop**
+   - Environment check:   `.workshop-local/run.sh doctor`
+   - Focused BATS test:  `.workshop-local/run.sh test tests/unit/<file>.bats`
+   - Full BATS suite:    `.workshop-local/run.sh test`
+   - Lint suite:         `.workshop-local/run.sh lint`
+   - Build snap:         `.workshop-local/run.sh build`
+   - Install local snap: `.workshop-local/run.sh install`
+   - Smoke test:         `.workshop-local/run.sh smoke`
+   - Ship-shape check:   `.workshop-local/run.sh quick`
+
+3. **Do NOT run**
+
+   `snapcraft`, `bats`, `shellcheck`, `yamllint`, `pre-commit`, `kcov`, or
+   `node` on the host. Always use the Workshop wrapper.
+
+4. **Git operations**
+
+   Run on the host with normal git commands. Do not use git inside the
+   Workshop container.
+
+5. **Generated artifacts**
+
+   `.snap` files, coverage reports, local-* previews stay out of commits
+   unless the task explicitly asks for them.
+
+6. **Respect existing uncommitted changes**
+
+   Do not revert or overwrite work you did not make.
+
+7. **Workshop must be launched before running actions**
+   `workshop launch snap-pi-hole`
+
+## Standard verification loop
+
+For normal edits:
+```
+.workshop-local/run.sh quick
 ```
 
-Use these local verification shortcuts:
-- Normal edits:
+For packaging/runtime changes:
+```
+.workshop-local/run.sh package
+```
 
-  ```bash
-  .workshop-local/run.sh quick
-  ```
+For pre-submit:
+```
+.workshop-local/run.sh test
+.workshop-local/run.sh lint
+```
 
-- Packaging or runtime changes:
+## Secrets
+- Do not read, print, or commit API keys or tokens.
+- Pass model choices at runtime:
+  `CLAUDE_MODEL=haiku .workshop-local/run.sh context`
 
-  ```bash
-  .workshop-local/run.sh package
-  ```
-- Full pre-submit checks: `workshop run snap-pi-hole -- test` and `workshop run snap-pi-hole -- lint`
-
-Execution rules:
-- Run project tools through Workshop, not directly on the host.
-- Do not run `snapcraft`, `bats`, `shellcheck`, `yamllint`, `pre-commit`,
-  `kcov`, or `node` directly on the host unless the user explicitly asks for a
-  host-only investigation.
-- Keep generated `.snap` files, coverage reports, and local previews out of
-  commits unless the task explicitly asks for them.
-- Respect existing uncommitted changes.
-
-Host tunnel endpoints after `install`:
+## Host tunnel endpoints (after install)
 - Admin console: `http://localhost:8080/admin`
 - DNS query: `dig @localhost -p 5300 example.com`
-
-Secrets:
-- Do not read, print, or commit API keys or tokens.
-- Pass model choices at runtime, for example:
-  `CLAUDE_MODEL=sonnet .workshop-local/run.sh context`
 ````
 
-Point the AI tool at this file when starting a local session. If the tool does
-not support a local prompt file, paste the same guidance into the agent's local
-instructions for this repository.
+No action is needed  (the file is already tracked in the repository).
+Point your AI tool at `.agent-rules.md` (see the next section for Zed
+instructions).
 
 ### Example: local aliases for agent and editor workflows
 
@@ -461,12 +567,12 @@ wcontext() {
 }
 
 claude-pihole() {
-  claude --append-system-prompt .workshop-local/agent-rules.md "$@"
+  claude --append-system-prompt .agent-rules.md "$@"
 }
 
 aider-pihole() {
   aider \
-    --read .workshop-local/agent-rules.md \
+    --read .agent-rules.md \
     --read CONTRIBUTING.md \
     "$@"
 }
@@ -530,46 +636,70 @@ workshop run snap-pi-hole --env CLAUDE_MODEL=sonnet -- context
 <a name="6-configure-ai-coding-agents"></a>
 ## Configure AI coding agents
 
-Use these rules for AI coding agents such as Cline, Cursor, GitHub Copilot,
-Zed Assistant, or other coding tools with agent workflows.
-
-```markdown
-# Agent Execution Rules for snap-pi-hole
-
-1. Read repository context before planning:
-   `workshop run snap-pi-hole -- context`
-
-2. Do not install project dependencies or run project tools directly on the host.
-   Run project checks through Workshop:
-   - Environment check: `workshop run snap-pi-hole -- doctor`
-   - Focused BATS test: `workshop run snap-pi-hole -- test tests/unit/<file>.bats`
-   - Full BATS unit suite: `workshop run snap-pi-hole -- test`
-   - Lint suite: `workshop run snap-pi-hole -- lint`
-   - Build snap: `workshop run snap-pi-hole -- build`
-   - Install local snap: `workshop run snap-pi-hole -- install`
-   - Smoke test: `workshop run snap-pi-hole -- smoke`
-
-3. Use normal git commands from the Linux workspace, not from inside the
-   Workshop container.
-
-4. Treat generated artifacts as local output. Do not commit `.snap` files,
-   `local-coverage/`, `local-*` report directories, `.workshop.lock`, or other
-   generated previews unless the task explicitly asks for them.
-
-5. Respect existing uncommitted changes. Do not revert or overwrite work you did
-   not make.
-
-6. For changes affecting confinement, interfaces, services, hooks, or Ubuntu
-   Core behavior, ask the user before running the host Multipass Ubuntu Core
-   verification flow from the packaging tutorial.
-```
+The single source of truth for AI agent instructions is
+[`.agent-rules.md`](https://github.com/rajannpatel/snap-pi-hole/blob/main/.agent-rules.md),
+committed in the repository. Every contributor should point their AI tool at
+this file (see the Zed Assistant integration section below).
 
 The important distinction is execution context:
 
-* The editor and agent run in the Linux workspace: Linux host, WSL2, or the
-  macOS Linux VM.
-* Project tools run in the Workshop container through `workshop run`.
+* The editor and agent run in the host development environment: Linux host,
+  Windows with WSL2, or a macOS Linux VM.
+* Project tools run in the Workshop container through `.workshop-local/run.sh`,
+  which wraps `workshop run snap-pi-hole -- ...`.
 * Host Multipass Ubuntu Core verification runs outside the Workshop container.
+
+### Zed Assistant integration
+
+Zed's AI assistant can load a workshop-aware instruction file so the agent
+knows to route commands through Workshop. To configure this:
+
+1. Create a `.zed/settings.json` file in the repository root with:
+
+   > [!NOTE]
+   > Edit `snap-pi-hole/.zed/settings.json` (inside the repository folder),
+   > not `~/.config/zed/settings.json` (your global settings). The project
+   > file only holds the `custom_instructions` path. API keys and model
+   > choices stay in your global settings.
+
+   ```json
+   {
+     "custom_instructions": ".agent-rules.md"
+   }
+   ```
+2. The file is committed to the repository (`.zed/` is not in `.gitignore`), so
+   every contributor who uses Zed automatically gets the guidance.
+3. After saving the file, restart the Zed Assistant or reload the project for
+   the change to take effect.
+
+With this configuration, every prompt you send to the Zed Assistant includes
+the agent rules from `.agent-rules.md`. The assistant will
+use `.workshop-local/run.sh` to run Workshop actions instead of calling
+project tools directly on the host.
+
+### VS Code (GitHub Copilot / Cline) integration
+
+VS Code uses per-project settings in `.vscode/settings.json`:
+
+1. Create (or edit) `.vscode/settings.json` in the repository root:
+   ```json
+   {
+     "github.copilot.chat.customInstructions": ".agent-rules.md",
+     "cline.customInstructions": ".agent-rules.md",
+     "claude.customInstructions": ".agent-rules.md",
+     "continue.customInstructions": ".agent-rules.md"
+   }
+   ```
+
+With this configuration, GitHub Copilot Chat, Cline, Claude, and Continue
+all load the same agent
+rules from `.agent-rules.md` as Zed. API keys for the AI model are configured
+separately in your VS Code or provider settings, not in this project file.
+
+> [!NOTE]
+> Edit `snap-pi-hole/.vscode/settings.json` (inside the repository folder),
+> not your global VS Code settings. The project file only holds instructions
+> paths. API keys and model choices stay in your global settings.
 
 ---
 
