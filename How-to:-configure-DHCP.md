@@ -1,5 +1,10 @@
 If you wish to use Pi-hole as your network's DHCP server, you need to grant the [snap](https://snapcraft.io/store) elevated network privileges and configure the DHCP variables.
 
+> [!WARNING]
+> Disable any existing DHCP server on the same LAN before enabling Pi-hole DHCP.
+> Two active DHCP servers on one broadcast domain can hand out conflicting
+> addresses, routers, or DNS settings.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
@@ -14,6 +19,10 @@ If you wish to use Pi-hole as your network's DHCP server, you need to grant the 
 ## Connect the privileged plugs
 
 DHCP server mode requires two elevated AppArmor interfaces (`network-control` and `firewall-control`). They are deliberately shipped on the same daemon (rather than splitting DHCP into a second app behind a content interface): operators who only want DNS sinkholing never connect them, so the elevated plugs have no security impact.
+
+> [!IMPORTANT]
+> Connect `network-control` and `firewall-control` only when this host will serve
+> DHCP. DNS-only deployments do not need these elevated interfaces.
 
 Connect them manually:
 

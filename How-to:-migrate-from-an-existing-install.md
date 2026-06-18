@@ -27,6 +27,10 @@ The host-installed Pi-hole's state lives in `/etc/pihole/`. The snap's layout st
 
 This means a snap command running inside confinement cannot "see" your host's copy. You must manually copy the configuration into the snap's data directory.
 
+> [!NOTE]
+> Copy data into `/var/snap/pihole-by-rajannpatel/current/etc/pihole/`, not the
+> host's `/etc/pihole/`. The snap sees its own confined data directory.
+
 ---
 
 <a name="migration-steps"></a>
@@ -34,10 +38,14 @@ This means a snap command running inside confinement cannot "see" your host's co
 
 1. **Install the snap**
 
-   Do not start the daemon yet!
    ```bash
    sudo snap install pihole-by-rajannpatel
    ```
+
+   > [!IMPORTANT]
+   > Do not start the daemon yet. Copy the existing configuration before the
+   > first daemon start. Starting FTL first can create fresh snap-managed files
+   > that you then overwrite during migration.
 
 2. **Copy your existing configuration**
 
@@ -58,4 +66,9 @@ This means a snap command running inside confinement cannot "see" your host's co
 <a name="upgrades"></a>
 ## Upgrades
 
-If you are migrating from an older Pi-hole version (v5 or earlier), the new FTL v6 daemon should automatically migrate any legacy `setupVars.conf` or `pihole-FTL.conf` files into the new `pihole.toml` syntax on its very first start. No manual conversion should be required. This has not been tested.
+If you are migrating from an older Pi-hole version (v5 or earlier), the new FTL v6 daemon should automatically migrate any legacy `setupVars.conf` or `pihole-FTL.conf` files into the new `pihole.toml` syntax on its very first start. No manual conversion should be required.
+
+> [!WARNING]
+> The v5-to-v6 migration path has not been fully tested for this snap workflow.
+> Take a manual snapshot or filesystem copy before starting the snap daemon for
+> the first time.

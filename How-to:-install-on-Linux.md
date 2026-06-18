@@ -86,7 +86,10 @@ sudo apt install -y snapd
 sudo apt update
 sudo apt install -y snapd
 ```
-*Note: A logout/login or reboot is recommended after installation to ensure your PATH is updated.*
+
+> [!NOTE]
+> Log out and back in, or reboot, if snap commands are not available in your
+> shell after installation.
 </details>
 
 <details>
@@ -98,7 +101,9 @@ sudo dnf install -y epel-release
 sudo dnf install -y snapd
 sudo systemctl enable --now snapd.socket
 ```
-*Note: A logout/login or reboot is required to update your system's PATH variables.*
+
+> [!NOTE]
+> Log out and back in, or reboot, to refresh your shell's snap command path.
 </details>
 
 <details>
@@ -107,7 +112,10 @@ sudo systemctl enable --now snapd.socket
 ```bash
 sudo dnf install -y snapd
 ```
-*Note: A logout/login or reboot is recommended after installation to ensure your PATH is updated.*
+
+> [!NOTE]
+> Log out and back in, or reboot, if snap commands are not available in your
+> shell after installation.
 </details>
 
 <details>
@@ -157,6 +165,11 @@ sudo rc-service snapd start
 ## Free up port 53
 
 Many Linux distributions run a local DNS resolver service that binds to port 53 by default, which will conflict with Pi-hole FTL. Follow the steps below for your init system to free up port 53:
+
+> [!WARNING]
+> Changing the host resolver can temporarily break DNS on the machine. Keep a
+> second terminal open and know which service was listening on port 53 before
+> disabling or restarting it.
 
 ### systemd distributions
 

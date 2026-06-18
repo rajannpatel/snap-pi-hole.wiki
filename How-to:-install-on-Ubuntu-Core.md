@@ -18,6 +18,11 @@
 
 Like standard Ubuntu installations, Ubuntu Core runs the local DNS stub resolver `systemd-resolved` by default, which binds to port 53. The stub resolver listener must be disabled to allow the Pi-hole snap to bind to port 53.
 
+> [!WARNING]
+> Disabling the local stub resolver can temporarily break DNS on the device. Make
+> this change from a session you can recover, and verify another resolver path
+> before deploying remotely.
+
 Because Ubuntu Core features a read-only root filesystem, standard system configuration files cannot be modified directly. However, the `/etc` directory is writable and persistent. The stub resolver can be disabled by writing a configuration drop-in file:
 
 ```bash

@@ -30,14 +30,20 @@ zed .
 workshop launch snap-pi-hole
 
 # 4. Verify everything works
-.workshop-local/run.sh context
-.workshop-local/run.sh doctor
+workshop run snap-pi-hole -- context
+workshop run snap-pi-hole -- doctor
 ```
 
 After that, any AI agent you use with this repository automatically loads
-the rules from `.agent-rules.md`. For Zed this is configured in
+the rules from `AGENTS.md`. For Zed this is configured in
 `.zed/settings.json`. The agent runs all project tools through Workshop
 inside an isolated LXD container.
+
+> [!IMPORTANT]
+> If you open the checkout in VS Code before launching Workshop, the committed
+> `Workshop: Open Check` task warns you that the project environment is not
+> ready. In Zed, run `task: spawn` and choose `Workshop: Doctor` before asking
+> an agent to build, test, or lint.
 
 ### Before you start: configure an AI model
 
@@ -365,6 +371,79 @@ The launch installs the project toolchain in the Workshop container and
 registers the project actions. Your checkout remains in the Linux environment
 and is bind-mounted into the container at `/project`.
 
+> [!IMPORTANT]
+> Run `workshop run snap-pi-hole -- doctor` before asking an agent to build,
+> test, or lint. It validates the Workshop toolchain, snap Chromium, npm
+> tooling, and the common agent utilities.
+
+After pulling changes that update `workshop.yaml` or `.workshop/tools/`, refresh
+the existing Workshop environment:
+
+```bash
+workshop refresh snap-pi-hole
+```
+
+Action-only changes in `workshop.yaml` are picked up without a rebuild, but SDK
+hook and toolchain changes need a refresh.
+
+> [!TIP]
+> Refresh can take several minutes and may be quiet while Workshop installs apt
+> packages, snap Chromium, and Snapcraft. If an agent reports a missing command,
+> run `workshop refresh snap-pi-hole`, then rerun `doctor`.
+
+### Editor preflight tasks
+
+The repository includes committed editor tasks so users get a clear failure
+when the Workshop has not been launched or refreshed.
+
+VS Code uses `.vscode/tasks.json`:
+
+- `Workshop: Open Check` runs automatically when the folder opens.
+- `Workshop: Launch` runs `workshop launch snap-pi-hole`.
+- `Workshop: Doctor` runs `workshop run snap-pi-hole -- doctor`.
+- `Workshop: Refresh` runs `workshop refresh snap-pi-hole`.
+- `Workshop: Context` runs `workshop run snap-pi-hole -- context`.
+
+Zed uses `.zed/tasks.json`:
+
+- `Workshop: Doctor`
+- `Workshop: Launch`
+- `Workshop: Refresh`
+- `Workshop: Context`
+
+Run Zed tasks from the command palette with `task: spawn`.
+
+> [!IMPORTANT]
+> Treat a failed preflight as a Workshop readiness issue. Do not continue by
+> running host-side `npm`, `snapcraft`, `bats`, `shellcheck`, or other project
+> tools directly.
+
+> [!NOTE]
+> VS Code may ask whether to allow automatic tasks for this workspace the first
+> time it opens the folder. Allow the workspace task if you want the open-time
+> Workshop warning. Zed currently exposes these as manual project tasks rather
+> than an automatic folder-open check.
+
+### If you forget to launch Workshop
+
+Opening the `snap-pi-hole` directory in VS Code or Zed does not automatically
+create the Workshop container. The source files still open normally because the
+editor is looking at the host checkout, but project commands are not ready until
+Workshop is launched and `doctor` passes.
+
+In VS Code, the committed `Workshop: Open Check` task runs when the folder
+opens. If Workshop is missing, not launched, or stale, VS Code opens a terminal
+with the failure and the recovery command to run next.
+
+In Zed, there is no automatic folder-open warning. Open the command palette,
+run `task: spawn`, and choose `Workshop: Doctor`. If it fails, run
+`Workshop: Launch` or `Workshop: Refresh`, then run `Workshop: Doctor` again.
+
+> [!WARNING]
+> A failed or skipped preflight means the editor can still edit files, but the
+> AI agent must not run project tools on the host. Launch or refresh Workshop
+> first, then rerun `workshop run snap-pi-hole -- doctor`.
+
 ### Local Workshop customizations
 
 The committed `workshop.yaml` is the project contract. It contains the SDKs,
@@ -404,14 +483,14 @@ project="snap-pi-hole"
 model="${CLAUDE_MODEL:-sonnet}"
 
 run() {
-  workshop run "$project" --env "CLAUDE_MODEL=$model" -- "$@"
+  workshop run --env "CLAUDE_MODEL=$model" "$project" -- "$@"
 }
 
 case "${1:-help}" in
   context)
     run context
     ;;
-  lint|test|build|install|smoke|logs|debug|coverage|clean|shellcheck|yamllint)
+  doctor|lint|deps-js|lint-js|format-check|test|test-jsdom|test-playwright-snap|build|install|smoke|logs|debug|coverage|clean|shellcheck|yamllint|uninstall)
     run "$@"
     ;;
   quick)
@@ -430,7 +509,12 @@ Usage: .workshop-local/run.sh <action>
 
 Actions:
   context              Show repository state and available actions.
+  doctor               Check the Workshop toolchain.
   lint|test|build      Pass through to Workshop.
+  deps-js              Install dashboard test dependencies.
+  lint-js|format-check Pass through to Workshop.
+  test-jsdom           Run dashboard logic tests.
+  test-playwright-snap Run dashboard Playwright tests with snap Chromium.
   install|smoke|logs   Pass through to Workshop.
   quick                Run context, focused hooks test, and lint.
   package              Build, install, and smoke-test the local snap.
@@ -455,90 +539,14 @@ CLAUDE_MODEL=haiku .workshop-local/run.sh context
 
 ### Example: agent rules reference
 
-`.agent-rules.md` is committed at the repository root and is the
-single source of truth for AI agent instructions. Its content is shown
-below for reference:
+`AGENTS.md` is committed at the repository root and is the single source of
+truth for AI agent instructions. It tells agents which Workshop commands to use,
+which generated paths to avoid, and how to keep formatting separate from behavior
+changes.
 
-````markdown
-# Agent Execution Rules for snap-pi-hole
-
-## Principle
-The editor and AI agent run in the host development environment, which may
-be Linux, Windows with WSL2, or macOS with a Linux VM. Project tools run in
-the Workshop LXD container. Never install or run project tools directly on
-the host.
-
-On Windows with WSL2, shell scripts such as `.workshop-local/run.sh` can be
-run from the WSL terminal inside the editor, or from Windows using `bash`
-provided by Git for Windows. On macOS, connect the editor to the Linux VM
-via SSH and run scripts inside that session. On Linux, run scripts directly
-in the host terminal.
-1. **Read context before planning**
-   `.workshop-local/run.sh context`
-
-2. **Run all project checks through Workshop**
-   - Environment check:   `.workshop-local/run.sh doctor`
-   - Focused BATS test:  `.workshop-local/run.sh test tests/unit/<file>.bats`
-   - Full BATS suite:    `.workshop-local/run.sh test`
-   - Lint suite:         `.workshop-local/run.sh lint`
-   - Build snap:         `.workshop-local/run.sh build`
-   - Install local snap: `.workshop-local/run.sh install`
-   - Smoke test:         `.workshop-local/run.sh smoke`
-   - Ship-shape check:   `.workshop-local/run.sh quick`
-
-3. **Do NOT run**
-
-   `snapcraft`, `bats`, `shellcheck`, `yamllint`, `pre-commit`, `kcov`, or
-   `node` on the host. Always use the Workshop wrapper.
-
-4. **Git operations**
-
-   Run on the host with normal git commands. Do not use git inside the
-   Workshop container.
-
-5. **Generated artifacts**
-
-   `.snap` files, coverage reports, local-* previews stay out of commits
-   unless the task explicitly asks for them.
-
-6. **Respect existing uncommitted changes**
-
-   Do not revert or overwrite work you did not make.
-
-7. **Workshop must be launched before running actions**
-   `workshop launch snap-pi-hole`
-
-## Standard verification loop
-
-For normal edits:
-```
-.workshop-local/run.sh quick
-```
-
-For packaging/runtime changes:
-```
-.workshop-local/run.sh package
-```
-
-For pre-submit:
-```
-.workshop-local/run.sh test
-.workshop-local/run.sh lint
-```
-
-## Secrets
-- Do not read, print, or commit API keys or tokens.
-- Pass model choices at runtime:
-  `CLAUDE_MODEL=haiku .workshop-local/run.sh context`
-
-## Host tunnel endpoints (after install)
-- Admin console: `http://localhost:8080/admin`
-- DNS query: `dig @localhost -p 5300 example.com`
-````
-
-No action is needed  (the file is already tracked in the repository).
-Point your AI tool at `.agent-rules.md` (see the next section for Zed
-instructions).
+No action is needed because the file is already tracked in the repository.
+Point your AI tool at `AGENTS.md` (see the next section for Zed instructions).
+Do not create or point tooling at the old `.agent-rules.md` filename.
 
 ### Example: local aliases for agent and editor workflows
 
@@ -567,12 +575,12 @@ wcontext() {
 }
 
 claude-pihole() {
-  claude --append-system-prompt .agent-rules.md "$@"
+  claude --append-system-prompt AGENTS.md "$@"
 }
 
 aider-pihole() {
   aider \
-    --read .agent-rules.md \
+    --read AGENTS.md \
     --read CONTRIBUTING.md \
     "$@"
 }
@@ -615,9 +623,21 @@ logic into a committed test, script, or Workshop action and update
 
 The committed Workshop actions are intentionally self-describing:
 
-- `doctor` checks every tool used by the actions, including `yq`.
+- `doctor` checks every tool used by the actions, including `yq`, `npm`, and
+  `npx`, plus common agent utilities: `rg`, `fd`, `tree`, `jq`, `git`, `gh`,
+  `sed`, `awk`, `ruby`, `node`, `nodejs`, `python3`, `uv`, `curl`, `wget`,
+  `gcc`, `g++`, and `make`.
+- `fd` is provided by Ubuntu's `fd-find` package and normalized to the `fd`
+  command inside Workshop.
 - `context` reads the action list from `workshop.yaml` instead of duplicating it.
 - `shellcheck` and `yamllint` fail loudly and only lint the intended project files.
+- `deps-js`, `test-jsdom`, `test-playwright-snap`, `lint-js`, and
+  `format-check` make dashboard checks available as named Workshop actions;
+  `test-playwright-snap` uses snap Chromium installed by the Workshop SDK.
+- JavaScript package management uses npm. Yarn is not installed by this
+  Workshop.
+- `gh` is installed but not pre-authenticated. Authenticate inside Workshop or
+  pass tokens at runtime; do not commit tokens or editor secrets.
 - `build` and `clean` run Snapcraft through `sudo` because destructive-mode
   Snapcraft may need host snap privileges.
 - `install` discovers local `.snap` files with shell filename expansion instead
@@ -628,7 +648,7 @@ The committed Workshop actions are intentionally self-describing:
 Keep secrets out of committed files. Pass tokens and model choices at runtime:
 
 ```bash
-workshop run snap-pi-hole --env CLAUDE_MODEL=sonnet -- context
+workshop run --env CLAUDE_MODEL=sonnet snap-pi-hole -- context
 ```
 
 ---
@@ -637,7 +657,7 @@ workshop run snap-pi-hole --env CLAUDE_MODEL=sonnet -- context
 ## Configure AI coding agents
 
 The single source of truth for AI agent instructions is
-[`.agent-rules.md`](https://github.com/rajannpatel/snap-pi-hole/blob/main/.agent-rules.md),
+[`AGENTS.md`](https://github.com/rajannpatel/snap-pi-hole/blob/main/AGENTS.md),
 committed in the repository. Every contributor should point their AI tool at
 this file (see the Zed Assistant integration section below).
 
@@ -645,8 +665,9 @@ The important distinction is execution context:
 
 * The editor and agent run in the host development environment: Linux host,
   Windows with WSL2, or a macOS Linux VM.
-* Project tools run in the Workshop container through `.workshop-local/run.sh`,
-  which wraps `workshop run snap-pi-hole -- ...`.
+* Project tools run in the Workshop container through named actions such as
+  `workshop run snap-pi-hole -- test-jsdom`. Optional local helpers in
+  `.workshop-local/` should only wrap those actions.
 * Host Multipass Ubuntu Core verification runs outside the Workshop container.
 
 ### Zed Assistant integration
@@ -664,7 +685,7 @@ knows to route commands through Workshop. To configure this:
 
    ```json
    {
-     "custom_instructions": ".agent-rules.md"
+     "custom_instructions": "AGENTS.md"
    }
    ```
 2. The file is committed to the repository (`.zed/` is not in `.gitignore`), so
@@ -673,9 +694,14 @@ knows to route commands through Workshop. To configure this:
    the change to take effect.
 
 With this configuration, every prompt you send to the Zed Assistant includes
-the agent rules from `.agent-rules.md`. The assistant will
-use `.workshop-local/run.sh` to run Workshop actions instead of calling
+the agent rules from `AGENTS.md`. The assistant will use
+`workshop run snap-pi-hole -- ...` to run Workshop actions instead of calling
 project tools directly on the host.
+
+Project tasks are also committed in `.zed/tasks.json`. Before using the
+assistant, open the command palette, run `task: spawn`, and choose
+`Workshop: Doctor`. If it fails, run `Workshop: Launch` or `Workshop: Refresh`,
+then rerun `Workshop: Doctor`.
 
 ### VS Code (GitHub Copilot / Cline) integration
 
@@ -684,22 +710,33 @@ VS Code uses per-project settings in `.vscode/settings.json`:
 1. Create (or edit) `.vscode/settings.json` in the repository root:
    ```json
    {
-     "github.copilot.chat.customInstructions": ".agent-rules.md",
-     "cline.customInstructions": ".agent-rules.md",
-     "claude.customInstructions": ".agent-rules.md",
-     "continue.customInstructions": ".agent-rules.md"
+     "github.copilot.chat.customInstructions": "AGENTS.md",
+     "cline.customInstructions": "AGENTS.md",
+     "claude.customInstructions": "AGENTS.md",
+     "continue.customInstructions": "AGENTS.md"
    }
    ```
 
 With this configuration, GitHub Copilot Chat, Cline, Claude, and Continue
 all load the same agent
-rules from `.agent-rules.md` as Zed. API keys for the AI model are configured
+rules from `AGENTS.md` as Zed. API keys for the AI model are configured
 separately in your VS Code or provider settings, not in this project file.
 
 > [!NOTE]
 > Edit `snap-pi-hole/.vscode/settings.json` (inside the repository folder),
 > not your global VS Code settings. The project file only holds instructions
 > paths. API keys and model choices stay in your global settings.
+
+VS Code also uses `.vscode/tasks.json` for Workshop preflight tasks. The
+`Workshop: Open Check` task runs on folder open and warns when `workshop` is not
+available, the project was not launched, or the existing Workshop needs
+refreshing. Use **Terminal > Run Task** to run `Workshop: Launch`, `Workshop:
+Doctor`, `Workshop: Refresh`, or `Workshop: Context` manually.
+
+> [!TIP]
+> If VS Code opens a terminal with the preflight failure, fix that first and
+> rerun `Workshop: Doctor` before starting an agent session. A passing preflight
+> means the agent can safely delegate project commands to Workshop.
 
 ---
 
@@ -711,15 +748,31 @@ For normal edits, use a focused loop first:
 ```bash
 workshop run snap-pi-hole -- context
 workshop run snap-pi-hole -- test tests/unit/<relevant-file>.bats
+workshop run snap-pi-hole -- deps-js
+workshop run snap-pi-hole -- test-jsdom
 workshop run snap-pi-hole -- lint
 ```
+
+> [!NOTE]
+> Run `workshop run snap-pi-hole -- deps-js` after pulling changes to
+> `tests/package-lock.json`. The project uses npm and does not install Yarn.
 
 Before submitting broader changes, run:
 
 ```bash
 workshop run snap-pi-hole -- test
+workshop run snap-pi-hole -- deps-js
+workshop run snap-pi-hole -- test-jsdom
+workshop run snap-pi-hole -- test-playwright-snap
 workshop run snap-pi-hole -- lint
+workshop run snap-pi-hole -- lint-js
+workshop run snap-pi-hole -- format-check
 ```
+
+> [!WARNING]
+> If `test-playwright-snap` fails because `/snap/bin/chromium` is missing,
+> rerun `doctor`. A missing Chromium check means the current Workshop was built
+> before the Chromium SDK change and needs `workshop refresh snap-pi-hole`.
 
 For packaging, hook, service, or runtime changes, add:
 

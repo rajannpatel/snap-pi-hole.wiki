@@ -133,7 +133,32 @@ workshop launch snap-pi-hole
 
 If this is the only Workshop definition in the project, `workshop launch` is also enough.
 
-This command starts the container, mounts your repository inside it at `/project`, installs all dependencies (`bats`, `shellcheck`, Node.js, `kcov`, `pre-commit`, `yamllint`, DNS utilities, and Snapcraft 9.x), configures port 53 inside the container for Pi-hole, and registers pre-commit hooks automatically.
+This command starts the container, mounts your repository inside it at `/project`, installs all dependencies (`bats`, `shellcheck`, Node.js, `npm`, `npx`, dashboard test dependencies, snap Chromium, `rg`, `fd`, `tree`, `jq`, `yq`, `git`, `gh`, `sed`, `awk`, `ruby`, `python3`, `uv`, `curl`, `wget`, `build-essential`, `make`, `kcov`, `pre-commit`, `yamllint`, DNS utilities, and Snapcraft 9.x), configures port 53 inside the container for Pi-hole, and registers pre-commit hooks automatically. The JavaScript workflow uses npm; Yarn is not installed by this Workshop.
+
+> [!IMPORTANT]
+> Run `workshop run snap-pi-hole -- doctor` before other actions. It checks
+> snap Chromium, npm tooling, Snapcraft, and the agent utilities installed by
+> the Workshop SDK.
+
+After pulling changes that update `workshop.yaml` or `.workshop/tools/`, refresh
+the existing Workshop environment:
+
+```bash
+workshop refresh snap-pi-hole
+```
+
+Action-only changes in `workshop.yaml` are picked up without a rebuild, but SDK
+hook and toolchain changes need a refresh.
+
+> [!TIP]
+> `workshop refresh snap-pi-hole` can take several minutes and may be quiet while
+> it installs apt packages, snap Chromium, and Snapcraft. If `doctor` reports a
+> missing tool after a pull, refresh first and then rerun `doctor`.
+
+> [!NOTE]
+> The repository includes editor preflight tasks. VS Code warns on folder open
+> if Workshop is not ready. In Zed, run `task: spawn` and choose
+> `Workshop: Doctor` before asking an AI agent to build, test, or lint.
 
 ### 4. Run Developer Actions
 
@@ -165,6 +190,24 @@ Run named actions inside the isolated container:
    ```bash
    workshop run snap-pi-hole -- test tests/unit/hooks.bats
    ```
+* **Run dashboard JavaScript checks**
+
+   ```bash
+   workshop run snap-pi-hole -- deps-js
+   workshop run snap-pi-hole -- test-jsdom
+   workshop run snap-pi-hole -- test-playwright-snap
+   workshop run snap-pi-hole -- lint-js
+   workshop run snap-pi-hole -- format-check
+   ```
+
+   > [!NOTE]
+   > Run `deps-js` after pulling changes to `tests/package-lock.json`. The
+   > project uses npm and does not install Yarn in Workshop.
+
+   > [!WARNING]
+   > If `test-playwright-snap` fails because `/snap/bin/chromium` is missing,
+   > run `workshop run snap-pi-hole -- doctor`. A missing Chromium check means
+   > the Workshop needs `workshop refresh snap-pi-hole`.
 * **Run unit tests with code coverage**
 
    ```bash

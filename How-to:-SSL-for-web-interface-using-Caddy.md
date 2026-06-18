@@ -29,6 +29,11 @@ sudo snap install caddy
 
 By default, Pi-hole binds to port 80 on all network interfaces. To avoid port conflicts with Caddy (which binds to ports 80 and 443 to handle SSL validation and redirection), you must configure Pi-hole to listen only on localhost on a non-standard port.
 
+> [!IMPORTANT]
+> Rebind Pi-hole before starting Caddy. If both snaps try to listen on port 80,
+> one service will fail and certificate issuance can fail with misleading
+> validation errors.
+
 Rather than editing configuration files on the filesystem, use the snap configuration database to update the setting. The snap's `configure` hook will automatically rewrite `pihole.toml` and restart the daemon to apply the change:
 
 ```bash
@@ -53,6 +58,12 @@ Choose the configuration blueprint below that matches your network environment:
    
    #### Option A: HTTP/TLS-ALPN Challenges (Standard)
    If your server is publicly accessible from the internet on ports 80 and 443, Caddy will automatically complete HTTP-01 and TLS-ALPN-01 challenges. Run the following command to create the Caddyfile:
+
+   > [!WARNING]
+   > Use this option only when the host is intentionally reachable from the
+   > public internet on ports 80 and 443. Firewalls, carrier-grade NAT, or
+   > private-only addresses will prevent HTTP/TLS-ALPN validation.
+
    ```bash
    cat << 'EOF' > ~/Caddyfile
    pihole.example.com {
@@ -67,7 +78,10 @@ Choose the configuration blueprint below that matches your network environment:
    #### Option B: DNS Challenge (Wildcard or Private/Firewalled Server)
    If your server is behind a firewall (not exposed to the public internet) or you want to request a wildcard certificate, you can use the DNS-01 challenge.
    
-   *Note: Using the DNS-01 challenge requires a Caddy build that includes your DNS provider's plugin module (e.g. Cloudflare, Route 53, GoDaddy). You can build a custom Caddy binary with plugins using `xcaddy`.*
+   > [!IMPORTANT]
+   > DNS-01 requires a Caddy build that includes your DNS provider's plugin
+   > module (for example Cloudflare, Route 53, or GoDaddy). Keep DNS API tokens
+   > out of committed files and pass them as runtime environment secrets.
    
    ```bash
    cat << 'EOF' > ~/Caddyfile

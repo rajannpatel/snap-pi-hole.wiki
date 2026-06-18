@@ -50,6 +50,11 @@ sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 - The existing router's DHCP server MUST be disabled to prevent IP address conflicts.
 - The [snap](https://snapcraft.io/store) requires elevated plugs to broadcast DHCP packets.
 
+> [!WARNING]
+> Run only one DHCP server per broadcast network. Disable the router's DHCP
+> service before enabling Pi-hole DHCP, otherwise clients can receive conflicting
+> leases and lose network connectivity.
+
 **Implementation**:
 ```bash
 sudo snap install pihole-by-rajannpatel
@@ -90,4 +95,3 @@ sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.router="192.168.1.1"
 
 **Implementation**:
 For a step-by-step guide on setting up this pattern, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
-

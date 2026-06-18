@@ -27,7 +27,10 @@ To restore a previously created snapshot, use the [`snap restore`](https://snapc
 ```bash
 sudo snap restore <Snapshot-ID>
 ```
-*Note: Restoring a snapshot will stop the daemon, revert the data directory to the exact state it was in when the snapshot was taken, and then restart the daemon.*
+
+> [!WARNING]
+> Restoring a snapshot stops the daemon, reverts the data directory to the exact
+> state it had when the snapshot was taken, and then restarts the daemon.
 
 ---
 
@@ -46,6 +49,12 @@ ls -l /var/snap/pihole-by-rajannpatel/common/snapshots/
 
 ### Restoring an automatic archive
 If a refresh goes wrong and you need to manually extract data from an automatic archive:
+
+> [!IMPORTANT]
+> Extract automatic archives only while the snap daemon is stopped. Writing over
+> the active configuration while FTL is running can leave database and
+> configuration files inconsistent.
+
 1. Stop the snap daemon:
    ```bash
    sudo snap stop pihole-by-rajannpatel.pihole-ftl

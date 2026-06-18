@@ -21,6 +21,11 @@ The standard blueprint configuration (`cloud-init.yaml`) works seamlessly on bot
 
 Save the following YAML structure as `cloud-init.yaml`. This configuration sets up systemd-resolved to free port 53, installs the Pi-hole snap, and maps convenience aliases:
 
+> [!IMPORTANT]
+> Review the `runcmd` section before using this blueprint on a reachable
+> network. It enables the daemon automatically; set a web admin password or
+> restrict network access before exposing the dashboard beyond a trusted LAN.
+
 <details>
 <summary>&ensp;VIEW cloud-init.YAML<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
