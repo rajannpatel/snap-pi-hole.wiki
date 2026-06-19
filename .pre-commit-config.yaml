@@ -21,3 +21,10 @@ repos:
         language: python
         files: ^[^/]+\.md$
         types: [markdown]
+      - id: classify-vale-errors
+        name: Classify Vale Errors
+        entry: bash -c 'vale --output=JSON --minAlertLevel=error "$@" | python3 .hooks/classify_errors.py' --
+        language: system
+        files: ^[^/]+\.md$
+        types: [markdown]
+        stages: [manual]
