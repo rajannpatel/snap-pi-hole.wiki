@@ -1,94 +1,80 @@
-[Multipass](https://multipass.run/) is a lightweight virtual machine manager for macOS, Windows, and Linux. It allows you to quickly launch and manage [Ubuntu](https://ubuntu.com/) virtual machines locally, including Ubuntu Core images. For contributors, Multipass is an external runtime target for Ubuntu Core and strict-confinement verification; Canonical Workshop remains the supported development environment.
+Use Multipass to evaluate the Pi-hole snap in a local Ubuntu virtual machine on Linux, macOS, or Windows. This workflow is suitable for testing and development; assign a stable IP address before using a VM as a persistent DNS resolver. For a comparison with other runtime targets, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
 
 > [!WARNING]
-> Multipass virtual machine IP addresses are not static by default. This guide is intended for installing Pi-hole into a virtual machine on a Windows, macOS, or Linux desktop for learning, tinkering, and experimenting. It is only well suited for running a persistent, production network service if you take the time to assign it a static ip address, and are otherwise happy with a single VM as your DNS resolver.
+> Multipass VM IP addresses are not static by default. Do not point production
+> clients at a Multipass VM unless its network address is stable.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Prerequisites](#prerequisites)**<br><sub>Launching the virtual machine</sub><br>
-- **[Automated deployment via cloud-init](#automated-deployment-via-cloud-init)**<br><sub>Zero-touch bootstrapping with cloud-init</sub><br>
-- **[Manual installation pathway](#manual-installation-pathway)**<br><sub>Step-by-step snap deployment</sub><br>
-- **[Access the dashboard](#access-the-dashboard)**<br><sub>Locating the VM IP and logging in</sub><br>
-- **[Tearing down](#tearing-down)**<br><sub>Cleaning up VM resources</sub><br>
+- **[Prepare Multipass](#prepare-multipass)**<br><sub>Install the local VM runtime</sub><br>
+- **[Deploy Ubuntu Core with cloud-init](#deploy-ubuntu-core-with-cloud-init)**<br><sub>Launch a Core VM and wait for snap installation</sub><br>
+- **[Deploy Ubuntu LTS with cloud-init](#deploy-ubuntu-lts-with-cloud-init)**<br><sub>Launch a standard Ubuntu VM</sub><br>
+- **[Install manually](#install-manually)**<br><sub>Configure the snap inside the VM</sub><br>
+- **[Access the web interface](#access-the-web-interface)**<br><sub>Find the VM address and open Pi-hole</sub><br>
+- **[Delete the VM](#delete-the-vm)**<br><sub>Remove the test instance</sub><br>
 
 </details>
 
 ---
 
-<a name="prerequisites"></a>
-## Prerequisites
+<a name="prepare-multipass"></a>
+## Prepare Multipass
 
-Before starting, ensure you have Multipass installed on your host system:
-* **Windows**: Install [Git for Windows](https://git-scm.com/download/win), open Git Bash, then install Multipass from the official installer. Most commands in this guide use Bash syntax and should be run from Git Bash on Windows.
-* **macOS**: Install via `brew install --cask multipass` or download from the official installer.
-* **Linux**: Install via [snap](https://snapcraft.io/store): `sudo snap install multipass`.
+Install Multipass on the host:
 
-For detailed, OS-specific installation instructions, refer to the [Multipass installation documentation](https://multipass.run/docs/install-multipass).
+- Linux
 
----
+   ```bash
+   sudo snap install multipass
+   ```
 
-<a name="automated-deployment-via-cloud-init"></a>
-## Automated deployment via cloud-init
+- macOS
 
-The fastest way to get a pre-configured Pi-hole instance running is to pass the `cloud-init.yaml` blueprint directly to the `multipass launch` command.
+   ```bash
+   brew install --cask multipass
+   ```
 
-### Ubuntu Core VM deployment
+- Windows
 
-To deploy on [Ubuntu Core](https://ubuntu.com/core) 26, follow the steps below based on the host operating system.
-
-> [!NOTE]
-> Ubuntu Core instances automatically reboot immediately after they are provisioned, which is often unexpected. This reboot requires the polling loop in Step 2 to wait for the VM to become fully operational and finish the snap installation.
+   Install Multipass with the Windows installer, then run the Bash commands in this guide from Git Bash.
 
 ---
-#### Linux and macOS
----
 
-Run the following commands:
+<a name="deploy-ubuntu-core-with-cloud-init"></a>
+## Deploy Ubuntu Core with cloud-init
+
+Ubuntu Core can reboot during first boot provisioning. Use a wait loop before printing the Pi-hole URL.
+
+Launch the VM:
 
 ```bash
-# 1. spin up the Ubuntu Core 26 VM
 multipass launch \
   --name pihole-vm \
   --cpus 4 \
   --memory 8G \
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
   core26
-
-
-# 2. wait until snap installs
-until multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/null | grep '^installed:'"; do sleep 5; done
-
-
-# 3. print the Pi-hole admin URL
-multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
 ```
 
----
-#### Windows
----
-
-On Windows, open Git Bash and run the same Bash-style commands:
+Wait until the snap is installed:
 
 ```bash
-# 1. spin up the Ubuntu Core 26 VM
-multipass launch \
-  --name pihole-vm \
-  --cpus 4 \
-  --memory 8G \
-  --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
-  core26
-
-# 2. wait until snap installs
 until multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/null | grep '^installed:'"; do sleep 5; done
+```
 
-# 3. print the Pi-hole admin URL
+Print the admin URL:
+
+```bash
 multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
 ```
 
-### Ubuntu LTS VM deployment
+---
 
-Starting a standard [Ubuntu LTS](https://ubuntu.com/) instance does not require these polling steps because standard Ubuntu LTS VMs do not perform an automatic reboot immediately after provisioning. To launch a standard Ubuntu LTS Server VM:
+<a name="deploy-ubuntu-lts-with-cloud-init"></a>
+## Deploy Ubuntu LTS with cloud-init
+
+Launch an Ubuntu LTS VM:
 
 ```bash
 multipass launch \
@@ -99,7 +85,7 @@ multipass launch \
   lts
 ```
 
-Once launched, print the admin panel URL:
+Print the admin URL:
 
 ```bash
 multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
@@ -107,82 +93,82 @@ multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2
 
 ---
 
-<a name="manual-installation-pathway"></a>
-## Manual installation pathway
+<a name="install-manually"></a>
+## Install manually
 
-If you prefer to configure the virtual machine step-by-step, follow the manual workflow:
+Use this procedure when you want to configure the VM without cloud-init.
 
-### 1. Launch the VM
-Start a clean Ubuntu LTS instance:
-```bash
-multipass launch --name pihole-vm --cpus 4 --memory 8G lts
-```
+1. Launch an Ubuntu LTS VM:
 
-### 2. Access the VM shell
-Open an interactive shell inside the newly created virtual machine:
-```bash
-multipass shell pihole-vm
-```
-
-### 3. Free port 53
-Within the VM shell, disable the local `systemd-resolved` stub listener on port 53 so Pi-hole can bind to it:
-```bash
-sudo mkdir -p /etc/systemd/resolved.conf.d
-printf '[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
-sudo systemctl restart systemd-resolved
-```
-
-### 4. Install the snap
-Install the `pihole-by-rajannpatel` package inside the VM:
-```bash
-sudo snap install pihole-by-rajannpatel
-```
-
-### 5. Configure aliases
-Map convenience command aliases:
-```bash
-sudo snap alias pihole-by-rajannpatel.pihole pihole
-```
-
-### 6. Connect interfaces
-*(Optional)* Connect additional system observation or optimization interfaces:
-```bash
-sudo snap connect pihole-by-rajannpatel:system-observe
-sudo snap connect pihole-by-rajannpatel:hardware-observe
-sudo snap connect pihole-by-rajannpatel:mount-observe
-```
-
-### 7. Start the daemon
-Enable and start the Pi-hole FTL DNS engine service:
-```bash
-sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
-sudo pihole setpassword
-```
-
----
-
-<a name="access-the-dashboard"></a>
-## Access the dashboard
-
-1. **Get the VM IP address**
-   
-   From your host machine's terminal, list the active virtual machines:
    ```bash
-   multipass list
+   multipass launch --name pihole-vm --cpus 4 --memory 8G lts
    ```
-   Note the IPv4 address listed for your VM (e.g. `10.123.45.67`).
 
-2. **Open the web dashboard**
-   
-   Open your host machine's web browser and navigate to `http://<vm-ip>/admin`.
+2. Open a shell in the VM:
+
+   ```bash
+   multipass shell pihole-vm
+   ```
+
+3. Disable the `systemd-resolved` stub listener:
+
+   ```bash
+   sudo mkdir -p /etc/systemd/resolved.conf.d
+   printf '[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
+   sudo systemctl restart systemd-resolved
+   ```
+
+4. Install the snap:
+
+   ```bash
+   sudo snap install pihole-by-rajannpatel
+   ```
+
+5. Map the `pihole` command alias:
+
+   ```bash
+   sudo snap alias pihole-by-rajannpatel.pihole pihole
+   ```
+
+6. Connect optional telemetry interfaces:
+
+   ```bash
+   sudo snap connect pihole-by-rajannpatel:system-observe
+   sudo snap connect pihole-by-rajannpatel:hardware-observe
+   sudo snap connect pihole-by-rajannpatel:mount-observe
+   ```
+
+7. Enable the daemon and set the web password:
+
+   ```bash
+   sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
+   sudo pihole setpassword
+   ```
 
 ---
 
-<a name="tearing-down"></a>
-## Tearing down
+<a name="access-the-web-interface"></a>
+## Access the web interface
 
-To delete a virtual machine and erase all associated data, run:
+List the VM:
+
 ```bash
-# Delete and completely purge a specific VM (e.g. pihole-vm)
+multipass list
+```
+
+Open the Pi-hole web interface:
+
+```text
+http://<vm-ip>/admin
+```
+
+---
+
+<a name="delete-the-vm"></a>
+## Delete the VM
+
+Delete and purge the VM:
+
+```bash
 multipass delete --purge pihole-vm
 ```

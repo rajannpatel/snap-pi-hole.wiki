@@ -1,117 +1,86 @@
-When you encounter an issue, crash, or unexpected behavior with the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel), gathering the correct diagnostic information is critical for developers to identify the root cause quickly. Because the [snap](https://snapcraft.io/store) operates under [strict AppArmor confinement](https://snapcraft.io/docs/snap-confinement), standard upstream troubleshooting commands (like `pihole -d`) may not capture the necessary context.
+Generate a snap-specific diagnostic report before opening a bug. The `pihole snap-debug` command collects the interface state, port checks, database checks, confinement logs, sanitized configuration, and recent daemon logs needed to investigate a Pi-hole snap issue.
 
-Instead, the snap provides a dedicated diagnostic tool called `pihole snap-debug`.
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[When and why to use `pihole snap-debug`](#when-and-why-to-use-pihole-snap-debug)**<br><sub>Diagnosing AppArmor denials and crashes</sub><br>
-- **[How to generate the diagnostic dump](#how-to-generate-the-diagnostic-dump)**<br><sub>Create sanitized log archives</sub><br>
-- **[How to raise an issue on GitHub](#how-to-raise-an-issue-on-github)**<br><sub>Provide dumps to upstream maintainers</sub><br>
+- **[Generate a diagnostic report](#generate-a-diagnostic-report)**<br><sub>Collect snap-specific troubleshooting output</sub><br>
+- **[Review common failures](#review-common-failures)**<br><sub>Use reported remediation steps first</sub><br>
+- **[Open a GitHub issue](#open-a-github-issue)**<br><sub>Provide context and diagnostic output</sub><br>
 
 </details>
 
 ---
 
+<a name="generate-a-diagnostic-report"></a>
+## Generate a diagnostic report
 
-<a name="when-and-why-to-use-pihole-snap-debug"></a>
-## When and why to use `pihole snap-debug`
-
-You should use `pihole snap-debug` whenever you experience:
-- The daemon refusing to start or continuously crash-looping.
-- DNS queries timing out or failing to resolve.
-- The web interface becoming unreachable.
-- Missing configuration files or permission errors.
-
-**Why use it instead of `pihole -d`?**
-The upstream `pihole -d` command relies on host-level commands (`ip route`, `systemctl status`) that fail silently inside the snap's sandbox. The `pihole snap-debug` tool is engineered specifically for the snap environment. It gathers:
-- **Interface State**
-
-   Verifies that [`snapd`](https://snapcraft.io/docs/tutorials/install-the-daemon) has granted the necessary network and system observation permissions.
-- **Port Collisions**
-
-   Detects host-level conflicts (like the `systemd-resolved` local DNS resolver service) blocking Pi-hole from binding to port 53.
-- **Database & Adlist Checks**
-
-   Verifies that `gravity.db` is correctly built and has actively enabled adlists populated, and checks the status of `pihole-FTL.db`.
-- **DNS Configuration**
-
-   Parses your `pihole.toml` to verify upstream DNS servers are configured, which is required for downloading adlists.
-- **Confinement Logs**
-
-   Extracts hidden AppArmor `DENIED` messages from your kernel ring buffer (`dmesg`).
-- **Sanitized Configuration**
-
-   Dumps your `pihole.toml` while redacting sensitive passwords.
-- **Tail Logs**
-
-   Captures the last 30 lines of the daemon's internal log file.
-
-<a name="how-to-generate-the-diagnostic-dump"></a>
-## How to generate the diagnostic dump
-
-Run the following command from your terminal:
+Run the diagnostic command:
 
 ```bash
 sudo pihole snap-debug
 ```
 
-*(Note: If you have not set up the alias yet, you must run `sudo pihole-by-rajannpatel.snap-debug` or `sudo pihole-by-rajannpatel.pihole snap-debug` instead).*
+If the command alias is not configured, run one of the prefixed commands instead:
 
-You can expect the command to print a structured text output detailing the status of your ports, interfaces, and logs. It will safely redact passwords.
+```bash
+sudo pihole-by-rajannpatel.snap-debug
+sudo pihole-by-rajannpatel.pihole snap-debug
+```
 
-### Interpreting the output
-A healthy diagnostic run should predominantly display `[OK]` markers next to all critical system components. 
+The report redacts passwords from `pihole.toml`, then prints structured output for ports, interfaces, databases, DNS configuration, AppArmor denials, and recent logs.
 
-If you see a `[FAIL]` or `[WARN]` marker, `pihole snap-debug` will proactively provide you with the exact remediation steps necessary to fix the problem directly in your terminal. For example:
-- **`[FAIL] gravity.db is missing`**
+---
 
-   Means your adlist database was not built. The tool will instruct you to run `sudo pihole -g`.
-- **`[FAIL] No upstream DNS servers found in pihole.toml`**
+<a name="review-common-failures"></a>
+## Review common failures
 
-   Means Pi-hole cannot resolve external names. You must configure upstream DNS (like Google 8.8.8.8) in the web UI.
-- **`[WARN] Port 67/546 (DHCP) is in use`**
+Read the report and apply any remediation printed by `pihole snap-debug` before opening an issue.
 
-   Means you have an existing DHCP server on your host that will conflict if you try to enable Pi-hole's DHCP server mode.
-- **`[FAIL] Port 53 - Another DNS server is binding`**
+Common results include:
 
-   Means FTL failed to start because another service holds the DNS port. Follow the provided instructions to disable it.
-- **`[FAIL] SQLite database locking/corruption detected`**
+- `[FAIL] gravity.db is missing`
 
-   Means the internal SQLite database (e.g., `gravity.db`) has been locked or corrupted. Follow the provided instructions to stop the service and run integrity/vacuum checks.
-- **`[WARN] Potential DNS Loop detected`**
+   Rebuild the adlist database:
 
-   Means there is a circular DNS reference between your Pi-hole and your router. Verify your network's DNS hierarchy and 'Conditional Forwarding' settings.
-- **`[WARN] Upstream DNS timeouts detected`**
+   ```bash
+   sudo pihole -g
+   ```
 
-   Means Pi-hole is failing to receive replies from its upstream DNS resolvers. Check host outbound connectivity, firewall settings, or local clock synchronization (crucial for DNSSEC).
+- `[FAIL] No upstream DNS servers found in pihole.toml`
 
-Always follow the suggested remediations provided by `pihole snap-debug` before opening a bug report, as it covers the vast majority of common deployment mistakes.
+   Configure upstream DNS servers in the web interface.
 
-<a name="how-to-raise-an-issue-on-github"></a>
-## How to raise an issue on GitHub
+- `[WARN] Port 67/546 (DHCP) is in use`
 
-Once you have generated the diagnostic dump, follow these steps to file a bug report:
+   Stop the other DHCP service before enabling Pi-hole DHCP.
 
-1. **Copy the Output**
-   
-   Highlight and copy the *entire* output generated by the `sudo pihole snap-debug` command.
+- `[FAIL] Port 53 - Another DNS server is binding`
 
-2. **Navigate to GitHub**
-   
-   Go to the official repository's issue tracker at [https://github.com/rajannpatel/snap-pi-hole/issues](https://github.com/rajannpatel/snap-pi-hole/issues).
+   Stop or reconfigure the service that owns port `53`, such as `systemd-resolved`.
 
-3. **Open a New Issue**
-   
-   Click the **New issue** button.
+- `[FAIL] SQLite database locking/corruption detected`
 
-4. **Provide Context**
-   
-   Write a clear title and description explaining what you were doing when the issue occurred and what behavior you expected.
+   Stop the daemon and follow the integrity or vacuum commands printed by the diagnostic report.
 
-5. **Paste the Dump**
-   
-   Paste the copied `pihole snap-debug` output into the issue description. Use code blocks (\`\`\`) to format it cleanly.
+- `[WARN] Potential DNS Loop detected`
 
-6. **Submit**
-   
-   Click **Submit new issue** and it is publicly visible on GitHub Issues for review by volunteers.
+   Check the router DNS settings and conditional forwarding configuration.
+
+- `[WARN] Upstream DNS timeouts detected`
+
+   Check outbound connectivity, firewall rules, upstream resolver availability, and host clock synchronization.
+
+---
+
+<a name="open-a-github-issue"></a>
+## Open a GitHub issue
+
+After collecting the diagnostic report:
+
+1. Copy the complete `sudo pihole snap-debug` output.
+2. Open the project issue tracker at `https://github.com/rajannpatel/snap-pi-hole/issues`.
+3. Select **New issue**.
+4. Write a concise title that names the failed operation.
+5. Describe what you expected, what happened, and which remediation steps were already attempted.
+6. Paste the diagnostic report into a fenced code block.
+7. Submit the issue.

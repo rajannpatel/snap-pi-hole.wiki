@@ -1,81 +1,119 @@
-This runbook provides explicit step-by-step remediation flows for common alerts and operational issues encountered when managing the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
+Use this runbook to resolve common operational alerts for the Pi-hole snap. Run the diagnostic commands first, then apply only the remediation steps that match the observed failure.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Alert - Pi-hole failed to start](#alert---pi-hole-failed-to-start)**<br><sub>Port binding and conflict resolution</sub><br>
-- **[Alert - DHCP leases failing](#alert---dhcp-leases-failing)**<br><sub>Detect DHCP server overlaps</sub><br>
-- **[Alert - AppArmor denials detected](#alert---apparmor-denials-detected)**<br><sub>Solving security confinement issues</sub><br>
-- **[Operational - rotating passwords](#operational---rotating-passwords)**<br><sub>Reset admin panel access</sub><br>
+- **[Recover a failed daemon start](#recover-a-failed-daemon-start)**<br><sub>Resolve port conflicts and interface state</sub><br>
+- **[Restore DHCP lease service](#restore-dhcp-lease-service)**<br><sub>Connect DHCP interfaces and remove overlaps</sub><br>
+- **[Inspect AppArmor denials](#inspect-apparmor-denials)**<br><sub>Collect confinement logs for failed features</sub><br>
+- **[Rotate the web password](#rotate-the-web-password)**<br><sub>Reset administrator access safely</sub><br>
 
 </details>
 
 ---
 
-<a name="alert---pi-hole-failed-to-start"></a>
-## Alert - Pi-hole failed to start
+<a name="recover-a-failed-daemon-start"></a>
+## Recover a failed daemon start
 
-**Symptoms**: `snap logs pihole-by-rajannpatel` shows "daemon failed to start" or DNS resolution drops.
+Use this procedure when `snap logs pihole-by-rajannpatel` reports that the daemon failed to start, or when DNS resolution stops after enabling the snap.
 
-**Remediation Flow**:
-1. Run the enterprise diagnostic tool:
+1. Run the snap diagnostic check:
+
    ```bash
    sudo pihole snap-check
    ```
-2. Check for port 53 conflicts. If the `systemd-resolved` local DNS resolver service is flagged, disable the stub listener:
+
+2. Check whether another service is listening on port `53`:
+
+   ```bash
+   sudo ss -tulpn | grep ':53 '
+   ```
+
+3. If `systemd-resolved` is using the port, disable its DNS stub listener:
+
    ```bash
    sudo mkdir -p /etc/systemd/resolved.conf.d
    printf '[Resolve]\nDNSStubListener=no\n' | sudo tee /etc/systemd/resolved.conf.d/pihole.conf
-   sudo systemctl restart the systemd-resolved local DNS resolver service
+   sudo systemctl restart systemd-resolved
    ```
-3. Verify interface connections. Ensure `network-bind` is connected:
+
+4. Verify that `network-bind` is connected:
+
+   ```bash
+   snap connections pihole-by-rajannpatel
+   ```
+
+5. Connect `network-bind` if it is disconnected, then start the daemon:
+
    ```bash
    sudo snap connect pihole-by-rajannpatel:network-bind
    sudo snap start pihole-by-rajannpatel.pihole-ftl
    ```
 
-<a name="alert---dhcp-leases-failing"></a>
-## Alert - DHCP leases failing
+---
 
-**Symptoms**: Pi-hole DHCP is enabled, but clients are not receiving IP addresses.
+<a name="restore-dhcp-lease-service"></a>
+## Restore DHCP lease service
 
-**Remediation Flow**:
-1. Verify DHCP elevated plugs are physically connected. FTL cannot broadcast DHCP packets without them:
+Use this procedure when Pi-hole DHCP is enabled but clients do not receive IP addresses.
+
+1. Connect the DHCP interfaces:
+
    ```bash
    sudo snap connect pihole-by-rajannpatel:network-control
    sudo snap connect pihole-by-rajannpatel:firewall-control
    ```
-2. Run `sudo pihole snap-check` to check for DHCP overlap. If port 67/546 is flagged as "in use", another DHCP server (like the host's `isc-dhcp-server`) is stealing packets. Stop the host service.
-3. Restart the daemon to apply plug changes:
+
+2. Run the diagnostic check:
+
+   ```bash
+   sudo pihole snap-check
+   ```
+
+3. If ports `67` or `546` are already in use, stop the other DHCP service on the network before continuing.
+
+4. Restart the daemon:
+
    ```bash
    sudo snap restart pihole-by-rajannpatel.pihole-ftl
    ```
 
-<a name="alert---apparmor-denials-detected"></a>
-## Alert - AppArmor denials detected
+5. Renew the lease on one client device and confirm that it receives an address from the Pi-hole DHCP range.
 
-**Symptoms**: A specific feature works upstream but fails silently in the [snap](https://snapcraft.io/store).
+---
 
-**Remediation Flow**:
-1. Connect the observe plug to allow dmesg access:
+<a name="inspect-apparmor-denials"></a>
+## Inspect AppArmor denials
+
+Use this procedure when a feature works in an upstream Pi-hole installation but fails in the strictly confined snap.
+
+1. Connect `system-observe` so the diagnostic tool can read kernel logs:
+
    ```bash
    sudo snap connect pihole-by-rajannpatel:system-observe
    ```
-2. Scan for sandbox blockages:
+
+2. Search for Pi-hole AppArmor denials:
+
    ```bash
-   dmesg | grep DENIED | grep pihole
+   sudo dmesg | grep DENIED | grep pihole
    ```
-3. If denials are detected, the feature requires accessing a host path that is strictly denied by the snap's AppArmor profile. File an issue on the GitHub repository containing the denial log so a new plug or layout exception can be added.
 
-<a name="operational---rotating-passwords"></a>
-## Operational - rotating passwords
+3. If denials appear, create an issue in the project repository and include the denial log. The log identifies whether the snap needs another interface connection or a confinement layout change.
 
-**Symptoms**: An administrator left the company or a secret was compromised.
+---
 
-**Remediation Flow**:
-**DO NOT** use `snap set` to change passwords, as it will log the password in plaintext in snapd's state database. 
+<a name="rotate-the-web-password"></a>
+## Rotate the web password
 
-Using `pihole setpassword` ensures it Pi-hole FTL securely hashes it, before storing it:
+Use this procedure when an administrator leaves, a password is exposed, or routine credential rotation is required.
+
+> [!IMPORTANT]
+> Do not use `snap set` to change web passwords. Values passed through
+> `snap set` can be recorded in snapd state.
+
+Set the password through Pi-hole FTL so it is hashed before storage:
+
 ```bash
-echo "NewSecurePassword123" | sudo pihole setpassword
+sudo pihole setpassword
 ```

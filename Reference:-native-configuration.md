@@ -1,9 +1,9 @@
-This page contains reference materials for configuring the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) ecosystem.
+This reference lists Pi-hole snap configuration behavior, command syntax, FTL configuration keys, validation behavior, and gravity update timer details.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Native snap configuration](#native-snap-configuration)**<br><sub>Manage Pi-hole settings through snapctl</sub><br>
+- **[Native snap configuration](#native-snap-configuration)**<br><sub>Configuration proxy behavior and command syntax</sub><br>
   - **[Configuration reference](#configuration-reference)**<br><sub>Reference of all FTL settings</sub><br>
     - **[DNS settings](#dns-settings)**<br><sub>Settings for DNS servers, resolution, and caching</sub><br>
     - **[DHCP settings](#dhcp-settings)**<br><sub>Settings for built-in DHCP server</sub><br>
@@ -14,12 +14,12 @@ This page contains reference materials for configuring the [Pi-hole snap](https:
     - **[File path settings](#file-path-settings)**<br><sub>Settings for log and database file locations</sub><br>
     - **[Miscellaneous settings](#miscellaneous-settings)**<br><sub>Miscellaneous parameters</sub><br>
     - **[Debugging settings](#debugging-settings)**<br><sub>Granular debugging selectors</sub><br>
-  - **[Examples (snap set)](#examples-snap-set)**<br><sub>Common configuration patterns</sub><br>
+  - **[Command examples](#command-examples)**<br><sub>Common snap set and snap get patterns</sub><br>
   - **[Retrieving configuration (snap get)](#retrieving-configuration-snap-get)**<br><sub>Command syntax for inspecting settings</sub><br>
   - **[Validation](#validation)**<br><sub>Constraints and safety validations</sub><br>
   - **[State synchronization (bidirectional)](#state-synchronization-bidirectional)**<br><sub>Config file and snap database parity</sub><br>
   - **[Defaults and schema (versioning and migration)](#defaults-and-schema-versioning-and-migration)**<br><sub>How updates and migrations are handled</sub><br>
-- **[Automated updates](#automated-updates)**<br><sub>Gravity database synchronizations</sub><br>
+- **[Gravity update timer](#gravity-update-timer)**<br><sub>Static snap timer behavior</sub><br>
 
 </details>
 
@@ -28,30 +28,29 @@ This page contains reference materials for configuring the [Pi-hole snap](https:
 <a name="native-snap-configuration"></a>
 ## Native snap configuration
 
-The Pi-hole [snap](https://snapcraft.io/store) acts as a transparent configuration proxy for the underlying `pihole-FTL` daemon. You can manage **any** configuration key available in upstream Pi-hole natively using [`snap set`](https://snapcraft.io/docs/configuration-in-snaps) by prefixing the key with `ftl.`.
+The Pi-hole snap acts as a configuration proxy for the underlying `pihole-FTL` daemon. FTL configuration keys are exposed through snap configuration by prefixing the upstream key with `ftl.`.
 
-The snap's [`configure`](https://snapcraft.io/docs/reference/development/supported-snap-hooks) hook dynamically translates `snap set` keys into FTL's configuration syntax (`/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`) and delegates all validation to the daemon itself. If the daemon is running when a setting is updated, the hook automatically restarts it.
+The snap `configure` hook translates `snap set` keys into FTL configuration syntax in `/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`. Validation is delegated to FTL. If the daemon is running when a setting is updated, the hook restarts it to apply the change.
 
-> [!NOTE]
-> **`snap set` vs. `pihole-FTL --config`**
-> * **`snap set` (Recommended)**: The standard, public-facing administrative interface. Configuring settings via [`snap set`](https://snapcraft.io/docs/configuration-in-snaps) triggers the snap's [`configure`](https://snapcraft.io/docs/reference/development/supported-snap-hooks) hook, which performs input validation via the daemon, updates the snap's state database, writes the settings to `pihole.toml`, and automatically restarts the daemon if it is running to apply the changes immediately.
-> * **`pihole-FTL --config` (Low-Level)**: A utility exposed directly by the FTL binary. It modifies `pihole.toml` directly but **bypasses the snap's lifecycle hooks**. This means changes will not immediately synchronize to the snap database (meaning [`snap get`](https://snapcraft.io/docs/configuration-in-snaps) won't show the updated value until the next service startup or snap upgrade), and the daemon will not be automatically restarted. It is primarily used internally by the snap setup wizard to seed configuration before the service is started.
+| Interface | Scope | Restart behavior | Synchronization behavior |
+| --- | --- | --- | --- |
+| `snap set pihole-by-rajannpatel <key>=<value>` | Public snap configuration interface | Restarts FTL when it is running | Writes to snapd state and `pihole.toml` through the configure hook |
+| `snap get pihole-by-rajannpatel <key>` | Public snap configuration inspection | No restart | Reads snapd state |
+| `pihole-FTL --config` | Low-level FTL configuration utility | No automatic snap hook restart | Writes `pihole.toml` directly and synchronizes back to snap state on later startup or refresh |
 
 <a name="configuration-reference"></a>
 ### Configuration reference
 
-> [!NOTE]
-> You can get and set **any** configuration key listed below using standard snap commands. For general information, see the Snapcraft [configuration guide](https://snapcraft.io/docs/configuration-in-snaps).
->
-> **Command Template**:
-> - **Set**: `sudo snap set pihole-by-rajannpatel <key>=<value>`
-> - **Get**: `sudo snap get pihole-by-rajannpatel <key>`
->
-> For example, to configure the DHCP start IP address (`ftl.dhcp.start`):
-> - **Set**: `sudo snap set pihole-by-rajannpatel ftl.dhcp.start="192.168.1.100"`
-> - **Get**: `sudo snap get pihole-by-rajannpatel ftl.dhcp.start` (Output: `"192.168.1.100"`)
+Command syntax:
 
-Below is the complete reference of all configuration parameters available under the `ftl.` namespace, categorized by their sub-system.
+| Operation | Syntax |
+| --- | --- |
+| Set a key | `sudo snap set pihole-by-rajannpatel <key>=<value>` |
+| Get a key | `sudo snap get pihole-by-rajannpatel <key>` |
+| Get all snap configuration | `sudo snap get pihole-by-rajannpatel` |
+| Get the FTL namespace | `sudo snap get pihole-by-rajannpatel ftl` |
+
+The following sections list configuration parameters available under the `ftl.` namespace.
 
 <!-- vale off -->
 
@@ -3922,146 +3921,88 @@ false
 
 ---
 
-<a name="examples-snap-set"></a>
-### Examples (snap set)
+<a name="command-examples"></a>
+### Command examples
 
-To set the web server port to 8123 (maps to `webserver.port` in FTL):
-```bash
-sudo snap set pihole-by-rajannpatel ftl.webserver.port=8123
-```
+| Task | Command |
+| --- | --- |
+| Set the web server port | `sudo snap set pihole-by-rajannpatel ftl.webserver.port=8123` |
+| Set upstream DNS servers | `sudo snap set pihole-by-rajannpatel ftl.dns.upstreams='["8.8.8.8","1.1.1.1","2001:4860:4860::8888","2001:4860:4860::8844"]'` |
+| Set DNS listening mode | `sudo snap set pihole-by-rajannpatel ftl.dns.listeningMode=all` |
+| Get all snap configuration | `sudo snap get pihole-by-rajannpatel` |
+| Get FTL configuration namespace | `sudo snap get pihole-by-rajannpatel ftl` |
+| Get one key | `sudo snap get pihole-by-rajannpatel ftl.webserver.port` |
 
-To configure multiple upstream DNS servers, including IPv4 and IPv6 (maps to `dns.upstreams` in FTL):
-```bash
-sudo snap set pihole-by-rajannpatel ftl.dns.upstreams='["8.8.8.8","1.1.1.1","2001:4860:4860::8888","2001:4860:4860::8844"]'
-```
-
-> [!IMPORTANT]
-> **Formatting Array Configuration Options**
-> 
-> Upstream FTL v6 requires all array parameters (such as `dns.upstreams`, `dns.hosts`, `dns.revServers`, or `dhcp.hosts`) to be specified as JSON array strings. Using comma-separated lists is unsupported and will trigger configuration validation failures.
-
-To configure DNS interface binding behavior (maps to `dns.listeningMode` in FTL):
-```bash
-sudo snap set pihole-by-rajannpatel ftl.dns.listeningMode=all
-```
-
-For a comprehensive list of all available configuration keys, consult the [upstream Pi-hole configuration documentation](https://docs.pi-hole.net/ftldns/configfile/).
+Array parameters, such as `dns.upstreams`, `dns.hosts`, `dns.revServers`, and `dhcp.hosts`, use JSON array strings. Comma-separated lists are not valid FTL v6 values.
 
 ---
 
 <a name="retrieving-configuration-snap-get"></a>
 ### Retrieving configuration (snap get)
 
-You can inspect the active snap configuration parameters at any time using [`snap get`](https://snapcraft.io/docs/configuration-in-snaps).
+Configuration values are read with `snap get`. Timer state is read through the generated `systemd` timer unit rather than through snap configuration.
 
-* **View all custom configurations**
-   
-   Inspect the entire configuration database for the snap:
-   ```bash
-   sudo snap get pihole-by-rajannpatel
-   ```
-
-* **Inspect the FTL settings namespace**
-   
-   Inspect only the configurations applied to `pihole-FTL`:
-   ```bash
-   sudo snap get pihole-by-rajannpatel ftl
-   ```
-
-* **View a specific configuration key**
-   
-   Inspect the value of a single configuration property:
-   ```bash
-   sudo snap get pihole-by-rajannpatel ftl.webserver.port
-   ```
-
-* **Inspect the gravity update schedule**
-   
-   The gravity update runs from a static snapd-managed `systemd` timer. Inspect
-   its next run and current schedule with `systemctl`:
-   ```bash
-   systemctl list-timers 'snap.pihole-by-rajannpatel.gravity-sync.timer'
-   ```
+| Target | Command |
+| --- | --- |
+| All snap configuration | `sudo snap get pihole-by-rajannpatel` |
+| FTL namespace | `sudo snap get pihole-by-rajannpatel ftl` |
+| Specific FTL key | `sudo snap get pihole-by-rajannpatel ftl.webserver.port` |
+| Gravity timer | `systemctl list-timers 'snap.pihole-by-rajannpatel.gravity-sync.timer'` |
 
 ---
 
 <a name="validation"></a>
 ### Validation
 
-Because the snap leverages `pihole-FTL --config` internally to apply these settings, FTL will strictly validate your inputs. By delegating directly to upstream FTL, the snap enforces a rigid validation contract:
+FTL validates settings applied through the snap configure hook.
 
-* **Type Enforcement**
-   
-   If you attempt to set an invalid data type (e.g., passing a string to an integer field like `ftl.dns.port="abc"`), FTL will reject it with a non-zero exit code. The snap hook will see this failure and gracefully abort the `snap set` transaction before any changes are committed.
-
-* **Bounds and Logic Checking**
-   
-   Invalid transitions are actively blocked. For example, setting `ftl.dns.port=-1` will be rejected by FTL because its internal schema strictly bounds the port between `1` and `65535`.
+| Validation type | Behavior |
+| --- | --- |
+| Type validation | Values with invalid types are rejected by FTL and the `snap set` transaction fails. |
+| Bounds validation | Values outside the FTL schema bounds are rejected. |
+| Logical validation | Invalid combinations are rejected when FTL's schema defines the constraint. |
 
 ---
 
 <a name="state-synchronization-bidirectional"></a>
 ### State synchronization (bidirectional)
 
-The absolute source-of-truth for the running daemon is the configuration file itself (`/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`).
+The source of truth for the running daemon is `/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`.
 
-The configuration mechanism supports **bidirectional synchronization**. Settings set via `snap set` are automatically written to `pihole.toml`. Conversely, if you modify settings directly in `pihole.toml` or via the Pi-hole Web Admin interface, those updates are automatically synchronized back to the snap's [`snapctl`](https://snapcraft.io/docs/using-snapctl) property store (which can be read using [`snap get`](https://snapcraft.io/docs/configuration-in-snaps)) during service startup and snap upgrades.
-
-This eliminates conflict reconciliation issues and makes it safe to manage your configuration through either the command line (`snap set`), the Web Admin UI, or direct file editing.
+| Change source | Synchronization behavior |
+| --- | --- |
+| `snap set` | Writes snap state and updates `pihole.toml` through the configure hook. |
+| Pi-hole web interface | Updates `pihole.toml`; snap state is synchronized during service startup and snap refresh handling. |
+| Direct `pihole.toml` edit | Updates the daemon configuration file; snap state is synchronized during service startup and snap refresh handling. |
 
 ---
 
 <a name="defaults-and-schema-versioning-and-migration"></a>
 ### Defaults and schema (versioning and migration)
 
-To ensure enterprise-grade configuration governance and long-term operational stability, the Pi-hole snap does not attempt to replicate or hardcode the configuration schema. Instead, it relies on the machine-readable schema embedded directly inside the `pihole-FTL` C binary, supplemented by snap-level hooks.
+The Pi-hole snap does not replicate the FTL configuration schema. It relies on the machine-readable schema embedded in `pihole-FTL`, supplemented by snap-level hooks.
 
 When the snap is first installed, it seeds an empty `pihole.toml` file. Upon starting, the daemon detects the empty file and populates it with its own internal, version-controlled safe defaults. 
 
-This architecture provides backward-compatibility and automated schema-migration paths during snap refreshes:
-
-* **Snap-Level Key Migration**
-   
-   The snap's [`configure`](https://snapcraft.io/docs/reference/development/supported-snap-hooks) hook automatically detects and translates deprecated or renamed snap-specific keys (e.g., `dns.dnssec` -> `dns.dnssec_enabled`) inside [`snapctl`](https://snapcraft.io/docs/using-snapctl) before applying them to the daemon.
-
-* **FTL-Level Schema Management**
-   
-   If a background snap update pulls in a new upstream release of FTL containing new configuration keys, FTL will automatically read the older TOML file, safely inject the new keys with their default values, and rewrite the file.
-
-* **Deprecated Keys**
-   
-   If older keys are deprecated, FTL handles translating or removing them natively without breaking the daemon.
+| Migration layer | Responsibility |
+| --- | --- |
+| Snap configure hook | Translates deprecated or renamed snap-specific keys before applying them to FTL. |
+| FTL schema handling | Reads older `pihole.toml` files, adds new defaults, and handles upstream key changes. |
+| Install and refresh hooks | Seed or refresh version and configuration metadata needed by the runtime. |
 
 ---
 
-<a name="automated-updates"></a>
-## Automated updates
+<a name="gravity-update-timer"></a>
+## Gravity update timer
 
-In a traditional Pi-hole installation, the gravity database is updated weekly via a cron job. The snap mimics this behavior natively using a snapd timer service (`gravity-sync`).
+The snap updates the gravity database with a snapd timer service named `gravity-sync`.
 
-By default, the snap automatically updates gravity every Sunday between 3:00 AM and 5:00 AM.
+| Property | Value |
+| --- | --- |
+| Timer service | `snap.pihole-by-rajannpatel.gravity-sync.timer` |
+| Default schedule | Sunday between `03:00` and `05:00` |
+| Snap timer mutability | Static in snap metadata |
+| Snap configuration keys | `timer.*` keys are rejected by the configure hook |
+| Customization mechanism | Host `systemd` timer drop-in |
 
-Snap application timers are **static**: they are baked into the snap at build time and cannot be changed with `snap set` (the snap's `configure` hook rejects any `timer.*` key for this reason). To customize the schedule, override the snapd-managed `systemd` timer on the host with a drop-in. For formatting details, refer to the Snapcraft [timer format guide](https://snapcraft.io/docs/timer-string-format).
-
-> [!IMPORTANT]
-> `systemd` treats `OnCalendar=` as **additive**. You must reset it with an empty `OnCalendar=` line before setting your own value, otherwise gravity will run on *both* the default and your new schedule.
-
-For example, to move the update to Mondays at 2:00 AM:
-```bash
-sudo mkdir -p /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d
-printf '[Timer]\nOnCalendar=\nOnCalendar=Mon *-*-* 02:00:00\nRandomizedDelaySec=0\n' | \
-  sudo tee /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d/override.conf
-sudo systemctl daemon-reload
-sudo systemctl restart snap.pihole-by-rajannpatel.gravity-sync.timer
-```
-
-Confirm the new schedule took effect:
-```bash
-systemctl list-timers 'snap.pihole-by-rajannpatel.gravity-sync.timer'
-```
-
-The drop-in lives in a `.d/` directory that snapd does not overwrite, so the override persists across [`snap refresh`](https://snapcraft.io/docs/managing-updates). To revert to the default schedule, delete the drop-in and reload:
-```bash
-sudo rm -r /etc/systemd/system/snap.pihole-by-rajannpatel.gravity-sync.timer.d
-sudo systemctl daemon-reload
-```
+See [[Customize gravity update schedule|How-to:-customize-gravity-update-schedule]] for the timer override procedure.

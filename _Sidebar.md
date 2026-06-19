@@ -19,6 +19,7 @@
 - 💡 [[Security model|Explanation:-security-model]]
 - 💡 [[Topology and architecture|Explanation:-topology-and-architecture]]
 - 💡 [[Why Unbound is not bundled|Explanation:-why-Unbound-is-not-bundled]]
+- 📚 [[Deployment environment comparison|Reference:-deployment-environment-comparison]]
 - 📚 [[Networking compatibility|Reference:-networking-compatibility]]
 - 📚 [[Supported systems|Reference:-supported-systems]]
 
@@ -36,6 +37,7 @@
 - 🛠️ [[Backups and restores|How-to:-backups-and-restores]]
 - 🛠️ [[SSL for web interface using Caddy|How-to:-SSL-for-web-interface-using-Caddy]]
 - 🛠️ [[Configure DHCP|How-to:-configure-DHCP]]
+- 🛠️ [[Customize gravity update schedule|How-to:-customize-gravity-update-schedule]]
 - 🛠️ [[Migrate from an existing install|How-to:-migrate-from-an-existing-install]]
 - 💡 [[Refresh behavior and updates|Explanation:-refresh-behavior-and-updates]]
 - 📚 [[Ports and firewall|Reference:-ports-and-firewall]]
@@ -45,9 +47,11 @@
 #### 🧑‍💻 Development
 - 🎓 [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally]]
 - 🛠️ [[IDE and AI agent setup|How-to:-IDE-and-AI-agent-integration]]
+- 📚 [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent-workflows]]
 - 📚 [[Legacy VM workflows|Reference:-legacy-VM-workflows]]
 - 💡 [[Build-time scripting and patches|Explanation:-build-time-scripting-and-patches]]
 - 💡 [[Release pipelines and channels|Explanation:-release-pipelines-and-channels]]
 - 💡 [[Software Bill of Materials|Explanation:-software-bill-of-materials]]
+- 📚 [[SBOM and VEX artifacts|Reference:-SBOM-and-VEX-artifacts]]
 - 🛠️ [[Submit a bug report|How-to:-submit-a-bug-report]]
 - 🛠️ [[Contribute to the wiki|How-to:-contribute-to-the-wiki]]

@@ -1,97 +1,98 @@
-Enterprise deployments require standardized patterns. This page outlines the three officially supported architectural patterns for the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel).
+Use one of the supported deployment patterns below to install the Pi-hole snap in a predictable network role. Choose the pattern before installing the snap so that port usage, DHCP responsibility, and interface connections are clear. For environment-level tradeoffs, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Pattern A: standalone DNS forwarder](#pattern-a-standalone-dns-forwarder)**<br><sub>Dedicated internal name resolution</sub><br>
-- **[Pattern B: edge DHCP server](#pattern-b-edge-dhcp-server)**<br><sub>Granular IP leasing and client stats</sub><br>
-- **[Pattern C: cloud-init automated replica](#pattern-c-cloud-init-automated-replica)**<br><sub>Declarative configuration driven deployment</sub><br>
+- **[Deploy a standalone DNS forwarder](#deploy-a-standalone-dns-forwarder)**<br><sub>Use an existing router for DHCP</sub><br>
+- **[Deploy an edge DHCP server](#deploy-an-edge-dhcp-server)**<br><sub>Serve DNS and DHCP from Pi-hole</sub><br>
+- **[Deploy an automated replica](#deploy-an-automated-replica)**<br><sub>Provision Pi-hole with cloud-init</sub><br>
 
 </details>
 
 ---
 
-<a name="pattern-a-standalone-dns-forwarder"></a>
-## Pattern A: standalone DNS forwarder
-**Best For**: Most home and enterprise networks where an existing router or firewall handles DHCP.
+<a name="deploy-a-standalone-dns-forwarder"></a>
+## Deploy a standalone DNS forwarder
 
-**Architecture**: 
-- Pi-hole only handles DNS (Port 53) and HTTP (Port 80).
-- DHCP is disabled.
-- The router's DHCP settings are configured to hand out the Pi-hole host's IP address as the primary DNS server.
+Use this pattern when an existing router, firewall, or DHCP server already assigns IP addresses on the network. Pi-hole handles DNS on port `53` and the web interface on port `80`; DHCP remains disabled.
 
-**Implementation**:
-```bash
-sudo snap install pihole-by-rajannpatel
+To deploy this pattern:
 
-# [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
-sudo snap connect pihole-by-rajannpatel:time-control
+1. Install the snap:
 
-# [OPTIONAL] Allow Pi-hole to elevate its DNS resolution threads to real-time priority
-sudo snap connect pihole-by-rajannpatel:process-control
+   ```bash
+   sudo snap install pihole-by-rajannpatel
+   ```
 
-# [OPTIONAL] Allow the Web Dashboard to read and display host CPU, RAM, and disk telemetry
-sudo snap connect pihole-by-rajannpatel:system-observe
-sudo snap connect pihole-by-rajannpatel:hardware-observe
-sudo snap connect pihole-by-rajannpatel:mount-observe
+2. Connect optional interfaces only when the deployment needs them:
 
-# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
-sudo snap connect pihole-by-rajannpatel:network-control
-sudo snap connect pihole-by-rajannpatel:firewall-control
-sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
-```
+   ```bash
+   sudo snap connect pihole-by-rajannpatel:time-control
+   sudo snap connect pihole-by-rajannpatel:process-control
+   sudo snap connect pihole-by-rajannpatel:system-observe
+   sudo snap connect pihole-by-rajannpatel:hardware-observe
+   sudo snap connect pihole-by-rajannpatel:mount-observe
+   ```
 
-<a name="pattern-b-edge-dhcp-server"></a>
-## Pattern B: edge DHCP server
-**Best For**: Flat networks where the router cannot assign custom DNS servers, or where granular per-client statistics are required.
+3. Enable and start the daemon:
 
-**Architecture**:
-- Pi-hole handles both DNS (Port 53) and DHCP (Ports 67/546).
-- The existing router's DHCP server MUST be disabled to prevent IP address conflicts.
-- The [snap](https://snapcraft.io/store) requires elevated plugs to broadcast DHCP packets.
+   ```bash
+   sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
+   ```
+
+4. Configure the existing DHCP service to hand out the Pi-hole host IP address as the primary DNS server.
+
+---
+
+<a name="deploy-an-edge-dhcp-server"></a>
+## Deploy an edge DHCP server
+
+Use this pattern when the router cannot assign a custom DNS server, or when Pi-hole must provide per-client DHCP leases and statistics. Pi-hole handles DNS on port `53` and DHCP on ports `67` and `546`.
 
 > [!WARNING]
-> Run only one DHCP server per broadcast network. Disable the router's DHCP
+> Run only one DHCP server per broadcast network. Disable the router DHCP
 > service before enabling Pi-hole DHCP, otherwise clients can receive conflicting
 > leases and lose network connectivity.
 
-**Implementation**:
-```bash
-sudo snap install pihole-by-rajannpatel
+To deploy this pattern:
 
-# [OPTIONAL] Allow Pi-hole to enforce accurate time synchronization for DNSSEC validation
-sudo snap connect pihole-by-rajannpatel:time-control
+1. Install the snap:
 
-# [OPTIONAL] Allow Pi-hole to elevate its DNS resolution threads to real-time priority
-sudo snap connect pihole-by-rajannpatel:process-control
+   ```bash
+   sudo snap install pihole-by-rajannpatel
+   ```
 
-# [OPTIONAL] Allow the Web Dashboard to read and display host CPU, RAM, and disk telemetry
-sudo snap connect pihole-by-rajannpatel:system-observe
-sudo snap connect pihole-by-rajannpatel:hardware-observe
-sudo snap connect pihole-by-rajannpatel:mount-observe
+2. Connect the DHCP interfaces:
 
-# [OPTIONAL] Elevate permissions for DHCP broadcasting if Pi-hole is your router
-sudo snap connect pihole-by-rajannpatel:network-control
-sudo snap connect pihole-by-rajannpatel:firewall-control
+   ```bash
+   sudo snap connect pihole-by-rajannpatel:network-control
+   sudo snap connect pihole-by-rajannpatel:firewall-control
+   ```
 
-# Start the daemon
-sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
+3. Enable and start the daemon:
 
-# Enable DHCP natively via snap set
-sudo snap set pihole-by-rajannpatel ftl.dhcp.active=true
-sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.active=true
-sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.range.start="192.168.1.100"
-sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.range.end="192.168.1.200"
-sudo snap set pihole-by-rajannpatel ftl.dhcp.ipv4.router="192.168.1.1"
-```
+   ```bash
+   sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
+   ```
 
-<a name="pattern-c-cloud-init-automated-replica"></a>
-## Pattern C: cloud-init automated replica
-**Best For**: Highly automated infrastructure where Pi-hole instances are provisioned and configured programmatically.
+4. Enable DHCP and set the IPv4 lease range:
 
-**Architecture**:
-- Pi-hole is automatically installed and configured upon boot.
-- The [cloud-init](https://canonical.com/cloud-init) configuration defines the required commands, including installing the package, aliasing commands, and connecting interfaces.
+   ```bash
+   sudo snap set pihole-by-rajannpatel \
+       ftl.dhcp.active=true \
+       ftl.dhcp.ipv4.active=true \
+       ftl.dhcp.ipv4.range.start="192.168.1.100" \
+       ftl.dhcp.ipv4.range.end="192.168.1.200" \
+       ftl.dhcp.ipv4.router="192.168.1.1"
+   ```
 
-**Implementation**:
-For a step-by-step guide on setting up this pattern, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+5. Verify that client devices receive leases from the Pi-hole host.
+
+---
+
+<a name="deploy-an-automated-replica"></a>
+## Deploy an automated replica
+
+Use this pattern for repeatable deployments on VMs, containers, public cloud instances, or Ubuntu Core devices. The cloud-init configuration installs the snap, configures the resolver, maps command aliases, and starts the daemon during first boot.
+
+Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide to deploy this pattern.

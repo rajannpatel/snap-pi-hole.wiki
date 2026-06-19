@@ -1,29 +1,30 @@
-[Ubuntu Core](https://ubuntu.com/core) is a transaction-based, minimal operating system designed for IoT and edge devices. It runs snaps exclusively, making it an excellent platform for deploying the strictly confined Pi-hole snap.
+Install the Pi-hole snap on Ubuntu Core when the target device runs snaps exclusively and needs a strictly confined DNS appliance. Use cloud-init for repeatable provisioning, or build a custom Ubuntu Core image when the snap must be present on first boot. For a comparison with other runtime targets, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Free up port 53](#free-up-port-53)**<br><sub>Resolve systemd-resolved conflicts</sub><br>
-- **[Install and connect](#install-and-connect)**<br><sub>Deploy from snap store and grant interfaces</sub><br>
-- **[Start and configure](#start-and-configure)**<br><sub>Initialize database and configure FTL</sub><br>
-- **[Automated deployment](#automated-deployment)**<br><sub>Non-interactive installation flows</sub><br>
-- **[Custom Ubuntu Core images](#custom-ubuntu-core-images)**<br><sub>Pre-configured and board-specific provisioning</sub><br>
+- **[Free port 53](#free-port-53)**<br><sub>Disable the local DNS stub listener</sub><br>
+- **[Install the snap](#install-the-snap)**<br><sub>Deploy Pi-hole and map the command alias</sub><br>
+- **[Connect optional interfaces](#connect-optional-interfaces)**<br><sub>Grant feature-specific permissions</sub><br>
+- **[Start and configure Pi-hole](#start-and-configure-pi-hole)**<br><sub>Enable FTL and set the web password</sub><br>
+- **[Automate installation](#automate-installation)**<br><sub>Provision devices with cloud-init</sub><br>
+- **[Build a custom Ubuntu Core image](#build-a-custom-ubuntu-core-image)**<br><sub>Include Pi-hole in a signed model</sub><br>
 
 </details>
 
 ---
 
-<a name="free-up-port-53"></a>
-## Free up port 53
+<a name="free-port-53"></a>
+## Free port 53
 
-Like standard Ubuntu installations, Ubuntu Core runs the local DNS stub resolver `systemd-resolved` by default, which binds to port 53. The stub resolver listener must be disabled to allow the Pi-hole snap to bind to port 53.
+Ubuntu Core runs `systemd-resolved`, which can bind the local DNS stub listener to port `53`. Disable the stub listener before starting Pi-hole.
 
 > [!WARNING]
-> Disabling the local stub resolver can temporarily break DNS on the device. Make
-> this change from a session you can recover, and verify another resolver path
-> before deploying remotely.
+> Disabling the local stub resolver can temporarily break DNS on the device.
+> Make this change from a session that can be recovered if name resolution
+> stops.
 
-Because Ubuntu Core features a read-only root filesystem, standard system configuration files cannot be modified directly. However, the `/etc` directory is writable and persistent. The stub resolver can be disabled by writing a configuration drop-in file:
+Create a resolver drop-in:
 
 ```bash
 sudo mkdir -p /etc/systemd/resolved.conf.d
@@ -33,67 +34,51 @@ sudo systemctl restart systemd-resolved
 
 ---
 
-<a name="install-and-connect"></a>
-## Install and connect
+<a name="install-the-snap"></a>
+## Install the snap
 
-Install the snap package from the Snap Store:
+Install the package:
 
 ```bash
 sudo snap install pihole-by-rajannpatel
 ```
 
-> [!IMPORTANT]
-> **Command Aliases** Because the snap is currently published under the developer namespace `pihole-by-rajannpatel` rather than `pihole`, its commands are prefixed to prevent collisions. To use the standard `pihole` commands shown in this documentation, the aliases must be mapped manually after installation:
-> ```bash
-> sudo snap alias pihole-by-rajannpatel.pihole pihole
-> ```
+Map the standard `pihole` command alias:
 
-### Default networking interfaces
-The following [interfaces](https://snapcraft.io/docs/supported-interfaces) are expected for normal DNS and dashboard operation. Store installs usually connect them automatically, but operators should verify the real state with [`snap connections`](https://snapcraft.io/docs/interface-management) `pihole-by-rajannpatel`, especially after local `--dangerous` installs or manual disconnections:
-* **`network`**
- 
-   Allows Pi-hole to make outbound connections (e.g. forwarding queries to upstream DNS).
-* **`network-bind`**
- 
-   Allows Pi-hole to bind to ports on physical interfaces to serve inbound DNS and Admin Console traffic.
-* **`network-observe`**
+```bash
+sudo snap alias pihole-by-rajannpatel.pihole pihole
+```
 
-   Allows diagnostic tools (like `pihole status` and `pihole snap-check`) to inspect local sockets and query routing parameters.
+Check connected interfaces:
 
-### Feature-specific interface connections
-Connect additional host-reaching permissions only for the deployment features that require them:
+```bash
+snap connections pihole-by-rajannpatel
+```
 
 ---
-#### Optional telemetry (Web Console status)
----
 
-Connect these interfaces to allow the web administrator console to read and display host CPU load, RAM usage, and disk capacity metrics:
+<a name="connect-optional-interfaces"></a>
+## Connect optional interfaces
+
+Connect only the interfaces needed by the device role.
+
+For web console telemetry:
+
 ```bash
 sudo snap connect pihole-by-rajannpatel:system-observe
 sudo snap connect pihole-by-rajannpatel:hardware-observe
 sudo snap connect pihole-by-rajannpatel:mount-observe
 ```
 
----
-#### Optional system optimizations
----
+For DNSSEC time checks and process scheduling:
 
-* **`time-control`**
- 
-   Allows the embedded NTP client to sync the host clock (critical for verifying DNSSEC signature validity).
-* **`process-control`**
- 
-   Allows FTL to elevate its query-resolving threads to real-time priority under high load.
 ```bash
 sudo snap connect pihole-by-rajannpatel:time-control
 sudo snap connect pihole-by-rajannpatel:process-control
 ```
 
----
-#### Optional DHCP server features
----
+For DHCP server mode:
 
-Connect these interfaces to use Pi-hole as the local DHCP server to allocate IP leases:
 ```bash
 sudo snap connect pihole-by-rajannpatel:network-control
 sudo snap connect pihole-by-rajannpatel:firewall-control
@@ -101,159 +86,134 @@ sudo snap connect pihole-by-rajannpatel:firewall-control
 
 ---
 
-<a name="start-and-configure"></a>
-## Start and configure
+<a name="start-and-configure-pi-hole"></a>
+## Start and configure Pi-hole
 
-Enable the daemon and set the web administration password:
+Enable the daemon and set the web administrator password:
 
 ```bash
 sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 sudo pihole setpassword
 ```
 
-> [!NOTE]
-> **Why does the snap daemon install in a disabled state?**
-> The service is intentionally disabled on initial installation ([`install-mode: disable`](https://snapcraft.io/docs/services-and-daemons)) rather than starting automatically. This ensures:
-> 1. **Port 53 Collision Prevention**: It prevents the daemon from crash-looping on hosts where `systemd-resolved` or another local resolver is already binding port 53.
-> 2. **Sandbox Interface Configuration**: It allows the operator to configure manual interface connections (such as `system-observe` or `network-control`) before the daemon boots.
-> 3. **Web Dashboard Security**: It allows the administrator to set the web admin password (`sudo pihole setpassword`) before the web server is exposed to the local network.
+Open the web interface:
 
-Finally, access the web dashboard at `http://<your-host-ip>/admin`.
+```text
+http://<device-ip>/admin
+```
 
 ---
 
-<a name="automated-deployment"></a>
-## Automated deployment
+<a name="automate-installation"></a>
+## Automate installation
 
-For automated deployments (such as provisioning an Ubuntu Core instance on KVM, [Multipass](https://multipass.run/), or bare-metal edge devices), all the above installation and configuration steps can be automated using [cloud-init](https://canonical.com/cloud-init). For details, refer to the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+Use cloud-init for repeatable Ubuntu Core deployments on KVM, Multipass, or bare-metal devices. Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
 
 ---
 
-<a name="custom-ubuntu-core-images"></a>
-## Custom Ubuntu Core images
+<a name="build-a-custom-ubuntu-core-image"></a>
+## Build a custom Ubuntu Core image
 
-While standard prebuilt Ubuntu Core images are sufficient for evaluation, local development, and basic deployments, certain production use cases require building a custom Ubuntu Core image using `ubuntu-image`. For a step-by-step tutorial, refer to the [Ubuntu Core tutorial on building your first image](https://documentation.ubuntu.com/core/tutorials/build-your-first-image/).
+Build a custom image when the deployment must boot with Pi-hole already included, when devices are air-gapped, or when a custom gadget snap must define default connections and settings.
 
-### Scenarios requiring custom images
+1. Install the image-building tools on an Ubuntu host:
 
-You must build a custom Ubuntu Core image if a deployment falls into any of the following scenarios:
-
-* **Air-gapped or offline deployments**
-
-   Official prebuilt images must download the Pi-hole snap from the Snap Store over the network on initial boot. In air-gapped, offline, or factory-flashing environments, you need a custom image with the Pi-hole snap pre-installed on the boot media to ensure immediate out-of-the-box functionality.
-* **Pre-configured connections and settings**
-
-   Pi-hole relies on several manual interface connections (e.g. `system-observe`, `network-control`, and `firewall-control`) to handle diagnostics and DHCP services. Manually running `snap connect` commands on a fleet of devices is not scalable. Building a custom image with a custom gadget snap allows you to auto-connect these interfaces and define default configurations on boot.
-* **Custom SBCs or industrial gateway hardware**
-
-   Canonical only provides prebuilt images for standard x86_64 and reference Raspberry Pi hardware. If you are deploying Pi-hole on custom Single Board Computers (SBCs) or industrial IoT gateways (such as BeagleBone, Odroid, or proprietary hardware), you must compile a custom kernel and gadget snap, then build a custom image tailored to that hardware.
-
-### Image build process
-
-To build a custom Ubuntu Core image containing the Pi-hole snap, follow these steps:
-
-1. **Install prerequisites**
-   
-   Install the required snap development tools on an Ubuntu host system:
    ```bash
    sudo snap install --classic snapcraft
    sudo snap install --classic ubuntu-image
    ```
 
-2. **Create the model assertion**
-   
-   A model assertion is a signed JSON-like document defining the target architecture, base system (`core26`), essential system snaps (snapd, gadget, kernel), and any pre-installed application snaps. It is one type of snap [assertion](https://snapcraft.io/docs/explanation/security/assertions).
-   
-   Ubuntu Core enforces security constraints depending on the model `grade`:
-   * **`signed`**
-   
-      The default production grade. No unasserted (unsigned) snaps or snaps not mentioned in the model can be used. Every snap fetched from the Snap Store must include its official `id` field.
-   * **`dangerous`**
-   
-      The development grade. Relax constraints to allow local, unasserted snaps for custom development. The `id` fields can be omitted.
-   
-   To create the model definition:
-   
-   1. Retrieve the developer ID (required for `authority-id` and `brand-id`):
-      ```bash
-      snapcraft login
-      snapcraft whoami
-      ```
-   2. Retrieve the official snap IDs for the target packages if building a production `signed` image:
-      ```bash
-      # Retrieve the snap ID (e.g. 2jrR40wTkMgV4rH1ixNcpRNYCINMDe6t for pihole-by-rajannpatel)
-      snap info pihole-by-rajannpatel | grep snap-id
-      ```
-   3. Create a model definition file named `model.json`. The following template is configured for a production-ready `signed` build on a Raspberry Pi 4/5:
-      ```json
-      {
-          "type": "model",
-          "series": "16",
-          "model": "pihole-ubuntu-core-26",
-          "architecture": "arm64",
-          "base": "core26",
-          "grade": "signed",
-          "authority-id": "<your-developer-id>",
-          "brand-id": "<your-developer-id>",
-          "snaps": [
-              {
-                  "name": "snapd",
-                  "type": "snapd",
-                  "default-channel": "latest/stable",
-                  "id": "PMrrV4ml8uWuEUDBT8dSGnKUYbevVhc4"
-              },
-              {
-                  "name": "core26",
-                  "type": "base",
-                  "default-channel": "latest/stable",
-                  "id": "cUqM61hRuZAJYmIS898Ux66VY61gBbZf"
-              },
-              {
-                  "name": "pi",
-                  "type": "gadget",
-                  "default-channel": "26/stable",
-                  "id": "YbGa9O3dAXl88YLI6Y1bGG74pwBxZyKg"
-              },
-              {
-                  "name": "pi-kernel",
-                  "type": "kernel",
-                  "default-channel": "26/stable",
-                  "id": "jeIuP6tfFrvAdic8DMWqHmoaoukAPNbJ"
-              },
-              {
-                  "name": "console-conf",
-                  "type": "app",
-                  "default-channel": "26/stable",
-                  "id": "ASctKBEHzVt3f1pbZLoekCvcigRjtuqw"
-              },
-              {
-                  "name": "pihole-by-rajannpatel",
-                  "type": "app",
-                  "default-channel": "latest/stable",
-                  "id": "2jrR40wTkMgV4rH1ixNcpRNYCINMDe6t"
-              }
-          ],
-          "timestamp": "2026-05-23T12:00:00+00:00"
-      }
-      ```
-      *(Note: Generate the `timestamp` using `date -Iseconds --utc`. If building a local development image, change `grade` to `"dangerous"` and omit the `id` fields.)*
+2. Sign in to Snapcraft:
 
-3. **Sign the model assertion**
-   
-   The model must be cryptographically signed by a registered developer key before it can be used to compile the image. [Brand accounts](https://snapcraft.io/docs/store-brand-accounts) manage the signing keys used for Ubuntu Core infrastructure:
    ```bash
-   # Register a GPG key if one is not already registered
-   snapcraft register-key <key-name>
+   snapcraft login
+   snapcraft whoami
+   ```
 
-   # Sign the model assertion
+3. Retrieve snap IDs for a production `signed` image:
+
+   ```bash
+   snap info pihole-by-rajannpatel | grep snap-id
+   ```
+
+4. Create `model.json`.
+
+   Use `grade: "signed"` for production images that use asserted snaps from the Snap Store. Use `grade: "dangerous"` for local development images that include unasserted snaps.
+
+   ```json
+   {
+       "type": "model",
+       "series": "16",
+       "model": "pihole-ubuntu-core-26",
+       "architecture": "arm64",
+       "base": "core26",
+       "grade": "signed",
+       "authority-id": "<your-developer-id>",
+       "brand-id": "<your-developer-id>",
+       "snaps": [
+           {
+               "name": "snapd",
+               "type": "snapd",
+               "default-channel": "latest/stable",
+               "id": "PMrrV4ml8uWuEUDBT8dSGnKUYbevVhc4"
+           },
+           {
+               "name": "core26",
+               "type": "base",
+               "default-channel": "latest/stable",
+               "id": "cUqM61hRuZAJYmIS898Ux66VY61gBbZf"
+           },
+           {
+               "name": "pi",
+               "type": "gadget",
+               "default-channel": "26/stable",
+               "id": "YbGa9O3dAXl88YLI6Y1bGG74pwBxZyKg"
+           },
+           {
+               "name": "pi-kernel",
+               "type": "kernel",
+               "default-channel": "26/stable",
+               "id": "jeIuP6tfFrvAdic8DMWqHmoaoukAPNbJ"
+           },
+           {
+               "name": "console-conf",
+               "type": "app",
+               "default-channel": "26/stable",
+               "id": "ASctKBEHzVt3f1pbZLoekCvcigRjtuqw"
+           },
+           {
+               "name": "pihole-by-rajannpatel",
+               "type": "app",
+               "default-channel": "latest/stable",
+               "id": "2jrR40wTkMgV4rH1ixNcpRNYCINMDe6t"
+           }
+       ],
+       "timestamp": "2026-05-23T12:00:00+00:00"
+   }
+   ```
+
+   Generate a current timestamp with:
+
+   ```bash
+   date -Iseconds --utc
+   ```
+
+5. Register a signing key if one is not already registered:
+
+   ```bash
+   snapcraft register-key <key-name>
+   ```
+
+6. Sign the model assertion:
+
+   ```bash
    cat model.json | snap sign -k <key-name> > pihole.model
    ```
 
-4. **Compile the image**
-   
-   Run the `ubuntu-image` tool with the signed model assertion to compile a bootable disk image:
+7. Build the image:
+
    ```bash
    sudo ubuntu-image snap pihole.model
    ```
-   
-   This generates a `.img` file (e.g. `pihole-ubuntu-core-26.img`), which you can flash directly onto the target storage media (SD card, eMMC, or SSD) using `dd` or flash tools like Raspberry Pi Imager.
+
+8. Flash the generated `.img` file to the target storage media with the imaging tool used for the device.

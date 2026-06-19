@@ -1,13 +1,12 @@
-
-This page details the network ports required for the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) to function correctly, along with instructions for configuring your host firewall.
+This reference lists network ports, firewall considerations, and platform-specific packet-filtering notes for the Pi-hole snap.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Port requirements](#port-requirements)**<br><sub>List of required network ports</sub><br>
-- **[Firewall configuration](#firewall-configuration)**<br><sub>Managing firewall rules on Ubuntu LTS and Ubuntu Core</sub><br>
-- **[Ubuntu LTS (Server or Desktop)](#ubuntu-lts-server-or-desktop)**<br><sub>Using UFW (Uncomplicated Firewall)</sub><br>
-- **[Ubuntu Core](#ubuntu-core)**<br><sub>Confinement-based security and packet filtering</sub><br>
+- **[Port requirements](#port-requirements)**<br><sub>DNS, web, HTTPS, and DHCP ports</sub><br>
+- **[Firewall rule examples](#firewall-rule-examples)**<br><sub>UFW commands for Ubuntu LTS</sub><br>
+- **[Ubuntu Core packet filtering](#ubuntu-core-packet-filtering)**<br><sub>Snap confinement and netfilter tools</sub><br>
+- **[Related guides](#related-guides)**<br><sub>Operational procedures for ports and TLS</sub><br>
 
 </details>
 
@@ -16,104 +15,53 @@ This page details the network ports required for the [Pi-hole snap](https://snap
 <a name="port-requirements"></a>
 ## Port requirements
 
-The Pi-hole [snap](https://snapcraft.io/store) requires specific ports to be open and available on your host system.
+| Port | Protocol | Required for | Notes |
+| --- | --- | --- | --- |
+| `53` | TCP and UDP | DNS queries | Required for normal Pi-hole DNS service. |
+| `80` | TCP | Web interface | Default HTTP binding for the admin interface. Also used by Caddy for HTTP validation when Pi-hole is moved to another local port. |
+| `443` | TCP | HTTPS reverse proxy | Used by Caddy or another reverse proxy. Not required by the default Pi-hole HTTP binding. |
+| `67` | UDP | DHCPv4 server mode | Required only when Pi-hole assigns IPv4 leases. |
+| `546` | UDP | DHCPv6 server mode | Required only when Pi-hole assigns IPv6 leases. |
 
-| Port | Protocol | Purpose |
-|------|----------|---------|
-| `53` | TCP/UDP  | **DNS Queries.** This is the primary service port. Without port 53, Pi-hole cannot resolve domain names for clients. |
-| `80` | TCP      | **Web Dashboard.** Required to access the Pi-hole admin interface. |
-| `67` | UDP      | **DHCP Server (IPv4).** Only required if you enable Pi-hole's built-in DHCP server. |
-| `546`| UDP      | **DHCP Server (IPv6).** Only required if you enable Pi-hole's built-in DHCPv6 server. |
+Host services that already bind to port `53` or port `80` can prevent Pi-hole or a reverse proxy from starting. This applies to direct host deployments and to LXD proxy devices that bind ports on the LXD host.
+
+---
+
+<a name="firewall-rule-examples"></a>
+## Firewall rule examples
+
+The following UFW rules apply to Ubuntu LTS systems that use `ufw`.
+
+| Service | Commands |
+| --- | --- |
+| DNS | `sudo ufw allow 53/tcp`<br>`sudo ufw allow 53/udp` |
+| Web interface | `sudo ufw allow 80/tcp` |
+| HTTPS reverse proxy | `sudo ufw allow 443/tcp` |
+| DHCPv4 | `sudo ufw allow 67/udp` |
+| DHCPv6 | `sudo ufw allow 546/udp` |
+| Status | `sudo ufw status` |
 
 ---
 
-<a name="firewall-configuration"></a>
-## Firewall configuration
+<a name="ubuntu-core-packet-filtering"></a>
+## Ubuntu Core packet filtering
 
-How you manage firewall rules and network access depends on whether your host system runs **Ubuntu LTS** (traditional server/desktop variants) or **Ubuntu Core**.
+Ubuntu Core does not include UFW by default. Application isolation is primarily provided by snap confinement and declared snap interfaces.
 
-<a name="ubuntu-lts-server-or-desktop"></a>
-### Ubuntu LTS (Server or Desktop)
-
-If you are using Uncomplicated Firewall (`ufw`) on an **Ubuntu LTS** host, you must explicitly allow incoming traffic to these ports so devices on your network can reach Pi-hole.
-
----
-#### Allow DNS (port 53)
----
-
-To allow devices to query Pi-hole for DNS resolution:
-```bash
-sudo ufw allow 53/tcp
-sudo ufw allow 53/udp
-```
+| Mechanism | Role |
+| --- | --- |
+| Snap confinement | Restricts application access to host resources unless an interface grants access. |
+| `network-bind` | Allows the snap to bind to network ports. |
+| Network router or upstream firewall | Common location for LAN or perimeter access control. |
+| `nftables` or `iptables` | Kernel packet-filtering engines available when deployed or exposed by the system. |
+| Firewall utility snaps | Optional tools for managing packet-filtering rules on Ubuntu Core. |
 
 ---
-#### Allow web dashboard (port 80)
----
 
-To allow access to the web administration dashboard:
-```bash
-sudo ufw allow 80/tcp
-```
+<a name="related-guides"></a>
+## Related guides
 
----
-#### Allow DHCP (ports 67 / 546)
----
-
-If you intend to use Pi-hole as your network's DHCP server, allow the DHCP ports:
-```bash
-sudo ufw allow 67/udp
-sudo ufw allow 546/udp
-```
-
----
-#### Apply and verify
----
-
-Ensure the firewall is enabled and verify the status:
-```bash
-sudo ufw enable
-sudo ufw status
-```
-
-<a name="ubuntu-core"></a>
-### Ubuntu Core
-
-A traditional firewall tool like `ufw` **does not exist or run on Ubuntu Core**.
-
-If you try to run `sudo ufw status` inside an Ubuntu Core VM or host (such as your `pihole-vm`), you will receive a command not found error:
-```bash
-bash: ufw: command not found
-```
-
----
-#### How security is handled on Ubuntu Core
----
-
-Instead of manual port management via a host-level firewall, Ubuntu Core secures services natively using snap confinement.
-
-1. **Strict isolation (the sandbox)**
-
-   By default, snaps run inside a read-only, strictly confined sandbox. They cannot interact with the network, bind to host ports, or access the system unless explicitly permitted using plugs and slots (interfaces).
-2. **Declarative network bindings**
-
-   When you install the `pihole-by-rajannpatel` snap, the package explicitly hooks into the `:network-bind` interface to bind to host network interfaces and listen on port 53 (DNS) and port 80 (HTTP).
-3. **Automatic kernel blocks**
-
-   If a snap does not declare network interfaces or request specific bindings, the Ubuntu Core kernel automatically blocks its network access entirely.
-
-For your Pi-hole virtual machine or edge device running Ubuntu Core, you generally do not need to configure a guest-level firewall; snap confinement handles application isolation, and network access control is typically managed at your host machine or network router level.
-
----
-#### Advanced: Network-Level Packet Filtering on Ubuntu Core
----
-
-If your specific deployment requires netfilter-level packet filtering (such as restricting DNS access to specific IP ranges), you cannot use `ufw`. Instead, you have two alternatives:
-
-* **The native engine**
-
-   Ubuntu Core utilizes the Linux kernel's underlying `nftables` or `iptables` engines. You can configure rules directly using these utilities, though it requires advanced knowledge of Netfilter.
-* **The firewall snap**
-
-   You can install official utility snaps (such as the `iptables` snap) to manage netfilter rules transactionally inside the confined environment.
-
+- [[Install on Linux|How-to:-install-on-Linux]]
+- [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]]
+- [[Configure DHCP|How-to:-configure-DHCP]]
+- [[SSL for web interface using Caddy|How-to:-SSL-for-web-interface-using-Caddy]]

@@ -1,40 +1,51 @@
+This page explains why Unbound is not bundled inside the Pi-hole snap and why it remains a separate companion resolver.
 
-When configuring Pi-hole, many users choose to set up `unbound` as a recursive DNS resolver to improve privacy and security. While it might seem convenient to bundle `unbound` directly into the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) package, a deliberate architectural decision has been made to keep them entirely separate. 
-
-Instead, it is recommended to install `unbound` via the host OS's native package manager (such as `apt` on Ubuntu LTS), and to configure Pi-hole to point to `127.0.0.1#5335`. (Note: Ubuntu Core does not support `apt` or traditional package managers; on Ubuntu Core, companion services like Unbound must be run as snaps or hosted on another system).
-
-Here are the technical and security reasons driving this decision:
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Independent security updates](#independent-security-updates)**<br><sub>Decoupled patching for core utilities</sub><br>
-- **[Separation of concerns - shrink the blast radius](#separation-of-concerns-shrink-the-blast-radius)**<br><sub>Shrink the blast radius of security vulnerabilities</sub><br>
-- **[Configuration complexity](#configuration-complexity)**<br><sub>Avoid binding issues and port collisions</sub><br>
-- **[Upstream alignment](#upstream-alignment)**<br><sub>Following pi-hole's recommended architecture</sub><br>
+- **[Keep update lifecycles separate](#keep-update-lifecycles-separate)**<br><sub>Patch resolver vulnerabilities independently</sub><br>
+- **[Preserve confinement boundaries](#preserve-confinement-boundaries)**<br><sub>Avoid combining resolver and filtering roles</sub><br>
+- **[Avoid configuration coupling](#avoid-configuration-coupling)**<br><sub>Keep resolver policy outside the Pi-hole snap</sub><br>
+- **[Align with upstream architecture](#align-with-upstream-architecture)**<br><sub>Treat Unbound as an optional companion service</sub><br>
 
 </details>
 
 ---
 
+<a name="keep-update-lifecycles-separate"></a>
+## Keep update lifecycles separate
 
-<a name="independent-security-updates"></a>
-## Independent security updates
+Unbound is an internet-facing recursive DNS resolver maintained independently from Pi-hole. Bundling it inside the Pi-hole snap would tie Unbound security updates to the Pi-hole snap build, test, publish, and refresh cycle.
 
-<!-- vale Canonical.000-US-spellcheck = NO -->
-`unbound` is a complex, internet-facing DNS resolver maintained by NLnet Labs, whereas Pi-hole is maintained by the Pi-hole team. If a zero-day vulnerability is discovered in `unbound`, it is critical to apply the upstream security patch immediately. If it were bundled into the [snap](https://snapcraft.io/store), users would be forced to wait for a manual rebuild, test, and publish of a new Pi-hole snap to deliver the `unbound` security fix. Keeping them separate allows users to receive automated `unbound` updates directly from their OS's security repositories.
-<!-- vale Canonical.000-US-spellcheck = YES -->
+Keeping Unbound separate allows the resolver to follow its own update source. On classic Linux systems, that is commonly the host operating system package stream. On Ubuntu Core, it can be another snap or an external resolver host. In either case, the recursive resolver can be patched without requiring a new Pi-hole snap revision.
 
-<a name="separation-of-concerns-shrink-the-blast-radius"></a>
-## Separation of concerns - shrink the blast radius
+---
 
-Strict confinement relies on AppArmor profiles to isolate applications. By running `unbound` as a separate deb package, it runs under its own AppArmor profile and user permissions. If `unbound` is ever compromised, the attacker is contained within that specific boundary and does not automatically gain access to Pi-hole's Gravity database, web admin secrets, or the rest of the Pi-hole environment. 
+<a name="preserve-confinement-boundaries"></a>
+## Preserve confinement boundaries
 
-<a name="configuration-complexity"></a>
-## Configuration complexity
+Pi-hole and Unbound perform different network roles. Pi-hole filters client DNS requests and forwards allowed queries. Unbound performs recursive resolution and communicates with the wider DNS hierarchy.
 
-Snaps are strictly confined, read-only filesystems. Bundling `unbound` would require mapping its configuration paths (`/etc/unbound`), writing wrapper scripts to allow users to inject custom `unbound.conf` fragments into the read-only snap environment, and running a second background daemon inside the same snap. This dramatically increases the complexity, fragility, and maintenance burden of the `snapcraft.yaml` recipe.
+Running both daemons inside one snap would combine their security boundaries. A vulnerability in the recursive resolver would then share the same package confinement context as Pi-hole's web interface, gravity database, and runtime configuration.
 
-<a name="upstream-alignment"></a>
-## Upstream alignment
+Keeping the resolver separate preserves a clearer boundary. Each service can have its own process identity, configuration, update source, and confinement profile.
 
-The official Pi-hole project does not bundle `unbound` in their standard install scripts or official Docker containers. They explicitly treat it as an optional, third-party companion service. Keeping it external aligns this snap packaging philosophy directly with Pi-hole's upstream architecture and official documentation.
+---
+
+<a name="avoid-configuration-coupling"></a>
+## Avoid configuration coupling
+
+Unbound deployments vary by policy. Operators may configure root hints, forwarding behavior, DNSSEC options, local zones, access controls, logging, and cache behavior differently depending on the network.
+
+Bundling Unbound would require the Pi-hole snap to expose and maintain another daemon's configuration surface. It would also require additional layouts, wrapper logic, port ownership decisions, and service lifecycle handling.
+
+Keeping Unbound outside the snap avoids coupling Pi-hole filtering configuration to recursive resolver policy.
+
+---
+
+<a name="align-with-upstream-architecture"></a>
+## Align with upstream architecture
+
+The upstream Pi-hole project treats Unbound as an optional companion service, not as part of the Pi-hole application itself. The snap follows that architecture.
+
+Pi-hole can still use Unbound as an upstream resolver when an operator provides it separately. The Pi-hole snap is responsible for packaging and confining Pi-hole, while the recursive resolver remains an independently managed service.

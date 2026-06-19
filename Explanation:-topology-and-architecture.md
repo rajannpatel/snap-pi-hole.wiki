@@ -1,93 +1,69 @@
-This page provides an explanation of how the [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) integrates with the host operating system and network.
+This page explains how the Pi-hole snap fits into the host operating system, how its writable state is mapped, and how DNS traffic reaches the confined daemon.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Host OS integration](#host-os-integration)**<br><sub>Confinement paths and runtime state</sub><br>
-- **[Network traffic flow](#network-traffic-flow)**<br><sub>Dns resolution and port 53 interceptions</sub><br>
+- **[Host integration model](#host-integration-model)**<br><sub>Snapd, confinement, and runtime state</sub><br>
+- **[Filesystem layout](#filesystem-layout)**<br><sub>Read-only payload and writable data paths</sub><br>
+- **[DNS traffic flow](#dns-traffic-flow)**<br><sub>Client queries, FTL, and upstream resolvers</sub><br>
+- **[Deployment topology effects](#deployment-topology-effects)**<br><sub>Host, VM, and container network boundaries</sub><br>
 
 </details>
 
 ---
 
-<a name="host-os-integration"></a>
-## Host OS integration
+<a name="host-integration-model"></a>
+## Host integration model
 
-The following section describes the strict isolation boundary between the host OS and the [snap](https://snapcraft.io/store). The `layout` directive in `snapcraft.yaml` transparently maps Pi-hole's hardcoded paths to the snap's writable directories.
+The Pi-hole snap runs as a confined application managed by snapd. Snapd mounts the read-only application image, creates writable data directories, generates the AppArmor and seccomp policy, and starts the `pihole-FTL` service through systemd.
 
-### Sandbox boundaries and filesystem hierarchy
+The host remains responsible for the kernel, physical network interfaces, routing table, firewall, and any services outside the snap. The snap can use host resources only through declared interfaces, such as `network`, `network-bind`, and `network-observe`.
 
-- **Host OS Boundary**
+This produces a layered runtime model:
 
-   Houses the kernel-level sandboxing control mechanisms.
-  - **`snapd` Daemon** - Initializes and manages the snap container lifecycle.
-  - **AppArmor Module** - Enforces runtime system boundaries and access limits.
-  - **Host Network Stack** - Bridges external host interfaces with the sandbox.
+- The host operating system owns hardware, routing, service supervision, and snapd.
+- Snapd owns the application mount namespace, confinement profile, and revision lifecycle.
+- The Pi-hole snap owns FTL, the web assets, the CLI wrappers, and the snap-managed data paths.
 
-- **Snap Sandbox (Pi-hole Context)**
+---
 
-   Confines the application daemon runtime.
-  - **Runtime Daemon** - The `pihole-FTL` process.
-  - **Read-Only Squashfs Mount** - Stores immutable application files.
-    - `/bin/pihole-FTL` - The core daemon binary.
-    - `/opt/pihole/` - Operational scripts.
-    - `/var/www/html/` - The web administration user interface.
-  - **Writable Mounts** - Stores persistent runtime configuration and diagnostics.
-    - `/etc/pihole/` (mapped to `/var/snap/pihole-by-rajannpatel/current/etc/pihole/` on the host).
-    - `/var/log/pihole/` (mapped to `/var/snap/pihole-by-rajannpatel/common/var/log/pihole/` on the host).
+<a name="filesystem-layout"></a>
+## Filesystem layout
 
-### Host OS integration mapping
+The packaged application files live in a compressed SquashFS image mounted under `/snap/pihole-by-rajannpatel/current/`. This mount is read-only. Binaries, helper scripts, web assets, and default templates are part of that immutable payload.
 
-| Host Component / Directory | Sandbox Path / Target | Permissions | Integration & Security Role |
-| :--- | :--- | :---: | :--- |
-| **`snapd` Daemon** | Sandbox Controller | N/A | Spawns, initializes, and confines the sandboxed environment and services. |
-| **AppArmor Module** | Kernel Sandbox Enforcement | N/A | Restricts file access, system calls, and capabilities of the snap processes. |
-| **Host Network Stack** | Network Socket | Read/Write | Exposed inside the sandbox via the `network-bind` plug to listen on port 53. |
-| **Squashfs Image Mount** | `/` (Sandbox Root) | Read-Only | Houses immutable runtime files (`bin/pihole-FTL`, scripts, and admin UI files). |
-| `/var/snap/pihole-by-rajannpatel/current/etc/pihole/` | `/etc/pihole/` | Read/Write | Persistent directory for configuration files (e.g., `setupVars.conf`, `gravity.db`). |
-| `/var/snap/pihole-by-rajannpatel/common/var/log/pihole/` | `/var/log/pihole/` | Read/Write | Persistent directory for log output (e.g., `pihole-FTL.log`, `pihole.log`). |
+Runtime state is stored outside the read-only image:
 
-<a name="network-traffic-flow"></a>
-## Network traffic flow
+| Host path | Path inside the snap | Purpose |
+| --- | --- | --- |
+| `/var/snap/pihole-by-rajannpatel/current/etc/pihole/` | `/etc/pihole/` | Persistent configuration and databases such as `pihole.toml` and `gravity.db`. |
+| `/var/snap/pihole-by-rajannpatel/common/var/log/pihole/` | `/var/log/pihole/` | Logs shared across snap revisions. |
+| `/snap/pihole-by-rajannpatel/current/` | `$SNAP` | Read-only application payload for the active revision. |
 
-When a client queries the network, the traffic bypasses Docker abstractions and hits the snap directly on the host interface via the `network-bind` plug.
+The layout preserves paths expected by upstream Pi-hole while keeping writes inside snap-managed storage. This is the main mechanism that allows upstream FTL and CLI code to run without mutating arbitrary host directories.
 
-### Step-by-step DNS query and resolution flow
+---
 
-1. **Client DNS Query**
+<a name="dns-traffic-flow"></a>
+## DNS traffic flow
 
-   A client device on the local network sends a DNS query (typically UDP Port 53) to the host physical interface (e.g., `eth0`).
+When a client uses Pi-hole as its DNS server, it sends DNS queries to the IP address of the host, VM, or container that exposes the Pi-hole service. The host network stack routes that traffic to the socket opened by `pihole-FTL`.
 
-2. **Host Routing**
+FTL evaluates each query against the local gravity database. If the queried domain matches a blocklist entry, FTL returns a blocking response locally. If the query is allowed, FTL forwards it to the configured upstream resolver and returns the upstream answer to the client.
 
-   The host operating system's network stack receives the packet and routes it to the designated socket.
+AppArmor policy applies throughout this path. The daemon can bind to DNS ports because the snap declares the `network-bind` interface. Diagnostic tools can inspect sockets and routes only when observation interfaces such as `network-observe` are connected.
 
-3. **AppArmor Filtering**
+---
 
-   The AppArmor security module intercepts the packet routing. Because the snap has the `network-bind` plug connected, AppArmor permits the packet to pass into the sandbox.
+<a name="deployment-topology-effects"></a>
+## Deployment topology effects
 
-4. **Adlist Filter Check**
+The same snap payload runs across direct host, Ubuntu Core, LXD, Multipass, and cloud deployments, but network ownership differs by topology.
 
-   The `pihole-FTL` daemon intercepts the request and queries its local gravity database (`gravity.db`).
+On a direct Linux host or Ubuntu Core device, Pi-hole binds directly to the address that clients use. Host services that already use port `53` or port `80` must be reconfigured before FTL can serve traffic.
 
-5. **Resolution Decision**
+In an LXD container, Pi-hole binds inside the container. Clients can reach it through the container address, a bridged network, or LXD proxy devices. Proxy devices shift the port conflict back to the LXD host because the host must listen on the exposed ports.
 
-   - **Case A - Domain Blocked (Adlist Match)**
-     The daemon immediately responds to the client with `0.0.0.0` (or `::` for IPv6). The request is blocked locally, and no external query is made.
-   - **Case B - Domain Allowed (No Match)**
-     1. **Forward Query** - The daemon forwards the query to the configured upstream DNS resolver (e.g., Quad9) over a secure protocol (e.g., DNS-over-TLS on Port 853).
-     2. **Upstream Response** - The upstream resolver returns the resolved IP address to `pihole-FTL`.
-     3. **Client Response** - `pihole-FTL` forwards the resolved IP address back to the local network client.
+In a Multipass VM or public cloud instance, the VM or instance network boundary controls reachability. Firewall rules, security groups, address stability, and routing determine whether clients can use Pi-hole as their resolver.
 
-### DNS resolution steps summary
-
-| Step | Source / Component | Destination / Target | Protocol / Port | Outcome & Action |
-| :---: | :--- | :--- | :---: | :--- |
-| **1** | Local Network Client | Host Physical Interface | UDP 53 | Host interface receives DNS query. |
-| **2** | Host Physical Interface | AppArmor Security Filter | Internal | Packet is routed to the listening socket. |
-| **3** | AppArmor Security Filter | `pihole-FTL` (Sandbox) | Internal | AppArmor allows ingress via active `network-bind` plug. |
-| **4** | `pihole-FTL` (Sandbox) | `gravity.db` Database | Local SQL | FTL daemon checks the queried domain. |
-| **5a** | `pihole-FTL` (Sandbox) | Local Network Client | UDP 53 | **Case A (Blocked)** - Instantly returns `0.0.0.0` to block the query. |
-| **5b** | `pihole-FTL` (Sandbox) | Upstream DNS Resolver | TLS 853 / UDP 53 | **Case B (Allowed)** - Forwards query to upstream DNS resolver. |
-| **6b** | Upstream DNS Resolver | `pihole-FTL` (Sandbox) | TLS 853 / UDP 53 | Upstream resolver returns the resolved IP address. |
-| **7b** | `pihole-FTL` (Sandbox) | Local Network Client | UDP 53 | FTL daemon returns the resolved IP address to client. |
+See [[Deployment environment comparison|Reference:-deployment-environment-comparison]] for a concise comparison of supported runtime targets.

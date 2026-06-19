@@ -1,69 +1,83 @@
-This guide explains how to back up and restore your [Pi-hole snap](https://snapcraft.io/pihole-by-rajannpatel) configuration data.
+Back up the Pi-hole snap before making risky configuration changes, refreshing across major versions, or moving the service to another host. Use snap snapshots for complete snap state, and use the automatic refresh archives as a recovery point for Pi-hole configuration files.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
-- **[Manual backups](#manual-backups)**<br><sub>Using `snap save`</sub><br>
-- **[Automatic snapshots](#automatic-snapshots)**<br><sub>Pre-refresh archives</sub><br>
+- **[Create a manual snapshot](#create-a-manual-snapshot)**<br><sub>Capture snap-managed state with snap save</sub><br>
+- **[Restore a manual snapshot](#restore-a-manual-snapshot)**<br><sub>Recover data with snap restore</sub><br>
+- **[Use automatic refresh archives](#use-automatic-refresh-archives)**<br><sub>Recover configuration from pre-refresh backups</sub><br>
 
 </details>
 
 ---
 
-<a name="manual-backups"></a>
-## Manual backups
+<a name="create-a-manual-snapshot"></a>
+## Create a manual snapshot
 
-The [snap](https://snapcraft.io/store) ecosystem provides a native, robust mechanism for capturing the state of an application using [snapshots](https://snapcraft.io/docs/snapshots). You can take a complete snapshot of your Pi-hole configuration, database, and logs at any time.
+Use `snap save` to capture the snap configuration, database files, and logs.
 
-### Creating a snapshot
-To create a manual backup, use the [`snap save`](https://snapcraft.io/docs/snapshots) command:
 ```bash
 sudo snap save pihole-by-rajannpatel
 ```
-This will output a Snapshot ID, which you can use to identify the backup.
 
-### Restoring a snapshot
-To restore a previously created snapshot, use the [`snap restore`](https://snapcraft.io/docs/snapshots) command followed by the Snapshot ID:
-```bash
-sudo snap restore <Snapshot-ID>
-```
-
-> [!WARNING]
-> Restoring a snapshot stops the daemon, reverts the data directory to the exact
-> state it had when the snapshot was taken, and then restarts the daemon.
+Record the snapshot ID printed by the command. Use that ID when restoring the snapshot later.
 
 ---
 
-<a name="automatic-snapshots"></a>
-## Automatic snapshots
+<a name="restore-a-manual-snapshot"></a>
+## Restore a manual snapshot
 
-To provide a manual recovery point during updates, the Pi-hole snap employs a `pre-refresh` hook. Snapcraft documents this hook in the [supported snap hooks](https://snapcraft.io/docs/reference/development/supported-snap-hooks) reference. Before the new revision runs migration code, the snap creates a compressed `.tar.gz` archive of its `/etc/pihole` data directory, including `pihole.toml`, `gravity.db`, and custom adlists. The large operational `pihole-FTL.db` query-history database is excluded, and the hook keeps the last three automatic archives.
+Restore a snapshot by passing its ID to `snap restore`:
 
-These automatic archives are stored in the snap's common data directory.
+```bash
+sudo snap restore <snapshot-id>
+```
 
-### Locating automatic archives
-You can find these automatic backups in the common data directory:
+> [!WARNING]
+> Restoring a snapshot stops the daemon, reverts the snap data directory to the
+> state captured by the snapshot, and restarts the daemon.
+
+Verify the service after the restore:
+
+```bash
+snap services pihole-by-rajannpatel
+```
+
+---
+
+<a name="use-automatic-refresh-archives"></a>
+## Use automatic refresh archives
+
+The snap creates a compressed archive of `/etc/pihole` during the `pre-refresh` hook. The archive includes files such as `pihole.toml`, `gravity.db`, and custom adlists. It excludes the larger `pihole-FTL.db` query-history database and keeps the last three automatic archives.
+
+List the available archives:
+
 ```bash
 ls -l /var/snap/pihole-by-rajannpatel/common/snapshots/
 ```
 
-### Restoring an automatic archive
-If a refresh goes wrong and you need to manually extract data from an automatic archive:
+To restore configuration from an automatic archive:
 
-> [!IMPORTANT]
-> Extract automatic archives only while the snap daemon is stopped. Writing over
-> the active configuration while FTL is running can leave database and
-> configuration files inconsistent.
+1. Stop the daemon:
 
-1. Stop the snap daemon:
    ```bash
    sudo snap stop pihole-by-rajannpatel.pihole-ftl
    ```
+
 2. Extract the archive over the current configuration directory:
+
    ```bash
    sudo tar -xzf /var/snap/pihole-by-rajannpatel/common/snapshots/pihole-backup-YYYYMMDDHHMMSS.tar.gz -C /var/snap/pihole-by-rajannpatel/current/etc/
    ```
-3. Start the snap daemon:
+
+3. Start the daemon:
+
    ```bash
    sudo snap start pihole-by-rajannpatel.pihole-ftl
+   ```
+
+4. Verify the daemon state:
+
+   ```bash
+   snap services pihole-by-rajannpatel
    ```
