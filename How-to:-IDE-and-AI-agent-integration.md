@@ -9,6 +9,7 @@ Set up an editor and AI coding agent workflow for contributing to the Pi-hole sn
 - **[Open the workspace](#open-the-workspace)**<br><sub>Connect the editor to the Linux checkout</sub><br>
 - **[Launch Workshop](#launch-workshop)**<br><sub>Start and verify the project environment</sub><br>
 - **[Configure AI coding agents](#configure-ai-coding-agents)**<br><sub>Load AGENTS.md and route commands through Workshop</sub><br>
+- **[Prepare wiki context](#prepare-wiki-context)**<br><sub>Clone the documentation repository when needed</sub><br>
 - **[Run verification commands](#run-verification-commands)**<br><sub>Build, test, and lint through Workshop</sub><br>
 
 </details>
@@ -188,7 +189,7 @@ Refresh Workshop after pulling changes that update `workshop.yaml` or `.workshop
 workshop refresh snap-pi-hole
 ```
 
-Use the committed editor tasks when available:
+Use the committed editor tasks when available. The editor task files include Workshop lifecycle, test, lint, build, install, smoke, and wiki inspection tasks.
 
 - VS Code: `Workshop: Open Check`, `Workshop: Launch`, `Workshop: Doctor`, `Workshop: Refresh`, and `Workshop: Context`
 - Zed: `Workshop: Doctor`, `Workshop: Launch`, `Workshop: Refresh`, and `Workshop: Context`
@@ -206,7 +207,7 @@ See [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent
 
 ## Configure AI coding agents
 
-Use `AGENTS.md` as the instruction source for AI coding agents. The file tells agents which generated paths to avoid and which Workshop commands to use.
+Use `AGENTS.md` as the instruction source for AI coding agents. The file tells agents which generated paths to avoid, which Workshop commands to use, and how to select roles by model capability.
 
 For Zed, create `.zed/settings.json` in the repository root:
 
@@ -216,7 +217,7 @@ For Zed, create `.zed/settings.json` in the repository root:
 }
 ```
 
-Keep API keys and model settings in the global Zed settings file, not in repository settings.
+Keep API keys and provider settings in the global Zed settings file, not in repository settings.
 
 For other agents, point the tool at `AGENTS.md` and instruct it to run project tools through:
 
@@ -224,11 +225,45 @@ For other agents, point the tool at `AGENTS.md` and instruct it to run project t
 workshop run snap-pi-hole -- <action>
 ```
 
-Keep secrets out of committed files. Pass tokens and model choices at runtime:
+Use the `.agents/` files when splitting work across planner, implementer, and reviewer threads. Select models from an explicit list supplied by the developer, the IDE model picker, an agent CLI, an inline assistant, a model gateway, or a local runtime. Do not inspect secrets or private provider configuration to infer model access.
+
+| Role | File | Purpose |
+| --- | --- | --- |
+| Architect | `.agents/roles/architect.md` | Inspect the repository and produce one implementation packet. |
+| Implementer | `.agents/roles/implementer.md` | Apply the packet, run the listed checks, and stop at blockers. |
+| Reviewer | `.agents/roles/reviewer.md` | Review the diff, scope, and verification results. |
+
+Use `.agents/templates/model-selection.md` before delegating work across multiple models. Use `.agents/templates/implementation-packet.md` for delegated changes. Use `.agents/templates/wiki-update-proposal.md` when a main repository change needs documentation updates but should not edit the wiki directly.
+
+Keep secrets out of committed files. Pass tokens and runtime selections through the configured tool or environment:
 
 ```bash
-workshop run --env CLAUDE_MODEL=sonnet snap-pi-hole -- context
+workshop run --env MODEL_NAME=<model-name> snap-pi-hole -- context
 ```
+
+---
+
+<a name="prepare-wiki-context"></a>
+
+## Prepare wiki context
+
+The main repository does not clone the wiki automatically. Clone the separate wiki repository into `.wiki/` only when the task requires current documentation context:
+
+```bash
+git clone https://github.com/rajannpatel/snap-pi-hole.wiki.git .wiki
+```
+
+Pull the latest wiki content before reading it:
+
+```bash
+git -C .wiki pull --ff-only
+```
+
+Treat `.wiki/` as read-only unless a maintainer explicitly assigns direct wiki edits. For contributor changes, include a wiki update proposal in the agent response instead of committing `.wiki/` changes from the main repository checkout.
+
+Use the committed wiki tasks when available:
+
+- VS Code and Zed: `Wiki: Pull Latest`, `Wiki: Status`, and `Wiki: Diff`
 
 ---
 

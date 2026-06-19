@@ -4,6 +4,7 @@ Set up the local wiki authoring environment before editing documentation. The wi
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[Install authoring tools](#install-authoring-tools)**<br><sub>Install pre-commit and Vale</sub><br>
+- **[Choose a documentation workflow](#choose-a-documentation-workflow)**<br><sub>Use proposals or direct wiki edits</sub><br>
 - **[Initialize style rules](#initialize-style-rules)**<br><sub>Fetch Canonical rule submodules</sub><br>
 - **[Register pre-commit hooks](#register-pre-commit-hooks)**<br><sub>Run checks before commits</sub><br>
 - **[Apply wiki style rules](#apply-wiki-style-rules)**<br><sub>Write pages that pass local validation</sub><br>
@@ -31,6 +32,29 @@ Install Vale from the Snap Store:
 ```bash
 sudo snap install vale --classic
 ```
+
+---
+
+<a name="choose-a-documentation-workflow"></a>
+
+## Choose a documentation workflow
+
+Use one workflow for each documentation change.
+
+| Workflow | Use when | Repository to edit |
+| --- | --- | --- |
+| Wiki update proposal | A main repository change needs documentation updates, but the contributor should not edit the wiki directly. | Main repository only |
+| Direct wiki edit | A maintainer explicitly assigns wiki edits and has wiki push access configured. | `snap-pi-hole.wiki` |
+
+For proposal mode, read the current wiki from the optional `.wiki/` checkout, then include the proposed changes in the contribution summary. Use `.agents/templates/wiki-update-proposal.md` from the main repository when an AI agent prepares the proposal.
+
+For direct wiki edits, work from a standalone `snap-pi-hole.wiki` checkout or from the ignored `.wiki/` checkout in the main repository. Pull the latest wiki content before editing:
+
+```bash
+git -C .wiki pull --ff-only
+```
+
+Commit direct wiki edits from inside the wiki repository. Do not include `.wiki/` changes in a main repository commit.
 
 ---
 
