@@ -19,7 +19,7 @@ This reference compares supported environments for running the Pi-hole snap. Use
 | Environment | Typical use | Network model | Main operational consideration |
 | --- | --- | --- | --- |
 | Direct Linux host | Dedicated DNS appliance, home server, or Raspberry Pi | Pi-hole binds directly to host ports `53` and `80` | Host services such as `systemd-resolved`, `dnsmasq`, or another web server can conflict with required ports. |
-| Ubuntu Core | IoT, edge, appliance, or snap-only device | Pi-hole binds directly to device ports through snap interfaces | Device provisioning and recovery should account for Ubuntu Core's snap-only operating model. |
+| Ubuntu Core | Strictly confined snap deployment with rollback capability | Pi-hole binds directly to device ports through snap interfaces | Device provisioning and recovery should account for snap refresh and rollback behavior. |
 | LXD container | Shared Linux host that also runs other services | Container owns its internal ports; LXD proxy devices or bridged networking expose them externally | Host proxy devices still need available host ports if clients access Pi-hole through the LXD host IP address. |
 | Multipass VM | Local testing, evaluation, or Ubuntu Core verification | VM receives a virtual network address from Multipass | Multipass IP addresses are not static by default. |
 | Public cloud with cloud-init | Repeatable VM provisioning | Instance exposes DNS and web ports through cloud firewall rules | Security groups, routing, and public exposure must be configured deliberately. |

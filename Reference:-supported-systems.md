@@ -21,7 +21,7 @@ The Pi-hole snap runs on Linux systems that support `snapd`.
 | System family | Support notes |
 | --- | --- |
 | Ubuntu LTS | Supported through the standard Ubuntu snapd integration. |
-| Ubuntu Core | Supported as a snap-only operating system. |
+| Ubuntu Core | Supported for strict confinement with snap rollback capability. |
 | Debian | Supported when `snapd` is installed and enabled. |
 | Fedora | Supported when `snapd` is installed and enabled. |
 | Rocky Linux and AlmaLinux | Supported when `snapd` is installed and enabled. |

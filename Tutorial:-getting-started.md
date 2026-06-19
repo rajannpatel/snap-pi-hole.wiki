@@ -211,6 +211,6 @@ In this tutorial, you installed the Pi-hole snap in a Multipass VM, freed port `
 Next, choose a deployment path:
 
 - Use [[Install on Linux|How-to:-install-on-Linux]] for a direct host installation.
-- Use [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]] for a snap-only edge device.
+- Use [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]] for strict confinement with snap rollback capability.
 - Use [[Install using cloud-init|How-to:-install-using-cloud-init]] for repeatable provisioning.
 - Use [[Configure DHCP|How-to:-configure-DHCP]] if Pi-hole should assign IP leases.
