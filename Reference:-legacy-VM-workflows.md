@@ -23,7 +23,7 @@ This reference preserves historical Multipass-based build and test workflows for
 | Workflow | Status | Replacement |
 | --- | --- | --- |
 | Canonical Workshop | Supported | Current contributor workflow. |
-| Host Multipass Ubuntu Core verification | Supported for external runtime validation | Covered in [Packaging a snap locally](Tutorial:-packaging-a-snap-locally#verify-on-ubuntu-core). |
+| Host Multipass Ubuntu Core verification | Supported for external runtime validation | Covered in [Packaging a snap locally](./Tutorial:-packaging-a-snap-locally#verify-on-ubuntu-core). |
 | `test_multipass.sh` helper | Historical | Use Workshop actions for build, test, install, and smoke checks. |
 | Manual `snap-packager-vm` workflow | Historical | Use Workshop `build`, `install`, and `smoke` actions. |
 | Shared-folder Multipass workflow | Historical | Use the Workshop bind-mounted project workspace. |
