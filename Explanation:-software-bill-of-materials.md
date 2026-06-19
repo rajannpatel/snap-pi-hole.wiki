@@ -14,6 +14,7 @@ This page explains why the Pi-hole snap produces Software Bill of Materials arti
 ---
 
 <a name="define-the-sbom-purpose"></a>
+
 ## Define the SBOM purpose
 
 A Software Bill of Materials is a structured inventory of the components included in a software artifact. For the Pi-hole snap, the SBOM records staged operating system packages, package versions, library metadata, and licensing information for the compiled snap payload.
@@ -23,6 +24,7 @@ The SBOM is important because the snap bundles runtime dependencies into a read-
 ---
 
 <a name="generate-package-metadata"></a>
+
 ## Generate package metadata
 
 Snapcraft stages the files required by the runtime payload, but package manager databases are not always preserved in a form that scanners can use. The build process injects filtered Debian package metadata into the snap during the prime stage so scanner tools can map staged files back to package names and versions.
@@ -34,6 +36,7 @@ After the snap is built, the pipeline extracts the read-only filesystem and scan
 ---
 
 <a name="enrich-component-data"></a>
+
 ## Enrich component data
 
 The initial scan identifies components and versions, but not every Debian package exposes complete license information in the package status data. The pipeline enriches the generated SBOM by reading package copyright records and converting recognized license data into SPDX-style identifiers where possible.
@@ -45,6 +48,7 @@ This enrichment does not replace source-code review or complete static analysis.
 ---
 
 <a name="connect-sboms-to-vulnerability-analysis"></a>
+
 ## Connect SBOMs to vulnerability analysis
 
 The main vulnerability pipeline scans GitHub-built SBOMs with OSV data. The resulting findings are then evaluated against the snap runtime boundary: AppArmor confinement, seccomp restrictions, read-only packaging, and connected interfaces.
@@ -56,6 +60,7 @@ Confinement analysis is intentionally conservative. Vulnerabilities that affect 
 ---
 
 <a name="publish-generated-artifacts"></a>
+
 ## Publish generated artifacts
 
 The pipeline publishes SBOM and VEX output as machine-readable JSON artifacts and as dashboard data. GitHub-built `amd64` and `arm64` artifacts are covered by the main OSV gate. Launchpad-built architectures also emit SBOM artifacts, but they are outside the main OSV gate.

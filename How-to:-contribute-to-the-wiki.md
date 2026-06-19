@@ -14,6 +14,7 @@ Set up the local wiki authoring environment before editing documentation. The wi
 ---
 
 <a name="install-authoring-tools"></a>
+
 ## Install authoring tools
 
 Install `pre-commit` and `vale` on the authoring machine.
@@ -34,6 +35,7 @@ sudo snap install vale --classic
 ---
 
 <a name="initialize-style-rules"></a>
+
 ## Initialize style rules
 
 Initialize the submodules that provide the Canonical Documentation Style Guide rules:
@@ -47,6 +49,7 @@ The wiki Vale configuration reads local rules from `.vale/styles` and shared Can
 ---
 
 <a name="register-pre-commit-hooks"></a>
+
 ## Register pre-commit hooks
 
 Register the hooks from the repository root:
@@ -60,6 +63,7 @@ The hooks run Vale, verify the custom table of contents format, and check Snapcr
 ---
 
 <a name="apply-wiki-style-rules"></a>
+
 ## Apply wiki style rules
 
 Use the following rules when editing wiki pages:
@@ -78,6 +82,7 @@ Use the following rules when editing wiki pages:
 ---
 
 <a name="verify-documentation-changes"></a>
+
 ## Verify documentation changes
 
 Run all pre-commit checks:

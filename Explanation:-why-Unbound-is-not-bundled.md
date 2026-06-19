@@ -13,6 +13,7 @@ This page explains why Unbound is not bundled inside the Pi-hole snap and why it
 ---
 
 <a name="keep-update-lifecycles-separate"></a>
+
 ## Keep update lifecycles separate
 
 Unbound is an internet-facing recursive DNS resolver maintained independently from Pi-hole. Bundling it inside the Pi-hole snap would tie Unbound security updates to the Pi-hole snap build, test, publish, and refresh cycle.
@@ -22,6 +23,7 @@ Keeping Unbound separate allows the resolver to follow its own update source. On
 ---
 
 <a name="preserve-confinement-boundaries"></a>
+
 ## Preserve confinement boundaries
 
 Pi-hole and Unbound perform different network roles. Pi-hole filters client DNS requests and forwards allowed queries. Unbound performs recursive resolution and communicates with the wider DNS hierarchy.
@@ -33,6 +35,7 @@ Keeping the resolver separate preserves a clearer boundary. Each service can hav
 ---
 
 <a name="avoid-configuration-coupling"></a>
+
 ## Avoid configuration coupling
 
 Unbound deployments vary by policy. Operators may configure root hints, forwarding behavior, DNSSEC options, local zones, access controls, logging, and cache behavior differently depending on the network.
@@ -44,6 +47,7 @@ Keeping Unbound outside the snap avoids coupling Pi-hole filtering configuration
 ---
 
 <a name="align-with-upstream-architecture"></a>
+
 ## Align with upstream architecture
 
 The upstream Pi-hole project treats Unbound as an optional companion service, not as part of the Pi-hole application itself. The snap follows that architecture.

@@ -15,6 +15,7 @@ Install the Pi-hole snap on Ubuntu Core when the target device runs snaps exclus
 ---
 
 <a name="free-port-53"></a>
+
 ## Free port 53
 
 Ubuntu Core runs `systemd-resolved`, which can bind the local DNS stub listener to port `53`. Disable the stub listener before starting Pi-hole.
@@ -35,6 +36,7 @@ sudo systemctl restart systemd-resolved
 ---
 
 <a name="install-the-snap"></a>
+
 ## Install the snap
 
 Install the package:
@@ -58,6 +60,7 @@ snap connections pihole-by-rajannpatel
 ---
 
 <a name="connect-optional-interfaces"></a>
+
 ## Connect optional interfaces
 
 Connect only the interfaces needed by the device role.
@@ -87,6 +90,7 @@ sudo snap connect pihole-by-rajannpatel:firewall-control
 ---
 
 <a name="start-and-configure-pi-hole"></a>
+
 ## Start and configure Pi-hole
 
 Enable the daemon and set the web administrator password:
@@ -105,6 +109,7 @@ http://<device-ip>/admin
 ---
 
 <a name="automate-installation"></a>
+
 ## Automate installation
 
 Use cloud-init for repeatable Ubuntu Core deployments on KVM, Multipass, or bare-metal devices. Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
@@ -112,6 +117,7 @@ Use cloud-init for repeatable Ubuntu Core deployments on KVM, Multipass, or bare
 ---
 
 <a name="build-a-custom-ubuntu-core-image"></a>
+
 ## Build a custom Ubuntu Core image
 
 Build a custom image when the deployment must boot with Pi-hole already included, when devices are air-gapped, or when a custom gadget snap must define default connections and settings.

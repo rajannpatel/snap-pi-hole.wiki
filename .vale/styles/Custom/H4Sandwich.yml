@@ -6,13 +6,11 @@ nonword: true
 tokens:
   # 1. H4 heading at the beginning of the file (or only whitespace/newlines before it)
   - '\A[ \t\r\n]*#### '
-  # 2a. Preceding line is blank
-  - '\n[ \t]*\r?\n#### '
-  # 2b. Preceding line is not blank and is not '---'
-  - '\n[ \t]*([^-<\r\n]|-[^-<\r\n]|--[^-<\r\n]|----+)[^\n]*\r?\n#### '
+  # 2. Preceding non-anchor line is not a separator.
+  - '\n[ \t]*([^-<\r\n]|-[^-<\r\n]|--[^-<\r\n]|----+)[^\n]*\r?\n([ \t]*\r?\n)?#### '
   # 3a. Anchor line preceded by blank line
-  - '\n[ \t]*\r?\n<a name="[^"]+"></a>\r?\n#### '
+  - '\n[ \t]*\r?\n<a name="[^"]+"></a>\r?\n([ \t]*\r?\n)?#### '
   # 3b. Anchor line preceded by non-separator line
-  - '\n[ \t]*([^-<\r\n]|-[^-<\r\n]|--[^-<\r\n]|----+)[^\n]*\r?\n<a name="[^"]+"></a>\r?\n#### '
+  - '\n[ \t]*([^-<\r\n]|-[^-<\r\n]|--[^-<\r\n]|----+)[^\n]*\r?\n<a name="[^"]+"></a>\r?\n([ \t]*\r?\n)?#### '
   # 4. H4 heading followed by a line that is NOT '---'
   - '\n#### [^\n]+\r?\n([ \t]*\r?\n|[ \t]*([^-<]|-[^-<]|--[^-<]|----+)[^\n]*)'

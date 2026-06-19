@@ -13,6 +13,7 @@ Migrate an existing Pi-hole installation by copying the host configuration into 
 ---
 
 <a name="prepare-the-migration"></a>
+
 ## Prepare the migration
 
 Host-installed Pi-hole stores state in `/etc/pihole/`. The snap sees `/etc/pihole` inside its own mount namespace, backed by `/var/snap/pihole-by-rajannpatel/current/etc/pihole/` on the host.
@@ -41,6 +42,7 @@ Before copying data:
 ---
 
 <a name="copy-pi-hole-configuration"></a>
+
 ## Copy Pi-hole configuration
 
 Copy the host configuration into the snap data directory:
@@ -58,6 +60,7 @@ sudo ls -la /var/snap/pihole-by-rajannpatel/current/etc/pihole/
 ---
 
 <a name="start-the-snap-daemon"></a>
+
 ## Start the snap daemon
 
 Enable and start the Pi-hole FTL daemon:
@@ -75,6 +78,7 @@ snap services pihole-by-rajannpatel
 ---
 
 <a name="migrate-legacy-configuration"></a>
+
 ## Migrate legacy configuration
 
 If the source installation used Pi-hole version 5 or earlier, FTL version 6 should convert legacy `setupVars.conf` and `pihole-FTL.conf` files into `pihole.toml` on first start.

@@ -13,6 +13,7 @@ This reference describes the SBOM and VEX artifacts produced for the Pi-hole sna
 ---
 
 <a name="artifact-types"></a>
+
 ## Artifact types
 
 | Artifact | Format | Purpose |
@@ -27,6 +28,7 @@ The main vulnerability gate covers GitHub-built `amd64` and `arm64` artifacts. L
 ---
 
 <a name="published-locations"></a>
+
 ## Published locations
 
 | Location | Contents |
@@ -39,6 +41,7 @@ The main vulnerability gate covers GitHub-built `amd64` and `arm64` artifacts. L
 ---
 
 <a name="local-preview-tooling"></a>
+
 ## Local preview tooling
 
 The repository contains `tests/scripts/local-preview.sh` for local report generation.
@@ -53,6 +56,7 @@ The repository contains `tests/scripts/local-preview.sh` for local report genera
 ---
 
 <a name="scanning-tools"></a>
+
 ## Scanning tools
 
 | Tool | Role |

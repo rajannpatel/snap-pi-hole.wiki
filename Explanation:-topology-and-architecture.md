@@ -13,6 +13,7 @@ This page explains how the Pi-hole snap fits into the host operating system, how
 ---
 
 <a name="host-integration-model"></a>
+
 ## Host integration model
 
 The Pi-hole snap runs as a confined application managed by snapd. Snapd mounts the read-only application image, creates writable data directories, generates the AppArmor and seccomp policy, and starts the `pihole-FTL` service through systemd.
@@ -28,6 +29,7 @@ This produces a layered runtime model:
 ---
 
 <a name="filesystem-layout"></a>
+
 ## Filesystem layout
 
 The packaged application files live in a compressed SquashFS image mounted under `/snap/pihole-by-rajannpatel/current/`. This mount is read-only. Binaries, helper scripts, web assets, and default templates are part of that immutable payload.
@@ -45,6 +47,7 @@ The layout preserves paths expected by upstream Pi-hole while keeping writes ins
 ---
 
 <a name="dns-traffic-flow"></a>
+
 ## DNS traffic flow
 
 When a client uses Pi-hole as its DNS server, it sends DNS queries to the IP address of the host, VM, or container that exposes the Pi-hole service. The host network stack routes that traffic to the socket opened by `pihole-FTL`.
@@ -56,6 +59,7 @@ AppArmor policy applies throughout this path. The daemon can bind to DNS ports b
 ---
 
 <a name="deployment-topology-effects"></a>
+
 ## Deployment topology effects
 
 The same snap payload runs across direct host, Ubuntu Core, LXD, Multipass, and cloud deployments, but network ownership differs by topology.

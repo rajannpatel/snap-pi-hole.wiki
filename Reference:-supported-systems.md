@@ -13,6 +13,7 @@ This reference lists operating systems, snap base information, and CPU architect
 ---
 
 <a name="operating-systems"></a>
+
 ## Operating systems
 
 The Pi-hole snap runs on Linux systems that support `snapd`.
@@ -33,6 +34,7 @@ Host-specific resolver behavior still matters. Systems that run a local DNS list
 ---
 
 <a name="snap-base"></a>
+
 ## Snap base
 
 The snap uses the `core26` base snap.
@@ -46,6 +48,7 @@ The `core26` base also affects `armhf` builds because of the 64-bit `time_t` tra
 ---
 
 <a name="cpu-architectures"></a>
+
 ## CPU architectures
 
 | Architecture | Description | Build source |
@@ -60,6 +63,7 @@ The `core26` base also affects `armhf` builds because of the 64-bit `time_t` tra
 ---
 
 <a name="compatibility-checks"></a>
+
 ## Compatibility checks
 
 The CI distribution matrix exercises the `amd64` snap artifact across representative Linux distributions. That matrix validates installation and diagnostics across distributions. It is separate from the architecture build matrix.

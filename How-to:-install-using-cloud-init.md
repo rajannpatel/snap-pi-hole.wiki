@@ -13,6 +13,7 @@ Use cloud-init to install and configure the Pi-hole snap during first boot. This
 ---
 
 <a name="create-the-cloud-init-file"></a>
+
 ## Create the cloud-init file
 
 Save the following configuration as `cloud-init.yaml`:
@@ -54,6 +55,7 @@ runcmd:
 ---
 
 <a name="launch-with-multipass"></a>
+
 ## Launch with Multipass
 
 Launch an Ubuntu Core VM:
@@ -83,6 +85,7 @@ http://<vm-ip>/admin
 ---
 
 <a name="launch-with-lxd"></a>
+
 ## Launch with LXD
 
 Create the container:
@@ -119,6 +122,7 @@ lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0
 ---
 
 <a name="launch-on-a-public-cloud"></a>
+
 ## Launch on a public cloud
 
 Use this procedure for cloud platforms that accept cloud-init user data, such as Amazon EC2, Azure Virtual Machines, and Google Compute Engine.

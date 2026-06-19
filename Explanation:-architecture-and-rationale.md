@@ -13,6 +13,7 @@ This page explains why the Pi-hole snap exists, how its main components fit toge
 ---
 
 <a name="why-package-pi-hole-as-a-snap"></a>
+
 ## Why package Pi-hole as a snap?
 
 The upstream Pi-hole installer modifies the host operating system directly. It installs distribution packages, creates users, configures services, writes under `/etc` and `/opt`, and may change resolver behavior. Those changes are appropriate for a traditional host installation, but they make rollback, confinement, and clean removal harder to reason about.
@@ -26,6 +27,7 @@ Port ownership remains a host-level concern. A strictly confined snap cannot saf
 ---
 
 <a name="package-the-pi-hole-components"></a>
+
 ## Package the Pi-hole components
 
 Pi-hole version 6 consolidated the DNS resolver, DHCP service, HTTP API, and embedded web interface into `pihole-FTL`. That single-process architecture makes strict snap confinement practical because the package does not need to coordinate a separate web server, PHP runtime, and cron service.
@@ -53,6 +55,7 @@ The runtime shape is therefore close to upstream Pi-hole, but the execution boun
 ---
 
 <a name="adapt-upstream-paths"></a>
+
 ## Adapt upstream paths
 
 Upstream Pi-hole components expect traditional host paths such as `/etc/pihole`, `/var/log/pihole`, and `/usr/local/bin/pihole`. The snap preserves those paths inside the confined namespace by using snapd layouts and wrapper scripts.
@@ -68,6 +71,7 @@ For detailed build-time adaptation mechanics, see [[Build-time scripting and pat
 ---
 
 <a name="define-project-boundaries"></a>
+
 ## Define project boundaries
 
 The snap is an alternative Pi-hole packaging format, not a wrapper around the upstream installer script. It does not run the upstream installer inside confinement, and it does not attempt to manage every host service that can affect DNS traffic.

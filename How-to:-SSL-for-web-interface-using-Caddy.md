@@ -14,6 +14,7 @@ Secure the Pi-hole web interface with Caddy when the dashboard should be served 
 ---
 
 <a name="install-the-required-snaps"></a>
+
 ## Install the required snaps
 
 Install Pi-hole and Caddy:
@@ -26,6 +27,7 @@ sudo snap install caddy
 ---
 
 <a name="move-pi-hole-to-localhost"></a>
+
 ## Move Pi-hole to localhost
 
 Configure Pi-hole to listen on localhost port `8080` so Caddy can bind to ports `80` and `443`.
@@ -44,6 +46,7 @@ sudo snap set pihole-by-rajannpatel ftl.webserver.port=8080
 ---
 
 <a name="create-a-caddyfile"></a>
+
 ## Create a Caddyfile
 
 Create `~/Caddyfile` with one of the following configurations.
@@ -92,6 +95,7 @@ EOF
 ---
 
 <a name="apply-the-caddy-configuration"></a>
+
 ## Apply the Caddy configuration
 
 Copy the Caddyfile into the Caddy snap data directory:
@@ -121,6 +125,7 @@ sudo snap start --enable caddy.server
 ---
 
 <a name="verify-https-access"></a>
+
 ## Verify HTTPS access
 
 Check that Caddy is running:

@@ -17,6 +17,7 @@ Configure DHCP only when the Pi-hole host will assign IP leases on the local net
 ---
 
 <a name="connect-the-dhcp-interfaces"></a>
+
 ## Connect the DHCP interfaces
 
 Pi-hole needs `network-control` and `firewall-control` to broadcast DHCP packets from the strictly confined snap.
@@ -37,6 +38,7 @@ snap connections pihole-by-rajannpatel
 ---
 
 <a name="set-the-dhcp-configuration"></a>
+
 ## Set the DHCP configuration
 
 Use `snap set` to configure the DHCP range and network options. The snap configuration hook maps these keys into `/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml` and restarts the daemon.
@@ -57,6 +59,7 @@ Replace the example addresses with values from the target LAN.
 ---
 
 <a name="verify-dhcp-leases"></a>
+
 ## Verify DHCP leases
 
 After enabling DHCP:

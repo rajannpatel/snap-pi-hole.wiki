@@ -15,6 +15,7 @@ Install Pi-hole in an LXD container when the host also runs other services or wh
 ---
 
 <a name="prepare-lxd"></a>
+
 ## Prepare LXD
 
 Install LXD on the host:
@@ -39,6 +40,7 @@ lxd init --auto
 ---
 
 <a name="deploy-with-cloud-init"></a>
+
 ## Deploy with cloud-init
 
 Launch an Ubuntu LTS container with the published cloud-init configuration:
@@ -52,6 +54,7 @@ Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide t
 ---
 
 <a name="install-manually"></a>
+
 ## Install manually
 
 Use this procedure when you need to inspect or change each setup step.
@@ -101,6 +104,7 @@ Use this procedure when you need to inspect or change each setup step.
 ---
 
 <a name="expose-pi-hole-ports"></a>
+
 ## Expose Pi-hole ports
 
 Add proxy devices so clients can reach Pi-hole through the LXD host:
@@ -120,6 +124,7 @@ lxc config device add pihole-container pihole-port-53-udp proxy listen=udp:0.0.0
 ---
 
 <a name="access-the-web-interface"></a>
+
 ## Access the web interface
 
 List the container and note its IPv4 address:
@@ -140,6 +145,7 @@ Use the host IP address when traffic is exposed through the proxy devices.
 ---
 
 <a name="delete-the-container"></a>
+
 ## Delete the container
 
 Delete the container and its data:

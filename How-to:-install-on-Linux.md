@@ -16,6 +16,7 @@ Install the Pi-hole snap directly on a Linux host when the host will provide DNS
 ---
 
 <a name="prepare-the-host"></a>
+
 ## Prepare the host
 
 Install and enable `snapd` before installing the Pi-hole snap.
@@ -42,6 +43,7 @@ sudo ss -tulpn | grep ':53 ' || true
 ---
 
 <a name="free-port-53"></a>
+
 ## Free port 53
 
 Pi-hole FTL must bind to port `53`. Many Linux hosts run a local DNS resolver on that port.
@@ -71,6 +73,7 @@ fi
 ---
 
 <a name="install-the-snap"></a>
+
 ## Install the snap
 
 Install the package from the Snap Store:
@@ -96,6 +99,7 @@ Normal DNS and dashboard operation require `network`, `network-bind`, and `netwo
 ---
 
 <a name="connect-optional-interfaces"></a>
+
 ## Connect optional interfaces
 
 Connect only the interfaces required by the deployment.
@@ -125,6 +129,7 @@ sudo snap connect pihole-by-rajannpatel:firewall-control
 ---
 
 <a name="start-and-configure-pi-hole"></a>
+
 ## Start and configure Pi-hole
 
 Run the repair and configuration flow:
@@ -151,6 +156,7 @@ http://<host-ip>/admin
 ---
 
 <a name="automate-installation"></a>
+
 ## Automate installation
 
 Use cloud-init for repeatable Linux, VM, Ubuntu Core, or bare-metal deployments. Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
@@ -158,6 +164,7 @@ Use cloud-init for repeatable Linux, VM, Ubuntu Core, or bare-metal deployments.
 ---
 
 <a name="uninstall-the-snap"></a>
+
 ## Uninstall the snap
 
 Remove the snap:

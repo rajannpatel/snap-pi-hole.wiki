@@ -16,6 +16,7 @@ Set up an editor and AI coding agent workflow for contributing to the Pi-hole sn
 ---
 
 <a name="install-an-editor"></a>
+
 ## Install an editor
 
 Install one supported editor for the host desktop.
@@ -44,6 +45,7 @@ On Windows, install Git for Windows and run host-side Bash commands from Git Bas
 ---
 
 <a name="prepare-a-linux-environment"></a>
+
 ## Prepare a Linux environment
 
 Run project commands from one of these Linux environments:
@@ -95,6 +97,7 @@ exit
 ---
 
 <a name="fork-and-clone-the-repository"></a>
+
 ## Fork and clone the repository
 
 Fork the `snap-pi-hole` repository, then clone the fork in the Linux environment.
@@ -119,6 +122,7 @@ cd snap-pi-hole
 ---
 
 <a name="open-the-workspace"></a>
+
 ## Open the workspace
 
 Open the repository from the Linux environment where it was cloned.
@@ -162,6 +166,7 @@ Open this remote folder in VS Code Remote - SSH or Zed SSH remote development:
 ---
 
 <a name="launch-workshop"></a>
+
 ## Launch Workshop
 
 From the editor terminal in the repository root, launch Workshop:
@@ -198,6 +203,7 @@ See [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent
 ---
 
 <a name="configure-ai-coding-agents"></a>
+
 ## Configure AI coding agents
 
 Use `AGENTS.md` as the instruction source for AI coding agents. The file tells agents which generated paths to avoid and which Workshop commands to use.
@@ -227,6 +233,7 @@ workshop run --env CLAUDE_MODEL=sonnet snap-pi-hole -- context
 ---
 
 <a name="run-verification-commands"></a>
+
 ## Run verification commands
 
 Run common project checks through Workshop:

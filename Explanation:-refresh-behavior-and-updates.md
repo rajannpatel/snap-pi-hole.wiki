@@ -14,6 +14,7 @@ This page explains how the Pi-hole snap uses snapd refresh semantics, Pi-hole-sp
 ---
 
 <a name="use-transactional-refreshes"></a>
+
 ## Use transactional refreshes
 
 Snapd refreshes applications by downloading a new read-only revision and switching the active mount to that revision. This avoids the partially installed state that can occur when traditional package managers unpack files directly onto the host filesystem.
@@ -25,6 +26,7 @@ The snap uses `refresh-mode: endure` for the FTL service. This allows the old da
 ---
 
 <a name="handle-configuration-migrations"></a>
+
 ## Handle configuration migrations
 
 Pi-hole configuration exists in two related forms: snap configuration keys and FTL's `pihole.toml` file. The snap keeps these aligned through hooks and wrapper logic.
@@ -38,6 +40,7 @@ Database state follows a similar split. The snap can exercise gravity database g
 ---
 
 <a name="validate-service-health"></a>
+
 ## Validate service health
 
 Refresh validation is intentionally tied to service state. If FTL is active during a refresh, the `post-refresh` hook can validate local DNS resolution against the refreshed revision. If the service was disabled or stopped before the refresh, DNS validation is skipped to avoid treating an intentional stopped state as a failed upgrade.
@@ -47,6 +50,7 @@ The snap distinguishes between critical and non-critical refresh checks. A faile
 ---
 
 <a name="preserve-recovery-points"></a>
+
 ## Preserve recovery points
 
 The snap creates a pre-refresh archive of Pi-hole configuration data before migration code runs. This archive preserves files under `/etc/pihole`, including configuration and blocklist database state, while excluding the larger query-history database.
@@ -58,6 +62,7 @@ These recovery points serve different purposes. Pre-refresh archives provide a l
 ---
 
 <a name="schedule-gravity-updates"></a>
+
 ## Schedule gravity updates
 
 The Pi-hole snap updates its gravity blocklist database through a native snap timer. The packaged schedule runs weekly, using the snap service timer rather than a host cron job.

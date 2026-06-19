@@ -12,6 +12,7 @@ Customize the gravity update schedule when the default weekly timer does not fit
 ---
 
 <a name="create-a-timer-override"></a>
+
 ## Create a timer override
 
 Create a `systemd` drop-in for the generated snap timer unit:
@@ -27,6 +28,7 @@ The empty `OnCalendar=` entry clears the packaged timer before the replacement s
 ---
 
 <a name="reload-the-timer"></a>
+
 ## Reload the timer
 
 Reload `systemd` and restart the timer:
@@ -39,6 +41,7 @@ sudo systemctl restart snap.pihole-by-rajannpatel.gravity-sync.timer
 ---
 
 <a name="verify-the-schedule"></a>
+
 ## Verify the schedule
 
 Check the active timer:

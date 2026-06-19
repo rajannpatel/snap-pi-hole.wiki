@@ -14,6 +14,7 @@ This page explains the security model of the Pi-hole snap. It focuses on strict 
 ---
 
 <a name="use-strict-confinement"></a>
+
 ## Use strict confinement
 
 The Pi-hole snap uses snapd's `strict` confinement model. Under this model, the application is denied host access by default and receives only the permissions declared by its snap interfaces.
@@ -25,6 +26,7 @@ Strict confinement does not make Pi-hole risk-free. It reduces the impact of man
 ---
 
 <a name="apply-kernel-policy"></a>
+
 ## Apply kernel policy
 
 Snapd generates AppArmor and seccomp policy for the snap. These controls are applied by the kernel when the daemon and CLI commands run.
@@ -38,6 +40,7 @@ Some denials can be benign. System utilities sometimes probe optional kernel or 
 ---
 
 <a name="grant-access-through-interfaces"></a>
+
 ## Grant access through interfaces
 
 Snap interfaces define the host resources the Pi-hole snap can use. Each interface represents a specific class of access, such as outbound networking, binding to network ports, observing sockets, or controlling network state for DHCP.
@@ -75,6 +78,7 @@ Store auto-connection policy and local `--dangerous` installs can produce differ
 ---
 
 <a name="protect-packaged-files"></a>
+
 ## Protect packaged files
 
 Snap packages are mounted as compressed SquashFS images. The active application payload under `/snap/pihole-by-rajannpatel/current/` is read-only, including binaries, scripts, and web assets.
@@ -86,6 +90,7 @@ The read-only payload also changes the threat model for local tampering. An atta
 ---
 
 <a name="handle-vulnerability-findings"></a>
+
 ## Handle vulnerability findings
 
 The project generates Software Bill of Materials artifacts and scans them for known vulnerabilities. Findings are evaluated against the actual snap runtime boundary, including AppArmor policy, seccomp policy, read-only packaging, and connected interfaces.

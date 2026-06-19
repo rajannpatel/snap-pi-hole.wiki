@@ -12,6 +12,7 @@ Generate a snap-specific diagnostic report before opening a bug. The `pihole sna
 ---
 
 <a name="generate-a-diagnostic-report"></a>
+
 ## Generate a diagnostic report
 
 Run the diagnostic command:
@@ -32,6 +33,7 @@ The report redacts passwords from `pihole.toml`, then prints structured output f
 ---
 
 <a name="review-common-failures"></a>
+
 ## Review common failures
 
 Read the report and apply any remediation printed by `pihole snap-debug` before opening an issue.
@@ -73,6 +75,7 @@ Common results include:
 ---
 
 <a name="open-a-github-issue"></a>
+
 ## Open a GitHub issue
 
 After collecting the diagnostic report:

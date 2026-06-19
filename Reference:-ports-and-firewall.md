@@ -13,6 +13,7 @@ This reference lists network ports, firewall considerations, and platform-specif
 ---
 
 <a name="port-requirements"></a>
+
 ## Port requirements
 
 | Port | Protocol | Required for | Notes |
@@ -28,6 +29,7 @@ Host services that already bind to port `53` or port `80` can prevent Pi-hole or
 ---
 
 <a name="firewall-rule-examples"></a>
+
 ## Firewall rule examples
 
 The following UFW rules apply to Ubuntu LTS systems that use `ufw`.
@@ -44,6 +46,7 @@ The following UFW rules apply to Ubuntu LTS systems that use `ufw`.
 ---
 
 <a name="ubuntu-core-packet-filtering"></a>
+
 ## Ubuntu Core packet filtering
 
 Ubuntu Core does not include UFW by default. Application isolation is primarily provided by snap confinement and declared snap interfaces.
@@ -59,6 +62,7 @@ Ubuntu Core does not include UFW by default. Application isolation is primarily 
 ---
 
 <a name="related-guides"></a>
+
 ## Related guides
 
 - [[Install on Linux|How-to:-install-on-Linux]]

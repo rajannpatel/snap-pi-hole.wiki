@@ -14,6 +14,7 @@ This reference lists the `pihole` command behavior provided by the Pi-hole snap.
 ---
 
 <a name="command-wrapper"></a>
+
 ## Command wrapper
 
 The snap exposes Pi-hole commands through `snap/local/launcher-pihole`. The wrapper prepares the confined environment, blocks commands that conflict with snap package management, and passes supported commands to the upstream Pi-hole script.
@@ -27,6 +28,7 @@ The snap exposes Pi-hole commands through `snap/local/launcher-pihole`. The wrap
 ---
 
 <a name="blocked-commands"></a>
+
 ## Blocked commands
 
 The snap blocks upstream commands that would update, uninstall, or switch Pi-hole source code outside snapd.
@@ -42,6 +44,7 @@ The snap blocks upstream commands that would update, uninstall, or switch Pi-hol
 ---
 
 <a name="supported-commands"></a>
+
 ## Supported commands
 
 Read-only commands can run without `sudo`:
@@ -69,6 +72,7 @@ Administrative commands require root privileges:
 ---
 
 <a name="setup-wizard"></a>
+
 ## Setup wizard
 
 The snap-specific `pihole -r` command runs `snap-setup` instead of the upstream host installer repair flow.
@@ -86,6 +90,7 @@ The snap-specific `pihole -r` command runs `snap-setup` instead of the upstream 
 ---
 
 <a name="diagnostic-commands"></a>
+
 ## Diagnostic commands
 
 | Command | Output scope |

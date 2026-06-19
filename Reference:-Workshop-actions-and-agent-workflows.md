@@ -15,6 +15,7 @@ This reference lists Workshop commands, project actions, editor tasks, and AI ag
 ---
 
 <a name="execution-boundary"></a>
+
 ## Execution boundary
 
 | Component | Location | Responsibility |
@@ -29,6 +30,7 @@ Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` a
 ---
 
 <a name="lifecycle-commands"></a>
+
 ## Lifecycle commands
 
 | Command | Purpose |
@@ -41,6 +43,7 @@ Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` a
 ---
 
 <a name="project-actions"></a>
+
 ## Project actions
 
 | Action | Purpose |
@@ -74,6 +77,7 @@ workshop run snap-pi-hole -- <action>
 ---
 
 <a name="editor-tasks"></a>
+
 ## Editor tasks
 
 | Editor | Task | Purpose |
@@ -91,6 +95,7 @@ workshop run snap-pi-hole -- <action>
 ---
 
 <a name="agent-configuration"></a>
+
 ## Agent configuration
 
 | File or value | Purpose |
@@ -103,6 +108,7 @@ workshop run snap-pi-hole -- <action>
 ---
 
 <a name="local-helper-files"></a>
+
 ## Local helper files
 
 | Path | Purpose |

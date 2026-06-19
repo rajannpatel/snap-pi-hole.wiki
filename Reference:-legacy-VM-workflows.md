@@ -17,12 +17,13 @@ This reference preserves historical Multipass-based build and test workflows for
 ---
 
 <a name="workflow-status"></a>
+
 ## Workflow status
 
 | Workflow | Status | Replacement |
 | --- | --- | --- |
 | Canonical Workshop | Supported | Current contributor workflow. |
-| Host Multipass Ubuntu Core verification | Supported for external runtime validation | Covered in [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally#verify-on-ubuntu-core]]. |
+| Host Multipass Ubuntu Core verification | Supported for external runtime validation | Covered in [Packaging a snap locally](Tutorial:-packaging-a-snap-locally#verify-on-ubuntu-core). |
 | `test_multipass.sh` helper | Historical | Use Workshop actions for build, test, install, and smoke checks. |
 | Manual `snap-packager-vm` workflow | Historical | Use Workshop `build`, `install`, and `smoke` actions. |
 | Shared-folder Multipass workflow | Historical | Use the Workshop bind-mounted project workspace. |
@@ -30,6 +31,7 @@ This reference preserves historical Multipass-based build and test workflows for
 ---
 
 <a name="historical-helper-script"></a>
+
 ## Historical helper script
 
 | Item | Value |
@@ -58,6 +60,7 @@ Historical script invocation:
 ---
 
 <a name="manual-builder-vm-workflow"></a>
+
 ## Manual builder VM workflow
 
 The historical manual workflow used a builder VM named `snap-packager-vm`.
@@ -70,11 +73,12 @@ The historical manual workflow used a builder VM named `snap-packager-vm`.
 | Install `yq` | `multipass exec snap-packager-vm -- sudo snap install yq` |
 | Clone repository | `multipass exec snap-packager-vm -- git clone https://github.com/rajannpatel/snap-pi-hole.git` |
 | Build snap | `multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && snapcraft"` |
-| Identify snap file | `SNAP_FILE=$(multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && ls -t *.snap | head -n 1")` |
+| Identify snap file | `SNAP_FILE=$(multipass exec snap-packager-vm -- bash -c "cd snap-pi-hole && ls -t *.snap \| head -n 1")` |
 
 ---
 
 <a name="manual-test-vm-workflow"></a>
+
 ## Manual test VM workflow
 
 The historical manual workflow used a separate test VM named `pihole-vm`.
@@ -102,6 +106,7 @@ DNSStubListener=no
 ---
 
 <a name="shared-folder-workflow"></a>
+
 ## Shared folder workflow
 
 The historical shared-folder workflow mounted a host checkout into the builder VM.
@@ -117,6 +122,7 @@ Remote editor access used SSH configuration for the `snap-packager-vm` host and 
 ---
 
 <a name="legacy-coverage-output"></a>
+
 ## Legacy coverage output
 
 | Item | Value |

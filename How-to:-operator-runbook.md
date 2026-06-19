@@ -13,6 +13,7 @@ Use this runbook to resolve common operational alerts for the Pi-hole snap. Run 
 ---
 
 <a name="recover-a-failed-daemon-start"></a>
+
 ## Recover a failed daemon start
 
 Use this procedure when `snap logs pihole-by-rajannpatel` reports that the daemon failed to start, or when DNS resolution stops after enabling the snap.
@@ -53,6 +54,7 @@ Use this procedure when `snap logs pihole-by-rajannpatel` reports that the daemo
 ---
 
 <a name="restore-dhcp-lease-service"></a>
+
 ## Restore DHCP lease service
 
 Use this procedure when Pi-hole DHCP is enabled but clients do not receive IP addresses.
@@ -83,6 +85,7 @@ Use this procedure when Pi-hole DHCP is enabled but clients do not receive IP ad
 ---
 
 <a name="inspect-apparmor-denials"></a>
+
 ## Inspect AppArmor denials
 
 Use this procedure when a feature works in an upstream Pi-hole installation but fails in the strictly confined snap.
@@ -104,6 +107,7 @@ Use this procedure when a feature works in an upstream Pi-hole installation but 
 ---
 
 <a name="rotate-the-web-password"></a>
+
 ## Rotate the web password
 
 Use this procedure when an administrator leaves, a password is exposed, or routine credential rotation is required.

@@ -22,6 +22,7 @@ Completing this tutorial should take approximately 45 minutes after Workshop and
 ---
 
 <a name="prepare-the-development-environment"></a>
+
 ## Prepare the development environment
 
 Workshop runs on Linux and uses LXD containers. On Windows, run Workshop inside Ubuntu on WSL2 with systemd enabled. On macOS, run Workshop inside a Linux VM.
@@ -59,6 +60,7 @@ Replace `YOUR_USERNAME` with the GitHub account that owns the fork.
 ---
 
 <a name="launch-workshop"></a>
+
 ## Launch Workshop
 
 Launch the project Workshop from the repository root:
@@ -91,6 +93,7 @@ workshop run snap-pi-hole -- doctor
 ---
 
 <a name="run-project-checks"></a>
+
 ## Run project checks
 
 Run the project lint checks:
@@ -126,6 +129,7 @@ The dashboard checks use npm and snap Chromium from the Workshop environment.
 ---
 
 <a name="build-the-snap"></a>
+
 ## Build the snap
 
 Build a local snap artifact:
@@ -145,6 +149,7 @@ The filename includes the snap name, architecture, and build metadata.
 ---
 
 <a name="install-and-smoke-test-the-snap"></a>
+
 ## Install and smoke-test the snap
 
 Install the built snap inside the Workshop environment:
@@ -184,6 +189,7 @@ The response should include `status: NOERROR`.
 ---
 
 <a name="inspect-coverage"></a>
+
 ## Inspect coverage
 
 Generate local coverage output:
@@ -203,6 +209,7 @@ The report shows line coverage for the shell launchers, setup diagnostics, hooks
 ---
 
 <a name="verify-on-ubuntu-core"></a>
+
 ## Verify on Ubuntu Core
 
 Use this section when a change affects confinement, snap interfaces, services, hooks, or Ubuntu Core behavior. Workshop remains the build environment. Multipass runs the external Ubuntu Core target from the host.
@@ -275,6 +282,7 @@ The diagnostic output should report that the service can bind to the required DN
 ---
 
 <a name="clean-up"></a>
+
 ## Clean up
 
 Remove the snap from the Workshop environment:
@@ -298,6 +306,7 @@ workshop run snap-pi-hole -- clean
 ---
 
 <a name="summary"></a>
+
 ## Summary
 
 In this tutorial, you launched the Workshop environment, ran project checks, built the Pi-hole snap, installed it in Workshop, smoke-tested the local service, generated coverage, and optionally verified the snap on Ubuntu Core.

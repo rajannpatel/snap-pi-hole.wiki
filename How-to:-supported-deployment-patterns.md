@@ -12,6 +12,7 @@ Use one of the supported deployment patterns below to install the Pi-hole snap i
 ---
 
 <a name="deploy-a-standalone-dns-forwarder"></a>
+
 ## Deploy a standalone DNS forwarder
 
 Use this pattern when an existing router, firewall, or DHCP server already assigns IP addresses on the network. Pi-hole handles DNS on port `53` and the web interface on port `80`; DHCP remains disabled.
@@ -45,6 +46,7 @@ To deploy this pattern:
 ---
 
 <a name="deploy-an-edge-dhcp-server"></a>
+
 ## Deploy an edge DHCP server
 
 Use this pattern when the router cannot assign a custom DNS server, or when Pi-hole must provide per-client DHCP leases and statistics. Pi-hole handles DNS on port `53` and DHCP on ports `67` and `546`.
@@ -91,6 +93,7 @@ To deploy this pattern:
 ---
 
 <a name="deploy-an-automated-replica"></a>
+
 ## Deploy an automated replica
 
 Use this pattern for repeatable deployments on VMs, containers, public cloud instances, or Ubuntu Core devices. The cloud-init configuration installs the snap, configures the resolver, maps command aliases, and starts the daemon during first boot.

@@ -13,6 +13,7 @@ This reference lists common network environments, conflict sources, and diagnost
 ---
 
 <a name="environment-compatibility"></a>
+
 ## Environment compatibility
 
 | Environment | Compatibility notes |
@@ -29,6 +30,7 @@ See [[Deployment environment comparison|Reference:-deployment-environment-compar
 ---
 
 <a name="common-conflict-sources"></a>
+
 ## Common conflict sources
 
 | Conflict source | Affected service | Typical symptom |
@@ -43,6 +45,7 @@ See [[Deployment environment comparison|Reference:-deployment-environment-compar
 ---
 
 <a name="diagnostic-coverage"></a>
+
 ## Diagnostic coverage
 
 | Diagnostic | Coverage |
@@ -55,6 +58,7 @@ See [[Deployment environment comparison|Reference:-deployment-environment-compar
 ---
 
 <a name="required-interfaces"></a>
+
 ## Required interfaces
 
 | Interface | Network role |

@@ -13,6 +13,7 @@ This reference compares supported environments for running the Pi-hole snap. Use
 ---
 
 <a name="environment-matrix"></a>
+
 ## Environment matrix
 
 | Environment | Typical use | Network model | Main operational consideration |
@@ -26,6 +27,7 @@ This reference compares supported environments for running the Pi-hole snap. Use
 ---
 
 <a name="network-binding-considerations"></a>
+
 ## Network binding considerations
 
 Pi-hole needs port `53` for DNS. The web interface uses port `80` unless it is moved behind a reverse proxy such as Caddy.
@@ -43,6 +45,7 @@ Direct host and Ubuntu Core installations require the host port to be free befor
 ---
 
 <a name="persistence-and-migration-characteristics"></a>
+
 ## Persistence and migration characteristics
 
 | Environment | Snap data location | Backup mechanism | Migration notes |
@@ -56,12 +59,13 @@ Direct host and Ubuntu Core installations require the host port to be free befor
 ---
 
 <a name="automation-characteristics"></a>
+
 ## Automation characteristics
 
 | Environment | Supported automation path | Notes |
 | --- | --- | --- |
-| Direct Linux host | Shell provisioning, configuration management, or cloud-init where supported | Follow [[Install on Linux|How-to:-install-on-Linux]] for the base command sequence. |
-| Ubuntu Core | cloud-init or a custom Ubuntu Core image | Follow [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]] for direct install and image-building steps. |
-| LXD container | `lxc launch` with `user.user-data` | Follow [[Install in a LXD container|How-to:-install-in-a-LXD-container]] for proxy device configuration. |
-| Multipass VM | `multipass launch --cloud-init` | Follow [[Install using Multipass|How-to:-install-using-Multipass]] for Ubuntu LTS and Ubuntu Core examples. |
-| Public cloud instance | Cloud-init user data | Follow [[Install using cloud-init|How-to:-install-using-cloud-init]] for a reusable user-data file. |
+| Direct Linux host | Shell provisioning, configuration management, or cloud-init where supported | Follow [Install on Linux](How-to:-install-on-Linux) for the base command sequence. |
+| Ubuntu Core | cloud-init or a custom Ubuntu Core image | Follow [Install on Ubuntu Core](How-to:-install-on-Ubuntu-Core) for direct install and image-building steps. |
+| LXD container | `lxc launch` with `user.user-data` | Follow [Install in a LXD container](How-to:-install-in-a-LXD-container) for proxy device configuration. |
+| Multipass VM | `multipass launch --cloud-init` | Follow [Install using Multipass](How-to:-install-using-Multipass) for Ubuntu LTS and Ubuntu Core examples. |
+| Public cloud instance | Cloud-init user data | Follow [Install using cloud-init](How-to:-install-using-cloud-init) for a reusable user-data file. |

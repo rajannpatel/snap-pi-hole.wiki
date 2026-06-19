@@ -13,6 +13,7 @@ This page explains how upstream Pi-hole changes become snap revisions, how the p
 ---
 
 <a name="track-upstream-changes"></a>
+
 ## Track upstream changes
 
 The snap is built from upstream Pi-hole repositories for FTL, the CLI scripts, and the web interface. The project tracks those sources by commit, not only by release tag. Commit pinning makes builds reproducible because each snap revision points to an exact upstream source state.
@@ -24,6 +25,7 @@ Edge builds follow upstream development branch commits during the build matrix. 
 ---
 
 <a name="build-and-validate-revisions"></a>
+
 ## Build and validate revisions
 
 The main CI workflow validates each candidate revision before publication. Its responsibilities include static analysis, unit tests, snap builds, SBOM generation, vulnerability scanning, runtime smoke tests, and cross-distribution installation checks.
@@ -35,6 +37,7 @@ Distribution compatibility testing installs the `amd64` artifact across a repres
 ---
 
 <a name="separate-architecture-build-paths"></a>
+
 ## Separate architecture build paths
 
 GitHub-hosted runners build and validate the primary `amd64` and `arm64` artifacts. These artifacts are also the primary inputs for the main vulnerability gate and dashboard publication flow.
@@ -46,6 +49,7 @@ Launchpad builds still publish architecture-specific snap revisions and emit SBO
 ---
 
 <a name="publish-stable-and-edge-channels"></a>
+
 ## Publish stable and edge channels
 
 The project publishes directly to `latest/stable` and `latest/edge`. It does not use a routine manual beta or candidate promotion process.

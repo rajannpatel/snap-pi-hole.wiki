@@ -12,6 +12,7 @@ Back up the Pi-hole snap before making risky configuration changes, refreshing a
 ---
 
 <a name="create-a-manual-snapshot"></a>
+
 ## Create a manual snapshot
 
 Use `snap save` to capture the snap configuration, database files, and logs.
@@ -25,6 +26,7 @@ Record the snapshot ID printed by the command. Use that ID when restoring the sn
 ---
 
 <a name="restore-a-manual-snapshot"></a>
+
 ## Restore a manual snapshot
 
 Restore a snapshot by passing its ID to `snap restore`:
@@ -46,6 +48,7 @@ snap services pihole-by-rajannpatel
 ---
 
 <a name="use-automatic-refresh-archives"></a>
+
 ## Use automatic refresh archives
 
 The snap creates a compressed archive of `/etc/pihole` during the `pre-refresh` hook. The archive includes files such as `pihole.toml`, `gravity.db`, and custom adlists. It excludes the larger `pihole-FTL.db` query-history database and keeps the last three automatic archives.

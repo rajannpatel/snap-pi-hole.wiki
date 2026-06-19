@@ -21,6 +21,7 @@ Completing this tutorial should take approximately 20 minutes.
 ---
 
 <a name="prepare-the-host"></a>
+
 ## Prepare the host
 
 This tutorial uses a Multipass VM so the Pi-hole installation does not change DNS behavior on the host workstation.
@@ -66,6 +67,7 @@ After this command, run the remaining installation commands inside the VM until 
 ---
 
 <a name="install-pi-hole"></a>
+
 ## Install Pi-hole
 
 Install the Pi-hole snap:
@@ -91,6 +93,7 @@ The `pihole-ftl` service is installed but not started yet. This prevents the ser
 ---
 
 <a name="free-the-dns-port"></a>
+
 ## Free the DNS port
 
 Pi-hole needs port `53` for DNS. Ubuntu LTS usually runs `systemd-resolved`, which can reserve that port through its local stub listener.
@@ -114,6 +117,7 @@ If the diagnostic reports another process using port `53`, stop or reconfigure t
 ---
 
 <a name="start-pi-hole"></a>
+
 ## Start Pi-hole
 
 Enable and start the FTL daemon:
@@ -141,6 +145,7 @@ The `pihole-ftl` service should be active.
 ---
 
 <a name="open-the-web-interface"></a>
+
 ## Open the web interface
 
 Exit the VM shell and return to the host:
@@ -162,6 +167,7 @@ The dashboard may take a short time to show query activity in a new environment.
 ---
 
 <a name="verify-dns-resolution"></a>
+
 ## Verify DNS resolution
 
 Run a DNS lookup inside the VM:
@@ -183,6 +189,7 @@ The check should report that the required DNS service is available.
 ---
 
 <a name="clean-up"></a>
+
 ## Clean up
 
 Delete the tutorial VM when finished:
@@ -196,6 +203,7 @@ This removes the VM and frees the disk space used by the tutorial environment.
 ---
 
 <a name="summary"></a>
+
 ## Summary
 
 In this tutorial, you installed the Pi-hole snap in a Multipass VM, freed port `53`, started the FTL daemon, opened the web interface, and verified basic DNS resolution.

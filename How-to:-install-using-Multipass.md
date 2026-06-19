@@ -19,6 +19,7 @@ Use Multipass to evaluate the Pi-hole snap in a local Ubuntu virtual machine on 
 ---
 
 <a name="prepare-multipass"></a>
+
 ## Prepare Multipass
 
 Install Multipass on the host:
@@ -42,6 +43,7 @@ Install Multipass on the host:
 ---
 
 <a name="deploy-ubuntu-core-with-cloud-init"></a>
+
 ## Deploy Ubuntu Core with cloud-init
 
 Ubuntu Core can reboot during first boot provisioning. Use a wait loop before printing the Pi-hole URL.
@@ -72,6 +74,7 @@ multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2
 ---
 
 <a name="deploy-ubuntu-lts-with-cloud-init"></a>
+
 ## Deploy Ubuntu LTS with cloud-init
 
 Launch an Ubuntu LTS VM:
@@ -94,6 +97,7 @@ multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2
 ---
 
 <a name="install-manually"></a>
+
 ## Install manually
 
 Use this procedure when you want to configure the VM without cloud-init.
@@ -148,6 +152,7 @@ Use this procedure when you want to configure the VM without cloud-init.
 ---
 
 <a name="access-the-web-interface"></a>
+
 ## Access the web interface
 
 List the VM:
@@ -165,6 +170,7 @@ http://<vm-ip>/admin
 ---
 
 <a name="delete-the-vm"></a>
+
 ## Delete the VM
 
 Delete and purge the VM:

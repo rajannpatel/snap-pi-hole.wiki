@@ -14,6 +14,7 @@ This page explains why the Pi-hole snap patches upstream source at build time an
 ---
 
 <a name="adapt-upstream-assumptions"></a>
+
 ## Adapt upstream assumptions
 
 Upstream Pi-hole scripts assume a mutable host installation. They can call the host service manager, change file ownership, read local Git metadata, and use fixed paths such as `/run/pihole-FTL.pid` or `/usr/local/bin/pihole`.
@@ -25,6 +26,7 @@ Build-time adaptation keeps the runtime close to upstream Pi-hole while replacin
 ---
 
 <a name="patch-scripts-at-build-time"></a>
+
 ## Patch scripts at build time
 
 The snap uses two complementary patching methods during the Snapcraft build:
@@ -51,6 +53,7 @@ For runtime command behavior, see [[CLI wrapper commands|Reference:-CLI-wrapper-
 ---
 
 <a name="stage-required-utilities"></a>
+
 ## Stage required utilities
 
 Strict confinement also affects common system utilities. A script that calls `ss`, `timeout`, or `mktemp` cannot assume that the host binary is executable inside the snap sandbox.
@@ -62,6 +65,7 @@ This is especially relevant on the `core26` base. Some standard utilities are re
 ---
 
 <a name="guard-against-patch-drift"></a>
+
 ## Guard against patch drift
 
 Build-time patching introduces a maintenance risk: upstream Pi-hole can change a script in a way that makes an existing patch incomplete or obsolete.
@@ -73,6 +77,7 @@ These guards move failures to build time. Without them, a snap revision could bu
 ---
 
 <a name="propagate-component-versions"></a>
+
 ## Propagate component versions
 
 The snap is assembled from multiple upstream components. The build records human-readable version labels for FTL, the Pi-hole scripts, and the web interface, then exposes those labels through runtime version files.

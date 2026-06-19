@@ -26,6 +26,7 @@ This reference lists Pi-hole snap configuration behavior, command syntax, FTL co
 ---
 
 <a name="native-snap-configuration"></a>
+
 ## Native snap configuration
 
 The Pi-hole snap acts as a configuration proxy for the underlying `pihole-FTL` daemon. FTL configuration keys are exposed through snap configuration by prefixing the upstream key with `ftl.`.
@@ -39,6 +40,7 @@ The snap `configure` hook translates `snap set` keys into FTL configuration synt
 | `pihole-FTL --config` | Low-level FTL configuration utility | No automatic snap hook restart | Writes `pihole.toml` directly and synchronizes back to snap state on later startup or refresh |
 
 <a name="configuration-reference"></a>
+
 ### Configuration reference
 
 Command syntax:
@@ -56,6 +58,7 @@ The following sections list configuration parameters available under the `ftl.` 
 
 ---
 <a name="dns-settings"></a>
+
 #### DNS settings
 ---
 
@@ -134,7 +137,7 @@ false
 
 | Key | Type | Default Value | Description |
 | :--- | :--- | :--- | :--- |
-| `ftl.dns.blockESNI` | Boolean | `true` | Should _esni. subdomains of blocked domains also be blocked by default? Encrypted Server Name Indication (ESNI) is certainly a good step into the right direction to enhance privacy on the web. It prevents on-path observers, including ISPs, coffee shop owners and firewalls, from intercepting the TLS Server Name Indication (SNI) extension by encrypting it. This prevents the SNI from being used to determine which websites users are visiting. ESNI will obviously cause issues for pixelserv-tls which will be unable to generate matching certificates on-the-fly when it cannot read the SNI. According to the IETF draft (link above), we can easily restore pixelserv-tls's operation by replying NXDOMAIN to _esni. subdomains of blocked domains as this mimics a "not configured for this domain" behavior. ESNI is mostly obsolete. It was previously rolled out by Cloudflare and Firefox, but they, as well as almost every client and server, are now using Encrypted Client Hello (ECH) instead of ESNI. ECH is served via the HTTPS record on the same RRname, so it will automatically be blocked. |
+| `ftl.dns.blockESNI` | Boolean | `true` | Should `_esni.` subdomains of blocked domains also be blocked by default? Encrypted Server Name Indication (ESNI) is certainly a good step into the right direction to enhance privacy on the web. It prevents on-path observers, including ISPs, coffee shop owners and firewalls, from intercepting the TLS Server Name Indication (SNI) extension by encrypting it. This prevents the SNI from being used to determine which websites users are visiting. ESNI will obviously cause issues for pixelserv-tls which will be unable to generate matching certificates on-the-fly when it cannot read the SNI. According to the IETF draft (link above), we can easily restore pixelserv-tls's operation by replying NXDOMAIN to `_esni.` subdomains of blocked domains as this mimics a "not configured for this domain" behavior. ESNI is mostly obsolete. It was previously rolled out by Cloudflare and Firefox, but they, as well as almost every client and server, are now using Encrypted Client Hello (ECH) instead of ESNI. ECH is served via the HTTPS record on the same RRname, so it will automatically be blocked. |
 
 **Set Command**:
 ```bash
@@ -1096,6 +1099,7 @@ sudo snap get pihole-by-rajannpatel ftl.dns.upstreams
 
 ---
 <a name="dhcp-settings"></a>
+
 #### DHCP settings
 ---
 
@@ -1377,6 +1381,7 @@ sudo snap get pihole-by-rajannpatel ftl.dhcp.start
 
 ---
 <a name="ntp-settings"></a>
+
 #### NTP settings
 ---
 
@@ -1635,6 +1640,7 @@ sudo snap get pihole-by-rajannpatel ftl.ntp.sync.server
 
 ---
 <a name="resolver-settings"></a>
+
 #### Resolver settings
 ---
 
@@ -1755,6 +1761,7 @@ true
 
 ---
 <a name="database-settings"></a>
+
 #### Database settings
 ---
 
@@ -1921,6 +1928,7 @@ true
 
 ---
 <a name="web-server-settings"></a>
+
 #### Web server settings
 ---
 
@@ -2620,7 +2628,7 @@ sudo snap get pihole-by-rajannpatel ftl.webserver.threads
 
 | Key | Type | Default Value | Description |
 | :--- | :--- | :--- | :--- |
-| `ftl.webserver.tls.cert` | String | "/etc/pihole/tls.pem" | Path to the TLS (SSL) certificate file. All directories along the path must be readable and accessible by the user running FTL (typically 'pihole'). This option is only required when at least one of webserver.port is TLS. The file must be in PEM format, and it must have both, private key and certificate (the *.pem file created must contain a 'CERTIFICATE' section as well as a 'RSA PRIVATE KEY' section). The *.pem file can be created using `cp server.crt server.pem && cat server.key >> server.pem` if you have these files instead |
+| `ftl.webserver.tls.cert` | String | "/etc/pihole/tls.pem" | Path to the TLS (SSL) certificate file. All directories along the path must be readable and accessible by the user running FTL (typically 'pihole'). This option is only required when at least one of webserver.port is TLS. The file must be in PEM format, and it must have both, private key and certificate (the `*.pem` file created must contain a 'CERTIFICATE' section as well as a 'RSA PRIVATE KEY' section). The `*.pem` file can be created using `cp server.crt server.pem && cat server.key >> server.pem` if you have these files instead |
 
 **Set Command**:
 ```bash
@@ -2662,6 +2670,7 @@ sudo snap get pihole-by-rajannpatel ftl.webserver.tls.validity
 
 ---
 <a name="file-path-settings"></a>
+
 #### File path settings
 ---
 
@@ -2851,6 +2860,7 @@ sudo snap get pihole-by-rajannpatel ftl.files.tmp_db
 
 ---
 <a name="miscellaneous-settings"></a>
+
 #### Miscellaneous settings
 ---
 
@@ -3178,6 +3188,7 @@ false
 
 ---
 <a name="debugging-settings"></a>
+
 #### Debugging settings
 ---
 
@@ -3922,6 +3933,7 @@ false
 ---
 
 <a name="command-examples"></a>
+
 ### Command examples
 
 | Task | Command |
@@ -3938,6 +3950,7 @@ Array parameters, such as `dns.upstreams`, `dns.hosts`, `dns.revServers`, and `d
 ---
 
 <a name="retrieving-configuration-snap-get"></a>
+
 ### Retrieving configuration (snap get)
 
 Configuration values are read with `snap get`. Timer state is read through the generated `systemd` timer unit rather than through snap configuration.
@@ -3952,6 +3965,7 @@ Configuration values are read with `snap get`. Timer state is read through the g
 ---
 
 <a name="validation"></a>
+
 ### Validation
 
 FTL validates settings applied through the snap configure hook.
@@ -3965,6 +3979,7 @@ FTL validates settings applied through the snap configure hook.
 ---
 
 <a name="state-synchronization-bidirectional"></a>
+
 ### State synchronization (bidirectional)
 
 The source of truth for the running daemon is `/var/snap/pihole-by-rajannpatel/current/etc/pihole/pihole.toml`.
@@ -3978,11 +3993,12 @@ The source of truth for the running daemon is `/var/snap/pihole-by-rajannpatel/c
 ---
 
 <a name="defaults-and-schema-versioning-and-migration"></a>
+
 ### Defaults and schema (versioning and migration)
 
 The Pi-hole snap does not replicate the FTL configuration schema. It relies on the machine-readable schema embedded in `pihole-FTL`, supplemented by snap-level hooks.
 
-When the snap is first installed, it seeds an empty `pihole.toml` file. Upon starting, the daemon detects the empty file and populates it with its own internal, version-controlled safe defaults. 
+When the snap is first installed, it seeds an empty `pihole.toml` file. Upon starting, the daemon detects the empty file and populates it with its own internal, version-controlled safe defaults.
 
 | Migration layer | Responsibility |
 | --- | --- |
@@ -3993,6 +4009,7 @@ When the snap is first installed, it seeds an empty `pihole.toml` file. Upon sta
 ---
 
 <a name="gravity-update-timer"></a>
+
 ## Gravity update timer
 
 The snap updates the gravity database with a snapd timer service named `gravity-sync`.
