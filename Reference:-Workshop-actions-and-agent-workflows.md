@@ -4,6 +4,7 @@ This reference lists Workshop commands, project actions, editor tasks, wiki chec
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 
 - **[Execution boundary](#execution-boundary)**<br><sub>Host, editor, agent, and Workshop roles</sub><br>
+- **[Agent execution policy](#agent-execution-policy)**<br><sub>Workshop confinement and UI modes</sub><br>
 - **[Lifecycle commands](#lifecycle-commands)**<br><sub>Workshop launch, refresh, and inspection commands</sub><br>
 - **[Project actions](#project-actions)**<br><sub>Named actions exposed by Workshop</sub><br>
 - **[Editor tasks](#editor-tasks)**<br><sub>Committed VS Code and Zed task names</sub><br>
@@ -22,13 +23,72 @@ This reference lists Workshop commands, project actions, editor tasks, wiki chec
 
 | Component | Location | Responsibility |
 | --- | --- | --- |
-| Editor | Linux host, WSL2 environment, or macOS Linux VM | File editing and terminal access. |
-| AI agent | Same environment as the editor | Repository-aware assistance using `AGENTS.md`. |
-| Workshop container | LXD-managed project container | Builds, tests, lint checks, snap installation, and smoke checks. |
+| Editor | Linux host, WSL2 environment, or macOS Linux VM | File editing, UI integration, and terminal access. |
+| AI agent UI | Editor panel, agent CLI, terminal UI, model gateway, or local runtime | Planning, editing, and review interface. Shell commands still follow the Workshop execution policy. |
+| Workshop container | LXD-managed project container | Agent shell execution, builds, tests, lint checks, snap installation, and smoke checks. |
 | Wiki checkout | Optional `.wiki/` subdirectory | Current documentation context from the separate wiki repository. |
 | Host Multipass VM | Outside Workshop | Ubuntu Core and external runtime validation when required. |
 
-Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` are run through Workshop actions, not directly on the host.
+Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` are run through Workshop actions, not directly on the host. Agent shell commands for this project must enter Workshop.
+
+---
+
+<a name="agent-execution-policy"></a>
+
+## Agent execution policy
+
+This repository supports two agent UI modes under one mandatory execution policy: every shell command an agent runs for this project must enter Workshop. The mandatory policy is defined in `.agents/security/workshop-confinement.md`.
+
+After opening a fresh clone in VS Code or Zed, run this startup sequence before assigning AI agent work:
+
+1. Run `Workshop: Launch` or `workshop launch snap-pi-hole`.
+2. Run `Workshop: Doctor` or `workshop run snap-pi-hole -- doctor`.
+3. Run `Workshop: Context` or `workshop run snap-pi-hole -- context`.
+4. Choose Workshop terminal mode or native panel mode in personal, uncommitted preferences.
+5. Provide the available model and tool list before asking an agent to assign roles.
+
+Workshop terminal mode is preferred for command-running agents. In this mode, start the agent from `tools/workshop-shell` or the `Workshop: Shell` editor task. The committed `tools/workshop-shell` wrapper is the shared Workshop shell entry point.
+
+Native panel mode may be used for planning, editing, and review, but not arbitrary host shell execution. Native Zed or VS Code agent panels are a UI mode, not a different execution policy. Native panel raw terminal tools must be disabled, denied, or confirmation-gated unless they run one of these entry points:
+
+- `workshop launch snap-pi-hole`
+- `workshop refresh snap-pi-hole`
+- `workshop run snap-pi-hole -- ...`
+- `tools/workshop-shell`
+
+Panel role assignment depends on whether the native panel can enforce Workshop-only shell commands:
+
+| Role | Native panel assignment |
+| --- | --- |
+| Architect | Allowed for planning, reading code, and producing implementation packets. |
+| Reviewer | Allowed for diff review, scope review, and follow-up packets. |
+| Implementer | Allowed only when raw terminal tools are disabled, denied, or confirmation-gated so the panel can run only Workshop entry points. |
+| Inline assistant | Allowed for small human-steered edits without autonomous terminal execution. |
+
+If a panel cannot enforce Workshop-only shell commands, do not assign it the Implementer role. Use it for Architect or Reviewer work, then hand the packet to a terminal-backed implementer launched inside Workshop.
+
+Personal model choices, tool-permission rules, API keys, local agent server definitions, terminal profile overrides, and editor-specific enforcement settings must not be committed. Users choose their UI mode and enforcement details in personal, uncommitted editor or agent preferences.
+
+Agents must not discover role assignments by inspecting secrets, API keys, provider configuration, account files, local agent server definitions, or private editor settings. The repository cannot automatically detect which models are available in Zed, VS Code, an agent CLI, a model gateway, an inline assistant, or a local runtime.
+
+Contributors provide the available model list manually from what is visible in their IDE model picker, agent CLI, inline assistant, model gateway, or local runtime. Agents then apply `.agents/models/selection.md` and `.agents/templates/model-selection.md`.
+
+| Role | Selection intent |
+| --- | --- |
+| Architect | Strongest planning and deep-reasoning model available. |
+| Implementer | Reliable coding model that follows narrow packets and stops on blockers. |
+| Reviewer | Strong reasoning and bug-finding model in a separate review pass. |
+| Inline assistant | Editor-native assistant for small human-steered edits. |
+
+Example role-assignment request:
+
+```text
+Using `.agents/models/selection.md` and `.agents/templates/model-selection.md`,
+assign Architect, Implementer, Reviewer, and Inline assistant roles from this
+available model list. Do not inspect secrets or provider configuration.
+```
+
+Do not describe Zed or VS Code native agent panels as fully secure or automatically confined by the repository alone. If a native panel proposes a raw host shell command, deny it, require confirmation, or switch to Workshop terminal mode.
 
 ---
 
@@ -41,7 +101,9 @@ Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` a
 | `workshop launch snap-pi-hole` | Create or start the project Workshop environment. |
 | `workshop run snap-pi-hole -- doctor` | Validate the Workshop toolchain. |
 | `workshop run snap-pi-hole -- context` | Print repository state and available actions. |
+| `workshop run snap-pi-hole -- shell` | Open an interactive Workshop shell. |
 | `workshop refresh snap-pi-hole` | Refresh the environment after `workshop.yaml` or toolchain changes. |
+| `tools/workshop-shell` | Enter the shared Workshop shell wrapper for command-running agents. |
 
 ---
 
@@ -53,6 +115,7 @@ Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` a
 | --- | --- |
 | `doctor` | Check required tools, snap Chromium, Snapcraft, npm tooling, and common utilities. |
 | `context` | Show repository state and action metadata. |
+| `shell` | Open a Workshop shell for command-running agents and interactive inspection. |
 | `lint` | Run project lint checks. |
 | `shellcheck` | Run ShellCheck over intended shell files. |
 | `yamllint` | Validate intended YAML files. |
@@ -90,6 +153,7 @@ workshop run snap-pi-hole -- <action>
 | `Workshop: Doctor` | VS Code, Zed | Run `workshop run snap-pi-hole -- doctor`. |
 | `Workshop: Refresh` | VS Code, Zed | Run `workshop refresh snap-pi-hole`. |
 | `Workshop: Context` | VS Code, Zed | Run `workshop run snap-pi-hole -- context`. |
+| `Workshop: Shell` | VS Code, Zed | Run `workshop run snap-pi-hole -- shell`. |
 | `Workshop: Test` | VS Code, Zed | Run `workshop run snap-pi-hole -- test`. |
 | `Workshop: Lint` | VS Code, Zed | Run `workshop run snap-pi-hole -- lint`. |
 | `Workshop: Deps JS` | VS Code, Zed | Run `workshop run snap-pi-hole -- deps-js`. |
@@ -143,11 +207,16 @@ Main repository commits do not include `.wiki/` changes.
 | File or value | Purpose |
 | --- | --- |
 | `AGENTS.md` | Repository instruction source for AI coding agents. |
-| `.agents/README.md` | Overview of the planner, implementer, and reviewer workflow. |
+| `.agents/README.md` | Central overview for the AI agent workflow. |
+| `.agents/security/workshop-confinement.md` | Mandatory Workshop confinement policy for agent shell commands. |
+| `.agents/docs/wiki-workflow.md` | Wiki clone, pull, read-only, proposal, and direct-edit modes. |
+| `.agents/models/selection.md` | Model-selection policy that does not inspect secrets or provider configuration. |
+| `.agents/workflows/delegation.md` | Architect, implementer, and reviewer workflow. |
+| `.agents/policies/scope-and-hygiene.md` | Scope control, generated files, local preferences, and user-change preservation. |
 | `.agents/roles/architect.md` | Planning role that inspects the repository and writes one implementation packet. |
 | `.agents/roles/implementer.md` | Worker role that applies the packet, runs listed checks, and stops at blockers. |
 | `.agents/roles/reviewer.md` | Review role that checks the diff, scope, and verification results. |
-| `.agents/templates/model-selection.md` | Capability-based model assignment template for multi-model work. |
+| `.agents/templates/model-selection.md` | Model assignment template for multi-model work. |
 | `.agents/templates/implementation-packet.md` | Required task packet structure for delegated implementation. |
 | `.agents/templates/review-report.md` | Review output structure for delegated work. |
 | `.agents/templates/blocker-report.md` | Stop report structure when a worker cannot complete a packet. |
@@ -155,7 +224,8 @@ Main repository commits do not include `.wiki/` changes.
 | `.agents/examples/dashboard-js-change.md` | Example packet for dashboard JavaScript changes. |
 | `.agents/examples/snap-runtime-change.md` | Example packet for snap runtime changes. |
 | `.zed/settings.json` | Project-level Zed configuration that can set `"custom_instructions": "AGENTS.md"`. |
-| Global editor settings | Location for API keys and provider configuration. |
+| `tools/workshop-shell` | Shared Workshop shell entry point for terminal-backed agents. |
+| Global editor settings | Location for API keys, model choices, tool-permission rules, local agent server definitions, terminal profile overrides, and editor-specific enforcement settings. |
 | `workshop run --env <KEY>=<VALUE> snap-pi-hole -- <action>` | Runtime environment value passing for Workshop actions. |
 
 The supported loop uses a planning thread, a bounded implementation thread, and a review thread. The planner chooses scope and verification, the worker edits only the listed files, and the reviewer treats the worker output as a pull request.
