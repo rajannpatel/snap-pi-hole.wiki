@@ -31,8 +31,9 @@ To start a terminal-backed agent:
 1. Open the `Workshop: Shell` task from VS Code or Zed, or run `tools/workshop-shell` from the repository root.
 2. Start the agent CLI or terminal UI from the Workshop shell.
 3. Tell your smartest AI Agent: 
-
-    read .agents/README.md, AGENTS.md, and the relevant policy files under .agents/
+```text
+read .agents/README.md, AGENTS.md, and the relevant policy files under .agents/
+```
 
 ---
 
