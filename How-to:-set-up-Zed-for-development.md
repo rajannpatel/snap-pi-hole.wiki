@@ -120,7 +120,12 @@ On Linux:
 zed .
 ```
 
-On Windows with WSL2, use the Zed WSL remote workflow and keep project commands in the WSL terminal.
+On Windows with WSL2, open the checkout from inside WSL. Zed supports opening WSL paths when it is launched from inside WSL:
+
+```bash
+cd ~/Projects/snap-pi-hole
+zed .
+```
 
 On macOS, connect to the Multipass VM over SSH. Add a host entry to `~/.ssh/config`:
 
@@ -131,7 +136,12 @@ Host workshop-vm
     IdentityFile ~/.ssh/id_ed25519
 ```
 
-Open `/home/ubuntu/Projects/snap-pi-hole` through Zed SSH remote development.
+Open the remote project in Zed:
+
+1. Open the Remote Projects dialog with `Ctrl+Cmd+Shift+O` on macOS or `Alt+Ctrl+Shift+O` on Linux and Windows.
+2. Select **Connect New Server**.
+3. Enter the SSH command for `workshop-vm`, such as `ssh workshop-vm`.
+4. Open `/home/ubuntu/Projects/snap-pi-hole`.
 
 ---
 

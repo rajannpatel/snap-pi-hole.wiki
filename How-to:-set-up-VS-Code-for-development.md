@@ -136,7 +136,12 @@ Host workshop-vm
     IdentityFile ~/.ssh/id_ed25519
 ```
 
-Open `/home/ubuntu/Projects/snap-pi-hole` through VS Code Remote - SSH.
+Open the remote project through VS Code Remote - SSH:
+
+1. Open the Command Palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Run `Remote-SSH: Connect to Host...`.
+3. Select `workshop-vm`.
+4. Open `/home/ubuntu/Projects/snap-pi-hole` from the remote VS Code window.
 
 ---
 
