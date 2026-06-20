@@ -48,8 +48,8 @@ In VS Code:
 1. Open the [VS Code Chat view](https://code.visualstudio.com/docs/chat/copilot-chat).
 2. Select **Agent** from the agent picker.
 3. Select [**Configure Tools**](https://code.visualstudio.com/docs/chat/chat-tools#_enable-tools-for-chat) in the chat input.
-4. Deselect the terminal tool and any extension tool that can run shell commands when the panel will not implement changes.
-5. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette), run [`Chat: Manage Tool Approval`](https://code.visualstudio.com/docs/agents/reference/ai-settings), and review terminal command approvals.
+4. Deselect the terminal tool and any extension tool that can run shell commands when the panel should not run commands on the host.
+5. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette), run [`Chat: Manage Tool Approval`](https://code.visualstudio.com/docs/agents/reference/ai-settings), and review tool approvals when running terminal commands on the host is allowed but must require confirmation.
 6. Require approval for terminal commands unless the approved command is a Workshop entry point.
 
 For VS Code agent controls, see the [VS Code chat tools documentation](https://code.visualstudio.com/docs/chat/chat-tools), [VS Code agent overview](https://code.visualstudio.com/docs/agents/overview), and [VS Code AI settings reference](https://code.visualstudio.com/docs/agents/reference/ai-settings).
@@ -61,10 +61,10 @@ In Zed:
 1. Open the [Zed Agent Panel](https://zed.dev/docs/ai/agent-panel).
 2. Open the profile selector in the Agent Panel to inspect the active profile.
 3. Open the [Zed Agent Profiles](https://zed.dev/docs/ai/agent-profiles) configuration from the selector, or run `agent: manage profiles` from the command palette.
-4. Review the built-in tools enabled for the active profile.
-5. Disable the `terminal` tool in the profile when the panel should not run commands.
+4. Choose the **Configure built-in tools** option, for the active profile.
+5. Disable the `terminal` tool in the profile when the panel should not run commands on the host.
 6. Open the Zed Settings Editor with `zed: open settings`, or with `Ctrl+,` on Linux or Windows and `Cmd+,` on macOS.
-7. Review [Zed Tool Permissions](https://zed.dev/docs/ai/tool-permissions) through `agent.tool_permissions` when terminal commands are allowed but must require confirmation.
+7. Review [Zed Tool Permissions](https://zed.dev/docs/ai/tool-permissions) through `agent.tool_permissions` when running terminal commands on the host is allowed but must require confirmation.
 8. Set the `terminal` tool permission to require confirmation unless it is restricted to Workshop entry points.
 
 Use `agent: open settings` only for model providers, External Agents, and MCP servers. It is not where Zed exposes Agent Profiles or Tool Permissions. Use `agent: manage profiles` for Agent Profiles, and use the Settings Editor or settings file for `agent.tool_permissions`. See the [Zed Agent Settings documentation](https://zed.dev/docs/ai/agent-settings) for the distinction between Agent Settings and the Settings Editor.
@@ -102,6 +102,16 @@ Do not commit personal model choices, tool-permission rules, API keys, local age
 Do not ask an AI agent to discover model access from local configuration. The repository cannot automatically detect which models are available in Zed, VS Code, an agent CLI, a model gateway, an inline assistant, or a local runtime.
 
 Agents must not inspect secrets, API keys, provider configuration, account files, or private settings to discover model access. Provide the available model list manually from what is visible in the IDE model picker, agent CLI, inline assistant, model gateway, or local runtime.
+
+Shared model-selection policy belongs in `.agents/models/selection.md`. Personal model inventories, filled assignment worksheets, provider notes, and local agent configuration do not belong in the repository.
+
+Provide available models in the prompt, or save local notes only under ignored paths such as:
+
+- `.agents/local/model-selection.md`
+- `.agents/models/selection.local.md`
+- `.agents/models/selection.personal.md`
+
+Do not commit personal model choices, account-specific provider names, API keys, private gateway URLs, local runtime endpoints, or tool-permission rules.
 
 Use this role-selection intent:
 

@@ -76,6 +76,16 @@ Agents must not discover role assignments by inspecting secrets, API keys, provi
 
 Contributors provide the available model list manually from what is visible in their IDE model picker, agent CLI, inline assistant, model gateway, or local runtime. Agents then apply `.agents/models/selection.md` and `.agents/templates/model-selection.md`.
 
+Shared model-selection policy belongs in `.agents/models/selection.md`. Personal model inventories, filled assignment worksheets, provider notes, and local agent configuration do not belong in the repository.
+
+Provide available models in the prompt, or save local notes only under ignored paths such as:
+
+- `.agents/local/model-selection.md`
+- `.agents/models/selection.local.md`
+- `.agents/models/selection.personal.md`
+
+Do not commit personal model choices, account-specific provider names, API keys, private gateway URLs, local runtime endpoints, or tool-permission rules.
+
 | Role | Selection intent |
 | --- | --- |
 | Architect | Strongest planning and deep-reasoning model available. |
