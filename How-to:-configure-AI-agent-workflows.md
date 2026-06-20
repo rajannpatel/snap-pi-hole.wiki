@@ -61,7 +61,7 @@ In Zed:
 1. Open the [Zed Agent Panel](https://zed.dev/docs/ai/agent-panel).
 2. Open the profile selector in the Agent Panel to inspect the active profile.
 3. Open the [Zed Agent Profiles](https://zed.dev/docs/ai/agent-profiles) configuration from the selector, or run `agent: manage profiles` from the command palette.
-4. Choose the **Configure built-in tools** option, for the active profile.
+4. Choose **Configure built-in tools** for the active profile.
 5. Disable the `terminal` tool in the profile when the panel should not run commands on the host.
 6. Open the Zed Settings Editor with `zed: open settings`, or with `Ctrl+,` on Linux or Windows and `Cmd+,` on macOS.
 7. Review [Zed Tool Permissions](https://zed.dev/docs/ai/tool-permissions) through `agent.tool_permissions` when running terminal commands on the host is allowed but must require confirmation.
@@ -80,18 +80,20 @@ Approve only these Workshop entry points from a native panel:
 
 Do not test native panel behavior by asking the panel to run an arbitrary host command. Use the visible tool list, profile settings, extension settings, and permission prompts.
 
-Use these panel role assignments:
+Use these role assignment rules:
 
-| Role | Native panel assignment |
+| Role | Surface rule |
 | --- | --- |
-| Architect | Use panels for planning, reading code, and producing implementation packets. |
-| Reviewer | Use panels for diff review, scope review, and follow-up packets. |
-| Implementer | Use panels only when terminal command tools are disabled, denied, or confirmation-gated so the panel can run only Workshop entry points. |
-| Inline assistant | Use panels for small human-steered edits without autonomous terminal execution. |
+| Architect | May use native panels when command tools are disabled, denied, or confirmation-gated. |
+| Reviewer | May use native panels when command tools are disabled, denied, or confirmation-gated. |
+| Implementer | Must use a surface whose shell commands are Workshop-routed. |
+| Inline assistant | Use editor-native assistants for small human-steered edits without autonomous terminal execution. |
 
-If a panel cannot enforce Workshop-only shell commands, assign Architect or Reviewer to the panel and use a terminal-backed Implementer launched from `tools/workshop-shell`.
+OpenCode terminal/TUI is acceptable for Implementer only when launched from `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
 
-Do not commit personal model choices, tool-permission rules, API keys, local agent server definitions, terminal profile overrides, or editor-specific enforcement settings.
+If a panel cannot enforce Workshop-only shell commands, use it only for planning or review. Hand implementation to a Workshop terminal-backed agent.
+
+Do not commit personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, terminal profile overrides, or editor-specific tool permissions.
 
 ---
 
@@ -99,62 +101,54 @@ Do not commit personal model choices, tool-permission rules, API keys, local age
 
 ## Provide available models
 
-Do not ask an AI agent to discover model access from local configuration. The repository cannot automatically detect which models are available in Zed, VS Code, an agent CLI, a model gateway, an inline assistant, or a local runtime.
+Do not ask an AI agent to discover model access from local configuration. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent CLIs, OpenCode, model gateways, inline assistants, or local runtime environments.
 
-Agents must not inspect secrets, API keys, provider configuration, account files, or private settings to discover model access. Provide the available model list manually from what is visible in the IDE model picker, agent CLI, inline assistant, model gateway, or local runtime.
+Agents must not inspect secrets, API keys, provider configuration, account files, or private settings to discover model access. Provide model access and agent surface details manually from what is visible in the IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
 
-Shared model-selection policy belongs in `.agents/models/selection.md`. Personal model inventories, filled assignment worksheets, provider notes, and local agent configuration do not belong in the repository.
+Markdown files under `.agents/` explain policy and human guidance. Concrete agent, model, and surface assignments use YAML.
 
-Provide available models in the prompt, or save local notes only under ignored paths such as:
+The committed YAML files are:
 
-- `.agents/local/model-selection.md`
-- `.agents/models/selection.local.md`
-- `.agents/models/selection.personal.md`
+- `.agents/models/selection.schema.yaml`
+- `.agents/models/selection.template.yaml`
+- `.agents/models/selection.example.yaml`
 
-Do not commit personal model choices, account-specific provider names, API keys, private gateway URLs, local runtime endpoints, or tool-permission rules.
+Use `.agents/models/selection.template.yaml` as the starting point for concrete assignments. Use `.agents/models/selection.schema.yaml` as the contract for generated assignments.
 
-Use this role-selection intent:
+Treat model access and agent surfaces as separate inputs:
+
+- Model access identifies direct providers, gateways such as OpenRouter, or local runtime environments.
+- Agent surfaces identify where a model can be used, such as Zed panels, VS Code panels, Workshop terminal CLIs/TUIs, OpenCode terminal/TUI, OpenCode desktop, and inline assistants.
+
+A model visible in one surface must not be assumed available in another surface. For example, a model available through a gateway does not mean the same model is configured in an editor panel or terminal UI.
+
+Developers may provide model access and agent surface details in the prompt, or save personal model inventories only under ignored local paths such as:
+
+- `.agents/local/model-selection.yaml`
+- `.agents/models/selection.local.yaml`
+- `.agents/models/selection.personal.yaml`
+
+Do not commit personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, or editor-specific tool permissions.
+
+Apply this role-selection intent:
 
 | Role | Selection intent |
 | --- | --- |
-| Architect | Strongest planning and deep-reasoning model available. |
-| Implementer | Reliable coding model that follows narrow packets and stops on blockers. |
-| Reviewer | Strong reasoning and bug-finding model in a separate review pass. |
+| Architect | Strongest planning and deep-reasoning model available on a suitable surface. |
+| Implementer | Reliable coding model on a surface whose shell commands are Workshop-routed. |
+| Reviewer | Strong reasoning and bug-finding model in a separate review pass on a suitable surface. |
 | Inline assistant | Editor-native assistant for small human-steered edits. |
 
-Provide the model list in this format:
-
-```md
-Available models:
-
-Zed:
-- Claude Opus 4.1
-- Claude Sonnet 4.5
-
-VS Code:
-- GitHub Copilot GPT-5
-- Claude Sonnet 4.5
-
-Agent CLI:
-- codex gpt-5
-- claude sonnet
-
-Inline assistant:
-- GitHub Copilot
-
-Model gateway:
-- OpenRouter: Claude Opus 4.1, Claude Sonnet 4.5, Gemini 2.5 Pro
-
-Local/open-weights:
-- none
-```
+The YAML example in `.agents/models/selection.example.yaml` is intentionally comprehensive but not personal. It covers direct providers, OpenRouter, local/open-weight runtime environments, Zed, VS Code, Workshop terminal CLI/TUI, OpenCode terminal/TUI, OpenCode desktop, and inline assistants. It is an example and contract, not a recommendation that every developer has those models.
 
 Use this prompt to request role assignments:
 
 ```text
-Using `.agents/models/selection.md` and `.agents/templates/model-selection.md`,
-assign Architect, Implementer, Reviewer, and Inline assistant roles from this
-available model list. Do not inspect secrets or provider configuration.
+Using `.agents/models/selection.md`, `.agents/models/selection.schema.yaml`,
+and `.agents/models/selection.template.yaml`, assign Architect, Implementer,
+Reviewer, and Inline assistant roles from the model access and agent surfaces
+I provide. Do not inspect secrets, provider configuration, account files,
+private settings, or local runtime configuration.
 ```
 
 ---

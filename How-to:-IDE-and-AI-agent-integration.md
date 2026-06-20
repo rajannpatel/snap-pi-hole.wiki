@@ -34,7 +34,7 @@ After Workshop is launched and `Workshop: Doctor` passes, configure the AI agent
 
 1. Read [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows).
 2. Choose Workshop terminal mode or native panel mode.
-3. Provide the available model list before asking an agent to assign roles.
+3. Provide model access and agent surface details before asking an agent to assign roles.
 4. Use Workshop terminal mode for command-running implementers.
 
 ---
