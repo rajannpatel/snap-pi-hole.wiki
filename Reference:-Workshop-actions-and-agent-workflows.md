@@ -56,7 +56,14 @@ Native panel mode may be used for planning, editing, and review, but not arbitra
 - `workshop run snap-pi-hole -- ...`
 - `tools/workshop-shell`
 
-Panel role assignment depends on whether the native panel can enforce Workshop-only shell commands:
+Panel role assignment depends on whether the native panel can enforce Workshop-only shell commands. Architect and Reviewer work can stay in planning and review. Implementer work usually runs commands, so it must not use a panel that can run unrestricted host shell commands.
+
+Use this decision rule:
+
+1. Check whether the panel can run terminal commands.
+2. If it can run terminal commands, configure those tools to allow only Workshop entry points, or require confirmation for every terminal command.
+3. Assign Architect or Reviewer to panels that cannot enforce Workshop-only shell commands.
+4. Assign Implementer to a panel only when its terminal tools are disabled, denied, or restricted to Workshop entry points.
 
 | Role | Native panel assignment |
 | --- | --- |
