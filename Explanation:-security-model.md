@@ -99,4 +99,4 @@ A vulnerability can be considered mitigated by confinement only when the affecte
 
 When an Ubuntu Security Notice or upstream fix is available for a staged dependency, the fix still needs a new snap revision. The updated revision must be built, scanned, published, and refreshed onto installed systems before users receive it.
 
-For artifact details and VEX output, see [[SBOM and VEX artifacts|Reference:-SBOM-and-VEX-artifacts]]. For the broader generation pipeline, see [[Software Bill of Materials|Explanation:-software-bill-of-materials]].
+For artifact details and VEX output, see [SBOM and VEX artifacts](./Reference:-SBOM-and-VEX-artifacts). For the broader generation pipeline, see [Software Bill of Materials](./Explanation:-software-bill-of-materials).

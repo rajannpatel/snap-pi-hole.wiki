@@ -1,4 +1,4 @@
-Use this page to choose the editor and AI agent setup guide for contributing to the Pi-hole snap. Canonical Workshop is the supported execution environment for project commands. For command and task lookup details, see [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent-workflows]].
+Use this page to choose the editor and AI agent setup guide for contributing to the Pi-hole snap. Canonical Workshop is the supported execution environment for project commands. For command and task lookup details, see [Workshop actions and agent workflows](./Reference:-Workshop-actions-and-agent-workflows).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -19,8 +19,8 @@ Start with the guide for the editor that will open the `snap-pi-hole` checkout.
 
 | Editor | Guide |
 | --- | --- |
-| VS Code | [[Set up VS Code for development|How-to:-set-up-VS-Code-for-development]] |
-| Zed | [[Set up Zed for development|How-to:-set-up-Zed-for-development]] |
+| VS Code | [Set up VS Code for development](./How-to:-set-up-VS-Code-for-development) |
+| Zed | [Set up Zed for development](./How-to:-set-up-Zed-for-development) |
 
 Each editor guide covers the Linux development environment, repository clone, workspace opening steps, Workshop launch sequence, and the `Workshop: Shell` task.
 
@@ -32,7 +32,7 @@ Each editor guide covers the Linux development environment, repository clone, wo
 
 After Workshop is launched and `Workshop: Doctor` passes, configure the AI agent workflow:
 
-1. Read [[Configure AI agent workflows|How-to:-configure-AI-agent-workflows]].
+1. Read [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows).
 2. Choose Workshop terminal mode or native panel mode.
 3. Provide the available model list before asking an agent to assign roles.
 4. Use Workshop terminal mode for command-running implementers.
@@ -43,7 +43,7 @@ After Workshop is launched and `Workshop: Doctor` passes, configure the AI agent
 
 ## Use reference material
 
-Use [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent-workflows]] to look up:
+Use [Workshop actions and agent workflows](./Reference:-Workshop-actions-and-agent-workflows) to look up:
 
 - Workshop lifecycle commands
 - Project actions

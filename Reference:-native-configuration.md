@@ -4022,4 +4022,4 @@ The snap updates the gravity database with a snapd timer service named `gravity-
 | Snap configuration keys | `timer.*` keys are rejected by the configure hook |
 | Customization mechanism | Host `systemd` timer drop-in |
 
-See [[Customize gravity update schedule|How-to:-customize-gravity-update-schedule]] for the timer override procedure.
+See [Customize gravity update schedule](./How-to:-customize-gravity-update-schedule) for the timer override procedure.

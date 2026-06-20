@@ -1,4 +1,4 @@
-Install the Pi-hole snap on Ubuntu Core when the target device runs snaps exclusively and needs a strictly confined DNS appliance. Use cloud-init for repeatable provisioning, or build a custom Ubuntu Core image when the snap must be present on first boot. For a comparison with other runtime targets, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
+Install the Pi-hole snap on Ubuntu Core when the target device runs snaps exclusively and needs a strictly confined DNS appliance. Use cloud-init for repeatable provisioning, or build a custom Ubuntu Core image when the snap must be present on first boot. For a comparison with other runtime targets, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -112,7 +112,7 @@ http://<device-ip>/admin
 
 ## Automate installation
 
-Use cloud-init for repeatable Ubuntu Core deployments on KVM, Multipass, or bare-metal devices. Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+Use cloud-init for repeatable Ubuntu Core deployments on KVM, Multipass, or bare-metal devices. Follow the [Install using cloud-init](./How-to:-install-using-cloud-init) guide.
 
 ---
 

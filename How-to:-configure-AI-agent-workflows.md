@@ -148,7 +148,7 @@ Use the checked-in `.agents/` files when splitting work across planner, implemen
 4. Ask the Reviewer to inspect the diff, scope, and verification results with `.agents/roles/reviewer.md`.
 5. If follow-up work is needed, ask the Reviewer to write a new focused implementation packet.
 
-For the full `.agents` file layout, see [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent-workflows]].
+For the full `.agents` file layout, see [Workshop actions and agent workflows](./Reference:-Workshop-actions-and-agent-workflows).
 
 ---
 

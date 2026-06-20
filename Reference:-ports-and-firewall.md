@@ -65,7 +65,7 @@ Ubuntu Core does not include UFW by default. Application isolation is primarily 
 
 ## Related guides
 
-- [[Install on Linux|How-to:-install-on-Linux]]
-- [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]]
-- [[Configure DHCP|How-to:-configure-DHCP]]
-- [[SSL for web interface using Caddy|How-to:-SSL-for-web-interface-using-Caddy]]
+- [Install on Linux](./How-to:-install-on-Linux)
+- [Install on Ubuntu Core](./How-to:-install-on-Ubuntu-Core)
+- [Configure DHCP](./How-to:-configure-DHCP)
+- [SSL for web interface using Caddy](./How-to:-SSL-for-web-interface-using-Caddy)

@@ -1,4 +1,4 @@
-Use cloud-init to install and configure the Pi-hole snap during first boot. This workflow supports Ubuntu LTS, Ubuntu Core, Multipass, LXD, and public cloud instances that accept cloud-init user data. For a comparison of those runtime targets, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
+Use cloud-init to install and configure the Pi-hole snap during first boot. This workflow supports Ubuntu LTS, Ubuntu Core, Multipass, LXD, and public cloud instances that accept cloud-init user data. For a comparison of those runtime targets, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>

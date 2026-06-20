@@ -47,7 +47,7 @@ After opening a fresh clone in VS Code or Zed, run this startup sequence before 
 4. Choose Workshop terminal mode or native panel mode in personal, uncommitted preferences.
 5. Provide the available model and tool list before asking an agent to assign roles.
 
-For the editor procedure, see [[IDE and AI agent setup|How-to:-IDE-and-AI-agent-integration]].
+For the editor procedure, see [IDE and AI agent setup](./How-to:-IDE-and-AI-agent-integration).
 
 | Mode | Use when | Shell command rule |
 | --- | --- | --- |

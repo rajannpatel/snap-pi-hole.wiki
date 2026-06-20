@@ -56,4 +56,4 @@ The project publishes directly to `latest/stable` and `latest/edge`. It does not
 
 The stable channel receives revisions that follow upstream stable source commits and pass the required project gates. The edge channel receives revisions that follow upstream development commits and is intended for earlier validation of incoming upstream changes.
 
-Once a revision is published to a channel, snapd can deliver it automatically to systems tracking that channel. The refresh behavior is described in [[Refresh behavior and updates|Explanation:-refresh-behavior-and-updates]].
+Once a revision is published to a channel, snapd can deliver it automatically to systems tracking that channel. The refresh behavior is described in [Refresh behavior and updates](./Explanation:-refresh-behavior-and-updates).

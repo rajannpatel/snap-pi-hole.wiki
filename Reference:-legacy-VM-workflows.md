@@ -1,4 +1,4 @@
-This reference preserves historical Multipass-based build and test workflows for the Pi-hole snap. These workflows are retained for comparison and troubleshooting. The supported contributor workflow is [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally]] with Canonical Workshop.
+This reference preserves historical Multipass-based build and test workflows for the Pi-hole snap. These workflows are retained for comparison and troubleshooting. The supported contributor workflow is [Packaging a snap locally](./Tutorial:-packaging-a-snap-locally) with Canonical Workshop.
 
 <!-- vale Canonical.004-Canonical-product-names = NO -->
 

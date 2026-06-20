@@ -1,4 +1,4 @@
-Use one of the supported deployment patterns below to install the Pi-hole snap in a predictable network role. Choose the pattern before installing the snap so that port usage, DHCP responsibility, and interface connections are clear. For environment-level tradeoffs, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
+Use one of the supported deployment patterns below to install the Pi-hole snap in a predictable network role. Choose the pattern before installing the snap so that port usage, DHCP responsibility, and interface connections are clear. For environment-level tradeoffs, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -98,4 +98,4 @@ To deploy this pattern:
 
 Use this pattern for repeatable deployments on VMs, containers, public cloud instances, or Ubuntu Core devices. The cloud-init configuration installs the snap, configures the resolver, maps command aliases, and starts the daemon during first boot.
 
-Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide to deploy this pattern.
+Follow the [Install using cloud-init](./How-to:-install-using-cloud-init) guide to deploy this pattern.

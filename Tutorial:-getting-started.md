@@ -1,6 +1,6 @@
 This tutorial guides you through installing the Pi-hole snap in a disposable Ubuntu LTS virtual machine with Multipass. You will install the snap, start the DNS service, open the web interface, verify basic DNS behavior, and remove the tutorial environment.
 
-The tutorial is intended for learning and experimentation. For persistent or production deployments, see [[Supported deployment patterns|How-to:-supported-deployment-patterns]].
+The tutorial is intended for learning and experimentation. For persistent or production deployments, see [Supported deployment patterns](./How-to:-supported-deployment-patterns).
 
 Completing this tutorial should take approximately 20 minutes.
 
@@ -210,7 +210,7 @@ In this tutorial, you installed the Pi-hole snap in a Multipass VM, freed port `
 
 Next, choose a deployment path:
 
-- Use [[Install on Linux|How-to:-install-on-Linux]] for a direct host installation.
-- Use [[Install on Ubuntu Core|How-to:-install-on-Ubuntu-Core]] for strict confinement with snap rollback capability.
-- Use [[Install using cloud-init|How-to:-install-using-cloud-init]] for repeatable provisioning.
-- Use [[Configure DHCP|How-to:-configure-DHCP]] if Pi-hole should assign IP leases.
+- Use [Install on Linux](./How-to:-install-on-Linux) for a direct host installation.
+- Use [Install on Ubuntu Core](./How-to:-install-on-Ubuntu-Core) for strict confinement with snap rollback capability.
+- Use [Install using cloud-init](./How-to:-install-using-cloud-init) for repeatable provisioning.
+- Use [Configure DHCP](./How-to:-configure-DHCP) if Pi-hole should assign IP leases.

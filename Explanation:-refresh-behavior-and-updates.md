@@ -57,7 +57,7 @@ The snap creates a pre-refresh archive of Pi-hole configuration data before migr
 
 Snapd also supports manual snapshots through its native snapshot mechanism. These snapshots capture snap-managed state and can be restored independently of the package revision.
 
-These recovery points serve different purposes. Pre-refresh archives provide a local safety net around automatic updates. Snap snapshots provide an operator-controlled backup mechanism for planned changes, migrations, and host moves. See [[Backups and restores|How-to:-backups-and-restores]] for operational backup and restore procedures.
+These recovery points serve different purposes. Pre-refresh archives provide a local safety net around automatic updates. Snap snapshots provide an operator-controlled backup mechanism for planned changes, migrations, and host moves. See [Backups and restores](./How-to:-backups-and-restores) for operational backup and restore procedures.
 
 ---
 
@@ -69,4 +69,4 @@ The Pi-hole snap updates its gravity blocklist database through a native snap ti
 
 Snap application timers are part of the snap package metadata. They are not changed through `snap set` keys. When a deployment needs a different schedule, the supported customization point is a host `systemd` timer override for the generated snap timer unit.
 
-See [[Customize the gravity update schedule|How-to:-customize-gravity-update-schedule]] for the timer override procedure.
+See [Customize the gravity update schedule](./How-to:-customize-gravity-update-schedule) for the timer override procedure.

@@ -1,4 +1,4 @@
-Install Pi-hole in an LXD container when the host also runs other services or when container snapshots and migration are useful. The container runs the Pi-hole snap, and LXD proxy devices expose DNS and web ports to the network. For a comparison with other runtime targets, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
+Install Pi-hole in an LXD container when the host also runs other services or when container snapshots and migration are useful. The container runs the Pi-hole snap, and LXD proxy devices expose DNS and web ports to the network. For a comparison with other runtime targets, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -49,7 +49,7 @@ Launch an Ubuntu LTS container with the published cloud-init configuration:
 lxc launch ubuntu:lts pihole-container --config user.user-data="$(curl -fsSL https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml)"
 ```
 
-Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide to customize the cloud-init file before launch.
+Follow the [Install using cloud-init](./How-to:-install-using-cloud-init) guide to customize the cloud-init file before launch.
 
 ---
 

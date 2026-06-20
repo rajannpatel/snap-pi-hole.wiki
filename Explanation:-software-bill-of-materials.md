@@ -65,4 +65,4 @@ Confinement analysis is intentionally conservative. Vulnerabilities that affect 
 
 The pipeline publishes SBOM and VEX output as machine-readable JSON artifacts and as dashboard data. GitHub-built `amd64` and `arm64` artifacts are covered by the main OSV gate. Launchpad-built architectures also emit SBOM artifacts, but they are outside the main OSV gate.
 
-See [[SBOM and VEX artifacts|Reference:-SBOM-and-VEX-artifacts]] for artifact names, dashboard locations, and local preview tooling.
+See [SBOM and VEX artifacts](./Reference:-SBOM-and-VEX-artifacts) for artifact names, dashboard locations, and local preview tooling.

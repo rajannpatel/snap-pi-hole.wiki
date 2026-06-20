@@ -70,4 +70,4 @@ In an LXD container, Pi-hole binds inside the container. Clients can reach it th
 
 In a Multipass VM or public cloud instance, the VM or instance network boundary controls reachability. Firewall rules, security groups, address stability, and routing determine whether clients can use Pi-hole as their resolver.
 
-See [[Deployment environment comparison|Reference:-deployment-environment-comparison]] for a concise comparison of supported runtime targets.
+See [Deployment environment comparison](./Reference:-deployment-environment-comparison) for a concise comparison of supported runtime targets.

@@ -21,6 +21,12 @@ repos:
         language: python
         files: ^[^/]+\.md$
         types: [markdown]
+      - id: check-standard-links
+        name: Check Standard Markdown Links
+        entry: python3 .hooks/check_standard_links.py
+        language: python
+        files: ^[^/]+\.md$
+        types: [markdown]
       - id: classify-vale-errors
         name: Classify Vale Errors
         entry: bash -c 'vale --output=JSON --minAlertLevel=error "$@" | python3 .hooks/classify_errors.py' --

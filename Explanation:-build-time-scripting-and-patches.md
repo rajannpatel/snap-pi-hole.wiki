@@ -48,7 +48,7 @@ The patched behavior falls into several categories:
 - Host ownership operations that require a traditional `pihole` user are neutralized inside the snap runtime.
 - FTL compatibility changes account for library versions and privilege behavior in the selected snap base.
 
-For runtime command behavior, see [[CLI wrapper commands|Reference:-CLI-wrapper-commands]].
+For runtime command behavior, see [CLI wrapper commands](./Reference:-CLI-wrapper-commands).
 
 ---
 

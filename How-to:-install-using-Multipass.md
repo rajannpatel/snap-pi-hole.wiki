@@ -1,4 +1,4 @@
-Use Multipass to evaluate the Pi-hole snap in a local Ubuntu virtual machine on Linux, macOS, or Windows. This workflow is suitable for testing and development; assign a stable IP address before using a VM as a persistent DNS resolver. For a comparison with other runtime targets, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
+Use Multipass to evaluate the Pi-hole snap in a local Ubuntu virtual machine on Linux, macOS, or Windows. This workflow is suitable for testing and development; assign a stable IP address before using a VM as a persistent DNS resolver. For a comparison with other runtime targets, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
 > [!WARNING]
 > Multipass VM IP addresses are not static by default. Do not point production

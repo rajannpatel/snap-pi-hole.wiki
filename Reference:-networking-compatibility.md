@@ -25,7 +25,7 @@ This reference lists common network environments, conflict sources, and diagnost
 | Public cloud VM | Cloud firewall rules and routing determine client reachability. |
 | Docker or Kubernetes host | Local DNS infrastructure such as bridge DNS, CoreDNS, or node services can conflict with port `53` on the host. |
 
-See [[Deployment environment comparison|Reference:-deployment-environment-comparison]] for deployment target comparisons.
+See [Deployment environment comparison](./Reference:-deployment-environment-comparison) for deployment target comparisons.
 
 ---
 

@@ -208,4 +208,4 @@ tools/workshop-shell
 
 ## Continue with AI agent setup
 
-After `Workshop: Doctor` and `Workshop: Context` pass, continue with [[Configure AI agent workflows|How-to:-configure-AI-agent-workflows]].
+After `Workshop: Doctor` and `Workshop: Context` pass, continue with [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows).

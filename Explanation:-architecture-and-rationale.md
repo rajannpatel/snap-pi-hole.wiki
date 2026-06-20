@@ -22,7 +22,7 @@ The snap package narrows that responsibility boundary. Snapd mounts the applicat
 
 The snap also uses snapd's transactional update model. A revision is mounted atomically, and snapd can revert to the previous revision if refresh validation fails. For DNS infrastructure, this matters because partial upgrades can interrupt name resolution for every client that depends on the service.
 
-Port ownership remains a host-level concern. A strictly confined snap cannot safely stop host services such as `systemd-resolved` or `dnsmasq` to free port `53`. For that reason, the Pi-hole daemon is installed disabled and starts only after the operator resolves local port conflicts. See [[Install on Linux|How-to:-install-on-Linux]] for the operational flow.
+Port ownership remains a host-level concern. A strictly confined snap cannot safely stop host services such as `systemd-resolved` or `dnsmasq` to free port `53`. For that reason, the Pi-hole daemon is installed disabled and starts only after the operator resolves local port conflicts. See [Install on Linux](./How-to:-install-on-Linux) for the operational flow.
 
 ---
 
@@ -66,7 +66,7 @@ The web dashboard has a specific edge case. FTL can invoke `/usr/local/bin/pihol
 
 The `launcher-ftl` wrapper seeds required runtime files on first start and synchronizes `pihole.toml` with snap configuration state. It does not replace host networking checks. If port `53` is occupied, FTL reports the binding error and the diagnostic commands report the host conflict.
 
-For detailed build-time adaptation mechanics, see [[Build-time scripting and patches|Explanation:-build-time-scripting-and-patches]]. For runtime CLI behavior, see [[CLI wrapper commands|Reference:-CLI-wrapper-commands]].
+For detailed build-time adaptation mechanics, see [Build-time scripting and patches](./Explanation:-build-time-scripting-and-patches). For runtime CLI behavior, see [CLI wrapper commands](./Reference:-CLI-wrapper-commands).
 
 ---
 
@@ -76,6 +76,6 @@ For detailed build-time adaptation mechanics, see [[Build-time scripting and pat
 
 The snap is an alternative Pi-hole packaging format, not a wrapper around the upstream installer script. It does not run the upstream installer inside confinement, and it does not attempt to manage every host service that can affect DNS traffic.
 
-HTTPS certificate management is also kept outside the Pi-hole snap. FTL can serve HTTPS upstream, but certificate lifecycle management is better handled by a reverse proxy in this package model. See [[SSL for web interface using Caddy|How-to:-SSL-for-web-interface-using-Caddy]] for the supported workflow.
+HTTPS certificate management is also kept outside the Pi-hole snap. FTL can serve HTTPS upstream, but certificate lifecycle management is better handled by a reverse proxy in this package model. See [SSL for web interface using Caddy](./How-to:-SSL-for-web-interface-using-Caddy) for the supported workflow.
 
-Recursive DNS resolvers such as Unbound remain separate companion services. That separation preserves independent update lifecycles and avoids combining multiple network daemons under one snap confinement profile. See [[Why Unbound is not bundled|Explanation:-why-Unbound-is-not-bundled]] for the rationale.
+Recursive DNS resolvers such as Unbound remain separate companion services. That separation preserves independent update lifecycles and avoids combining multiple network daemons under one snap confinement profile. See [Why Unbound is not bundled](./Explanation:-why-Unbound-is-not-bundled) for the rationale.

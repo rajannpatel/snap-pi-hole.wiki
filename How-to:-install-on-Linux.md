@@ -1,4 +1,4 @@
-Install the Pi-hole snap directly on a Linux host when the host will provide DNS service to the local network. Use this method for dedicated devices, home servers, and other machines where Pi-hole can bind to ports `53` and `80`. For a comparison with LXD, Multipass, Ubuntu Core, and cloud-init deployments, see [[Deployment environment comparison|Reference:-deployment-environment-comparison]].
+Install the Pi-hole snap directly on a Linux host when the host will provide DNS service to the local network. Use this method for dedicated devices, home servers, and other machines where Pi-hole can bind to ports `53` and `80`. For a comparison with LXD, Multipass, Ubuntu Core, and cloud-init deployments, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -159,7 +159,7 @@ http://<host-ip>/admin
 
 ## Automate installation
 
-Use cloud-init for repeatable Linux, VM, Ubuntu Core, or bare-metal deployments. Follow the [[Install using cloud-init|How-to:-install-using-cloud-init]] guide.
+Use cloud-init for repeatable Linux, VM, Ubuntu Core, or bare-metal deployments. Follow the [Install using cloud-init](./How-to:-install-using-cloud-init) guide.
 
 ---
 

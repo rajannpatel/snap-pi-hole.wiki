@@ -100,6 +100,7 @@ Use the following rules when editing wiki pages:
 - Use bullets for prerequisites, options, and non-sequential information.
 - Wrap commands, paths, ports, configuration keys, and package names in backticks.
 - Use descriptive link text instead of `here` or `click here`.
+- Use standard Markdown links, such as `[Install on Linux](./How-to:-install-on-Linux)`. Do not use GitHub wiki link syntax.
 - Avoid first-person pronouns.
 - Keep bold list labels on their own line with the description indented beneath them.
 

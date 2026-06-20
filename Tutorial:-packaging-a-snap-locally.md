@@ -1,6 +1,6 @@
 This tutorial guides you through building the Pi-hole snap locally with Canonical Workshop. You will clone the repository, launch the Workshop environment, run checks, build the snap, install it in the Workshop container, verify DNS behavior, and clean up the local installation.
 
-The tutorial is intended for contributors learning the project workflow. For editor and AI agent setup, see [[IDE and AI agent setup|How-to:-IDE-and-AI-agent-integration]]. For a command lookup, see [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent-workflows]].
+The tutorial is intended for contributors learning the project workflow. For editor and AI agent setup, see [IDE and AI agent setup](./How-to:-IDE-and-AI-agent-integration). For a command lookup, see [Workshop actions and agent workflows](./Reference:-Workshop-actions-and-agent-workflows).
 
 Completing this tutorial should take approximately 45 minutes after Workshop and LXD are installed.
 
@@ -313,7 +313,7 @@ In this tutorial, you launched the Workshop environment, ran project checks, bui
 
 Next, review the supporting contributor documentation:
 
-- [[IDE and AI agent setup|How-to:-IDE-and-AI-agent-integration]]
-- [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent-workflows]]
-- [[Build-time scripting and patches|Explanation:-build-time-scripting-and-patches]]
-- [[Legacy VM workflows|Reference:-legacy-VM-workflows]]
+- [IDE and AI agent setup](./How-to:-IDE-and-AI-agent-integration)
+- [Workshop actions and agent workflows](./Reference:-Workshop-actions-and-agent-workflows)
+- [Build-time scripting and patches](./Explanation:-build-time-scripting-and-patches)
+- [Legacy VM workflows](./Reference:-legacy-VM-workflows)
