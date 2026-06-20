@@ -112,7 +112,10 @@ Use the contributor documentation to build the snap locally, run project checks,
 | Goal | Page |
 | --- | --- |
 | Build and test the snap locally | [Packaging a snap locally](./Tutorial:-packaging-a-snap-locally) |
-| Configure an editor or AI agent workflow | [IDE and AI agent setup](./How-to:-IDE-and-AI-agent-integration) |
+| Choose an editor or AI agent setup guide | [IDE and AI agent setup](./How-to:-IDE-and-AI-agent-integration) |
+| Set up VS Code | [Set up VS Code for development](./How-to:-set-up-VS-Code-for-development) |
+| Set up Zed | [Set up Zed for development](./How-to:-set-up-Zed-for-development) |
+| Configure AI agent workflows | [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows) |
 | Look up Workshop actions and task names | [Workshop actions and agent workflows](./Reference:-Workshop-actions-and-agent-workflows) |
 | Review historical VM workflows | [Legacy VM workflows](./Reference:-legacy-VM-workflows) |
 | Contribute documentation changes | [Contribute to the wiki](./How-to:-contribute-to-the-wiki) |

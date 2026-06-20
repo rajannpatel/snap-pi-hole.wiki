@@ -1,0 +1,206 @@
+Set up Zed for contributing to the Pi-hole snap. Use this guide when Zed will open the repository and run the committed Workshop tasks.
+
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[Install Zed](#install-Zed)**<br><sub>Install the editor</sub><br>
+- **[Prepare a Linux environment](#prepare-a-Linux-environment)**<br><sub>Install LXD and Workshop</sub><br>
+- **[Fork and clone the repository](#fork-and-clone-the-repository)**<br><sub>Use a Linux filesystem path</sub><br>
+- **[Open the workspace](#open-the-workspace)**<br><sub>Open the repository in Zed</sub><br>
+- **[Launch Workshop](#launch-Workshop)**<br><sub>Start and verify the project environment</sub><br>
+- **[Open a Workshop shell](#open-a-Workshop-shell)**<br><sub>Start terminal-backed agents from Workshop</sub><br>
+- **[Continue with AI agent setup](#continue-with-AI-agent-setup)**<br><sub>Choose agent modes and roles</sub><br>
+
+</details>
+
+---
+
+<a name="install-Zed"></a>
+
+## Install Zed
+
+Install Zed on the host desktop.
+
+On Linux or macOS:
+
+```bash
+curl https://zed.dev/install.sh | sh
+```
+
+On Windows, install the Windows package and use the Zed WSL remote workflow.
+
+---
+
+<a name="prepare-a-Linux-environment"></a>
+
+## Prepare a Linux environment
+
+Run project commands from a Linux environment.
+
+| Host OS | Linux environment |
+| --- | --- |
+| Linux | The local Linux host |
+| Windows | Ubuntu on WSL2 with systemd enabled |
+| macOS | A Linux VM, usually created with Multipass |
+
+On Linux or inside WSL2, install and initialize LXD, then install Workshop:
+
+```bash
+sudo snap install --channel=6/stable lxd
+sudo snap start --enable lxd.daemon
+sudo usermod -aG lxd "$USER"
+newgrp lxd
+lxd init --auto
+sudo snap install --classic workshop
+```
+
+On Windows, enable systemd in Ubuntu WSL if it is not already enabled. Add this to `/etc/wsl.conf` inside Ubuntu:
+
+```ini
+[boot]
+systemd=true
+```
+
+Then restart WSL from PowerShell:
+
+```powershell
+wsl --shutdown
+```
+
+On macOS, create a Linux VM and install LXD plus Workshop inside it:
+
+```bash
+multipass launch 26.04 --name workshop-vm --cpus 4 --memory 8G --disk 40G
+multipass shell workshop-vm
+sudo snap install --channel=6/stable lxd
+sudo snap start --enable lxd.daemon
+sudo usermod -aG lxd "$USER"
+newgrp lxd
+lxd init --auto
+sudo snap install --classic workshop
+exit
+```
+
+---
+
+<a name="fork-and-clone-the-repository"></a>
+
+## Fork and clone the repository
+
+Fork the `snap-pi-hole` repository, then clone the fork in the Linux environment.
+
+Use a Linux filesystem path:
+
+| Host OS | Recommended checkout path |
+| --- | --- |
+| Linux | `~/Projects/snap-pi-hole` |
+| Windows | `/home/<user>/Projects/snap-pi-hole` inside WSL2 |
+| macOS | `/home/ubuntu/Projects/snap-pi-hole` inside `workshop-vm` |
+
+Clone the fork:
+
+```bash
+mkdir -p ~/Projects
+cd ~/Projects
+git clone https://github.com/YOUR_USERNAME/snap-pi-hole.git
+cd snap-pi-hole
+```
+
+---
+
+<a name="open-the-workspace"></a>
+
+## Open the workspace
+
+Open the repository from the Linux environment where it was cloned.
+
+On Linux:
+
+```bash
+zed .
+```
+
+On Windows with WSL2, use the Zed WSL remote workflow and keep project commands in the WSL terminal.
+
+On macOS, connect to the Multipass VM over SSH. Add a host entry to `~/.ssh/config`:
+
+```text
+Host workshop-vm
+    HostName <vm-ip>
+    User ubuntu
+    IdentityFile ~/.ssh/id_ed25519
+```
+
+Open `/home/ubuntu/Projects/snap-pi-hole` through Zed SSH remote development.
+
+---
+
+<a name="launch-Workshop"></a>
+
+## Launch Workshop
+
+Launch Workshop immediately after opening the repository in Zed. This is the first required project step after the workspace opens.
+
+From the Zed terminal in the repository root, run:
+
+```bash
+workshop launch snap-pi-hole
+workshop run snap-pi-hole -- doctor
+workshop run snap-pi-hole -- context
+```
+
+The workspace also defines matching Zed tasks. To run a task:
+
+1. Open the command palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Type `task: spawn` and run that command.
+3. Select the Workshop task from the task picker.
+
+Run these tasks after opening a fresh clone:
+
+1. `Workshop: Launch`
+2. `Workshop: Doctor`
+3. `Workshop: Context`
+
+Refresh Workshop after pulling changes that update `workshop.yaml` or `.workshop/tools/`:
+
+```bash
+workshop refresh snap-pi-hole
+```
+
+Or run the `Workshop: Refresh` task.
+
+> [!IMPORTANT]
+> Treat a failed Workshop preflight as an environment readiness issue. Do not
+> run project commands such as `npm`, `snapcraft`, `bats`, or `shellcheck`
+> directly on the host as a workaround.
+
+---
+
+<a name="open-a-Workshop-shell"></a>
+
+## Open a Workshop shell
+
+Use `Workshop: Shell` when a terminal-backed AI agent will run commands.
+
+From Zed:
+
+1. Open the command palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Type `task: spawn` and run that command.
+3. Select `Workshop: Shell` from the task picker.
+4. Start the agent CLI or terminal UI from the shell that opens.
+
+If `Workshop: Shell` does not appear, confirm that Zed opened the `snap-pi-hole` repository root, not its parent directory. The task definition lives in `.zed/tasks.json`.
+
+You can also open a Workshop shell from a terminal in the repository root:
+
+```bash
+tools/workshop-shell
+```
+
+---
+
+<a name="continue-with-AI-agent-setup"></a>
+
+## Continue with AI agent setup
+
+After `Workshop: Doctor` and `Workshop: Context` pass, continue with [[Configure AI agent workflows|How-to:-configure-AI-agent-workflows]].

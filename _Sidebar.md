@@ -54,6 +54,9 @@
 
 - 🎓 [[Packaging a snap locally|Tutorial:-packaging-a-snap-locally]]
 - 🛠️ [[IDE and AI agent setup|How-to:-IDE-and-AI-agent-integration]]
+- 🛠️ [[Set up VS Code for development|How-to:-set-up-VS-Code-for-development]]
+- 🛠️ [[Set up Zed for development|How-to:-set-up-Zed-for-development]]
+- 🛠️ [[Configure AI agent workflows|How-to:-configure-AI-agent-workflows]]
 - 📚 [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent-workflows]]
 - 📚 [[Legacy VM workflows|Reference:-legacy-VM-workflows]]
 - 💡 [[Build-time scripting and patches|Explanation:-build-time-scripting-and-patches]]

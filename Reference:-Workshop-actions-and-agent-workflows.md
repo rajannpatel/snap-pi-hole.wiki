@@ -47,23 +47,19 @@ After opening a fresh clone in VS Code or Zed, run this startup sequence before 
 4. Choose Workshop terminal mode or native panel mode in personal, uncommitted preferences.
 5. Provide the available model and tool list before asking an agent to assign roles.
 
-Workshop terminal mode is preferred for command-running agents. In this mode, open a Workshop shell with `tools/workshop-shell` or the `Workshop: Shell` editor task, then start the agent CLI or terminal UI from that shell. In VS Code, open the Command Palette, run **Tasks: Run Task**, and select `Workshop: Shell` from the task picker. In Zed, open the command palette, run **task: spawn**, and select `Workshop: Shell` from the task picker. If the task is missing, confirm that the editor opened the `snap-pi-hole` repository root. The committed `tools/workshop-shell` wrapper is the shared Workshop shell entry point.
+For the editor procedure, see [[IDE and AI agent setup|How-to:-IDE-and-AI-agent-integration]].
 
-Native panel mode may be used for planning, editing, and review, but not arbitrary host shell execution. Native Zed or VS Code agent panels are a UI mode, not a different execution policy. Native panel raw terminal tools must be disabled, denied, or confirmation-gated unless they run one of these entry points:
+| Mode | Use when | Shell command rule |
+| --- | --- | --- |
+| Workshop terminal mode | An agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` or the `Workshop: Shell` task. |
+| Native panel mode | An agent will plan, review, or make small human-steered edits. | Do not allow arbitrary host shell execution. |
+
+Native panel raw terminal tools must be disabled, denied, or confirmation-gated unless they run one of these entry points:
 
 - `workshop launch snap-pi-hole`
 - `workshop refresh snap-pi-hole`
 - `workshop run snap-pi-hole -- ...`
 - `tools/workshop-shell`
-
-Panel role assignment depends on whether the native panel can enforce Workshop-only shell commands. Architect and Reviewer work can stay in planning and review. Implementer work usually runs commands, so it must not use a panel that can run unrestricted host shell commands.
-
-Use this decision rule:
-
-1. Check whether the panel can run terminal commands.
-2. If it can run terminal commands, configure those tools to allow only Workshop entry points, or require confirmation for every terminal command.
-3. Assign Architect or Reviewer to panels that cannot enforce Workshop-only shell commands.
-4. Assign Implementer to a panel only when its terminal tools are disabled, denied, or restricted to Workshop entry points.
 
 | Role | Native panel assignment |
 | --- | --- |

@@ -1,0 +1,171 @@
+Configure AI agent workflows for contributing to the Pi-hole snap. Use this guide after Workshop is launched and `Workshop: Doctor` passes in VS Code or Zed.
+
+<details>
+<summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
+
+- **[Choose an agent UI mode](#choose-an-agent-UI-mode)**<br><sub>Select Workshop terminal mode or native panel mode</sub><br>
+- **[Configure native panel permissions](#configure-native-panel-permissions)**<br><sub>Restrict terminal command tools</sub><br>
+- **[Provide available models](#provide-available-models)**<br><sub>Assign models without inspecting secrets</sub><br>
+- **[Delegate agent work](#delegate-agent-work)**<br><sub>Use architect, implementer, and reviewer roles</sub><br>
+- **[Prepare wiki context](#prepare-wiki-context)**<br><sub>Read or propose documentation updates</sub><br>
+
+</details>
+
+---
+
+<a name="choose-an-agent-UI-mode"></a>
+
+## Choose an agent UI mode
+
+This repository supports two agent UI modes under one mandatory execution policy: every shell command an agent runs for this project must enter Workshop.
+
+| Mode | Use when | Required command boundary |
+| --- | --- | --- |
+| Workshop terminal mode | The agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` or the `Workshop: Shell` task. |
+| Native panel mode | The agent will plan, review, or make small human-steered edits. | Disable, deny, or confirmation-gate terminal command tools unless they run Workshop entry points. |
+
+Prefer Workshop terminal mode for command-running agents.
+
+To start a terminal-backed agent:
+
+1. Open the `Workshop: Shell` task from VS Code or Zed, or run `tools/workshop-shell` from the repository root.
+2. Start the agent CLI or terminal UI from the Workshop shell.
+3. Ask the agent to read `.agents/README.md`, `AGENTS.md`, and the relevant policy files under `.agents/`.
+
+---
+
+<a name="configure-native-panel-permissions"></a>
+
+## Configure native panel permissions
+
+Use native panel mode only when the panel can stay within the Workshop execution policy.
+
+In VS Code:
+
+1. Open the Chat view.
+2. Select Agent mode.
+3. Open the tool picker from the chat input.
+4. Review the enabled tools and the session permission level.
+5. Disable command-running tools, or keep them approval-gated and approve only Workshop entry points.
+
+For VS Code extensions that provide their own agent panel, review that extension's settings and tool permissions separately. If the extension does not expose terminal command controls clearly, do not assign the Implementer role to that panel.
+
+In Zed:
+
+1. Open the Agent Panel.
+2. Open Agent Settings from the panel menu, or run `agent: open settings` from the command palette.
+3. Review the active Agent Profile and Tool Permissions.
+4. Look for the `terminal` tool or other shell execution tools.
+5. Disable terminal tools in the profile, deny them in Tool Permissions, or set them to require confirmation.
+
+Approve only these Workshop entry points from a native panel:
+
+- `workshop launch snap-pi-hole`
+- `workshop refresh snap-pi-hole`
+- `workshop run snap-pi-hole -- ...`
+- `tools/workshop-shell`
+
+Do not test native panel behavior by asking the panel to run an arbitrary host command. Use the visible tool list, profile settings, extension settings, and permission prompts.
+
+Use these panel role assignments:
+
+| Role | Native panel assignment |
+| --- | --- |
+| Architect | Use panels for planning, reading code, and producing implementation packets. |
+| Reviewer | Use panels for diff review, scope review, and follow-up packets. |
+| Implementer | Use panels only when terminal command tools are disabled, denied, or confirmation-gated so the panel can run only Workshop entry points. |
+| Inline assistant | Use panels for small human-steered edits without autonomous terminal execution. |
+
+If a panel cannot enforce Workshop-only shell commands, assign Architect or Reviewer to the panel and use a terminal-backed Implementer launched from `tools/workshop-shell`.
+
+Do not commit personal model choices, tool-permission rules, API keys, local agent server definitions, terminal profile overrides, or editor-specific enforcement settings.
+
+---
+
+<a name="provide-available-models"></a>
+
+## Provide available models
+
+Do not ask an AI agent to discover model access from local configuration. The repository cannot automatically detect which models are available in Zed, VS Code, an agent CLI, a model gateway, an inline assistant, or a local runtime.
+
+Agents must not inspect secrets, API keys, provider configuration, account files, or private settings to discover model access. Provide the available model list manually from what is visible in the IDE model picker, agent CLI, inline assistant, model gateway, or local runtime.
+
+Use this role-selection intent:
+
+| Role | Selection intent |
+| --- | --- |
+| Architect | Strongest planning and deep-reasoning model available. |
+| Implementer | Reliable coding model that follows narrow packets and stops on blockers. |
+| Reviewer | Strong reasoning and bug-finding model in a separate review pass. |
+| Inline assistant | Editor-native assistant for small human-steered edits. |
+
+Provide the model list in this format:
+
+```md
+Available models:
+
+Zed:
+- Claude Opus 4.1
+- Claude Sonnet 4.5
+
+VS Code:
+- GitHub Copilot GPT-5
+- Claude Sonnet 4.5
+
+Agent CLI:
+- codex gpt-5
+- claude sonnet
+
+Inline assistant:
+- GitHub Copilot
+
+Model gateway:
+- OpenRouter: Claude Opus 4.1, Claude Sonnet 4.5, Gemini 2.5 Pro
+
+Local/open-weights:
+- none
+```
+
+Use this prompt to request role assignments:
+
+```text
+Using `.agents/models/selection.md` and `.agents/templates/model-selection.md`,
+assign Architect, Implementer, Reviewer, and Inline assistant roles from this
+available model list. Do not inspect secrets or provider configuration.
+```
+
+---
+
+<a name="delegate-agent-work"></a>
+
+## Delegate agent work
+
+Use the checked-in `.agents/` files when splitting work across planner, implementer, and reviewer threads.
+
+1. Ask the Architect to read the request, inspect the relevant files, and produce an implementation packet with `.agents/templates/implementation-packet.md`.
+2. Give the Implementer only the implementation packet and `.agents/roles/implementer.md`.
+3. Run the Implementer from Workshop terminal mode unless a native panel can enforce Workshop-only shell commands.
+4. Ask the Reviewer to inspect the diff, scope, and verification results with `.agents/roles/reviewer.md`.
+5. If follow-up work is needed, ask the Reviewer to write a new focused implementation packet.
+
+For the full `.agents` file layout, see [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent-workflows]].
+
+---
+
+<a name="prepare-wiki-context"></a>
+
+## Prepare wiki context
+
+The main repository does not clone the wiki automatically. Clone the separate wiki repository into `.wiki/` only when the task requires current documentation context:
+
+```bash
+git clone https://github.com/rajannpatel/snap-pi-hole.wiki.git .wiki
+```
+
+Pull the latest wiki content before reading it:
+
+```bash
+git -C .wiki pull --ff-only
+```
+
+Treat `.wiki/` as read-only unless a maintainer explicitly assigns direct wiki edits. For contributor changes, include a wiki update proposal in the agent response instead of committing `.wiki/` changes from the main repository checkout.
