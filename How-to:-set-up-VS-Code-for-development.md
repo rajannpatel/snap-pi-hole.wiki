@@ -29,6 +29,8 @@ sudo snap install code --classic
 
 On Windows, install the official VS Code package and the WSL extension. On macOS, install the official VS Code package and the Remote - SSH extension when using a Linux VM.
 
+For editor installation options, see the [VS Code setup documentation](https://code.visualstudio.com/docs/setup/setup-overview). For the WSL extension, Remote - SSH extension, and other remote development extensions, see the [VS Code Remote Development documentation](https://code.visualstudio.com/docs/remote/remote-overview).
+
 ---
 
 <a name="prepare-a-Linux-environment"></a>
@@ -127,6 +129,8 @@ cd ~/Projects/snap-pi-hole
 code .
 ```
 
+For WSL editor behavior, see the [VS Code WSL documentation](https://code.visualstudio.com/docs/remote/wsl).
+
 On macOS, connect to the Multipass VM over SSH. Add a host entry to `~/.ssh/config`:
 
 ```text
@@ -138,10 +142,12 @@ Host workshop-vm
 
 Open the remote project through VS Code Remote - SSH:
 
-1. Open the Command Palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
-2. Run `Remote-SSH: Connect to Host...`.
+1. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Run [`Remote-SSH: Connect to Host...`](https://code.visualstudio.com/docs/remote/ssh#_connect-to-a-remote-host).
 3. Select `workshop-vm`.
 4. Open `/home/ubuntu/Projects/snap-pi-hole` from the remote VS Code window.
+
+For SSH remote controls, see the [VS Code Remote SSH documentation](https://code.visualstudio.com/docs/remote/ssh).
 
 ---
 
@@ -161,9 +167,11 @@ workshop run snap-pi-hole -- context
 
 The workspace also defines matching VS Code tasks. To run a task:
 
-1. Open the Command Palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
-2. Type `Tasks: Run Task` and run that command.
+1. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Type [`Tasks: Run Task`](https://code.visualstudio.com/docs/debugtest/tasks) and run that command.
 3. Select the Workshop task from the task picker.
+
+For VS Code command and task behavior, see the [VS Code Command Palette documentation](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) and [VS Code tasks documentation](https://code.visualstudio.com/docs/debugtest/tasks).
 
 Run these tasks after opening a fresh clone:
 
@@ -194,8 +202,8 @@ Use `Workshop: Shell` when a terminal-backed AI agent will run commands.
 
 From VS Code:
 
-1. Open the Command Palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
-2. Type `Tasks: Run Task` and run that command.
+1. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Type [`Tasks: Run Task`](https://code.visualstudio.com/docs/debugtest/tasks) and run that command.
 3. Select `Workshop: Shell` from the task picker.
 4. Start the agent CLI or terminal UI from the shell that opens.
 

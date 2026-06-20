@@ -45,27 +45,31 @@ Use native panel mode only when the panel can stay within the Workshop execution
 
 In VS Code:
 
-1. Open the Chat view.
+1. Open the [VS Code Chat view](https://code.visualstudio.com/docs/chat/copilot-chat).
 2. Select **Agent** from the agent picker.
-3. Select **Configure Tools** in the chat input.
+3. Select [**Configure Tools**](https://code.visualstudio.com/docs/chat/chat-tools#_enable-tools-for-chat) in the chat input.
 4. Deselect the terminal tool and any extension tool that can run shell commands when the panel will not implement changes.
-5. Open the Command Palette, run `Chat: Manage Tool Approval`, and review terminal command approvals.
+5. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette), run [`Chat: Manage Tool Approval`](https://code.visualstudio.com/docs/agents/reference/ai-settings), and review terminal command approvals.
 6. Require approval for terminal commands unless the approved command is a Workshop entry point.
+
+For VS Code agent controls, see the [VS Code chat tools documentation](https://code.visualstudio.com/docs/chat/chat-tools), [VS Code agent overview](https://code.visualstudio.com/docs/agents/overview), and [VS Code AI settings reference](https://code.visualstudio.com/docs/agents/reference/ai-settings).
 
 For VS Code extensions that provide their own agent panel, review that extension's settings and tool permissions separately. If the extension does not expose terminal command controls clearly, do not assign the Implementer role to that panel.
 
 In Zed:
 
-1. Open the Agent Panel.
+1. Open the [Zed Agent Panel](https://zed.dev/docs/ai/agent-panel).
 2. Open the profile selector in the Agent Panel to inspect the active profile.
-3. Open the profile configuration from the selector, or run `agent: manage profiles` from the command palette.
+3. Open the [Zed Agent Profiles](https://zed.dev/docs/ai/agent-profiles) configuration from the selector, or run `agent: manage profiles` from the command palette.
 4. Review the built-in tools enabled for the active profile.
 5. Disable the `terminal` tool in the profile when the panel should not run commands.
-6. Open the Settings Editor with `zed: open settings`, or with `Ctrl+,` on Linux or Windows and `Cmd+,` on macOS.
-7. Review `agent.tool_permissions` when terminal commands are allowed but must require confirmation.
+6. Open the Zed Settings Editor with `zed: open settings`, or with `Ctrl+,` on Linux or Windows and `Cmd+,` on macOS.
+7. Review [Zed Tool Permissions](https://zed.dev/docs/ai/tool-permissions) through `agent.tool_permissions` when terminal commands are allowed but must require confirmation.
 8. Set the `terminal` tool permission to require confirmation unless it is restricted to Workshop entry points.
 
-Use `agent: open settings` only for model providers, External Agents, and MCP servers. It is not where Zed exposes Agent Profiles or Tool Permissions. Use `agent: manage profiles` for Agent Profiles, and use the Settings Editor or settings file for `agent.tool_permissions`.
+Use `agent: open settings` only for model providers, External Agents, and MCP servers. It is not where Zed exposes Agent Profiles or Tool Permissions. Use `agent: manage profiles` for Agent Profiles, and use the Settings Editor or settings file for `agent.tool_permissions`. See the [Zed Agent Settings documentation](https://zed.dev/docs/ai/agent-settings) for the distinction between Agent Settings and the Settings Editor.
+
+For Zed agent controls, see the [Zed Agent Panel documentation](https://zed.dev/docs/ai/agent-panel), [Zed Agent Profiles documentation](https://zed.dev/docs/ai/agent-profiles), [Zed Tool Permissions documentation](https://zed.dev/docs/ai/tool-permissions), and [Zed Agent Settings documentation](https://zed.dev/docs/ai/agent-settings).
 
 Approve only these Workshop entry points from a native panel:
 

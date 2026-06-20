@@ -27,7 +27,9 @@ On Linux or macOS:
 curl https://zed.dev/install.sh | sh
 ```
 
-On Windows, install the Windows package and use the Zed WSL remote workflow.
+On Windows, install the Windows package and use Zed remote development support for WSL.
+
+For editor installation options, see the [Zed installation documentation](https://zed.dev/docs/installation). For Windows and WSL support, see the [Zed on Windows documentation](https://zed.dev/docs/windows).
 
 ---
 
@@ -127,6 +129,8 @@ cd ~/Projects/snap-pi-hole
 zed .
 ```
 
+For WSL behavior in the Zed CLI, see the [Zed CLI reference](https://zed.dev/docs/reference/cli#wsl-integration-windows).
+
 On macOS, connect to the Multipass VM over SSH. Add a host entry to `~/.ssh/config`:
 
 ```text
@@ -138,10 +142,12 @@ Host workshop-vm
 
 Open the remote project in Zed:
 
-1. Open the Remote Projects dialog with `Ctrl+Cmd+Shift+O` on macOS or `Alt+Ctrl+Shift+O` on Linux and Windows.
-2. Select **Connect New Server**.
+1. Open the [Zed Remote Projects dialog](https://zed.dev/docs/remote-development) with `Ctrl+Cmd+Shift+O` on macOS or `Alt+Ctrl+Shift+O` on Linux and Windows.
+2. Select [**Connect New Server**](https://zed.dev/docs/remote-development).
 3. Enter the SSH command for `workshop-vm`, such as `ssh workshop-vm`.
 4. Open `/home/ubuntu/Projects/snap-pi-hole`.
+
+For remote project controls, see the [Zed remote development documentation](https://zed.dev/docs/remote-development).
 
 ---
 
@@ -161,9 +167,11 @@ workshop run snap-pi-hole -- context
 
 The workspace also defines matching Zed tasks. To run a task:
 
-1. Open the command palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
-2. Type `task: spawn` and run that command.
+1. Open the [Zed Command Palette](https://zed.dev/docs/command-palette) with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Type [`task: spawn`](https://zed.dev/docs/tasks) and run that command.
 3. Select the Workshop task from the task picker.
+
+For Zed command and task behavior, see the [Zed Command Palette documentation](https://zed.dev/docs/command-palette) and [Zed tasks documentation](https://zed.dev/docs/tasks).
 
 Run these tasks after opening a fresh clone:
 
@@ -194,8 +202,8 @@ Use `Workshop: Shell` when a terminal-backed AI agent will run commands.
 
 From Zed:
 
-1. Open the command palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
-2. Type `task: spawn` and run that command.
+1. Open the [Zed Command Palette](https://zed.dev/docs/command-palette) with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Type [`task: spawn`](https://zed.dev/docs/tasks) and run that command.
 3. Select `Workshop: Shell` from the task picker.
 4. Start the agent CLI or terminal UI from the shell that opens.
 
