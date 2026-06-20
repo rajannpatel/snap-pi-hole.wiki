@@ -215,15 +215,27 @@ See [[Workshop actions and agent workflows|Reference:-Workshop-actions-and-agent
 
 This repository supports two agent UI modes under one mandatory execution policy: every shell command an agent runs for this project must enter Workshop. Native Zed or VS Code agent panels are a UI mode, not a different execution policy.
 
-Use Workshop terminal mode for command-running agents. Start the agent from the committed Workshop shell entry point:
+Use Workshop terminal mode for command-running agents. Open a Workshop shell first, then start the agent CLI or terminal UI from that shell.
+
+From a terminal in the repository root, run:
 
 ```bash
 tools/workshop-shell
 ```
 
-Alternatively, run the committed editor task:
+From VS Code:
 
-- VS Code and Zed: `Workshop: Shell`
+1. Open the Command Palette.
+2. Run **Tasks: Run Task**.
+3. Select `Workshop: Shell`.
+4. Start the agent CLI or terminal UI from the shell that opens.
+
+From Zed:
+
+1. Open the command palette.
+2. Run **task: spawn**.
+3. Select `Workshop: Shell`.
+4. Start the agent CLI or terminal UI from the shell that opens.
 
 Native panel mode may be used for planning, editing, and review, but not arbitrary host shell execution. Configure native panel raw terminal tools in personal editor or agent preferences so they are disabled, denied, or confirmation-gated unless they run one of these entry points:
 
