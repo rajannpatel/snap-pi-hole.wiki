@@ -225,17 +225,19 @@ tools/workshop-shell
 
 From VS Code:
 
-1. Open the Command Palette.
-2. Run **Tasks: Run Task**.
-3. Select `Workshop: Shell`.
+1. Open the Command Palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Type `Tasks: Run Task` and run that command.
+3. Select `Workshop: Shell` from the task picker.
 4. Start the agent CLI or terminal UI from the shell that opens.
 
 From Zed:
 
-1. Open the command palette.
-2. Run **task: spawn**.
-3. Select `Workshop: Shell`.
+1. Open the command palette with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
+2. Type `task: spawn` and run that command.
+3. Select `Workshop: Shell` from the task picker.
 4. Start the agent CLI or terminal UI from the shell that opens.
+
+If `Workshop: Shell` does not appear, confirm that the editor opened the `snap-pi-hole` repository root, not its parent directory. The committed task definitions live in `.vscode/tasks.json` and `.zed/tasks.json`. Use `tools/workshop-shell` from the repository root as the terminal fallback.
 
 Native panel mode may be used for planning, editing, and review, but not arbitrary host shell execution. Configure native panel raw terminal tools in personal editor or agent preferences so they are disabled, denied, or confirmation-gated unless they run one of these entry points:
 

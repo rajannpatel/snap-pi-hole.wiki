@@ -47,7 +47,7 @@ After opening a fresh clone in VS Code or Zed, run this startup sequence before 
 4. Choose Workshop terminal mode or native panel mode in personal, uncommitted preferences.
 5. Provide the available model and tool list before asking an agent to assign roles.
 
-Workshop terminal mode is preferred for command-running agents. In this mode, open a Workshop shell with `tools/workshop-shell` or the `Workshop: Shell` editor task, then start the agent CLI or terminal UI from that shell. In VS Code, run **Tasks: Run Task** and select `Workshop: Shell`. In Zed, run **task: spawn** and select `Workshop: Shell`. The committed `tools/workshop-shell` wrapper is the shared Workshop shell entry point.
+Workshop terminal mode is preferred for command-running agents. In this mode, open a Workshop shell with `tools/workshop-shell` or the `Workshop: Shell` editor task, then start the agent CLI or terminal UI from that shell. In VS Code, open the Command Palette, run **Tasks: Run Task**, and select `Workshop: Shell` from the task picker. In Zed, open the command palette, run **task: spawn**, and select `Workshop: Shell` from the task picker. If the task is missing, confirm that the editor opened the `snap-pi-hole` repository root. The committed `tools/workshop-shell` wrapper is the shared Workshop shell entry point.
 
 Native panel mode may be used for planning, editing, and review, but not arbitrary host shell execution. Native Zed or VS Code agent panels are a UI mode, not a different execution policy. Native panel raw terminal tools must be disabled, denied, or confirmation-gated unless they run one of these entry points:
 
