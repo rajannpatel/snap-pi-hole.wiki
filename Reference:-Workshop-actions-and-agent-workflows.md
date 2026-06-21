@@ -127,7 +127,7 @@ Developers may provide model access and surface details in the prompt, or save p
 - `.agents/models/selection.local.yaml`
 - `.agents/models/selection.personal.yaml`
 
-For a prompt that creates or updates a local inventory, see [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows).
+For a copy-paste prompt that records a developer-supplied local inventory in one of those files, see [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows).
 
 Do not commit personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, or editor-specific tool permissions.
 
