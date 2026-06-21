@@ -1,5 +1,7 @@
 This reference preserves historical Multipass-based build and test workflows for the Pi-hole snap. These workflows are retained for comparison and troubleshooting. The supported contributor workflow is [Packaging a snap locally](./Tutorial:-packaging-a-snap-locally) with Canonical Workshop.
 
+Historical commands in this reference run from the host unless the command uses `multipass exec`, which runs inside the named VM. Current Workshop commands run from the host and execute the project action inside Workshop.
+
 <!-- vale Canonical.004-Canonical-product-names = NO -->
 
 <details>

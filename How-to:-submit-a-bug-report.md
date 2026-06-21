@@ -1,5 +1,7 @@
 Generate a snap-specific diagnostic report before opening a bug. The `pihole snap-debug` command collects the interface state, port checks, database checks, confinement logs, sanitized configuration, and recent daemon logs needed to investigate a Pi-hole snap issue.
 
+Run diagnostic commands in this guide on the Pi-hole host.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

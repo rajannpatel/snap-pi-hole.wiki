@@ -1,5 +1,7 @@
 Secure the Pi-hole web interface with Caddy when the dashboard should be served over HTTPS. Caddy terminates TLS on ports `80` and `443`, then proxies requests to Pi-hole on localhost.
 
+Run the commands in this guide on the host where the Pi-hole and Caddy snaps are installed.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

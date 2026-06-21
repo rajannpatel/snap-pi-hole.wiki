@@ -1,5 +1,7 @@
 Use one of the supported deployment patterns below to install the Pi-hole snap in a predictable network role. Choose the pattern before installing the snap so that port usage, DHCP responsibility, and interface connections are clear. For environment-level tradeoffs, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
+Run the snap commands in this guide on the target Pi-hole host.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

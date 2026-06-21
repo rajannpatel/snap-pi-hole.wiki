@@ -34,7 +34,7 @@ Before starting, make sure the host has:
 - At least `8G` disk space available for the VM
 - Internet access
 
-On Linux, install Multipass if it is not already available:
+On Linux, use a terminal on the host to install Multipass if it is not already available:
 
 ```bash
 sudo snap install multipass
@@ -42,13 +42,13 @@ sudo snap install multipass
 
 On macOS or Windows, install Multipass using the [Multipass installation guide](https://documentation.ubuntu.com/multipass/stable/how-to-guides/install-multipass/). On Windows, run the Bash commands in this tutorial from Git Bash.
 
-Create the tutorial VM:
+On the host, create the tutorial VM:
 
 ```bash
 multipass launch lts --name pihole-tutorial --cpus 2 --memory 2G --disk 8G
 ```
 
-Get the VM address:
+On the host, get the VM address:
 
 ```bash
 multipass info pihole-tutorial
@@ -56,7 +56,7 @@ multipass info pihole-tutorial
 
 Copy the IPv4 address from the output. This tutorial uses `<vm-ip>` as a placeholder for that address.
 
-Open a shell in the VM:
+On the host, open a shell in the VM:
 
 ```bash
 multipass shell pihole-tutorial
@@ -70,19 +70,19 @@ After this command, run the remaining installation commands inside the VM until 
 
 ## Install Pi-hole
 
-Install the Pi-hole snap:
+In the VM, install the Pi-hole snap:
 
 ```bash
 sudo snap install pihole-by-rajannpatel
 ```
 
-Map the standard `pihole` command alias:
+In the VM, map the standard `pihole` command alias:
 
 ```bash
 sudo snap alias pihole-by-rajannpatel.pihole pihole
 ```
 
-Check the snap services:
+In the VM, check the snap services:
 
 ```bash
 snap services pihole-by-rajannpatel
@@ -98,7 +98,7 @@ The `pihole-ftl` service is installed but not started yet. This prevents the ser
 
 Pi-hole needs port `53` for DNS. Ubuntu LTS usually runs `systemd-resolved`, which can reserve that port through its local stub listener.
 
-Disable the stub listener inside the tutorial VM:
+In the VM, disable the stub listener:
 
 ```bash
 sudo mkdir -p /etc/systemd/resolved.conf.d
@@ -106,7 +106,7 @@ printf '[Resolve]\nDNS=127.0.0.1\nDNSStubListener=no\n' | sudo tee /etc/systemd/
 sudo systemctl restart systemd-resolved
 ```
 
-Run the snap diagnostic check:
+In the VM, run the snap diagnostic check:
 
 ```bash
 sudo pihole snap-check
@@ -120,13 +120,13 @@ If the diagnostic reports another process using port `53`, stop or reconfigure t
 
 ## Start Pi-hole
 
-Enable and start the FTL daemon:
+In the VM, enable and start the FTL daemon:
 
 ```bash
 sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
 ```
 
-Set a temporary web administrator password:
+In the VM, set a temporary web administrator password:
 
 ```bash
 sudo pihole setpassword
@@ -134,7 +134,7 @@ sudo pihole setpassword
 
 When prompted, enter a password for the tutorial environment.
 
-Check the service state:
+In the VM, check the service state:
 
 ```bash
 snap services pihole-by-rajannpatel
@@ -148,7 +148,7 @@ The `pihole-ftl` service should be active.
 
 ## Open the web interface
 
-Exit the VM shell and return to the host:
+In the VM, exit the VM shell and return to the host:
 
 ```bash
 exit
@@ -170,7 +170,7 @@ The dashboard may take a short time to show query activity in a new environment.
 
 ## Verify DNS resolution
 
-Run a DNS lookup inside the VM:
+On the host, run a DNS lookup inside the VM:
 
 ```bash
 multipass exec pihole-tutorial -- getent hosts example.com
@@ -178,7 +178,7 @@ multipass exec pihole-tutorial -- getent hosts example.com
 
 The output should include one or more IP addresses for `example.com`.
 
-Run the Pi-hole diagnostic check from the host:
+On the host, run the Pi-hole diagnostic check inside the VM:
 
 ```bash
 multipass exec pihole-tutorial -- sudo pihole snap-check
@@ -192,7 +192,7 @@ The check should report that the required DNS service is available.
 
 ## Clean up
 
-Delete the tutorial VM when finished:
+On the host, delete the tutorial VM when finished:
 
 ```bash
 multipass delete --purge pihole-tutorial

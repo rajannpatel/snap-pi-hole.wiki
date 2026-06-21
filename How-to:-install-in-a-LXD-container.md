@@ -1,5 +1,7 @@
 Install Pi-hole in an LXD container when the host also runs other services or when container snapshots and migration are useful. The container runs the Pi-hole snap, and LXD proxy devices expose DNS and web ports to the network. For a comparison with other runtime targets, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
+Run `lxc` and `lxd` commands on the LXD host. Commands passed through `lxc exec` run inside the container.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

@@ -1,5 +1,7 @@
 Migrate an existing Pi-hole installation by copying the host configuration into the snap data directory before the snap daemon starts for the first time.
 
+Run commands in this guide from the Pi-hole host.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

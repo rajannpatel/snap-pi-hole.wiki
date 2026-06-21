@@ -1,5 +1,7 @@
 Install the Pi-hole snap directly on a Linux host when the host will provide DNS service to the local network. Use this method for dedicated devices, home servers, and other machines where Pi-hole can bind to ports `53` and `80`. For a comparison with LXD, Multipass, Ubuntu Core, and cloud-init deployments, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
+Run commands in this guide from Terminal on the target Linux host.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

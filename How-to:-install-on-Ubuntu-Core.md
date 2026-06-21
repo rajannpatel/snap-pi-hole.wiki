@@ -1,5 +1,7 @@
 Install the Pi-hole snap on Ubuntu Core when the target device runs snaps exclusively and needs a strictly confined DNS appliance. Use cloud-init for repeatable provisioning, or build a custom Ubuntu Core image when the snap must be present on first boot. For a comparison with other runtime targets, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
+Run device setup commands on the Ubuntu Core device. Run image-building commands on the Ubuntu build host.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

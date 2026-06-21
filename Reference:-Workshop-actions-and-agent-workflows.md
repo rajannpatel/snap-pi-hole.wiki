@@ -40,19 +40,44 @@ Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` a
 
 This repository supports two agent UI modes under one mandatory execution policy: every shell command an agent runs for this project must enter Workshop. The mandatory policy is defined in `.agents/security/workshop-confinement.md`.
 
-After opening a fresh clone in VS Code or Zed, run this startup sequence before assigning AI agent work:
+After opening a fresh clone, run the startup checks before assigning AI agent work. Use one of these methods.
 
-1. Run `Workshop: Launch` or `workshop launch snap-pi-hole`.
-2. Run `Workshop: Doctor` or `workshop run snap-pi-hole -- doctor`.
-3. Run `Workshop: Context` or `workshop run snap-pi-hole -- context`.
-4. Choose Workshop terminal mode or native panel mode in personal, uncommitted preferences.
-5. Provide model access and agent surface details before asking an agent to assign roles.
+Terminal on the host:
+
+1. Open a terminal on the host and change to the `snap-pi-hole` repository root.
+2. Run:
+   ```bash
+   workshop launch snap-pi-hole
+   workshop run snap-pi-hole -- doctor
+   workshop run snap-pi-hole -- context
+   ```
+
+VS Code:
+
+1. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette).
+2. Run [`Tasks: Run Task`](https://code.visualstudio.com/docs/debugtest/tasks).
+3. Select `Workshop: Launch`.
+4. Repeat the task picker steps for `Workshop: Doctor`.
+5. Repeat the task picker steps for `Workshop: Context`.
+
+Zed:
+
+1. Open the [Zed Command Palette](https://zed.dev/docs/command-palette).
+2. Run [`task: spawn`](https://zed.dev/docs/tasks).
+3. Select `Workshop: Launch`.
+4. Repeat the task picker steps for `Workshop: Doctor`.
+5. Repeat the task picker steps for `Workshop: Context`.
+
+After the startup checks pass:
+
+1. Choose Workshop terminal mode or native panel mode in personal, uncommitted preferences.
+2. Provide model access and agent surface details before asking an agent to assign roles.
 
 For the editor procedure, see [IDE and AI agent setup](./How-to:-IDE-and-AI-agent-integration).
 
 | Mode | Use when | Shell command rule |
 | --- | --- | --- |
-| Workshop terminal mode | An agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` or the `Workshop: Shell` task. |
+| Workshop terminal mode | An agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` in a terminal on the host, or from the `Workshop: Shell` task. |
 | Native panel mode | An agent will plan, review, or make small human-steered edits. | Do not allow arbitrary host shell execution. |
 
 Native panel raw terminal tools must be disabled, denied, or confirmation-gated unless they run one of these entry points:
@@ -69,13 +94,13 @@ Native panel raw terminal tools must be disabled, denied, or confirmation-gated 
 | Implementer | Allowed only on a surface whose shell commands are Workshop-routed. |
 | Inline assistant | Allowed for small human-steered edits without autonomous terminal execution. |
 
-OpenCode terminal/TUI is acceptable for Implementer only when launched from `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
+OpenCode terminal/TUI is acceptable for Implementer only when it is launched from a terminal on the host with `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
 
 If a panel cannot enforce Workshop-only shell commands, do not assign it the Implementer role. Use it only for planning or review, then hand the packet to a Workshop terminal-backed agent.
 
 Personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, terminal profile overrides, and editor-specific tool permissions must not be committed. Users choose their UI mode and enforcement details in personal, uncommitted editor or agent preferences.
 
-Agents must not discover role assignments by inspecting secrets, API keys, provider configuration, account files, local agent server definitions, or private editor settings. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent CLIs, OpenCode, model gateways, inline assistants, or local runtime environments.
+Agents must not discover role assignments by inspecting secrets, API keys, provider configuration, account files, local agent server definitions, or private editor settings. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent command-line interfaces, OpenCode, model gateways, inline assistants, or local runtime environments.
 
 Contributors provide model access and agent surface details manually from what is visible in their IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
 
@@ -92,7 +117,7 @@ Use `.agents/models/selection.template.yaml` as the starting point for concrete 
 Model access and agent surfaces are separate:
 
 - Model access means direct providers, gateways such as OpenRouter, or local runtime environments.
-- Agent surfaces mean Zed panels, VS Code panels, Workshop terminal CLIs/TUIs, OpenCode terminal/TUI, OpenCode desktop, and inline assistants.
+- Agent surfaces mean Zed panels, VS Code panels, Workshop terminal command-line interfaces/TUIs, OpenCode terminal/TUI, OpenCode desktop, and inline assistants.
 
 A model visible in one surface must not be assumed available in another surface.
 
@@ -130,6 +155,8 @@ Do not describe Zed or VS Code native agent panels as fully secure or automatica
 <a name="lifecycle-commands"></a>
 
 ## Lifecycle commands
+
+Run lifecycle commands from a terminal on the host. Workshop executes the requested project action inside the Workshop container.
 
 | Command | Purpose |
 | --- | --- |
@@ -169,7 +196,7 @@ Do not describe Zed or VS Code native agent panels as fully secure or automatica
 | `clean` | Remove generated build state. |
 | `uninstall` | Remove the locally installed snap. |
 
-Action invocation format:
+Action invocation format from a terminal on the host:
 
 ```bash
 workshop run snap-pi-hole -- <action>
@@ -211,13 +238,13 @@ workshop run snap-pi-hole -- <action>
 
 The latest documentation lives in the separate `snap-pi-hole.wiki` repository. A standard clone of the main `snap-pi-hole` repository does not create `.wiki/`.
 
-Clone the wiki only when current documentation context is required:
+On the host, clone the wiki only when current documentation context is required:
 
 ```bash
 git clone https://github.com/rajannpatel/snap-pi-hole.wiki.git .wiki
 ```
 
-Pull the latest wiki content before reading it:
+On the host, pull the latest wiki content before reading it:
 
 ```bash
 git -C .wiki pull --ff-only
@@ -275,6 +302,8 @@ Role selection is provider-neutral. Choose models from explicit model access and
 <a name="verification-matrix"></a>
 
 ## Verification matrix
+
+Run `workshop run ...` verification commands from a terminal on the host. Workshop executes the project action inside the Workshop container.
 
 | Change type | Focused verification | Broader verification |
 | --- | --- | --- |

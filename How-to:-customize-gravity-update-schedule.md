@@ -1,5 +1,7 @@
 Customize the gravity update schedule when the default weekly timer does not fit the deployment maintenance window.
 
+Run commands in this guide from the Pi-hole host.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

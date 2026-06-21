@@ -35,7 +35,7 @@ Before starting, make sure the development environment has:
 - Access to a terminal in the Linux environment
 - At least `40G` of disk space available for builds and test artifacts
 
-Install and initialize the required tools on a Linux host:
+On the host, install and initialize the required tools:
 
 ```bash
 sudo snap install --channel=6/stable lxd
@@ -46,7 +46,7 @@ lxd init --auto
 sudo snap install --classic workshop
 ```
 
-Fork the project repository on GitHub, then clone the fork in the Linux environment:
+On the host, clone the fork in the Linux environment:
 
 ```bash
 mkdir -p ~/Projects
@@ -63,7 +63,7 @@ Replace `YOUR_USERNAME` with the GitHub account that owns the fork.
 
 ## Launch Workshop
 
-Launch the project Workshop from the repository root:
+On the host, launch the project Workshop from the repository root:
 
 ```bash
 workshop launch snap-pi-hole
@@ -71,19 +71,19 @@ workshop launch snap-pi-hole
 
 Workshop creates an LXD container, bind-mounts the repository at `/project`, installs the project toolchain, and registers the project actions.
 
-Check that the environment is ready:
+On the host, check that the Workshop environment is ready:
 
 ```bash
 workshop run snap-pi-hole -- doctor
 ```
 
-Print the project context:
+On the host, print the project context:
 
 ```bash
 workshop run snap-pi-hole -- context
 ```
 
-If `doctor` reports missing tools after pulling repository changes, refresh the environment:
+If `doctor` reports missing tools after pulling repository changes, refresh the environment from the host:
 
 ```bash
 workshop refresh snap-pi-hole
@@ -96,25 +96,25 @@ workshop run snap-pi-hole -- doctor
 
 ## Run project checks
 
-Run the project lint checks:
+On the host, run the project lint checks inside Workshop:
 
 ```bash
 workshop run snap-pi-hole -- lint
 ```
 
-Run the unit tests:
+On the host, run the unit tests inside Workshop:
 
 ```bash
 workshop run snap-pi-hole -- test
 ```
 
-Run a focused unit test file when iterating on hook behavior:
+On the host, run a focused unit test file inside Workshop when iterating on hook behavior:
 
 ```bash
 workshop run snap-pi-hole -- test tests/unit/hooks.bats
 ```
 
-Run the dashboard checks:
+On the host, run the dashboard checks inside Workshop:
 
 ```bash
 workshop run snap-pi-hole -- deps-js
@@ -132,13 +132,13 @@ The dashboard checks use npm and snap Chromium from the Workshop environment.
 
 ## Build the snap
 
-Build a local snap artifact:
+On the host, build a local snap artifact inside Workshop:
 
 ```bash
 workshop run snap-pi-hole -- build
 ```
 
-When the build completes, list the generated snap files from the repository root:
+When the build completes, list the generated snap files from a terminal on the host in the repository root:
 
 ```bash
 ls -1 *.snap
@@ -152,13 +152,13 @@ The filename includes the snap name, architecture, and build metadata.
 
 ## Install and smoke-test the snap
 
-Install the built snap inside the Workshop environment:
+On the host, install the built snap inside the Workshop environment:
 
 ```bash
 workshop run snap-pi-hole -- install
 ```
 
-Run the smoke test:
+On the host, run the smoke test inside Workshop:
 
 ```bash
 workshop run snap-pi-hole -- smoke
@@ -178,7 +178,7 @@ Open the web interface from the host:
 http://localhost:8080/admin
 ```
 
-If `dig` is available on the host, query the Workshop DNS tunnel:
+If `dig` is available on the host, query the Workshop DNS tunnel from the host:
 
 ```bash
 dig @localhost -p 5300 example.com
@@ -192,13 +192,13 @@ The response should include `status: NOERROR`.
 
 ## Inspect coverage
 
-Generate local coverage output:
+On the host, generate local coverage output inside Workshop:
 
 ```bash
 workshop run snap-pi-hole -- coverage
 ```
 
-Open the generated report:
+On the host, open the generated report:
 
 ```bash
 xdg-open local-coverage/index.html
@@ -212,33 +212,33 @@ The report shows line coverage for the shell launchers, setup diagnostics, hooks
 
 ## Verify on Ubuntu Core
 
-Use this section when a change affects confinement, snap interfaces, services, hooks, or Ubuntu Core behavior. Workshop remains the build environment. Multipass runs the external Ubuntu Core target from the host.
+Use this section when a change affects confinement, snap interfaces, services, hooks, or Ubuntu Core behavior. Workshop remains the build environment. Run Multipass commands for the external Ubuntu Core target in a terminal on the host.
 
-Build the snap first:
+On the host, build the snap first:
 
 ```bash
 workshop run snap-pi-hole -- build
 ```
 
-Select the newest local snap artifact:
+On the host, select the newest local snap artifact:
 
 ```bash
 SNAP_FILE="$(ls -t ./*.snap | head -n 1)"
 ```
 
-Launch an Ubuntu Core VM:
+On the host, launch an Ubuntu Core VM:
 
 ```bash
 multipass launch core26 --name pihole-core-test --cpus 2 --memory 4G --disk 10G
 ```
 
-Wait for snapd to settle:
+On the host, wait for snapd to settle:
 
 ```bash
 tests/scripts/multipass-wait-snapd-stable.sh pihole-core-test
 ```
 
-Disable the local DNS stub listener in the VM:
+On the host, disable the local DNS stub listener in the VM:
 
 ```bash
 multipass exec pihole-core-test -- sudo mkdir -p /etc/systemd/resolved.conf.d
@@ -247,7 +247,7 @@ multipass exec pihole-core-test -- bash -c \
 multipass exec pihole-core-test -- sudo systemctl restart systemd-resolved
 ```
 
-Transfer and install the local snap:
+On the host, transfer and install the local snap:
 
 ```bash
 multipass transfer "$SNAP_FILE" pihole-core-test:/home/ubuntu/pihole.snap
@@ -255,7 +255,7 @@ multipass exec pihole-core-test -- sudo snap install /home/ubuntu/pihole.snap --
 tests/scripts/multipass-wait-snapd-stable.sh pihole-core-test
 ```
 
-Connect the interfaces used by the Ubuntu Core verification job:
+On the host, connect the interfaces used by the Ubuntu Core verification job:
 
 ```bash
 for plug in network-bind network-control firewall-control network-observe \
@@ -266,7 +266,7 @@ for plug in network-bind network-control firewall-control network-observe \
 done
 ```
 
-Start FTL and run diagnostics:
+On the host, start FTL and run diagnostics in the VM:
 
 ```bash
 multipass exec pihole-core-test -- \
@@ -285,19 +285,19 @@ The diagnostic output should report that the service can bind to the required DN
 
 ## Clean up
 
-Remove the snap from the Workshop environment:
+On the host, remove the snap from the Workshop environment:
 
 ```bash
 workshop run snap-pi-hole -- uninstall
 ```
 
-Remove the Ubuntu Core VM if you created it:
+On the host, remove the Ubuntu Core VM if you created it:
 
 ```bash
 multipass delete --purge pihole-core-test
 ```
 
-Remove generated build state when it is no longer needed:
+On the host, remove generated build state when it is no longer needed:
 
 ```bash
 workshop run snap-pi-hole -- clean

@@ -21,15 +21,15 @@ This repository supports two agent UI modes under one mandatory execution policy
 
 | Mode | Use when | Required command boundary |
 | --- | --- | --- |
-| Workshop terminal mode | The agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` or the `Workshop: Shell` task. |
+| Workshop terminal mode | The agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` in a terminal on the host, or from the `Workshop: Shell` task. |
 | Native panel mode | The agent will plan, review, or make small human-steered edits. | Disable, deny, or confirmation-gate terminal command tools unless they run Workshop entry points. |
 
 Prefer Workshop terminal mode for command-running agents.
 
 To start a terminal-backed agent:
 
-1. Open the `Workshop: Shell` task from VS Code or Zed, or run `tools/workshop-shell` from the repository root.
-2. Start the agent CLI or terminal UI from the Workshop shell.
+1. Open the `Workshop: Shell` task from VS Code or Zed, or run `tools/workshop-shell` from the repository root in a terminal on the host.
+2. Start the agent CLI or terminal UI in the Workshop shell.
 3. Give the agent this request:
    ```text
    read .agents/README.md, AGENTS.md, and the relevant policy files under .agents/
@@ -89,7 +89,7 @@ Use these role assignment rules:
 | Implementer | Must use a surface whose shell commands are Workshop-routed. |
 | Inline assistant | Use editor-native assistants for small human-steered edits without autonomous terminal execution. |
 
-OpenCode terminal/TUI is acceptable for Implementer only when launched from `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
+OpenCode terminal/TUI is acceptable for Implementer only when it is launched from a terminal on the host with `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
 
 If a panel cannot enforce Workshop-only shell commands, use it only for planning or review. Hand implementation to a Workshop terminal-backed agent.
 
@@ -101,7 +101,7 @@ Do not commit personal model choices, provider account details, API keys, privat
 
 ## Provide available models
 
-Do not ask an AI agent to discover model access from local configuration. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent CLIs, OpenCode, model gateways, inline assistants, or local runtime environments.
+Do not ask an AI agent to discover model access from local configuration. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent command-line interfaces, OpenCode, model gateways, inline assistants, or local runtime environments.
 
 Agents must not inspect secrets, API keys, provider configuration, account files, or private settings to discover model access. Provide model access and agent surface details manually from what is visible in the IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
 
@@ -118,7 +118,7 @@ Use `.agents/models/selection.template.yaml` as the starting point for concrete 
 Treat model access and agent surfaces as separate inputs:
 
 - Model access identifies direct providers, gateways such as OpenRouter, or local runtime environments.
-- Agent surfaces identify where a model can be used, such as Zed panels, VS Code panels, Workshop terminal CLIs/TUIs, OpenCode terminal/TUI, OpenCode desktop, and inline assistants.
+- Agent surfaces identify where a model can be used, such as Zed panels, VS Code panels, Workshop terminal command-line interfaces/TUIs, OpenCode terminal/TUI, OpenCode desktop, and inline assistants.
 
 A model visible in one surface must not be assumed available in another surface. For example, a model available through a gateway does not mean the same model is configured in an editor panel or terminal UI.
 
@@ -173,13 +173,13 @@ For the full `.agents` file layout, see [Workshop actions and agent workflows](.
 
 ## Prepare wiki context
 
-The main repository does not clone the wiki automatically. Clone the separate wiki repository into `.wiki/` only when the task requires current documentation context:
+The main repository does not clone the wiki automatically. From the main repository root, use a terminal on the host to clone the separate wiki repository into `.wiki/` only when the task requires current documentation context:
 
 ```bash
 git clone https://github.com/rajannpatel/snap-pi-hole.wiki.git .wiki
 ```
 
-Pull the latest wiki content before reading it:
+On the host, pull the latest wiki content before reading it:
 
 ```bash
 git -C .wiki pull --ff-only

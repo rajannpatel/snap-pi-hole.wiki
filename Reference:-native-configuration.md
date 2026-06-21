@@ -1,5 +1,7 @@
 This reference lists Pi-hole snap configuration behavior, command syntax, FTL configuration keys, validation behavior, and gravity update timer details.
 
+Run command examples in this reference on the Pi-hole host.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

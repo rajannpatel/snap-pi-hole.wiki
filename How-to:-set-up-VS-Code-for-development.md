@@ -45,7 +45,7 @@ Run project commands from a Linux environment.
 | Windows | Ubuntu on WSL2 with systemd enabled |
 | macOS | A Linux VM, usually created with Multipass |
 
-On Linux or inside WSL2, install and initialize LXD, then install Workshop:
+On the host, install and initialize LXD, then install Workshop. On Windows, use the Ubuntu WSL2 terminal:
 
 ```bash
 sudo snap install --channel=6/stable lxd
@@ -69,7 +69,7 @@ Then restart WSL from PowerShell:
 wsl --shutdown
 ```
 
-On macOS, create a Linux VM and install LXD plus Workshop inside it:
+On macOS, use a terminal on the host to create a Linux VM. The commands after `multipass shell workshop-vm` run inside the Linux VM, outside Workshop:
 
 ```bash
 multipass launch 26.04 --name workshop-vm --cpus 4 --memory 8G --disk 40G
@@ -99,7 +99,7 @@ Use a Linux filesystem path:
 | Windows | `/home/<user>/Projects/snap-pi-hole` inside WSL2 |
 | macOS | `/home/ubuntu/Projects/snap-pi-hole` inside `workshop-vm` |
 
-Clone the fork:
+On the host, clone the fork:
 
 ```bash
 mkdir -p ~/Projects
@@ -116,13 +116,13 @@ cd snap-pi-hole
 
 Open the repository from the Linux environment where it was cloned.
 
-On Linux:
+On Linux, run from the host:
 
 ```bash
 code .
 ```
 
-On Windows with WSL2, open VS Code from the WSL terminal:
+On Windows with WSL2, open VS Code from the Ubuntu WSL terminal on the host:
 
 ```bash
 cd ~/Projects/snap-pi-hole
@@ -157,7 +157,7 @@ For SSH remote controls, see the [VS Code Remote SSH documentation](https://code
 
 Launch Workshop immediately after opening the repository in VS Code. This is the first required project step after the workspace opens.
 
-From the VS Code terminal in the repository root, run:
+In the VS Code terminal, open the repository root and run:
 
 ```bash
 workshop launch snap-pi-hole
@@ -179,7 +179,7 @@ Run these tasks after opening a fresh clone:
 2. `Workshop: Doctor`
 3. `Workshop: Context`
 
-Refresh Workshop after pulling changes that update `workshop.yaml` or `.workshop/tools/`:
+On the host, refresh Workshop after pulling changes that update `workshop.yaml` or `.workshop/tools/`:
 
 ```bash
 workshop refresh snap-pi-hole
@@ -198,18 +198,18 @@ Or run the `Workshop: Refresh` task.
 
 ## Open a Workshop shell
 
-Use `Workshop: Shell` when a terminal-backed AI agent will run commands.
+Use `Workshop: Shell` when a terminal-backed AI agent will run commands inside Workshop.
 
 From VS Code:
 
 1. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) with `Ctrl+Shift+P` on Linux or Windows, or `Cmd+Shift+P` on macOS.
 2. Type [`Tasks: Run Task`](https://code.visualstudio.com/docs/debugtest/tasks) and run that command.
 3. Select `Workshop: Shell` from the task picker.
-4. Start the agent CLI or terminal UI from the shell that opens.
+4. Start the agent CLI or terminal UI in the Workshop shell.
 
 If `Workshop: Shell` does not appear, confirm that VS Code opened the `snap-pi-hole` repository root, not its parent directory. The task definition lives in `.vscode/tasks.json`.
 
-You can also open a Workshop shell from a terminal in the repository root:
+From the repository root, you can also open a Workshop shell in a terminal on the host:
 
 ```bash
 tools/workshop-shell

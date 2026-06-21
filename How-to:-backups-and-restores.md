@@ -1,5 +1,7 @@
 Back up the Pi-hole snap before making risky configuration changes, refreshing across major versions, or moving the service to another host. Use snap snapshots for complete snap state, and use the automatic refresh archives as a recovery point for Pi-hole configuration files.
 
+Run commands in this guide from the Pi-hole host.
+
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
 

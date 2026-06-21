@@ -1,5 +1,7 @@
 Configure DHCP only when the Pi-hole host will assign IP leases on the local network. DNS-only deployments do not need the elevated DHCP interfaces.
 
+Run commands in this guide from the Pi-hole host.
+
 > [!WARNING]
 > Disable any existing DHCP server on the same LAN before enabling Pi-hole DHCP.
 > Two active DHCP servers on one broadcast domain can assign conflicting

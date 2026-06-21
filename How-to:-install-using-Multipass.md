@@ -1,5 +1,7 @@
 Use Multipass to evaluate the Pi-hole snap in a local Ubuntu virtual machine on Linux, macOS, or Windows. This workflow is suitable for testing and development; assign a stable IP address before using a VM as a persistent DNS resolver. For a comparison with other runtime targets, see [Deployment environment comparison](./Reference:-deployment-environment-comparison).
 
+Run `multipass` commands in a terminal on the host. After `multipass shell pihole-vm`, run the following installation commands inside the VM until the guide tells you to return to the host.
+
 > [!WARNING]
 > Multipass VM IP addresses are not static by default. Do not point production
 > clients at a Multipass VM unless its network address is stable.
@@ -48,7 +50,7 @@ Install Multipass on the host:
 
 Ubuntu Core can reboot during first boot provisioning. Use a wait loop before printing the Pi-hole URL.
 
-Launch the VM:
+On the host, launch the VM:
 
 ```bash
 multipass launch \
@@ -59,13 +61,13 @@ multipass launch \
   core26
 ```
 
-Wait until the snap is installed:
+On the host, wait until the snap is installed:
 
 ```bash
 until multipass exec pihole-vm -- sh -c "snap info pihole-by-rajannpatel 2>/dev/null | grep '^installed:'"; do sleep 5; done
 ```
 
-Print the admin URL:
+On the host, print the admin URL:
 
 ```bash
 multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
@@ -77,7 +79,7 @@ multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2
 
 ## Deploy Ubuntu LTS with cloud-init
 
-Launch an Ubuntu LTS VM:
+On the host, launch an Ubuntu LTS VM:
 
 ```bash
 multipass launch \
@@ -88,7 +90,7 @@ multipass launch \
   lts
 ```
 
-Print the admin URL:
+On the host, print the admin URL:
 
 ```bash
 multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2 "/admin"}'
@@ -102,19 +104,19 @@ multipass info pihole-vm | awk '/IPv4:/ {print "Pi-hole admin panel: http://" $2
 
 Use this procedure when you want to configure the VM without cloud-init.
 
-1. Launch an Ubuntu LTS VM:
+1. On the host, launch an Ubuntu LTS VM:
 
    ```bash
    multipass launch --name pihole-vm --cpus 4 --memory 8G lts
    ```
 
-2. Open a shell in the VM:
+2. On the host, open a shell in the VM:
 
    ```bash
    multipass shell pihole-vm
    ```
 
-3. Disable the `systemd-resolved` stub listener:
+3. In the VM, disable the `systemd-resolved` stub listener:
 
    ```bash
    sudo mkdir -p /etc/systemd/resolved.conf.d
@@ -122,19 +124,19 @@ Use this procedure when you want to configure the VM without cloud-init.
    sudo systemctl restart systemd-resolved
    ```
 
-4. Install the snap:
+4. In the VM, install the snap:
 
    ```bash
    sudo snap install pihole-by-rajannpatel
    ```
 
-5. Map the `pihole` command alias:
+5. In the VM, map the `pihole` command alias:
 
    ```bash
    sudo snap alias pihole-by-rajannpatel.pihole pihole
    ```
 
-6. Connect optional telemetry interfaces:
+6. In the VM, connect optional telemetry interfaces:
 
    ```bash
    sudo snap connect pihole-by-rajannpatel:system-observe
@@ -142,7 +144,7 @@ Use this procedure when you want to configure the VM without cloud-init.
    sudo snap connect pihole-by-rajannpatel:mount-observe
    ```
 
-7. Enable the daemon and set the web password:
+7. In the VM, enable the daemon and set the web password:
 
    ```bash
    sudo snap start --enable pihole-by-rajannpatel.pihole-ftl
@@ -155,7 +157,7 @@ Use this procedure when you want to configure the VM without cloud-init.
 
 ## Access the web interface
 
-List the VM:
+On the host, list the VM:
 
 ```bash
 multipass list
@@ -173,7 +175,7 @@ http://<vm-ip>/admin
 
 ## Delete the VM
 
-Delete and purge the VM:
+On the host, delete and purge the VM:
 
 ```bash
 multipass delete --purge pihole-vm
