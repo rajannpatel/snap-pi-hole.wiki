@@ -230,6 +230,14 @@ The YAML example in `.agents/models/selection.example.yaml` is intentionally com
 
 ## Delegate agent work
 
+Once `.agents/local/model-selection.yaml` is complete, always begin new prompts for this project with the exact copy-pasteable line below:
+
+```text
+use a multi-agent workflow as defined in this repo
+```
+
+Then add the task or request immediately after that line.
+
 Use the checked-in `.agents/` files when splitting work across planner, implementer, and reviewer threads.
 
 1. Ask the Architect to read the request, inspect the relevant files, and produce an implementation packet with `.agents/templates/implementation-packet.md`.
