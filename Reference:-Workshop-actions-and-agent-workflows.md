@@ -40,7 +40,7 @@ Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` a
 
 This repository supports two agent UI modes under one mandatory execution policy: every shell command an agent runs for this project must enter Workshop. The mandatory policy is defined in `.agents/security/workshop-confinement.md`.
 
-git clone your snap-pi-hole fork to your Linux host, and run the startup checks in the repository root, before assigning AI agents any work. Use one of these methods to run the startup checks:
+`git clone` your `snap-pi-hole` fork to your Linux host, and run the startup checks in the repository root, before assigning AI agents any work. Use one of these methods to run the startup checks:
 
 Terminal on the Linux host:
 
