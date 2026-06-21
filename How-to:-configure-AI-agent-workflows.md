@@ -122,7 +122,8 @@ Developers may provide model access and agent surface details in the prompt, or 
 
 Do not commit personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, or editor-specific tool permissions.
 
-Use this copy-paste prompt to record a developer-supplied local model-selection inventory. Before sending it, choose one output path and fill in the model access and agent surface lists from the tools you can see.
+Copy the whole prompt block below, replace the placeholders inside it, and send
+it to the agent that should create the local model-selection inventory.
 
 ```text
 Create or update one local YAML model-selection inventory.
@@ -134,6 +135,9 @@ Output path:
   - `.agents/models/selection.personal.yaml`
 
 Use the chosen output path for this request: `<OUTPUT_PATH>`
+
+I will provide model access and agent surface details below. Use only those
+details. Do not discover model access from local configuration.
 
 Read these checked-in files if they exist:
 - `.agents/models/selection.md`
