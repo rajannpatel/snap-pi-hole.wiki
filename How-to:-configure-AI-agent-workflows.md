@@ -110,7 +110,7 @@ schema and template if they are present.
 Treat model access and agent surfaces as separate inputs:
 
 - Model access identifies direct providers, gateways such as OpenRouter, or local runtime environments.
-- Agent surfaces identify where a model can be used, such as Zed panels, VS Code panels, Workshop terminal command-line interfaces/TUIs, OpenCode terminal/TUI, OpenCode desktop, and inline assistants.
+- Agent surfaces identify where a model can be used. Zed, VS Code, Inline assistant, and Workshop terminal CLI/TUI are assumed available unless you say otherwise; list additional surfaces such as OpenCode terminal/TUI or OpenCode desktop separately.
 
 A model visible in one surface must not be assumed available in another surface. For example, a model available through a gateway does not mean the same model is configured in an editor panel or terminal UI.
 
@@ -190,13 +190,21 @@ Model access:
 - Model gateways:
 - Local/open-weight runtimes:
 
-Agent surfaces:
+Assume these agent surfaces are available unless I say otherwise:
+- Zed
+- VS Code
+- Inline assistant
+- Workshop terminal CLI/TUI
+
+Workshop terminal CLI/TUI command behavior is Workshop-routed by policy.
+
+For each surface, list only the models available there:
 - Zed:
 - VS Code:
+- Inline assistant:
 - Workshop terminal CLI/TUI:
 - OpenCode terminal/TUI:
 - OpenCode desktop:
-- Inline assistant:
 
 Assign:
 - Architect
