@@ -45,7 +45,7 @@ Run project commands from a Linux environment.
 | Windows | Ubuntu on WSL2 with systemd enabled |
 | macOS | A Linux VM, usually created with Multipass |
 
-On the host, install and initialize LXD, then install Workshop. On Windows, use the Ubuntu WSL2 terminal:
+In the Linux development environment, install and initialize LXD, then install Workshop. On Windows, use the Ubuntu WSL2 terminal:
 
 ```bash
 sudo snap install --channel=6/stable lxd
@@ -69,7 +69,7 @@ Then restart WSL from PowerShell:
 wsl --shutdown
 ```
 
-On macOS, use a terminal on the host to create a Linux VM. The commands after `multipass shell workshop-vm` run inside the Linux VM, outside Workshop:
+On macOS, use the local macOS terminal to create a Linux VM. The commands after `multipass shell workshop-vm` run inside the Linux VM, outside Workshop:
 
 ```bash
 multipass launch 26.04 --name workshop-vm --cpus 4 --memory 8G --disk 40G
@@ -99,7 +99,7 @@ Use a Linux filesystem path:
 | Windows | `/home/<user>/Projects/snap-pi-hole` inside WSL2 |
 | macOS | `/home/ubuntu/Projects/snap-pi-hole` inside `workshop-vm` |
 
-On the host, clone the fork:
+In the Linux development environment, clone the fork:
 
 ```bash
 mkdir -p ~/Projects
@@ -116,13 +116,13 @@ cd snap-pi-hole
 
 Open the repository from the Linux environment where it was cloned.
 
-On Linux, run from the host:
+On Linux, run:
 
 ```bash
 zed .
 ```
 
-On Windows with WSL2, open the checkout from the Ubuntu WSL terminal on the host. Zed supports opening WSL paths when it is launched from inside WSL:
+On Windows with WSL2, open the checkout from the Ubuntu WSL terminal. Zed supports opening WSL paths when it is launched from inside WSL:
 
 ```bash
 cd ~/Projects/snap-pi-hole
@@ -179,7 +179,7 @@ Run these tasks after opening a fresh clone:
 2. `Workshop: Doctor`
 3. `Workshop: Context`
 
-On the host, refresh Workshop after pulling changes that update `workshop.yaml` or `.workshop/tools/`:
+In the Linux development environment, refresh Workshop after pulling changes that update `workshop.yaml` or `.workshop/tools/`:
 
 ```bash
 workshop refresh snap-pi-hole
@@ -209,7 +209,7 @@ From Zed:
 
 If `Workshop: Shell` does not appear, confirm that Zed opened the `snap-pi-hole` repository root, not its parent directory. The task definition lives in `.zed/tasks.json`.
 
-From the repository root, you can also open a Workshop shell in a terminal on the host:
+From the repository root, you can also open a Workshop shell in the Linux development environment:
 
 ```bash
 tools/workshop-shell

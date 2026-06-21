@@ -30,7 +30,7 @@ This reference lists Workshop commands, project actions, editor tasks, wiki chec
 | Wiki checkout | Optional `.wiki/` subdirectory | Current documentation context from the separate wiki repository. |
 | Host Multipass VM | Outside Workshop | Ubuntu Core and external runtime validation when required. |
 
-Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` are run through Workshop actions, not directly on the host. Agent shell commands for this project must enter Workshop.
+Project tools such as `npm`, `snapcraft`, `bats`, `shellcheck`, and `yamllint` are run through Workshop actions, not directly on the Linux host. Agent shell commands for this project must enter Workshop.
 
 ---
 
@@ -42,9 +42,9 @@ This repository supports two agent UI modes under one mandatory execution policy
 
 After opening a fresh clone, run the startup checks before assigning AI agent work. Use one of these methods.
 
-Terminal on the host:
+Terminal on the Linux host:
 
-1. Open a terminal on the host and change to the `snap-pi-hole` repository root.
+1. Open a terminal on the Linux host and change to the `snap-pi-hole` repository root.
 2. Run:
    ```bash
    workshop launch snap-pi-hole
@@ -77,7 +77,7 @@ For the editor procedure, see [IDE and AI agent setup](./How-to:-IDE-and-AI-agen
 
 | Mode | Use when | Shell command rule |
 | --- | --- | --- |
-| Workshop terminal mode | An agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` in a terminal on the host, or from the `Workshop: Shell` task. |
+| Workshop terminal mode | An agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` in a terminal on the Linux host, or from the `Workshop: Shell` task. |
 | Native panel mode | An agent will plan, review, or make small human-steered edits. | Do not allow arbitrary host shell execution. |
 
 Native panel raw terminal tools must be disabled, denied, or confirmation-gated unless they run one of these entry points:
@@ -94,7 +94,7 @@ Native panel raw terminal tools must be disabled, denied, or confirmation-gated 
 | Implementer | Allowed only on a surface whose shell commands are Workshop-routed. |
 | Inline assistant | Allowed for small human-steered edits without autonomous terminal execution. |
 
-OpenCode terminal/TUI is acceptable for Implementer only when it is launched from a terminal on the host with `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
+OpenCode terminal/TUI is acceptable for Implementer only when it is launched from a terminal on the Linux host with `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
 
 If a panel cannot enforce Workshop-only shell commands, do not assign it the Implementer role. Use it only for planning or review, then hand the packet to a Workshop terminal-backed agent.
 
@@ -156,7 +156,7 @@ Do not describe Zed or VS Code native agent panels as fully secure or automatica
 
 ## Lifecycle commands
 
-Run lifecycle commands from a terminal on the host. Workshop executes the requested project action inside the Workshop container.
+Run lifecycle commands from a terminal on the Linux host. Workshop executes the requested project action inside the Workshop container.
 
 | Command | Purpose |
 | --- | --- |
@@ -196,7 +196,7 @@ Run lifecycle commands from a terminal on the host. Workshop executes the reques
 | `clean` | Remove generated build state. |
 | `uninstall` | Remove the locally installed snap. |
 
-Action invocation format from a terminal on the host:
+Action invocation format from a terminal on the Linux host:
 
 ```bash
 workshop run snap-pi-hole -- <action>
@@ -238,13 +238,13 @@ workshop run snap-pi-hole -- <action>
 
 The latest documentation lives in the separate `snap-pi-hole.wiki` repository. A standard clone of the main `snap-pi-hole` repository does not create `.wiki/`.
 
-On the host, clone the wiki only when current documentation context is required:
+On the Linux host, clone the wiki only when current documentation context is required:
 
 ```bash
 git clone https://github.com/rajannpatel/snap-pi-hole.wiki.git .wiki
 ```
 
-On the host, pull the latest wiki content before reading it:
+On the Linux host, pull the latest wiki content before reading it:
 
 ```bash
 git -C .wiki pull --ff-only
@@ -303,7 +303,7 @@ Role selection is provider-neutral. Choose models from explicit model access and
 
 ## Verification matrix
 
-Run `workshop run ...` verification commands from a terminal on the host. Workshop executes the project action inside the Workshop container.
+Run `workshop run ...` verification commands from a terminal on the Linux host. Workshop executes the project action inside the Workshop container.
 
 | Change type | Focused verification | Broader verification |
 | --- | --- | --- |

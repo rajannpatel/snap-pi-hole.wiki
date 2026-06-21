@@ -34,7 +34,7 @@ Before starting, make sure the host has:
 - At least `8G` disk space available for the VM
 - Internet access
 
-On Linux, use a terminal on the host to install Multipass if it is not already available:
+On Linux, use a terminal on the Linux host to install Multipass if it is not already available:
 
 ```bash
 sudo snap install multipass

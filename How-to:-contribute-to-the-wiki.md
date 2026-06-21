@@ -20,14 +20,14 @@ Set up the local wiki authoring environment before editing documentation. The wi
 
 Install `pre-commit` and `vale` on the authoring machine.
 
-On the host, install `pre-commit` with `apt` on Ubuntu:
+On Ubuntu, install `pre-commit` with `apt`:
 
 ```bash
 sudo apt update
 sudo apt install -y pre-commit
 ```
 
-On the host, install Vale from the Snap Store:
+On Ubuntu, install Vale from the Snap Store:
 
 ```bash
 sudo snap install vale --classic
@@ -48,7 +48,7 @@ Use one workflow for each documentation change.
 
 For proposal mode, read the current wiki from the optional `.wiki/` checkout, then include the proposed changes in the contribution summary. Use `.agents/templates/wiki-update-proposal.md` from the main repository when an AI agent prepares the proposal.
 
-For direct wiki edits, work from a standalone `snap-pi-hole.wiki` checkout or from the ignored `.wiki/` checkout in the main repository. On the host, pull the latest wiki content before editing:
+For direct wiki edits, work from a standalone `snap-pi-hole.wiki` checkout or from the ignored `.wiki/` checkout in the main repository. From the repository root, pull the latest wiki content before editing:
 
 ```bash
 git -C .wiki pull --ff-only
@@ -62,7 +62,7 @@ Commit direct wiki edits from inside the wiki repository. Do not include `.wiki/
 
 ## Initialize style rules
 
-On the host, initialize the submodules that provide the Canonical Documentation Style Guide rules:
+From the repository root, initialize the submodules that provide the Canonical Documentation Style Guide rules:
 
 ```bash
 git submodule update --init --recursive
@@ -76,7 +76,7 @@ The wiki Vale configuration reads local rules from `.vale/styles` and shared Can
 
 ## Register pre-commit hooks
 
-On the host, register the hooks from the repository root:
+From the repository root, register the hooks:
 
 ```bash
 pre-commit install
@@ -110,19 +110,19 @@ Use the following rules when editing wiki pages:
 
 ## Verify documentation changes
 
-On the host, run all pre-commit checks:
+From the repository root, run all pre-commit checks:
 
 ```bash
 pre-commit run --all-files
 ```
 
-On the host, run Vale directly for one file:
+From the repository root, run Vale directly for one file:
 
 ```bash
 vale 'How-to:-contribute-to-the-wiki.md'
 ```
 
-On the host, run the custom TOC checker directly when editing headings or TOC entries:
+From the repository root, run the custom TOC checker directly when editing headings or TOC entries:
 
 ```bash
 python3 .hooks/check_toc.py 'How-to:-contribute-to-the-wiki.md'

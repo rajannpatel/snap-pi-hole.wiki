@@ -21,14 +21,14 @@ This repository supports two agent UI modes under one mandatory execution policy
 
 | Mode | Use when | Required command boundary |
 | --- | --- | --- |
-| Workshop terminal mode | The agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` in a terminal on the host, or from the `Workshop: Shell` task. |
+| Workshop terminal mode | The agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` in a terminal on the Linux host, or from the `Workshop: Shell` task. |
 | Native panel mode | The agent will plan, review, or make small human-steered edits. | Disable, deny, or confirmation-gate terminal command tools unless they run Workshop entry points. |
 
 Prefer Workshop terminal mode for command-running agents.
 
 To start a terminal-backed agent:
 
-1. Open the `Workshop: Shell` task from VS Code or Zed, or run `tools/workshop-shell` from the repository root in a terminal on the host.
+1. Open the `Workshop: Shell` task from VS Code or Zed, or run `tools/workshop-shell` from the repository root in a terminal on the Linux host.
 2. Start the agent CLI or terminal UI in the Workshop shell.
 3. Give the agent this request:
    ```text
@@ -48,8 +48,8 @@ In VS Code:
 1. Open the [VS Code Chat view](https://code.visualstudio.com/docs/chat/copilot-chat).
 2. Select **Agent** from the agent picker.
 3. Select [**Configure Tools**](https://code.visualstudio.com/docs/chat/chat-tools#_enable-tools-for-chat) in the chat input.
-4. Deselect the terminal tool and any extension tool that can run shell commands when the panel should not run commands on the host.
-5. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette), run [`Chat: Manage Tool Approval`](https://code.visualstudio.com/docs/agents/reference/ai-settings), and review tool approvals when running terminal commands on the host is allowed but must require confirmation.
+4. Deselect the terminal tool and any extension tool that can run shell commands when the panel should not run commands on the Linux host.
+5. Open the [VS Code Command Palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette), run [`Chat: Manage Tool Approval`](https://code.visualstudio.com/docs/agents/reference/ai-settings), and review tool approvals when running terminal commands on the Linux host is allowed but must require confirmation.
 6. Require approval for terminal commands unless the approved command is a Workshop entry point.
 
 For VS Code agent controls, see the [VS Code chat tools documentation](https://code.visualstudio.com/docs/chat/chat-tools), [VS Code agent overview](https://code.visualstudio.com/docs/agents/overview), and [VS Code AI settings reference](https://code.visualstudio.com/docs/agents/reference/ai-settings).
@@ -62,9 +62,9 @@ In Zed:
 2. Open the profile selector in the Agent Panel to inspect the active profile.
 3. Open the [Zed Agent Profiles](https://zed.dev/docs/ai/agent-profiles) configuration from the selector, or run `agent: manage profiles` from the command palette.
 4. Choose **Configure built-in tools** for the active profile.
-5. Disable the `terminal` tool in the profile when the panel should not run commands on the host.
+5. Disable the `terminal` tool in the profile when the panel should not run commands on the Linux host.
 6. Open the Zed Settings Editor with `zed: open settings`, or with `Ctrl+,` on Linux or Windows and `Cmd+,` on macOS.
-7. Review [Zed Tool Permissions](https://zed.dev/docs/ai/tool-permissions) through `agent.tool_permissions` when running terminal commands on the host is allowed but must require confirmation.
+7. Review [Zed Tool Permissions](https://zed.dev/docs/ai/tool-permissions) through `agent.tool_permissions` when running terminal commands on the Linux host is allowed but must require confirmation.
 8. Set the `terminal` tool permission to require confirmation unless it is restricted to Workshop entry points.
 
 Use `agent: open settings` only for model providers, External Agents, and MCP servers. It is not where Zed exposes Agent Profiles or Tool Permissions. Use `agent: manage profiles` for Agent Profiles, and use the Settings Editor or settings file for `agent.tool_permissions`. See the [Zed Agent Settings documentation](https://zed.dev/docs/ai/agent-settings) for the distinction between Agent Settings and the Settings Editor.
@@ -89,7 +89,7 @@ Use these role assignment rules:
 | Implementer | Must use a surface whose shell commands are Workshop-routed. |
 | Inline assistant | Use editor-native assistants for small human-steered edits without autonomous terminal execution. |
 
-OpenCode terminal/TUI is acceptable for Implementer only when it is launched from a terminal on the host with `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
+OpenCode terminal/TUI is acceptable for Implementer only when it is launched from a terminal on the Linux host with `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`. Treat OpenCode desktop like native panel mode unless its terminal or tool execution is confirmed Workshop-routed.
 
 If a panel cannot enforce Workshop-only shell commands, use it only for planning or review. Hand implementation to a Workshop terminal-backed agent.
 
@@ -173,13 +173,13 @@ For the full `.agents` file layout, see [Workshop actions and agent workflows](.
 
 ## Prepare wiki context
 
-The main repository does not clone the wiki automatically. From the main repository root, use a terminal on the host to clone the separate wiki repository into `.wiki/` only when the task requires current documentation context:
+The main repository does not clone the wiki automatically. From the main repository root, use a terminal on the Linux host to clone the separate wiki repository into `.wiki/` only when the task requires current documentation context:
 
 ```bash
 git clone https://github.com/rajannpatel/snap-pi-hole.wiki.git .wiki
 ```
 
-On the host, pull the latest wiki content before reading it:
+On the Linux host, pull the latest wiki content before reading it:
 
 ```bash
 git -C .wiki pull --ff-only
