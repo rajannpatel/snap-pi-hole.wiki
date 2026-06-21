@@ -89,7 +89,7 @@ Use these panel role assignments:
 | Implementer | Use panels only when terminal command tools are disabled, denied, or confirmation-gated so the panel can run only Workshop entry points. |
 | Inline assistant | Use panels for small human-steered edits without autonomous terminal execution. |
 
-If a panel cannot enforce Workshop-only shell commands, assign Architect or Reviewer to the panel and use a terminal-backed Implementer launched from `tools/workshop-shell`.
+If a panel cannot enforce Workshop-only shell commands, assign Architect or Reviewer to the panel and use a terminal-backed Implementer launched from `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`.
 
 Do not commit personal model choices, tool-permission rules, API keys, local agent server definitions, terminal profile overrides, or editor-specific enforcement settings.
 
@@ -238,13 +238,33 @@ use a multi-agent workflow as defined in this repo
 
 Then add the task or request immediately after that line.
 
+When you ask for the multi-agent workflow, the current planning thread is the Architect unless it is explicitly running on the selected Implementer model and Workshop-routed surface from the active model-selection inventory. The Architect must produce one implementation packet and stop. It must not edit project files, run implementation commands, or apply the packet.
+
+Start the configured Implementer in a separate thread from `Workshop: Shell`, `tools/workshop-shell`, or `workshop run snap-pi-hole -- shell`. Give the Implementer only the packet and `.agents/roles/implementer.md`.
+
+Do not accept implementation done by the planning panel as a delegated implementation pass. Do not substitute a generic platform sub-agent, nested agent, or same-model worker for the configured Implementer unless it is launched on the selected Implementer model and Workshop-routed surface.
+
 Use the checked-in `.agents/` files when splitting work across planner, implementer, and reviewer threads.
 
-1. Ask the Architect to read the request, inspect the relevant files, and produce an implementation packet with `.agents/templates/implementation-packet.md`.
-2. Give the Implementer only the implementation packet and `.agents/roles/implementer.md`.
-3. Run the Implementer from Workshop terminal mode unless a native panel can enforce Workshop-only shell commands.
-4. Ask the Reviewer to inspect the diff, scope, and verification results with `.agents/roles/reviewer.md`.
-5. If follow-up work is needed, ask the Reviewer to write a new focused implementation packet.
+1. Ask the Architect to read the request, inspect the relevant files, and produce one implementation packet with `.agents/templates/implementation-packet.md`.
+2. Stop the Architect after it returns the packet unless the developer explicitly cancels delegation and switches the task to single-agent mode.
+3. Start a separate worker thread on the selected Implementer model and Workshop-routed surface.
+4. Give the Implementer only the implementation packet and `.agents/roles/implementer.md`.
+5. Ask the Implementer to edit only the allowed files and run only the listed Workshop commands.
+6. Ask the Reviewer to inspect the diff, scope, and verification results with `.agents/roles/reviewer.md`.
+7. If follow-up work is needed, ask the Reviewer to write a new focused implementation packet and repeat from the Implementer step.
+
+### Implementer unavailable
+
+If the selected Implementer is unavailable, out of credits, or cannot be launched through Workshop, delegated implementation is blocked. Do not let the Architect, Reviewer, native panel, or a generic platform sub-agent apply the packet.
+
+Return a blocker report and ask the developer to choose one path:
+
+- update `.agents/local/model-selection.yaml` with a new Workshop-routed Implementer;
+- launch the configured Implementer later;
+- explicitly switch this task to single-agent mode.
+
+Until the developer chooses one of those paths, stop delegated implementation.
 
 For the full `.agents` file layout, see [Workshop actions and agent workflows](./Reference:-Workshop-actions-and-agent-workflows).
 

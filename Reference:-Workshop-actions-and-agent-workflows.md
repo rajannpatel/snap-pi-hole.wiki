@@ -100,6 +100,12 @@ If a panel cannot enforce Workshop-only shell commands, do not assign it the Imp
 
 Personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, terminal profile overrides, and editor-specific tool permissions must not be committed. Users choose their UI mode and enforcement details in personal, uncommitted editor or agent preferences.
 
+When the repository multi-agent workflow is requested, the current planning thread acts as Architect unless it is explicitly running on the selected Implementer model and Workshop-routed surface from the active model-selection inventory. The Architect may inspect files and produce one implementation packet, but must stop before editing project files, running implementation commands, or applying the packet.
+
+Implementation starts only in a separate worker thread on the selected Implementer surface. A platform sub-agent, nested agent, or same-model worker is not a compliant replacement unless it is launched on the configured Implementer model and Workshop-routed surface.
+
+If the selected Implementer is unavailable, out of credits, or cannot be launched through Workshop, delegated implementation is blocked. Return a blocker report and ask the developer whether to update model selection, launch the Implementer later, or explicitly switch to single-agent mode.
+
 Agents must not discover role assignments by inspecting secrets, API keys, provider configuration, account files, local agent server definitions, or private editor settings. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent command-line interfaces, OpenCode, model gateways, inline assistants, or local runtime environments.
 
 Contributors provide model access and agent surface details manually from what is visible in their IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
@@ -271,13 +277,13 @@ Main repository commits do not include `.wiki/` changes.
 | `.agents/models/selection.schema.yaml` | Machine-readable contract for generated agent role assignments. |
 | `.agents/models/selection.template.yaml` | Starting YAML file for concrete agent, model, and surface assignments. |
 | `.agents/models/selection.example.yaml` | Comprehensive non-personal example covering provider, gateway, runtime, editor, terminal, OpenCode, and inline assistant surfaces. |
-| `.agents/workflows/delegation.md` | Architect, implementer, and reviewer workflow. |
+| `.agents/workflows/delegation.md` | Architect, implementer, reviewer workflow, multi-agent hard stop, and blocker path. |
 | `.agents/policies/scope-and-hygiene.md` | Scope control, generated files, local preferences, and user-change preservation. |
-| `.agents/roles/architect.md` | Planning role that inspects the repository and writes one implementation packet. |
-| `.agents/roles/implementer.md` | Worker role that applies the packet, runs listed checks, and stops at blockers. |
+| `.agents/roles/architect.md` | Planning role that inspects the repository, writes one implementation packet, then stops. |
+| `.agents/roles/implementer.md` | Worker role that applies the packet only when launched on the selected Workshop-routed Implementer surface. |
 | `.agents/roles/reviewer.md` | Review role that checks the diff, scope, and verification results. |
 | `.agents/templates/model-selection.md` | Human prompt note for the YAML model-selection workflow. |
-| `.agents/templates/implementation-packet.md` | Required task packet structure for delegated implementation. |
+| `.agents/templates/implementation-packet.md` | Required task packet structure, model assignments, handoff rule, stop conditions, and worker final response format. |
 | `.agents/templates/review-report.md` | Review output structure for delegated work. |
 | `.agents/templates/blocker-report.md` | Stop report structure when a worker cannot complete a packet. |
 | `.agents/templates/wiki-update-proposal.md` | Proposal structure for documentation updates that should not edit `.wiki/` directly. |
@@ -288,9 +294,9 @@ Main repository commits do not include `.wiki/` changes.
 | Global editor settings | Personal location for API keys, model choices, local agent server definitions, terminal profile overrides, and editor-specific tool permissions. Do not commit these settings. |
 | `workshop run --env <KEY>=<VALUE> snap-pi-hole -- <action>` | Runtime environment value passing for Workshop actions. |
 
-The supported loop uses a planning thread, a bounded implementation thread, and a review thread. The planner chooses scope and verification, the worker edits only the listed files, and the reviewer treats the worker output as a pull request.
+The supported loop uses a planning thread, a bounded implementation thread, and a review thread. The planner chooses scope and verification, writes one packet, and stops. The worker edits only the listed files from the selected Implementer surface. The reviewer treats the worker output as a pull request and writes a follow-up packet when more work is needed.
 
-Role selection is provider-neutral. Choose models from explicit model access and agent surface details supplied by the developer, the IDE model picker, an agent CLI, OpenCode, an inline assistant, a model gateway, or a local runtime. Do not inspect secrets or private provider configuration to infer model access. If model availability is unknown, use a single-agent flow and ask the developer for model access and agent surface details before delegation.
+Role selection is provider-neutral. Choose models from explicit model access and agent surface details supplied by the developer, the IDE model picker, an agent CLI, OpenCode, an inline assistant, a model gateway, or a local runtime. Do not inspect secrets or private provider configuration to infer model access. If model availability is unknown, use a single-agent flow and ask the developer for model access and agent surface details before delegation. If the selected Implementer cannot be launched, stop delegated implementation until the developer updates model selection, launches the Implementer later, or explicitly switches to single-agent mode.
 
 ---
 
