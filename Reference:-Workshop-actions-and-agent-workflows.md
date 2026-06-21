@@ -116,7 +116,7 @@ Model access and agent surfaces are separate:
 
 A model visible in one surface must not be assumed available in another surface.
 
-Developers may provide model access and surface details in the prompt, or save personal inventories only under ignored local paths such as:
+Developers may provide model access and surface details in the prompt, or save personal inventories only under ignored local paths. Use `.agents/local/model-selection.yaml` by default. The alternatives are for existing local conventions or separate personal variants:
 
 - `.agents/local/model-selection.yaml`
 - `.agents/models/selection.local.yaml`

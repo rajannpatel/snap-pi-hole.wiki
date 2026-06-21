@@ -114,11 +114,11 @@ Treat model access and agent surfaces as separate inputs:
 
 A model visible in one surface must not be assumed available in another surface. For example, a model available through a gateway does not mean the same model is configured in an editor panel or terminal UI.
 
-Developers may provide model access and agent surface details in the prompt, or save personal model inventories only under ignored local paths such as:
+Developers may provide model access and agent surface details in the prompt, or save personal model inventories only under ignored local paths. Use `.agents/local/model-selection.yaml` by default. Use the alternatives only when you already have a repo-specific reason, such as matching an existing local convention or keeping several personal variants:
 
-- `.agents/local/model-selection.yaml`
-- `.agents/models/selection.local.yaml`
-- `.agents/models/selection.personal.yaml`
+- `.agents/local/model-selection.yaml` for the normal local inventory.
+- `.agents/models/selection.local.yaml` when local overrides should sit beside the shared model-selection files.
+- `.agents/models/selection.personal.yaml` when keeping a named personal variant separate from other local files.
 
 Do not commit personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, or editor-specific tool permissions.
 
@@ -129,12 +129,13 @@ it to the agent that should create the local model-selection inventory.
 Create or update one local YAML model-selection inventory.
 
 Output path:
-- Choose exactly one:
-  - `.agents/local/model-selection.yaml`
+- Use `.agents/local/model-selection.yaml` unless I explicitly provide a
+  different path.
+- Also acceptable when explicitly requested:
   - `.agents/models/selection.local.yaml`
   - `.agents/models/selection.personal.yaml`
 
-Use the chosen output path for this request: `<OUTPUT_PATH>`
+Use this output path for this request: `.agents/local/model-selection.yaml`
 
 I will provide model access and agent surface details below. Use only those
 details. Do not discover model access from local configuration.
