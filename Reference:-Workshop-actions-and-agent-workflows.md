@@ -104,15 +104,10 @@ Agents must not discover role assignments by inspecting secrets, API keys, provi
 
 Contributors provide model access and agent surface details manually from what is visible in their IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
 
-Markdown files under `.agents/` explain policy and human guidance. Concrete agent, model, and surface assignments use YAML.
-
-The committed YAML files are:
-
-- `.agents/models/selection.schema.yaml`
-- `.agents/models/selection.template.yaml`
-- `.agents/models/selection.example.yaml`
-
-Use `.agents/models/selection.template.yaml` as the starting point for concrete assignments. Use `.agents/models/selection.schema.yaml` as the contract for generated assignments. Use `.agents/models/selection.example.yaml` as a comprehensive example, not as a personal inventory.
+Use the prompt in [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows)
+to have an agent create the local YAML inventory. The prompt tells the agent
+which local file to write and how to use the repository schema and template if
+they are present.
 
 Model access and agent surfaces are separate:
 
@@ -126,8 +121,6 @@ Developers may provide model access and surface details in the prompt, or save p
 - `.agents/local/model-selection.yaml`
 - `.agents/models/selection.local.yaml`
 - `.agents/models/selection.personal.yaml`
-
-For a copy-paste prompt that records a developer-supplied local inventory in one of those files, see [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows).
 
 Do not commit personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, or editor-specific tool permissions.
 

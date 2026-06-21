@@ -103,15 +103,9 @@ Do not ask an AI agent to discover model access from local configuration. The re
 
 Agents must not inspect secrets, API keys, provider configuration, account files, or private settings to discover model access. Provide model access and agent surface details manually from what is visible in the IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
 
-Markdown files under `.agents/` explain policy and human guidance. Concrete agent, model, and surface assignments use YAML.
-
-The committed YAML files are:
-
-- `.agents/models/selection.schema.yaml`
-- `.agents/models/selection.template.yaml`
-- `.agents/models/selection.example.yaml`
-
-Use `.agents/models/selection.template.yaml` as the starting point for concrete assignments. Use `.agents/models/selection.schema.yaml` as the contract for generated assignments.
+Use the prompt below to have an agent create the local YAML inventory. The
+prompt tells the agent which local file to write and how to use the repository
+schema and template if they are present.
 
 Treat model access and agent surfaces as separate inputs:
 
