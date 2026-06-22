@@ -162,6 +162,7 @@ Run lifecycle commands from a terminal on the Linux host. Workshop executes the 
 | Command | Purpose |
 | --- | --- |
 | `workshop launch snap-pi-hole` | Create or start the project Workshop environment. |
+| `workshop run snap-pi-hole -- agent-role <role>` | Run the role preflight verification check. Replace `<role>` with an assigned role (e.g., `architect`, `implementer`, or `reviewer`). |
 | `workshop run snap-pi-hole -- doctor` | Validate the Workshop toolchain. |
 | `workshop run snap-pi-hole -- context` | Print repository state and available actions. |
 | `workshop run snap-pi-hole -- shell` | Open an interactive Workshop shell. |
@@ -176,6 +177,7 @@ Run lifecycle commands from a terminal on the Linux host. Workshop executes the 
 
 | Action | Purpose |
 | --- | --- |
+| `agent-role` | Verify agent's model (e.g. 'Gemini agent app'), surface (e.g. 'workshop_terminal_cli_tui'), and allowed behavior (e.g. planning-only or confined file editing). |
 | `doctor` | Check required tools, snap Chromium, Snapcraft, npm tooling, and common utilities. |
 | `context` | Show repository state and action metadata. |
 | `shell` | Open a Workshop shell for command-running agents and interactive inspection. |
@@ -289,7 +291,8 @@ Main repository commits do not include `.wiki/` changes.
 | `.agents/templates/wiki-update-proposal.md` | Proposal structure for documentation updates that should not edit `.wiki/` directly. |
 | `.agents/examples/dashboard-js-change.md` | Example packet for dashboard JavaScript changes. |
 | `.agents/examples/snap-runtime-change.md` | Example packet for snap runtime changes. |
-| `.zed/settings.json` | Project-level Zed configuration that can set `"custom_instructions": "AGENTS.md"`. |
+| `.zed/settings.json` | Project-level Zed configuration that can set `"custom_instructions"` to assign the Architect role at launch. |
+| `tools/agent-role` | Script to print assignments and allowed behaviors for a given role. |
 | `tools/workshop-shell` | Shared Workshop shell entry point for terminal-backed agents. |
 | Global editor settings | Personal location for API keys, model choices, local agent server definitions, terminal profile overrides, and editor-specific tool permissions. Do not commit these settings. |
 | `workshop run --env <KEY>=<VALUE> snap-pi-hole -- <action>` | Runtime environment value passing for Workshop actions. |
