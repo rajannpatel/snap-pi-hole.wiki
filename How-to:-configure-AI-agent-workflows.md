@@ -22,10 +22,12 @@ The repository supports two agent UI modes under one mandatory execution policy:
 
 | Mode | Use case | Required command boundary |
 | --- | --- | --- |
-| Workshop terminal mode | Bounded implementation and command-running execution. | Start the agent from `tools/workshop-shell` or the `Workshop: Shell` task. |
-| Native panel mode | Planning, design reviews, or human-steered inline edits. | Disable, deny, or confirmation-gate terminal command tools unless they run Workshop entry points. |
+| Workshop terminal mode | Bounded implementation and command-running execution without installing AI tooling on the host. | Start the agent from `tools/workshop-shell` or the `Workshop: Shell` task in VS Code or Zed. |
+| Native panel mode | Planning, design reviews, or human-steered inline edits from the editor AI panel. | Install and configure the editor's AI integration on the host, then disable, deny, or confirmation-gate terminal command tools unless they run Workshop entry points. |
 
 Prefer Workshop terminal mode for command-running agents.
+
+Use native panel mode only when the editor AI panel is installed and configured on the host machine. If you do not want host-side AI tooling, open `Workshop: Shell` in VS Code or Zed and start the agent CLI or TUI inside Workshop instead.
 
 To start a terminal-backed agent:
 
@@ -100,11 +102,11 @@ If a panel cannot enforce Workshop-only shell commands, assign the Architect or 
 
 ## Provide available models
 
-Assign models and configure agent surfaces without exposing API keys, secrets, or gateway URLs. The repository cannot detect model access or surface availability across Zed, VS Code, agent command-line interfaces, OpenCode, model gateways, inline assistants, or local runtime environments.
+Assign models and configure agent surfaces without exposing API keys, secrets, or gateway URLs. The repository can identify AI SDKs listed in `workshop.yaml`, but it cannot infer account entitlements, editor panel models, private gateways, or local runtime configuration.
 
-Provide model access and agent surface details manually from what is visible in the IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
+Provide additional model access and agent surface details manually from what is visible in the IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
 
-You can ask the Router to recommend model and surface assignments before creating a local inventory. Tell the Router which models, providers, gateways, local runtime environments, and agent surfaces are available. The Router can recommend a model and surface for Router, Architect, Implementer, and Reviewer without reading secrets or provider configuration.
+You can ask the Router to recommend model and surface assignments before creating a local inventory. The Router should inspect `workshop.yaml` to identify installed AI SDKs, probe each installed AI SDK for available models using non-secret commands, and then ask you for any model or surface information that cannot be discovered safely. The Router can recommend a model and surface for Router, Architect, Implementer, and Reviewer without reading secrets or provider configuration.
 
 Use this prompt as a starting point:
 
@@ -112,9 +114,21 @@ Use this prompt as a starting point:
 You are the Router for snap-pi-hole.
 
 I want recommendations for Router, Architect, Implementer, and Reviewer role assignments.
-Use only the model access and agent surfaces I provide below. Do not inspect secrets,
-provider configuration, account files, private settings, local runtime configuration,
-or editor-specific tool permissions.
+
+Run the required Router preflight and context commands first:
+- `workshop run snap-pi-hole -- agent-role router`
+- `workshop run snap-pi-hole -- context`
+
+Then read `workshop.yaml` and identify installed AI SDKs from the `sdks` list.
+For each installed AI SDK, check whether it provides a non-secret model discovery
+command. Use only commands that list models, print version information, or show
+help text. Do not start an agent session, send prompts, trigger tool execution,
+change configuration, perform login, or consume quota as part of discovery.
+
+Do not inspect secrets, API keys, provider configuration, account files, private
+settings, local runtime configuration, or editor-specific tool permissions. If
+an SDK requires authentication or lacks a safe model-listing command, ask me to
+provide the available models for that SDK.
 
 For each role, recommend:
 - model
@@ -123,7 +137,7 @@ For each role, recommend:
 - rationale
 - any blocker or missing information
 
-Available model access:
+Additional model access that is not discoverable from Workshop:
 - Direct providers:
 - Model gateways:
 - Local/open-weight runtimes:
@@ -191,7 +205,7 @@ To delegate role selection:
    If a required schema field or role assignment cannot be populated from the details below, stop and ask me for the missing details.
 
    Role-selection rules:
-   - Router: use the surface-agnostic intake role. Leave its model, provider, and surface null unless I explicitly assign them.
+   - Router: choose a fast, low-latency model for request classification, direct read-only answers, verification-only routing, handoff coordination, and Architect briefs. Prefer GPT-5.5 on Low for fast responses with lighter reasoning when it is available. For `agy`, prefer a comparable fast model such as Gemini 3.5 Flash (Low), or Gemini 3.5 Flash (Medium) when Low is too shallow.
    - Architect: choose the strongest planning and deep-reasoning model available on a suitable surface.
    - Implementer: choose a reliable coding model only on a surface whose shell commands are Workshop-routed, and set the provider, gateway, or runtime that launches that model on that surface.
    - Reviewer: choose a strong reasoning and bug-finding model for a separate review pass.
@@ -236,7 +250,7 @@ Role selection must respect the following intent:
 
 | Role | Selection intent |
 | --- | --- |
-| Router | Surface-agnostic intake role for read-only questions, verification-only requests, handoff coordination, and routing implementation work to the Architect. |
+| Router | First-contact intake role. It classifies requests, answers read-only questions, routes verification-only work, coordinates handoffs, and writes Architect briefs for implementation-oriented work. Use a fast, low-latency model such as GPT-5.5 on Low, or a comparable `agy` model such as Gemini 3.5 Flash (Low). |
 | Architect | Strongest planning and deep-reasoning model available on a suitable surface. |
 | Implementer | Reliable coding model on a surface whose shell commands are Workshop-routed. |
 | Reviewer | Strong reasoning and bug-finding model in a separate review pass on a suitable surface. |

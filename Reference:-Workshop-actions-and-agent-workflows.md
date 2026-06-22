@@ -78,8 +78,10 @@ For the editor procedure, see [IDE and AI agent setup](./How-to:-IDE-and-AI-agen
 
 | Mode | Use when | Shell command rule |
 | --- | --- | --- |
-| Workshop terminal mode | An agent will run commands or implement changes. | Start the agent from `tools/workshop-shell` in a terminal on the Linux host, or from the `Workshop: Shell` task. |
-| Native panel mode | An agent will plan, review, or make small human-steered edits. | Do not allow arbitrary host shell execution. |
+| Workshop terminal mode | An agent will run commands or implement changes, or the user does not want to install AI tooling on the host. | Start the agent from `tools/workshop-shell` in a terminal on the Linux host, or from the `Workshop: Shell` task in VS Code or Zed. |
+| Native panel mode | An agent will plan, review, or make small human-steered edits from the editor AI panel. | Install and configure the editor's AI integration on the host. Do not allow arbitrary host shell execution. |
+
+Native panel mode depends on host-side AI tooling, such as the editor's built-in AI feature or an installed AI extension. Workshop terminal mode does not require host-side AI tooling; users can open `Workshop: Shell` from VS Code or Zed and run an agent CLI or TUI inside Workshop.
 
 Native panel raw terminal tools must be disabled, denied, or confirmation-gated unless they run one of these entry points:
 
@@ -109,11 +111,11 @@ Implementation starts only in a separate worker thread on the selected Implement
 
 If the selected Implementer is unavailable, out of credits, or cannot be launched through its configured provider or gateway inside Workshop, delegated implementation is blocked. Return a blocker report and ask the developer whether to update model selection, launch the Implementer later, or explicitly switch to single-agent mode.
 
-Agents must not discover role assignments by inspecting secrets, API keys, provider configuration, account files, local agent server definitions, or private editor settings. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent command-line interfaces, OpenCode, model gateways, inline assistants, or local runtime environments.
+Agents must not discover role assignments by inspecting secrets, API keys, provider configuration, account files, local agent server definitions, or private editor settings. The repository can identify Workshop-installed AI SDKs from `workshop.yaml`, but it cannot automatically infer account entitlements, editor panel models, private gateways, inline assistant models, or local runtime configuration.
 
-Contributors provide model access and agent surface details manually from what is visible in their IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
+Contributors provide model access and agent surface details manually when the Router cannot discover them safely from Workshop. Use information visible in the IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
 
-Users may give the Router their available models, providers, gateways, local runtime environments, and agent surfaces, then ask it to recommend model and surface assignments for Router, Architect, Implementer, and Reviewer. Use the prompt in [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows) to request recommendations or create the local YAML inventory. The inventory prompt tells the agent which local file to write and how to use the repository schema and template if they are present.
+Users may ask the Router to read `workshop.yaml`, identify installed AI SDKs, probe each SDK with non-secret model discovery commands, and then recommend model and surface assignments for Router, Architect, Implementer, and Reviewer. Use the prompt in [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows) to request recommendations or create the local YAML inventory. The Router must ask the user for model details when an SDK requires authentication, lacks a safe model-listing command, or would consume quota during discovery.
 
 Model access and agent surfaces are separate:
 
@@ -132,7 +134,7 @@ Do not commit personal model choices, provider account details, API keys, privat
 
 | Role | Selection intent |
 | --- | --- |
-| Router | Surface-agnostic intake role. It can recommend model and surface assignments when users provide available model access and agent surface details. |
+| Router | First-contact intake role. It classifies requests, answers read-only questions, routes verification-only work, coordinates handoffs, and writes Architect briefs for implementation-oriented work. Use a fast, low-latency model such as GPT-5.5 on Low, or a comparable `agy` model such as Gemini 3.5 Flash (Low). It can inspect `workshop.yaml`, probe Workshop-installed AI SDKs with non-secret model discovery commands, and recommend model and surface assignments. |
 | Architect | Strongest planning and deep-reasoning model available on a suitable surface. |
 | Implementer | Reliable coding model on a surface whose shell commands are Workshop-routed. |
 | Reviewer | Strong reasoning and bug-finding model in a separate review pass on a suitable surface. |
