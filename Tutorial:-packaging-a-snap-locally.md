@@ -124,7 +124,7 @@ workshop run snap-pi-hole -- test-playwright-snap
 workshop run snap-pi-hole -- format-check
 ```
 
-The dashboard checks use npm and snap Chromium from the Workshop environment.
+The dashboard checks use npm and Playwright-managed Chromium from the Workshop environment.
 
 ---
 

@@ -1,4 +1,4 @@
-Configure AI agent workflows to contribute to the Pi-hole snap. Perform these configuration steps after launching the Workshop container and verifying that the `Workshop: Doctor` preflight check passes in VS Code or Zed.
+Configure AI agent workflows for the Pi-hole snap. Complete these steps after launching Workshop and verifying that `Workshop: Doctor` and `Workshop: Context` pass.
 
 <details>
 <summary>&ensp;TABLE OF CONTENTS<br><sup>&emsp;&ensp;&thinsp;&thinsp;CLICK TO EXPAND</sup><br></summary>
@@ -7,6 +7,7 @@ Configure AI agent workflows to contribute to the Pi-hole snap. Perform these co
 - **[Configure native panel permissions](#configure-native-panel-permissions)**<br><sub>Restrict terminal command tools</sub><br>
 - **[Provide available models](#provide-available-models)**<br><sub>Assign models without inspecting secrets</sub><br>
 - **[Delegate agent tasks](#delegate-agent-tasks)**<br><sub>Use architect, implementer, and reviewer roles</sub><br>
+- **[Use the included Antigravity CLI](#use-the-included-Antigravity-CLI)**<br><sub>Understand the optional Antigravity CLI helper</sub><br>
 - **[Prepare wiki context](#prepare-wiki-context)**<br><sub>Read or propose documentation updates</sub><br>
 
 </details>
@@ -17,7 +18,7 @@ Configure AI agent workflows to contribute to the Pi-hole snap. Perform these co
 
 ## Choose an agent UI mode
 
-This repository supports two agent UI modes under a single mandatory execution policy: execute all shell commands for this project within the Workshop container.
+The repository supports two agent UI modes under one mandatory execution policy: run every project shell command through Workshop.
 
 | Mode | Use case | Required command boundary |
 | --- | --- | --- |
@@ -30,13 +31,15 @@ To start a terminal-backed agent:
 
 1. Open the `Workshop: Shell` task from VS Code or Zed, or run `tools/workshop-shell` from the repository root.
 2. Start the agent CLI or terminal UI from the Workshop shell.
-3. Give the agent this request:
+3. Assign the role explicitly in the prompt:
    ```text
-   read .agents/README.md, AGENTS.md, and the relevant policy files under .agents/
+   You are the <role> for snap-pi-hole.
    ```
-4. Instruct the agent to run the role preflight command to verify its model, surface, and permissions:
+4. Instruct the agent to read `AGENTS.md`, `.agents/README.md`, and the relevant role and policy files under `.agents/`.
+5. Instruct the agent to run the role preflight and context commands:
    ```bash
    workshop run snap-pi-hole -- agent-role <role>
+   workshop run snap-pi-hole -- context
    ```
 
 ---
@@ -97,9 +100,42 @@ If a panel cannot enforce Workshop-only shell commands, assign the Architect or 
 
 ## Provide available models
 
-Assign models and configure agent surfaces without exposing API keys, secrets, or gateway URLs. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent command-line interfaces, OpenCode, model gateways, inline assistants, or local runtime environments.
+Assign models and configure agent surfaces without exposing API keys, secrets, or gateway URLs. The repository cannot detect model access or surface availability across Zed, VS Code, agent command-line interfaces, OpenCode, model gateways, inline assistants, or local runtime environments.
 
 Provide model access and agent surface details manually from what is visible in the IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
+
+You can ask the Router to recommend model and surface assignments before creating a local inventory. Tell the Router which models, providers, gateways, local runtime environments, and agent surfaces are available. The Router can recommend a model and surface for Router, Architect, Implementer, and Reviewer without reading secrets or provider configuration.
+
+Use this prompt as a starting point:
+
+```text
+You are the Router for snap-pi-hole.
+
+I want recommendations for Router, Architect, Implementer, and Reviewer role assignments.
+Use only the model access and agent surfaces I provide below. Do not inspect secrets,
+provider configuration, account files, private settings, local runtime configuration,
+or editor-specific tool permissions.
+
+For each role, recommend:
+- model
+- provider, gateway, or runtime
+- agent surface
+- rationale
+- any blocker or missing information
+
+Available model access:
+- Direct providers:
+- Model gateways:
+- Local/open-weight runtimes:
+
+Available agent surfaces and models:
+- Zed:
+- VS Code:
+- Inline assistant:
+- Workshop terminal CLI/TUI:
+- OpenCode terminal/TUI:
+- OpenCode desktop:
+```
 
 ### Define available models in YAML
 
@@ -108,7 +144,9 @@ Define available models and agent surfaces in a local YAML configuration.
 - Model access identifies direct providers, gateways such as OpenRouter, or local runtime environments.
 - Agent surfaces identify where a model can be used. Zed, VS Code, Inline assistant, and Workshop terminal CLI/TUI are assumed available; list additional surfaces such as OpenCode terminal/TUI or OpenCode desktop separately.
 
-A model visible in one surface must not be assumed available in another surface. Developers may provide model access and agent surface details in the prompt, or save personal model inventories under ignored local paths. Use `.agents/local/model-selection.yaml` by default. Use the alternatives only when matching an existing local convention or keeping several personal variants:
+A model visible in one surface must not be assumed available in another surface. Each assigned role must name the provider, gateway, or runtime that launches the selected model on the selected surface. That value must also appear in the surface's `providers_or_gateways` list.
+
+Provide model access and agent surface details in the prompt, or save personal model inventories under ignored local paths. Use `.agents/local/model-selection.yaml` by default. Use the alternatives only when matching an existing local convention or keeping several personal variants:
 
 - `.agents/local/model-selection.yaml` for the normal local inventory.
 - `.agents/models/selection.local.yaml` when local overrides sit beside the shared model-selection files.
@@ -118,7 +156,7 @@ Do not commit personal model choices, provider account details, API keys, privat
 
 ### Delegate role selection to the AI agent
 
-Provide a list of available models and gateways to have the AI agent determine the optimal assignments for each role from the available options. The repository provides both YAML schemas and templates to guide the AI agent during this process.
+Provide a list of available models and gateways to have the AI agent assign each role from the available options. The repository provides YAML schemas and templates for this process.
 
 To delegate role selection:
 
@@ -153,14 +191,16 @@ To delegate role selection:
    If a required schema field or role assignment cannot be populated from the details below, stop and ask me for the missing details.
 
    Role-selection rules:
+   - Router: use the surface-agnostic intake role. Leave its model, provider, and surface null unless I explicitly assign them.
    - Architect: choose the strongest planning and deep-reasoning model available on a suitable surface.
-   - Implementer: choose a reliable coding model only on a surface whose shell commands are Workshop-routed.
+   - Implementer: choose a reliable coding model only on a surface whose shell commands are Workshop-routed, and set the provider, gateway, or runtime that launches that model on that surface.
    - Reviewer: choose a strong reasoning and bug-finding model for a separate review pass.
    - Inline assistant: choose an editor-native assistant for small human-steered edits.
 
    Model availability rules:
    - A model listed under one provider, gateway, runtime, or surface is not automatically available anywhere else.
    - A model visible in a gateway is not automatically configured in an editor panel or terminal UI.
+   - For every assigned role, set `provider_or_gateway` to the provider, gateway, or runtime that launches that model on the selected surface. The same value must appear in the selected surface's `providers_or_gateways` list.
    - If a surface does not show command routing or permission behavior, do not use that surface for Implementer.
 
    Model access:
@@ -185,6 +225,7 @@ To delegate role selection:
    - OpenCode desktop:
 
    Assign:
+   - Router
    - Architect
    - Implementer
    - Reviewer
@@ -195,6 +236,7 @@ Role selection must respect the following intent:
 
 | Role | Selection intent |
 | --- | --- |
+| Router | Surface-agnostic intake role for read-only questions, verification-only requests, handoff coordination, and routing implementation work to the Architect. |
 | Architect | Strongest planning and deep-reasoning model available on a suitable surface. |
 | Implementer | Reliable coding model on a surface whose shell commands are Workshop-routed. |
 | Reviewer | Strong reasoning and bug-finding model in a separate review pass on a suitable surface. |
@@ -210,23 +252,25 @@ Once `.agents/local/model-selection.yaml` is complete, configure the agent launc
 
 ### Configure role-specific launch prompts
 
-Configure role-specific launch prompts to ensure that agents operate strictly within their assigned roles:
+Configure role-specific launch prompts so agents operate within their assigned roles:
 
-- **Zed Architect prompt**
-   `You are the Architect for snap-pi-hole. Read .agents/local/model-selection.yaml and act only within Architect permissions.`
-- **Workshop Implementer prompt**
-   `You are the Implementer for snap-pi-hole. Read .agents/local/model-selection.yaml and act only within Implementer permissions.`
+- `You are the Router for snap-pi-hole. Read AGENTS.md and act only within Router permissions.`
+- `You are the Architect for snap-pi-hole. Read .agents/local/model-selection.yaml and act only within Architect permissions.`
+- `You are the Implementer for snap-pi-hole. Read .agents/local/model-selection.yaml and act only within Implementer permissions.`
+- `You are the Reviewer for snap-pi-hole. Read .agents/local/model-selection.yaml and act only within Reviewer permissions.`
 
 ### Verify and bootstrap agent roles
 
-Ensure the agent bootstraps and verifies its role assignments immediately upon launch:
+Verify role assignments immediately after launch:
 
-1. If the role is unassigned or unknown at launch, the agent must treat itself as unassigned/router and halt execution immediately before reading/editing files or implementing any changes.
-2. Run the role preflight verification command before planning:
+1. If the role is unassigned or unknown at launch, treat the agent as Router.
+2. Do not let an agent self-reassign by running a different `agent-role` command. Start a new thread with an explicit role prompt to change roles.
+3. Run the role preflight and context commands before planning, editing, reviewing, or running project checks:
    ```bash
    workshop run snap-pi-hole -- agent-role <role>
+   workshop run snap-pi-hole -- context
    ```
-   This command verifies the agent's assigned model, surface type, and permitted execution environment.
+   The `agent-role` command prints the assigned model, provider or gateway, surface type, and permitted execution environment. For Router, `agent-role router` can use the surface-agnostic fallback when no model-selection file exists.
 
 Always begin new prompts for this project with this exact copy-pasteable line:
 
@@ -236,11 +280,13 @@ use a multi-agent workflow as defined in this repo
 
 Add your specific task or request immediately after this line.
 
-When the multi-agent workflow is requested, the current planning thread acts as the Architect unless it runs on the selected Implementer model and Workshop-routed surface. The Architect must produce one implementation packet and stop. It must not edit project files, run implementation commands, or apply the packet.
+When the multi-agent workflow is requested, the current planning thread acts as the Architect unless it runs on the selected Implementer model through the selected provider or gateway on the selected Workshop-routed surface. The Architect must produce one implementation packet and stop. It must not edit project files, run implementation commands, or apply the packet.
+
+If a Router receives an implementation-oriented follow-up, the Router must write one Architect brief and stop. A Router thread must not become the Architect or Implementer.
 
 ### Run delegation with automatic handoff
 
-Use the automatic handoff action to validate environment configurations and launch the Implementer CLI directly inside the Workshop container.
+Use the automatic handoff action only when your local Implementer uses `agy`. This helper reflects one local launcher setup; it is not a repository-wide requirement. Users may use another agent CLI, TUI, editor panel, gateway, or runtime when it satisfies the Workshop routing and model-selection rules.
 
 To execute an automatic handoff:
 
@@ -249,7 +295,30 @@ To execute an automatic handoff:
    ```bash
    workshop run snap-pi-hole -- handoff-implementer implementation_packet.md
    ```
-   This script validates the packet file path, verifies that the target Implementer surface is Workshop-routed and compliant based on `.agents/local/model-selection.yaml`, adds the required instructions to the beginning, and launches the Implementer in the interactive agent CLI (`agent`).
+   This script validates the packet path and `.agents/local/model-selection.yaml`. It requires `assignments.implementer.surface_id` to be `workshop_terminal_cli_tui`, `assignments.implementer.provider_or_gateway` to be `agy`, `model_access.gateways` to include `agy`, and the selected surface to list both the `agy` gateway and selected model. The script adds the Implementer instructions at the start and launches `agy --prompt-interactive`.
+
+Use manual handoff when your Implementer runs through any other compliant agent surface or launcher.
+
+---
+
+<a name="use-the-included-Antigravity-CLI"></a>
+
+## Use the included Antigravity CLI
+
+The project `workshop.yaml` includes the `agy` SDK so Workshop can provide the Google Antigravity CLI in the project environment. This makes the `handoff-implementer` helper available for maintainers who use `agy` locally.
+
+Using `agy` is optional. It is one supported Workshop terminal launcher, not the required agent platform for contributors. You may use another agent CLI, TUI, editor panel, gateway, or runtime environment when it satisfies the model-selection and Workshop routing rules.
+
+The Google Antigravity CLI can be used with a standard Google account. Free-tier access, default models, context limits, and daily prompt or tool allowances are controlled by the underlying Google AI plan and may change. Check the [Google Antigravity pricing page](https://antigravity.google/pricing) before relying on a specific quota.
+
+> [!NOTE]
+> The free tier is useful for small-to-medium implementation packets and localized code generation. It is not a good fit for broad project-wide tasks. Antigravity can use asynchronous sub-agents, so one prompt can consume quota through multiple parallel agent actions.
+
+If you use the free tier, keep packets narrow:
+
+- Prefer focused implementation packets with one behavior and one test area.
+- Avoid broad repository cleanups or open-ended investigation.
+- Stop delegated work when quota is exhausted, then launch the Implementer later, update model selection, or switch explicitly to single-agent mode.
 
 ### Run delegation with manual handoff
 
@@ -259,7 +328,7 @@ To execute a manual handoff:
 
 1. Stop the Architect thread after it generates the implementation packet.
 2. Open the Workshop shell from your host terminal using `tools/workshop-shell` or `workshop run snap-pi-hole -- shell`.
-3. Start the configured Implementer agent CLI.
+3. Start the configured Implementer agent CLI using the provider or gateway listed in `.agents/local/model-selection.yaml`.
 4. Copy and paste the role prompt and the packet content into the Implementer agent:
    ```text
    You are the Implementer for snap-pi-hole. Read .agents/local/model-selection.yaml and act only within Implementer permissions.
@@ -277,16 +346,16 @@ If the active agent surface does not define local model-selection roles, or if y
 
 1. Acknowledge that the single agent assumes all role responsibilities sequentially.
 2. Ensure the agent runs all terminal commands exclusively inside the Workshop container.
-3. Boot the agent initially in the unassigned/router mode to inspect the repository.
+3. Start the agent as Router when the role is unknown. Use Router for intake and direct read-only answers, then switch to a new explicitly assigned thread if implementation is required.
 4. Perform implementation edits only after defining a clear plan, and run the BATS and lint suites in the Workshop container to verify changes before completion.
 
 ### Handle an unavailable implementer
 
-If the selected Implementer is unavailable, out of credits, or cannot be launched through Workshop, delegated implementation is blocked. Do not let the Architect, Reviewer, native panel, or a generic platform sub-agent apply the packet.
+If the selected Implementer is unavailable, out of credits, or cannot be launched through its configured provider or gateway inside Workshop, delegated implementation is blocked. Do not let the Architect, Reviewer, native panel, or a generic platform sub-agent apply the packet.
 
 Return a blocker report and ask the developer to choose one path:
 
-- Update `.agents/local/model-selection.yaml` with a new Workshop-routed Implementer.
+- Update `.agents/local/model-selection.yaml` with a new Workshop-routed Implementer, including the provider or gateway that launches the model on that surface.
 - Launch the configured Implementer later.
 - Explicitly switch this task to single-agent mode.
 

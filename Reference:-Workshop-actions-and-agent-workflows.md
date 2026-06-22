@@ -27,6 +27,7 @@ This reference lists Workshop commands, project actions, editor tasks, wiki chec
 | Model access | Direct provider, gateway such as OpenRouter, or local runtime | Model availability source. This is separate from the agent surface where the model is used. |
 | Agent surface | Zed panel, VS Code panel, Workshop terminal CLI/TUI, OpenCode terminal/TUI, OpenCode desktop, or inline assistant | Planning, editing, and review interface. Shell commands still follow the Workshop execution policy. |
 | Workshop container | LXD-managed project container | Agent shell execution, builds, tests, lint checks, snap installation, and smoke checks. |
+| `agy` SDK | Workshop-provided Google Antigravity CLI | Optional terminal launcher used by the local `handoff-implementer` helper. Other compliant launchers may be used through manual handoff. |
 | Wiki checkout | Optional `.wiki/` subdirectory | Current documentation context from the separate wiki repository. |
 | Host Multipass VM | Outside Workshop | Ubuntu Core and external runtime validation when required. |
 
@@ -100,27 +101,26 @@ If a panel cannot enforce Workshop-only shell commands, do not assign it the Imp
 
 Personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, terminal profile overrides, and editor-specific tool permissions must not be committed. Users choose their UI mode and enforcement details in personal, uncommitted editor or agent preferences.
 
-When the repository multi-agent workflow is requested, the current planning thread acts as Architect unless it is explicitly running on the selected Implementer model and Workshop-routed surface from the active model-selection inventory. The Architect may inspect files and produce one implementation packet, but must stop before editing project files, running implementation commands, or applying the packet.
+When the repository multi-agent workflow is requested, the current planning thread acts as Architect unless it is explicitly running on the selected Implementer model through the selected provider or gateway on the selected Workshop-routed surface from the active model-selection inventory. The Architect may inspect files and produce one implementation packet, but must stop before editing project files, running implementation commands, or applying the packet.
 
-Implementation starts only in a separate worker thread on the selected Implementer surface. A platform sub-agent, nested agent, or same-model worker is not a compliant replacement unless it is launched on the configured Implementer model and Workshop-routed surface.
+If a role is unknown at launch, the agent acts as Router. The Router may answer read-only repository questions, run a requested verification-only command when the current surface is Workshop-routed, coordinate manual handoffs, or write one Architect brief for implementation-oriented work. A Router thread must not self-escalate to Architect, Implementer, or Reviewer by running a different `agent-role` command.
 
-If the selected Implementer is unavailable, out of credits, or cannot be launched through Workshop, delegated implementation is blocked. Return a blocker report and ask the developer whether to update model selection, launch the Implementer later, or explicitly switch to single-agent mode.
+Implementation starts only in a separate worker thread on the selected Implementer model, provider or gateway, and surface. A platform sub-agent, nested agent, or same-model worker is not a compliant replacement unless it is launched through the configured provider or gateway on the configured Workshop-routed surface.
+
+If the selected Implementer is unavailable, out of credits, or cannot be launched through its configured provider or gateway inside Workshop, delegated implementation is blocked. Return a blocker report and ask the developer whether to update model selection, launch the Implementer later, or explicitly switch to single-agent mode.
 
 Agents must not discover role assignments by inspecting secrets, API keys, provider configuration, account files, local agent server definitions, or private editor settings. The repository cannot automatically detect model access or surface availability across Zed, VS Code, agent command-line interfaces, OpenCode, model gateways, inline assistants, or local runtime environments.
 
 Contributors provide model access and agent surface details manually from what is visible in their IDE model picker, agent CLI, OpenCode configuration, inline assistant, model gateway, or local runtime.
 
-Use the prompt in [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows)
-to have an agent create the local YAML inventory. The prompt tells the agent
-which local file to write and how to use the repository schema and template if
-they are present.
+Users may give the Router their available models, providers, gateways, local runtime environments, and agent surfaces, then ask it to recommend model and surface assignments for Router, Architect, Implementer, and Reviewer. Use the prompt in [Configure AI agent workflows](./How-to:-configure-AI-agent-workflows) to request recommendations or create the local YAML inventory. The inventory prompt tells the agent which local file to write and how to use the repository schema and template if they are present.
 
 Model access and agent surfaces are separate:
 
 - Model access means direct providers, gateways such as OpenRouter, or local runtime environments.
 - Agent surfaces mean Zed panels, VS Code panels, Workshop terminal command-line interfaces/TUIs, OpenCode terminal/TUI, OpenCode desktop, and inline assistants.
 
-A model visible in one surface must not be assumed available in another surface.
+A model visible in one surface must not be assumed available in another surface. Each assigned role must name the provider, gateway, or runtime that launches the selected model on the selected surface, and that value must also appear in the surface's `providers_or_gateways` list.
 
 Developers may provide model access and surface details in the prompt, or save personal inventories only under ignored local paths. Use `.agents/local/model-selection.yaml` by default. The alternatives are for existing local conventions or separate personal variants:
 
@@ -132,6 +132,7 @@ Do not commit personal model choices, provider account details, API keys, privat
 
 | Role | Selection intent |
 | --- | --- |
+| Router | Surface-agnostic intake role. It can recommend model and surface assignments when users provide available model access and agent surface details. |
 | Architect | Strongest planning and deep-reasoning model available on a suitable surface. |
 | Implementer | Reliable coding model on a surface whose shell commands are Workshop-routed. |
 | Reviewer | Strong reasoning and bug-finding model in a separate review pass on a suitable surface. |
@@ -143,10 +144,11 @@ Example role-assignment request:
 
 ```text
 Using `.agents/models/selection.md`, `.agents/models/selection.schema.yaml`,
-and `.agents/models/selection.template.yaml`, assign Architect, Implementer,
-Reviewer, and Inline assistant roles from the model access and agent surfaces
+and `.agents/models/selection.template.yaml`, recommend Router, Architect,
+Implementer, and Reviewer assignments from the model access and agent surfaces
 I provide. Do not inspect secrets, provider configuration, account files,
-private settings, or local runtime configuration.
+private settings, local runtime configuration, or editor-specific tool
+permissions.
 ```
 
 Do not describe Zed or VS Code native agent panels as fully secure or automatically confined by the repository alone. If a native panel proposes a raw host shell command, deny it, require confirmation, or switch to Workshop terminal mode.
@@ -162,7 +164,7 @@ Run lifecycle commands from a terminal on the Linux host. Workshop executes the 
 | Command | Purpose |
 | --- | --- |
 | `workshop launch snap-pi-hole` | Create or start the project Workshop environment. |
-| `workshop run snap-pi-hole -- agent-role <role>` | Run the role preflight verification check. Replace `<role>` with an assigned role (e.g., `architect`, `implementer`, or `reviewer`). |
+| `workshop run snap-pi-hole -- agent-role <role>` | Run the role preflight verification check. Replace `<role>` with `router`, `architect`, `implementer`, or `reviewer`. |
 | `workshop run snap-pi-hole -- doctor` | Validate the Workshop toolchain. |
 | `workshop run snap-pi-hole -- context` | Print repository state and available actions. |
 | `workshop run snap-pi-hole -- shell` | Open an interactive Workshop shell. |
@@ -177,8 +179,8 @@ Run lifecycle commands from a terminal on the Linux host. Workshop executes the 
 
 | Action | Purpose |
 | --- | --- |
-| `agent-role` | Verify agent's model (e.g. 'Gemini agent app'), surface (e.g. 'workshop_terminal_cli_tui'), and allowed behavior (e.g. planning-only or confined file editing). |
-| `doctor` | Check required tools, snap Chromium, Snapcraft, npm tooling, and common utilities. |
+| `agent-role` | Verify agent's model, provider or gateway, surface (e.g. `workshop_terminal_cli_tui`), and allowed behavior. The Router role can use a surface-agnostic fallback when no model-selection file exists. |
+| `doctor` | Check required command-line tools, Snapcraft, snapd, npm tooling, and common utilities. |
 | `context` | Show repository state and action metadata. |
 | `shell` | Open a Workshop shell for command-running agents and interactive inspection. |
 | `lint` | Run project lint checks. |
@@ -188,8 +190,9 @@ Run lifecycle commands from a terminal on the Linux host. Workshop executes the 
 | `deps-js` | Install dashboard JavaScript test dependencies. |
 | `lint-js` | Run JavaScript lint checks. |
 | `format-check` | Check dashboard formatting. |
+| `handoff-implementer` | Optional local helper for users whose Implementer launcher is `agy`. It validates that specific assignment and launches `agy --prompt-interactive` with the implementation packet. Other compliant agent CLIs, TUIs, panels, gateways, and runtime environments use manual handoff. |
 | `test-jsdom` | Run dashboard logic tests. |
-| `test-playwright-snap` | Run dashboard Playwright tests with snap Chromium. |
+| `test-playwright-snap` | Run dashboard Playwright tests with Playwright-managed Chromium. |
 | `build` | Build the snap with Snapcraft. |
 | `install` | Install the locally built snap for runtime testing. |
 | `smoke` | Run smoke checks against the installed snap. |
@@ -204,6 +207,8 @@ Action invocation format from a terminal on the Linux host:
 ```bash
 workshop run snap-pi-hole -- <action>
 ```
+
+The `agy` SDK is included in `workshop.yaml` so the Google Antigravity CLI is available inside Workshop. It does not make `agy` mandatory for contributors. Free-tier access is controlled by the user's Google AI plan and can change; check the [Google Antigravity pricing page](https://antigravity.google/pricing) before relying on a specific quota. Keep free-tier work narrow because Antigravity may use asynchronous sub-agents, and one prompt can consume quota through multiple parallel actions.
 
 ---
 
@@ -273,6 +278,8 @@ Main repository commits do not include `.wiki/` changes.
 | --- | --- |
 | `AGENTS.md` | Repository instruction source for AI coding agents. |
 | `.agents/README.md` | Central overview for the AI agent workflow. |
+| `.agents/bootstrap.md` | Role assignment, role preflight, `context` check, Router fallback, and launch caveats. |
+| `.agents/commands.md` | Canonical Workshop actions and lower-level command references. |
 | `.agents/security/workshop-confinement.md` | Mandatory Workshop confinement policy for agent shell commands. |
 | `.agents/docs/wiki-workflow.md` | Wiki clone, pull, read-only, proposal, and direct-edit modes. |
 | `.agents/models/selection.md` | Model-selection policy that separates model access from agent surfaces. |
@@ -280,12 +287,18 @@ Main repository commits do not include `.wiki/` changes.
 | `.agents/models/selection.template.yaml` | Starting YAML file for concrete agent, model, and surface assignments. |
 | `.agents/models/selection.example.yaml` | Comprehensive non-personal example covering provider, gateway, runtime, editor, terminal, OpenCode, and inline assistant surfaces. |
 | `.agents/workflows/delegation.md` | Architect, implementer, reviewer workflow, multi-agent hard stop, and blocker path. |
+| `.agents/workflows/editor-preflight.md` | VS Code and Zed readiness checks for Workshop-backed agent work. |
+| `.agents/workflows/verification.md` | Standard verification loop and area-specific check matrix. |
+| `.agents/policies/formatting.md` | Formatting rules for code, documentation, and generated content. |
+| `.agents/policies/git-boundary.md` | Git inspection, commit, tag, and push boundaries for agents. |
 | `.agents/policies/scope-and-hygiene.md` | Scope control, generated files, local preferences, and user-change preservation. |
+| `.agents/roles/router.md` | Intake role for read-only answers, verification-only routing, handoff coordination, and Architect briefs. |
 | `.agents/roles/architect.md` | Planning role that inspects the repository, writes one implementation packet, then stops. |
-| `.agents/roles/implementer.md` | Worker role that applies the packet only when launched on the selected Workshop-routed Implementer surface. |
+| `.agents/roles/implementer.md` | Worker role that applies the packet only when launched through the selected provider or gateway on the selected Workshop-routed Implementer surface. |
 | `.agents/roles/reviewer.md` | Review role that checks the diff, scope, and verification results. |
 | `.agents/templates/model-selection.md` | Human prompt note for the YAML model-selection workflow. |
 | `.agents/templates/implementation-packet.md` | Required task packet structure, model assignments, handoff rule, stop conditions, and worker final response format. |
+| `.agents/templates/role-launch-prompts.md` | Minimal launch prompts for Router, Architect, Implementer, and Reviewer threads. |
 | `.agents/templates/review-report.md` | Review output structure for delegated work. |
 | `.agents/templates/blocker-report.md` | Stop report structure when a worker cannot complete a packet. |
 | `.agents/templates/wiki-update-proposal.md` | Proposal structure for documentation updates that should not edit `.wiki/` directly. |
@@ -297,9 +310,9 @@ Main repository commits do not include `.wiki/` changes.
 | Global editor settings | Personal location for API keys, model choices, local agent server definitions, terminal profile overrides, and editor-specific tool permissions. Do not commit these settings. |
 | `workshop run --env <KEY>=<VALUE> snap-pi-hole -- <action>` | Runtime environment value passing for Workshop actions. |
 
-The supported loop uses a planning thread, a bounded implementation thread, and a review thread. The planner chooses scope and verification, writes one packet, and stops. The worker edits only the listed files from the selected Implementer surface. The reviewer treats the worker output as a pull request and writes a follow-up packet when more work is needed.
+The supported loop uses a planning thread, a bounded implementation thread, and a review thread. The planner chooses scope and verification, writes one packet, and stops. The worker edits only the listed files from the selected Implementer model, provider or gateway, and surface. The reviewer treats the worker output as a pull request and writes a follow-up packet when more work is needed.
 
-Role selection is provider-neutral. Choose models from explicit model access and agent surface details supplied by the developer, the IDE model picker, an agent CLI, OpenCode, an inline assistant, a model gateway, or a local runtime. Do not inspect secrets or private provider configuration to infer model access. If model availability is unknown, use a single-agent flow and ask the developer for model access and agent surface details before delegation. If the selected Implementer cannot be launched, stop delegated implementation until the developer updates model selection, launches the Implementer later, or explicitly switches to single-agent mode.
+Role selection starts from explicit model access and agent surface details supplied by the developer, the IDE model picker, an agent CLI, OpenCode, an inline assistant, a model gateway, or a local runtime. Do not inspect secrets or private provider configuration to infer model access. If model availability is unknown, use a single-agent flow and ask the developer for model access and agent surface details before delegation. If the selected Implementer cannot be launched through its configured provider or gateway on the configured Workshop-routed surface, stop delegated implementation until the developer updates model selection, launches the Implementer later, or explicitly switches to single-agent mode.
 
 ---
 
