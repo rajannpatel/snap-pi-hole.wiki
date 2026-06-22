@@ -7,6 +7,7 @@ Configure AI agent workflows for the Pi-hole snap. Complete these steps after la
 - **[Configure native panel permissions](#configure-native-panel-permissions)**<br><sub>Restrict terminal command tools</sub><br>
 - **[Provide available models](#provide-available-models)**<br><sub>Assign models without inspecting secrets</sub><br>
 - **[Delegate agent tasks](#delegate-agent-tasks)**<br><sub>Use architect, implementer, and reviewer roles</sub><br>
+- **[Respect the Git push boundary](#respect-the-Git-push-boundary)**<br><sub>Keep pushes outside Workshop and agent execution</sub><br>
 - **[Use the included Antigravity CLI](#use-the-included-Antigravity-CLI)**<br><sub>Understand the optional Antigravity CLI helper</sub><br>
 - **[Prepare wiki context](#prepare-wiki-context)**<br><sub>Read or propose documentation updates</sub><br>
 
@@ -312,6 +313,22 @@ To execute an automatic handoff:
    This script validates the packet path and `.agents/local/model-selection.yaml`. It requires `assignments.implementer.surface_id` to be `workshop_terminal_cli_tui`, `assignments.implementer.provider_or_gateway` to be `agy`, `model_access.gateways` to include `agy`, and the selected surface to list both the `agy` gateway and selected model. The script adds the Implementer instructions at the start and launches `agy --prompt-interactive`.
 
 Use manual handoff when your Implementer runs through any other compliant agent surface or launcher.
+
+---
+
+<a name="respect-the-Git-push-boundary"></a>
+
+## Respect the Git push boundary
+
+AI agents may inspect Git state inside Workshop, but they must not run `git push` from Workshop. They also must not add SSH host keys, configure `known_hosts`, request push credentials, or prepare Workshop SSH trust to make pushing possible.
+
+After an agent has completed and verified a change, review the diff and push from the host editor environment or another maintainer-controlled environment:
+
+```bash
+git push
+```
+
+Treat pushing as a human maintainer action. If an agent is asked to push, it must stop before pushing and direct the maintainer to push from the host.
 
 ---
 

@@ -8,6 +8,7 @@ This reference lists Workshop commands, project actions, editor tasks, wiki chec
 - **[Lifecycle commands](#lifecycle-commands)**<br><sub>Workshop launch, refresh, and inspection commands</sub><br>
 - **[Project actions](#project-actions)**<br><sub>Named actions exposed by Workshop</sub><br>
 - **[Editor tasks](#editor-tasks)**<br><sub>Committed VS Code and Zed task names</sub><br>
+- **[Git push boundary](#Git-push-boundary)**<br><sub>Keep pushes outside Workshop and agent execution</sub><br>
 - **[Wiki checkout policy](#wiki-checkout-policy)**<br><sub>Read, propose, and edit wiki content</sub><br>
 - **[Agent workflow files](#agent-workflow-files)**<br><sub>Roles, templates, examples, and constraints</sub><br>
 - **[Verification matrix](#verification-matrix)**<br><sub>Recommended checks for common change types</sub><br>
@@ -102,6 +103,8 @@ OpenCode terminal/TUI is acceptable for Implementer only when it is launched fro
 If a panel cannot enforce Workshop-only shell commands, do not assign it the Implementer role. Use it only for planning or review, then hand the packet to a Workshop terminal-backed agent.
 
 Personal model choices, provider account details, API keys, private gateway URLs, local runtime endpoints, terminal profile overrides, and editor-specific tool permissions must not be committed. Users choose their UI mode and enforcement details in personal, uncommitted editor or agent preferences.
+
+Git inspection by agents runs inside Workshop, but `git push` does not. AI agents must not push from Workshop, request push credentials, add SSH host keys, update `known_hosts`, or configure Workshop SSH trust. A human maintainer pushes reviewed work from the host editor environment or another maintainer-controlled environment.
 
 When the repository multi-agent workflow is requested, the current planning thread acts as Architect unless it is explicitly running on the selected Implementer model through the selected provider or gateway on the selected Workshop-routed surface from the active model-selection inventory. The Architect may inspect files and produce one implementation packet, but must stop before editing project files, running implementation commands, or applying the packet.
 
@@ -239,6 +242,22 @@ The `agy` SDK is included in `workshop.yaml` so the Google Antigravity CLI is av
 | `Wiki: Pull Latest` | VS Code, Zed | Run `git -C .wiki pull --ff-only`. |
 | `Wiki: Status` | VS Code, Zed | Run `git -C .wiki status --short`. |
 | `Wiki: Diff` | VS Code, Zed | Run `git -C .wiki diff`. |
+
+---
+
+<a name="Git-push-boundary"></a>
+
+## Git push boundary
+
+Agents may run Git inspection commands inside Workshop, including `git status`, `git diff`, and `git log`. Agents must not run `git push` from Workshop.
+
+Pushes are maintainer operations. After reviewing the agent-produced diff and verification results, push from the host editor environment or another maintainer-controlled environment:
+
+```bash
+git push
+```
+
+Do not configure Workshop SSH trust for pushing. Agents must not add SSH host keys, update `known_hosts`, request push credentials, or ask for access that would enable pushing from Workshop.
 
 ---
 
