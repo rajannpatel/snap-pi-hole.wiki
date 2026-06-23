@@ -178,73 +178,9 @@ To delegate role selection:
 1. Locate the YAML schema and template files in the repository:
    - `.agents/models/selection.schema.yaml`
    - `.agents/models/selection.template.yaml`
-2. Copy the prompt block below, replace the placeholders with your active environment specifications, and submit it to the AI agent:
+2. Copy the prompt block below and submit it to the AI agent:
    ```text
-   Create or update one local YAML model-selection inventory.
-
-   Output path:
-   - Use `.agents/local/model-selection.yaml` unless I explicitly provide a different path.
-
-   Use this output path for this request: `.agents/local/model-selection.yaml`
-
-   I will provide model access and agent surface details below. Use only those details. Do not discover model access from local configuration.
-
-   Read these checked-in files if they exist:
-   - `.agents/models/selection.md`
-   - `.agents/templates/model-selection.md`
-   - `.agents/models/selection.schema.yaml`
-   - `.agents/models/selection.template.yaml`
-
-   Use `.agents/models/selection.template.yaml` as the starting structure. Keep the output YAML compatible with `.agents/models/selection.schema.yaml`.
-
-   Use YAML for concrete agent, model, and surface assignments.
-
-   Populate the output only from the model access and agent surfaces I provide below. Use exact provider names, model IDs, surface names, and availability constraints from my lists. Do not invent providers, models, gateways, local runtimes, editor surfaces, command permissions, or role assignments.
-
-   Do not inspect secrets, API keys, provider configuration, account files, private settings, private gateway configuration, local runtime configuration, or editor-specific tool permissions. Do not commit the generated inventory.
-
-   If a required schema field or role assignment cannot be populated from the details below, stop and ask me for the missing details.
-
-   Role-selection rules:
-   - Router: choose a fast, low-latency model for request classification, direct read-only answers, verification-only routing, handoff coordination, and Architect briefs. Prefer GPT-5.5 on Low for fast responses with lighter reasoning when it is available. For `agy`, prefer a comparable fast model such as Gemini 3.5 Flash (Low), or Gemini 3.5 Flash (Medium) when Low is too shallow.
-   - Architect: choose the strongest planning and deep-reasoning model available on a suitable surface.
-   - Implementer: choose a reliable coding model only on a surface whose shell commands are Workshop-routed, and set the provider, gateway, or runtime that launches that model on that surface.
-   - Reviewer: choose a strong reasoning and bug-finding model for a separate review pass.
-   - Inline assistant: choose an editor-native assistant for small human-steered edits.
-
-   Model availability rules:
-   - A model listed under one provider, gateway, runtime, or surface is not automatically available anywhere else.
-   - A model visible in a gateway is not automatically configured in an editor panel or terminal UI.
-   - For every assigned role, set `provider_or_gateway` to the provider, gateway, or runtime that launches that model on the selected surface. The same value must appear in the selected surface's `providers_or_gateways` list.
-   - If a surface does not show command routing or permission behavior, do not use that surface for Implementer.
-
-   Model access:
-   - Direct providers:
-   - Model gateways:
-   - Local/open-weight runtimes:
-
-   Assume these agent surfaces are available unless I say otherwise:
-   - Zed
-   - VS Code
-   - Inline assistant
-   - Workshop terminal CLI/TUI
-
-   Workshop terminal CLI/TUI command behavior is Workshop-routed by policy.
-
-   For each surface, list only the models available there:
-   - Zed:
-   - VS Code:
-   - Inline assistant:
-   - Workshop terminal CLI/TUI:
-   - OpenCode terminal/TUI:
-   - OpenCode desktop:
-
-   Assign:
-   - Router
-   - Architect
-   - Implementer
-   - Reviewer
-   - Inline assistant
+   You are the Router. Use the agent-bootstrap skill and recommend model mappings.
    ```
 
 Role selection must respect the following intent:
