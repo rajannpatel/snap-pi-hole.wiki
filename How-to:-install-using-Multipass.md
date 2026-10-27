@@ -58,7 +58,7 @@ multipass launch \
   --cpus 4 \
   --memory 8G \
   --cloud-init https://raw.githubusercontent.com/wiki/rajannpatel/snap-pi-hole/cloud-init.yaml \
-  core26
+  core:core26
 ```
 
 On the host, wait until the snap is installed:

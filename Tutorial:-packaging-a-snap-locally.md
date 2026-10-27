@@ -229,7 +229,7 @@ SNAP_FILE="$(ls -t ./*.snap | head -n 1)"
 In the Linux development environment, launch an Ubuntu Core VM:
 
 ```bash
-multipass launch core26 --name pihole-core-test --cpus 2 --memory 4G --disk 10G
+multipass launch core:core26 --name pihole-core-test --cpus 2 --memory 4G --disk 10G
 ```
 
 In the Linux development environment, wait for snapd to settle:

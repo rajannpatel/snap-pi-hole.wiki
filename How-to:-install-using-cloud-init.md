@@ -63,7 +63,7 @@ runcmd:
 Launch an Ubuntu Core VM:
 
 ```bash
-multipass launch --name pihole-core-vm --cpus 4 --memory 8G --cloud-init cloud-init.yaml core26
+multipass launch --name pihole-core-vm --cpus 4 --memory 8G --cloud-init cloud-init.yaml core:core26
 ```
 
 Or launch an Ubuntu LTS VM:
