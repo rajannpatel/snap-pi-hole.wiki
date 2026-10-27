@@ -45,7 +45,7 @@ The patched behavior falls into several categories:
 - PID files are redirected from `/run` and `/var/run` into writable snap data.
 - Repository template paths required by gravity database updates are provided inside the snap through read-only layouts.
 - Dashboard-triggered calls to `/usr/local/bin/pihole` are routed through the confined CLI wrapper.
-- Host ownership operations that require a traditional `pihole` user are neutralized inside the snap runtime.
+- Host ownership (`chown`) and privilege-drop (`sudo -u pihole`, `su -s /bin/sh pihole`) operations that require a traditional `pihole` user are neutralized inside the snap runtime, where services and CLI wrappers execute as `root` inside the snap's mount and seccomp sandbox.
 - FTL compatibility changes account for library versions and privilege behavior in the selected snap base.
 
 For runtime command behavior, see [CLI wrapper commands](./Reference:-CLI-wrapper-commands).
